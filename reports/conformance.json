@@ -1,0 +1,300 @@
+{
+  "created_at": "2026-09-17T20:51:12.277229+00:00",
+  "tests_run": 30,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "requirements": [
+    "ACT-01",
+    "ACT-02",
+    "BIND-01",
+    "CLI-01",
+    "CLI-02",
+    "EVID-01",
+    "EVID-02",
+    "EVID-03",
+    "EXPR-01",
+    "GRAPH-01",
+    "HASH-01",
+    "HASH-02",
+    "HASH-03",
+    "HASH-04",
+    "ID-01",
+    "LINK-01",
+    "LINK-02",
+    "LINK-03",
+    "NUM-01",
+    "PARSE-01",
+    "PARSE-02",
+    "PARTIAL-01",
+    "PLAN-01",
+    "PLAN-02",
+    "RUN-01",
+    "VERIFY-01",
+    "VERIFY-02"
+  ],
+  "unmapped_requirements": [],
+  "tests": [
+    {
+      "name": "test_action_postcondition_detects_wrong_return",
+      "requirements": [
+        "ACT-01",
+        "VERIFY-01"
+      ],
+      "description": "ACT-01 VERIFY-01: returned state is checked against intent (acceptance 10).",
+      "result": "passed"
+    },
+    {
+      "name": "test_action_precondition_prevents_execution",
+      "requirements": [
+        "ACT-01",
+        "ACT-02"
+      ],
+      "description": "ACT-01 ACT-02: invalid pre-state never reaches an adapter (acceptance 10).",
+      "result": "passed"
+    },
+    {
+      "name": "test_alias_label_comments_and_relocation_stability",
+      "requirements": [
+        "HASH-01"
+      ],
+      "description": "HASH-01: accepted name/format changes preserve semantics (acceptance 9).",
+      "result": "passed"
+    },
+    {
+      "name": "test_assertion_precedence_and_short_circuit",
+      "requirements": [
+        "EXPR-01"
+      ],
+      "description": "EXPR-01: predicates have deterministic precedence and short-circuit semantics.",
+      "result": "passed"
+    },
+    {
+      "name": "test_bad_manifests_and_missing_artifacts",
+      "requirements": [
+        "BIND-01",
+        "RUN-01"
+      ],
+      "description": "BIND-01 RUN-01: unknown binding IDs and missing artifacts stay visible.",
+      "result": "passed"
+    },
+    {
+      "name": "test_cli_exit_codes_and_input_immutability",
+      "requirements": [
+        "CLI-01",
+        "CLI-02"
+      ],
+      "description": "CLI-01 CLI-02: verification exit statuses and output protection are usable.",
+      "result": "passed"
+    },
+    {
+      "name": "test_code_change_invalidates_evidence",
+      "requirements": [
+        "HASH-04"
+      ],
+      "description": "HASH-04: implementation bytes are part of freshness (acceptance 12).",
+      "result": "passed"
+    },
+    {
+      "name": "test_contract_change_invalidates_only_dependents",
+      "requirements": [
+        "HASH-02",
+        "HASH-03"
+      ],
+      "description": "HASH-02 HASH-03: policy changes invalidate dependent evidence, not unrelated action (acceptance 8).",
+      "result": "passed"
+    },
+    {
+      "name": "test_cross_language_examples_and_injected_defect",
+      "requirements": [
+        "NUM-01",
+        "VERIFY-01",
+        "VERIFY-02",
+        "EVID-02"
+      ],
+      "description": "NUM-01 VERIFY-01 VERIFY-02 EVID-02: common oracle detects the empty defect (acceptance 5, 6, 7).",
+      "result": "passed"
+    },
+    {
+      "name": "test_demo_is_reproducible_and_leaves_sources_unchanged",
+      "requirements": [
+        "CLI-02"
+      ],
+      "description": "CLI-02: complete demonstration checks acceptance 1\u20138 using copied inputs.",
+      "result": "passed"
+    },
+    {
+      "name": "test_duplicate_identity_is_conflicting",
+      "requirements": [
+        "ID-01"
+      ],
+      "description": "ID-01: duplicate identities never silently overwrite declarations (acceptance 11).",
+      "result": "passed"
+    },
+    {
+      "name": "test_evidence_roundtrip_including_unknown_subject",
+      "requirements": [
+        "EVID-02"
+      ],
+      "description": "EVID-02: blocked partial specifications retain readable evidence.",
+      "result": "passed"
+    },
+    {
+      "name": "test_expectations_do_not_treat_booleans_as_numbers",
+      "requirements": [
+        "EXPR-01"
+      ],
+      "description": "EXPR-01: structured equality distinguishes Boolean and Decimal.",
+      "result": "passed"
+    },
+    {
+      "name": "test_explicit_alias_chain",
+      "requirements": [
+        "LINK-01"
+      ],
+      "description": "LINK-01: accepted alias chains are deterministic.",
+      "result": "passed"
+    },
+    {
+      "name": "test_extreme_precision_and_cancellation",
+      "requirements": [
+        "NUM-01",
+        "EXPR-01"
+      ],
+      "description": "NUM-01 EXPR-01: numeric behavior is not restricted to machine precision.",
+      "result": "passed"
+    },
+    {
+      "name": "test_import_alias_and_derived_cycles",
+      "requirements": [
+        "LINK-01",
+        "LINK-03"
+      ],
+      "description": "LINK-01 LINK-03: cycles terminate and are diagnosed (acceptance 11).",
+      "result": "passed"
+    },
+    {
+      "name": "test_invalid_inputs_are_blocked",
+      "requirements": [
+        "VERIFY-01"
+      ],
+      "description": "VERIFY-01: required fields, unexpected fields and Boolean/Decimal distinctions are enforced.",
+      "result": "passed"
+    },
+    {
+      "name": "test_malformed_saved_analysis_is_rejected",
+      "requirements": [
+        "CLI-01",
+        "EVID-02"
+      ],
+      "description": "CLI-01 EVID-02: malformed saved evidence and graphs get structured input errors.",
+      "result": "passed"
+    },
+    {
+      "name": "test_malformed_source_and_unsupported_version",
+      "requirements": [
+        "PARSE-01",
+        "PARSE-02"
+      ],
+      "description": "PARSE-01 PARSE-02: invalid syntax has source diagnostics (acceptance 11).",
+      "result": "passed"
+    },
+    {
+      "name": "test_no_examples_never_pass_vacuously",
+      "requirements": [
+        "EVID-01",
+        "PLAN-01"
+      ],
+      "description": "EVID-01 PLAN-01: empty example coverage stays explicit.",
+      "result": "passed"
+    },
+    {
+      "name": "test_protocol_rejects_raw_numbers_and_invalid_decimal_tags",
+      "requirements": [
+        "RUN-01",
+        "NUM-01"
+      ],
+      "description": "RUN-01 NUM-01: transport cannot silently round raw JSON numbers.",
+      "result": "passed"
+    },
+    {
+      "name": "test_recursive_entity_types_are_finite",
+      "requirements": [
+        "HASH-02"
+      ],
+      "description": "HASH-02: recursive record types terminate graph closure and value validation.",
+      "result": "passed"
+    },
+    {
+      "name": "test_scenario_change_invalidates_callers",
+      "requirements": [
+        "HASH-02"
+      ],
+      "description": "HASH-02: evidence closure includes a dependency's authored scenarios.",
+      "result": "passed"
+    },
+    {
+      "name": "test_scenario_error_is_local",
+      "requirements": [
+        "PARTIAL-01",
+        "VERIFY-02"
+      ],
+      "description": "PARTIAL-01 VERIFY-02: a malformed expected reference does not block other scenarios.",
+      "result": "passed"
+    },
+    {
+      "name": "test_shared_identity_and_source_occurrences",
+      "requirements": [
+        "ID-01",
+        "GRAPH-01",
+        "LINK-01"
+      ],
+      "description": "ID-01 GRAPH-01 LINK-01: two aliases share identity; properties remain distinct (acceptance 1, 2).",
+      "result": "passed"
+    },
+    {
+      "name": "test_timeout_and_invalid_response_are_failures",
+      "requirements": [
+        "RUN-01",
+        "VERIFY-02"
+      ],
+      "description": "RUN-01 VERIFY-02: adapter timeout/protocol failures have structured diagnostics.",
+      "result": "passed"
+    },
+    {
+      "name": "test_unbound_capability_deduplicates_work",
+      "requirements": [
+        "BIND-01",
+        "PLAN-02"
+      ],
+      "description": "BIND-01 PLAN-02: one bind packet per shared capability/target (acceptance 4).",
+      "result": "passed"
+    },
+    {
+      "name": "test_unknown_call_remains_unresolved",
+      "requirements": [
+        "LINK-02",
+        "PARTIAL-01",
+        "PLAN-01"
+      ],
+      "description": "LINK-02 PARTIAL-01 PLAN-01: no fuzzy synonym resolution (acceptance 3).",
+      "result": "passed"
+    },
+    {
+      "name": "test_unknown_type_and_field",
+      "requirements": [
+        "PARTIAL-01"
+      ],
+      "description": "PARTIAL-01: unknown fields and types block dependent meaning (acceptance 11).",
+      "result": "passed"
+    },
+    {
+      "name": "test_verifier_change_invalidates_evidence",
+      "requirements": [
+        "EVID-03"
+      ],
+      "description": "EVID-03: stale verifier results cannot count as current evidence.",
+      "result": "passed"
+    }
+  ]
+}

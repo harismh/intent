@@ -1,0 +1,29 @@
+INTENT 0.1
+DOMAIN Sales
+IMPORT "core.intent" AS Core
+ALIAS TOTAL_OF = Core.Sum
+
+ENTITY Item ID "sales.item"
+    FIELD amount: Decimal
+END
+
+ENTITY Order ID "sales.order"
+    FIELD items: List<Item>
+END
+
+DERIVE Order.total ID "sales.order.total"
+    RETURNS Decimal?
+    AS TOTAL_OF(Order.items.amount)
+END
+
+SCENARIO "Duplicate amounts remain separate" ID "sales.total.duplicates"
+    FOR Order.total
+    GIVEN Order = {items: [{amount: 5}, {amount: 5}]}
+    EXPECT result = 10
+END
+
+SCENARIO "Empty order" ID "sales.total.empty"
+    FOR Order.total
+    GIVEN Order = {items: []}
+    EXPECT result = 0
+END

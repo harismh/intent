@@ -1,0 +1,29 @@
+{
+  "added": [],
+  "removed": [],
+  "changed": [
+    "arithmetic.sum",
+    "arithmetic.sum.empty"
+  ],
+  "affected": [
+    "arithmetic.sum",
+    "arithmetic.sum.decimals",
+    "arithmetic.sum.empty",
+    "arithmetic.sum.large",
+    "arithmetic.sum.negative",
+    "billing.invoice.total",
+    "billing.total.empty",
+    "billing.total.three",
+    "sales.order.total",
+    "sales.total.duplicates",
+    "sales.total.empty"
+  ],
+  "unchanged": [
+    "billing.finalize.draft",
+    "billing.invoice",
+    "billing.invoice.finalize",
+    "billing.line",
+    "sales.item",
+    "sales.order"
+  ]
+}

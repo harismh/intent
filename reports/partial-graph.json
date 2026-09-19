@@ -1,0 +1,2243 @@
+{
+  "schema": "intent-graph/1",
+  "nodes": [
+    {
+      "kind": "capability",
+      "id": "arithmetic.sum",
+      "name": "Sum",
+      "revision": 1,
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+        "line": 4,
+        "column": 1
+      },
+      "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+      "inputs": [
+        {
+          "name": "values",
+          "type": {
+            "name": "List",
+            "item": {
+              "name": "Decimal",
+              "optional": false
+            },
+            "optional": false
+          },
+          "linked_type": {
+            "name": "List",
+            "optional": false,
+            "item": {
+              "name": "Decimal",
+              "optional": false
+            }
+          }
+        }
+      ],
+      "fields": [],
+      "requires": [],
+      "ensures": [
+        {
+          "kind": "binary",
+          "op": "OR",
+          "left": {
+            "kind": "binary",
+            "op": "!=",
+            "left": {
+              "kind": "ref",
+              "name": "values",
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+                "line": 8,
+                "column": 13
+              },
+              "canonical_name": "values"
+            },
+            "right": {
+              "kind": "list",
+              "items": [],
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+                "line": 8,
+                "column": 23
+              }
+            },
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+              "line": 8,
+              "column": 13
+            }
+          },
+          "right": {
+            "kind": "binary",
+            "op": "=",
+            "left": {
+              "kind": "ref",
+              "name": "result",
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+                "line": 8,
+                "column": 29
+              },
+              "canonical_name": "result"
+            },
+            "right": {
+              "kind": "decimal",
+              "value": "0",
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+                "line": 8,
+                "column": 38
+              }
+            },
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+              "line": 8,
+              "column": 29
+            }
+          },
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+            "line": 8,
+            "column": 13
+          }
+        }
+      ],
+      "expects": [],
+      "givens": {},
+      "questions": [],
+      "returns": {
+        "name": "Decimal",
+        "optional": true
+      },
+      "meaning_text": "Return the exact arithmetic sum of all values, including duplicates.",
+      "dependencies": [],
+      "diagnostics": [],
+      "linked_returns": {
+        "name": "Decimal",
+        "optional": true
+      },
+      "meaning": "resolved",
+      "own_hash": "510e36c91dc93dec7cedaf566342e704db5f3ccb8879217e6d7590fc9e038c64",
+      "closure": [
+        "arithmetic.sum",
+        "arithmetic.sum.decimals",
+        "arithmetic.sum.empty",
+        "arithmetic.sum.large",
+        "arithmetic.sum.negative"
+      ],
+      "closure_hash": "70b9c33da757bc3c5c5a7f9e18c78b2fe799527e895fcd1c9db142c3cbdc4b6b"
+    },
+    {
+      "kind": "scenario",
+      "id": "arithmetic.sum.decimals",
+      "name": "Decimal addition is exact",
+      "revision": 1,
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+        "line": 17,
+        "column": 1
+      },
+      "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+      "inputs": [],
+      "fields": [],
+      "requires": [],
+      "ensures": [],
+      "expects": [
+        {
+          "kind": "binary",
+          "op": "=",
+          "left": {
+            "kind": "ref",
+            "name": "result",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+              "line": 20,
+              "column": 12
+            },
+            "canonical_name": "result"
+          },
+          "right": {
+            "kind": "decimal",
+            "value": "0.3",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+              "line": 20,
+              "column": 21
+            }
+          },
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+            "line": 20,
+            "column": 12
+          }
+        }
+      ],
+      "givens": {
+        "values": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "decimal",
+              "value": "0.1",
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+                "line": 19,
+                "column": 21
+              }
+            },
+            {
+              "kind": "decimal",
+              "value": "0.2",
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+                "line": 19,
+                "column": 26
+              }
+            }
+          ],
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+            "line": 19,
+            "column": 20
+          }
+        }
+      },
+      "questions": [],
+      "for": "Sum",
+      "dependencies": [
+        "arithmetic.sum"
+      ],
+      "diagnostics": [],
+      "subject": "arithmetic.sum",
+      "meaning": "resolved",
+      "own_hash": "454ffa35b456eba4d8391c98069209a400bd7dfcac51694487909c61682d5768",
+      "closure": [
+        "arithmetic.sum",
+        "arithmetic.sum.decimals",
+        "arithmetic.sum.empty",
+        "arithmetic.sum.large",
+        "arithmetic.sum.negative"
+      ],
+      "closure_hash": "70b9c33da757bc3c5c5a7f9e18c78b2fe799527e895fcd1c9db142c3cbdc4b6b"
+    },
+    {
+      "kind": "scenario",
+      "id": "arithmetic.sum.empty",
+      "name": "Empty input has an identity value",
+      "revision": 1,
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+        "line": 11,
+        "column": 1
+      },
+      "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+      "inputs": [],
+      "fields": [],
+      "requires": [],
+      "ensures": [],
+      "expects": [
+        {
+          "kind": "binary",
+          "op": "=",
+          "left": {
+            "kind": "ref",
+            "name": "result",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+              "line": 14,
+              "column": 12
+            },
+            "canonical_name": "result"
+          },
+          "right": {
+            "kind": "decimal",
+            "value": "0",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+              "line": 14,
+              "column": 21
+            }
+          },
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+            "line": 14,
+            "column": 12
+          }
+        }
+      ],
+      "givens": {
+        "values": {
+          "kind": "list",
+          "items": [],
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+            "line": 13,
+            "column": 20
+          }
+        }
+      },
+      "questions": [],
+      "for": "Sum",
+      "dependencies": [
+        "arithmetic.sum"
+      ],
+      "diagnostics": [],
+      "subject": "arithmetic.sum",
+      "meaning": "resolved",
+      "own_hash": "ca4b626629bad78777fc04d6314dfde418385a542ebeb0112ba529c254824f5e",
+      "closure": [
+        "arithmetic.sum",
+        "arithmetic.sum.decimals",
+        "arithmetic.sum.empty",
+        "arithmetic.sum.large",
+        "arithmetic.sum.negative"
+      ],
+      "closure_hash": "70b9c33da757bc3c5c5a7f9e18c78b2fe799527e895fcd1c9db142c3cbdc4b6b"
+    },
+    {
+      "kind": "scenario",
+      "id": "arithmetic.sum.large",
+      "name": "Large values retain cents",
+      "revision": 1,
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+        "line": 23,
+        "column": 1
+      },
+      "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+      "inputs": [],
+      "fields": [],
+      "requires": [],
+      "ensures": [],
+      "expects": [
+        {
+          "kind": "binary",
+          "op": "=",
+          "left": {
+            "kind": "ref",
+            "name": "result",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+              "line": 26,
+              "column": 12
+            },
+            "canonical_name": "result"
+          },
+          "right": {
+            "kind": "decimal",
+            "value": "9007199254740993.03",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+              "line": 26,
+              "column": 21
+            }
+          },
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+            "line": 26,
+            "column": 12
+          }
+        }
+      ],
+      "givens": {
+        "values": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "decimal",
+              "value": "9007199254740993.01",
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+                "line": 25,
+                "column": 21
+              }
+            },
+            {
+              "kind": "decimal",
+              "value": "0.02",
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+                "line": 25,
+                "column": 42
+              }
+            }
+          ],
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+            "line": 25,
+            "column": 20
+          }
+        }
+      },
+      "questions": [],
+      "for": "Sum",
+      "dependencies": [
+        "arithmetic.sum"
+      ],
+      "diagnostics": [],
+      "subject": "arithmetic.sum",
+      "meaning": "resolved",
+      "own_hash": "cb4938f0862bbd26d6f379d21a961a2ab8c6470d387f4760c4e4f70353c0ec6e",
+      "closure": [
+        "arithmetic.sum",
+        "arithmetic.sum.decimals",
+        "arithmetic.sum.empty",
+        "arithmetic.sum.large",
+        "arithmetic.sum.negative"
+      ],
+      "closure_hash": "70b9c33da757bc3c5c5a7f9e18c78b2fe799527e895fcd1c9db142c3cbdc4b6b"
+    },
+    {
+      "kind": "scenario",
+      "id": "arithmetic.sum.negative",
+      "name": "Credits and cancellation",
+      "revision": 1,
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+        "line": 29,
+        "column": 1
+      },
+      "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+      "inputs": [],
+      "fields": [],
+      "requires": [],
+      "ensures": [],
+      "expects": [
+        {
+          "kind": "binary",
+          "op": "=",
+          "left": {
+            "kind": "ref",
+            "name": "result",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+              "line": 32,
+              "column": 12
+            },
+            "canonical_name": "result"
+          },
+          "right": {
+            "kind": "unary",
+            "op": "-",
+            "value": {
+              "kind": "decimal",
+              "value": "0.2",
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+                "line": 32,
+                "column": 22
+              }
+            },
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+              "line": 32,
+              "column": 21
+            }
+          },
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+            "line": 32,
+            "column": 12
+          }
+        }
+      ],
+      "givens": {
+        "values": {
+          "kind": "list",
+          "items": [
+            {
+              "kind": "unary",
+              "op": "-",
+              "value": {
+                "kind": "decimal",
+                "value": "0.1",
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+                  "line": 31,
+                  "column": 22
+                }
+              },
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+                "line": 31,
+                "column": 21
+              }
+            },
+            {
+              "kind": "unary",
+              "op": "-",
+              "value": {
+                "kind": "decimal",
+                "value": "0.2",
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+                  "line": 31,
+                  "column": 28
+                }
+              },
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+                "line": 31,
+                "column": 27
+              }
+            },
+            {
+              "kind": "decimal",
+              "value": "0.1",
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+                "line": 31,
+                "column": 33
+              }
+            }
+          ],
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+            "line": 31,
+            "column": 20
+          }
+        }
+      },
+      "questions": [],
+      "for": "Sum",
+      "dependencies": [
+        "arithmetic.sum"
+      ],
+      "diagnostics": [],
+      "subject": "arithmetic.sum",
+      "meaning": "resolved",
+      "own_hash": "044dcd65a1bb2ffe1cc421da86e8bc7f6c339887cad72917d152f1336885a31a",
+      "closure": [
+        "arithmetic.sum",
+        "arithmetic.sum.decimals",
+        "arithmetic.sum.empty",
+        "arithmetic.sum.large",
+        "arithmetic.sum.negative"
+      ],
+      "closure_hash": "70b9c33da757bc3c5c5a7f9e18c78b2fe799527e895fcd1c9db142c3cbdc4b6b"
+    },
+    {
+      "kind": "scenario",
+      "id": "billing.finalize.draft",
+      "name": "Finalize preserves the lines",
+      "revision": 1,
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+        "line": 40,
+        "column": 1
+      },
+      "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+      "inputs": [],
+      "fields": [],
+      "requires": [],
+      "ensures": [],
+      "expects": [
+        {
+          "kind": "binary",
+          "op": "=",
+          "left": {
+            "kind": "get",
+            "value": {
+              "kind": "ref",
+              "name": "result",
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                "line": 43,
+                "column": 12
+              },
+              "canonical_name": "result"
+            },
+            "field": "status",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+              "line": 43,
+              "column": 12
+            }
+          },
+          "right": {
+            "kind": "literal",
+            "value": "finalized",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+              "line": 43,
+              "column": 28
+            }
+          },
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 43,
+            "column": 12
+          }
+        },
+        {
+          "kind": "binary",
+          "op": "=",
+          "left": {
+            "kind": "get",
+            "value": {
+              "kind": "ref",
+              "name": "result",
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                "line": 44,
+                "column": 12
+              },
+              "canonical_name": "result"
+            },
+            "field": "lines",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+              "line": 44,
+              "column": 12
+            }
+          },
+          "right": {
+            "kind": "get",
+            "value": {
+              "kind": "ref",
+              "name": "invoice",
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                "line": 44,
+                "column": 27
+              },
+              "canonical_name": "invoice"
+            },
+            "field": "lines",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+              "line": 44,
+              "column": 27
+            }
+          },
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 44,
+            "column": 12
+          }
+        }
+      ],
+      "givens": {
+        "invoice": {
+          "kind": "object",
+          "items": [
+            [
+              "lines",
+              {
+                "kind": "list",
+                "items": [
+                  {
+                    "kind": "object",
+                    "items": [
+                      [
+                        "amount",
+                        {
+                          "kind": "decimal",
+                          "value": "15.25",
+                          "source": {
+                            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                            "line": 42,
+                            "column": 39
+                          }
+                        }
+                      ]
+                    ],
+                    "source": {
+                      "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                      "line": 42,
+                      "column": 30
+                    }
+                  }
+                ],
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                  "line": 42,
+                  "column": 29
+                }
+              }
+            ],
+            [
+              "status",
+              {
+                "kind": "literal",
+                "value": "draft",
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                  "line": 42,
+                  "column": 56
+                }
+              }
+            ]
+          ],
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 42,
+            "column": 21
+          }
+        }
+      },
+      "questions": [],
+      "for": "Finalize",
+      "dependencies": [
+        "billing.invoice.finalize"
+      ],
+      "diagnostics": [],
+      "subject": "billing.invoice.finalize",
+      "meaning": "resolved",
+      "own_hash": "1d1dcf0ab3871b02ca1249477bd8f5068982cc153de55d567f4131c640eba71e",
+      "closure": [
+        "billing.finalize.draft",
+        "billing.invoice",
+        "billing.invoice.finalize",
+        "billing.line"
+      ],
+      "closure_hash": "d886d39817d6c534bc766244d262082f293053605ec94c97dbf1cc494ec6f2dc"
+    },
+    {
+      "kind": "entity",
+      "id": "billing.invoice",
+      "name": "Invoice",
+      "revision": 1,
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+        "line": 10,
+        "column": 1
+      },
+      "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+      "inputs": [],
+      "fields": [
+        {
+          "name": "lines",
+          "type": {
+            "name": "List",
+            "item": {
+              "name": "Line",
+              "optional": false
+            },
+            "optional": false
+          },
+          "linked_type": {
+            "name": "List",
+            "optional": false,
+            "item": {
+              "name": "billing.line",
+              "optional": false
+            }
+          }
+        },
+        {
+          "name": "status",
+          "type": {
+            "name": "String",
+            "optional": false
+          },
+          "linked_type": {
+            "name": "String",
+            "optional": false
+          }
+        }
+      ],
+      "requires": [],
+      "ensures": [],
+      "expects": [],
+      "givens": {},
+      "questions": [],
+      "dependencies": [
+        "billing.line"
+      ],
+      "diagnostics": [],
+      "meaning": "resolved",
+      "own_hash": "78bb52baade787cf9e38e1a4f635dff07dd2f703e4358943695db75662da3f13",
+      "closure": [
+        "billing.invoice",
+        "billing.line"
+      ],
+      "closure_hash": "24b4dcbe6ff4d4a5420b473c7c56f3e0a97a9fe880a9d5d9e016dcda9320ed7f"
+    },
+    {
+      "kind": "action",
+      "id": "billing.invoice.finalize",
+      "name": "Finalize",
+      "revision": 1,
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+        "line": 20,
+        "column": 1
+      },
+      "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+      "inputs": [
+        {
+          "name": "invoice",
+          "type": {
+            "name": "Invoice",
+            "optional": false
+          },
+          "linked_type": {
+            "name": "billing.invoice",
+            "optional": false
+          }
+        }
+      ],
+      "fields": [],
+      "requires": [
+        {
+          "kind": "binary",
+          "op": "=",
+          "left": {
+            "kind": "get",
+            "value": {
+              "kind": "ref",
+              "name": "invoice",
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                "line": 22,
+                "column": 14
+              },
+              "canonical_name": "invoice"
+            },
+            "field": "status",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+              "line": 22,
+              "column": 14
+            }
+          },
+          "right": {
+            "kind": "literal",
+            "value": "draft",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+              "line": 22,
+              "column": 31
+            }
+          },
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 22,
+            "column": 14
+          }
+        }
+      ],
+      "ensures": [
+        {
+          "kind": "binary",
+          "op": "=",
+          "left": {
+            "kind": "get",
+            "value": {
+              "kind": "ref",
+              "name": "result",
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                "line": 24,
+                "column": 13
+              },
+              "canonical_name": "result"
+            },
+            "field": "status",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+              "line": 24,
+              "column": 13
+            }
+          },
+          "right": {
+            "kind": "literal",
+            "value": "finalized",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+              "line": 24,
+              "column": 29
+            }
+          },
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 24,
+            "column": 13
+          }
+        },
+        {
+          "kind": "binary",
+          "op": "=",
+          "left": {
+            "kind": "get",
+            "value": {
+              "kind": "ref",
+              "name": "result",
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                "line": 25,
+                "column": 13
+              },
+              "canonical_name": "result"
+            },
+            "field": "lines",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+              "line": 25,
+              "column": 13
+            }
+          },
+          "right": {
+            "kind": "get",
+            "value": {
+              "kind": "ref",
+              "name": "invoice",
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                "line": 25,
+                "column": 28
+              },
+              "canonical_name": "invoice"
+            },
+            "field": "lines",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+              "line": 25,
+              "column": 28
+            }
+          },
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 25,
+            "column": 13
+          }
+        }
+      ],
+      "expects": [],
+      "givens": {},
+      "questions": [],
+      "returns": {
+        "name": "Invoice",
+        "optional": false
+      },
+      "dependencies": [
+        "billing.invoice"
+      ],
+      "diagnostics": [],
+      "linked_returns": {
+        "name": "billing.invoice",
+        "optional": false
+      },
+      "meaning": "resolved",
+      "own_hash": "e69b780dd80271ab5252715651903275c4152f114c8d568d141c3a7ec501cb1d",
+      "closure": [
+        "billing.finalize.draft",
+        "billing.invoice",
+        "billing.invoice.finalize",
+        "billing.line"
+      ],
+      "closure_hash": "d886d39817d6c534bc766244d262082f293053605ec94c97dbf1cc494ec6f2dc"
+    },
+    {
+      "kind": "derive",
+      "id": "billing.invoice.total",
+      "name": "Invoice.total",
+      "revision": 1,
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+        "line": 15,
+        "column": 1
+      },
+      "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+      "inputs": [],
+      "fields": [],
+      "requires": [],
+      "ensures": [],
+      "expects": [],
+      "givens": {},
+      "questions": [],
+      "returns": {
+        "name": "Decimal",
+        "optional": true
+      },
+      "expression": {
+        "kind": "call",
+        "callee": {
+          "kind": "ref",
+          "name": "SUM",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 17,
+            "column": 8
+          }
+        },
+        "args": [
+          {
+            "kind": "get",
+            "value": {
+              "kind": "get",
+              "value": {
+                "kind": "ref",
+                "name": "Invoice",
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                  "line": 17,
+                  "column": 12
+                },
+                "canonical_name": "$owner"
+              },
+              "field": "lines",
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                "line": 17,
+                "column": 12
+              }
+            },
+            "field": "amount",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+              "line": 17,
+              "column": 12
+            }
+          }
+        ],
+        "source": {
+          "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+          "line": 17,
+          "column": 8
+        },
+        "target": "arithmetic.sum"
+      },
+      "dependencies": [
+        "arithmetic.sum",
+        "billing.invoice"
+      ],
+      "diagnostics": [],
+      "linked_returns": {
+        "name": "Decimal",
+        "optional": true
+      },
+      "owner_name": "Invoice",
+      "owner": "billing.invoice",
+      "meaning": "resolved",
+      "own_hash": "9ab2219803cf079a43bd9cd0834519644a93368a517513d6d7324ac811ec2112",
+      "closure": [
+        "arithmetic.sum",
+        "arithmetic.sum.decimals",
+        "arithmetic.sum.empty",
+        "arithmetic.sum.large",
+        "arithmetic.sum.negative",
+        "billing.invoice",
+        "billing.invoice.total",
+        "billing.line",
+        "billing.total.empty",
+        "billing.total.three"
+      ],
+      "closure_hash": "28b0468c0dfbccee63cea0e26b9f80a024bda5334d46a54bed07e38a2a5d929a"
+    },
+    {
+      "kind": "entity",
+      "id": "billing.line",
+      "name": "Line",
+      "revision": 1,
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+        "line": 6,
+        "column": 1
+      },
+      "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+      "inputs": [],
+      "fields": [
+        {
+          "name": "amount",
+          "type": {
+            "name": "Decimal",
+            "optional": false
+          },
+          "linked_type": {
+            "name": "Decimal",
+            "optional": false
+          }
+        }
+      ],
+      "requires": [],
+      "ensures": [],
+      "expects": [],
+      "givens": {},
+      "questions": [],
+      "dependencies": [],
+      "diagnostics": [],
+      "meaning": "resolved",
+      "own_hash": "90fd19c15a08531ce41e774d733e422e2174c6cbe6b7580d6070af200eb8f1b3",
+      "closure": [
+        "billing.line"
+      ],
+      "closure_hash": "15e453ddc9a7262f1d70d968178497e309c2f0b167e07a6831d22747b1118c78"
+    },
+    {
+      "kind": "scenario",
+      "id": "billing.total.empty",
+      "name": "Empty invoice",
+      "revision": 1,
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+        "line": 34,
+        "column": 1
+      },
+      "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+      "inputs": [],
+      "fields": [],
+      "requires": [],
+      "ensures": [],
+      "expects": [
+        {
+          "kind": "binary",
+          "op": "=",
+          "left": {
+            "kind": "ref",
+            "name": "result",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+              "line": 37,
+              "column": 12
+            },
+            "canonical_name": "result"
+          },
+          "right": {
+            "kind": "decimal",
+            "value": "0",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+              "line": 37,
+              "column": 21
+            }
+          },
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 37,
+            "column": 12
+          }
+        }
+      ],
+      "givens": {
+        "Invoice": {
+          "kind": "object",
+          "items": [
+            [
+              "lines",
+              {
+                "kind": "list",
+                "items": [],
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                  "line": 36,
+                  "column": 29
+                }
+              }
+            ],
+            [
+              "status",
+              {
+                "kind": "literal",
+                "value": "draft",
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                  "line": 36,
+                  "column": 41
+                }
+              }
+            ]
+          ],
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 36,
+            "column": 21
+          }
+        }
+      },
+      "questions": [],
+      "for": "Invoice.total",
+      "dependencies": [
+        "billing.invoice.total"
+      ],
+      "diagnostics": [],
+      "subject": "billing.invoice.total",
+      "meaning": "resolved",
+      "own_hash": "7d4fdc47020817eeaaa31bf3494bbb11e63b03282936b2b6918c12dbc46bb3b0",
+      "closure": [
+        "arithmetic.sum",
+        "arithmetic.sum.decimals",
+        "arithmetic.sum.empty",
+        "arithmetic.sum.large",
+        "arithmetic.sum.negative",
+        "billing.invoice",
+        "billing.invoice.total",
+        "billing.line",
+        "billing.total.empty",
+        "billing.total.three"
+      ],
+      "closure_hash": "28b0468c0dfbccee63cea0e26b9f80a024bda5334d46a54bed07e38a2a5d929a"
+    },
+    {
+      "kind": "scenario",
+      "id": "billing.total.three",
+      "name": "Three lines",
+      "revision": 1,
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+        "line": 28,
+        "column": 1
+      },
+      "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+      "inputs": [],
+      "fields": [],
+      "requires": [],
+      "ensures": [],
+      "expects": [
+        {
+          "kind": "binary",
+          "op": "=",
+          "left": {
+            "kind": "ref",
+            "name": "result",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+              "line": 31,
+              "column": 12
+            },
+            "canonical_name": "result"
+          },
+          "right": {
+            "kind": "decimal",
+            "value": "350",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+              "line": 31,
+              "column": 21
+            }
+          },
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 31,
+            "column": 12
+          }
+        }
+      ],
+      "givens": {
+        "Invoice": {
+          "kind": "object",
+          "items": [
+            [
+              "lines",
+              {
+                "kind": "list",
+                "items": [
+                  {
+                    "kind": "object",
+                    "items": [
+                      [
+                        "amount",
+                        {
+                          "kind": "decimal",
+                          "value": "100",
+                          "source": {
+                            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                            "line": 30,
+                            "column": 39
+                          }
+                        }
+                      ]
+                    ],
+                    "source": {
+                      "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                      "line": 30,
+                      "column": 30
+                    }
+                  },
+                  {
+                    "kind": "object",
+                    "items": [
+                      [
+                        "amount",
+                        {
+                          "kind": "decimal",
+                          "value": "200",
+                          "source": {
+                            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                            "line": 30,
+                            "column": 54
+                          }
+                        }
+                      ]
+                    ],
+                    "source": {
+                      "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                      "line": 30,
+                      "column": 45
+                    }
+                  },
+                  {
+                    "kind": "object",
+                    "items": [
+                      [
+                        "amount",
+                        {
+                          "kind": "decimal",
+                          "value": "50",
+                          "source": {
+                            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                            "line": 30,
+                            "column": 69
+                          }
+                        }
+                      ]
+                    ],
+                    "source": {
+                      "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                      "line": 30,
+                      "column": 60
+                    }
+                  }
+                ],
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                  "line": 30,
+                  "column": 29
+                }
+              }
+            ],
+            [
+              "status",
+              {
+                "kind": "literal",
+                "value": "draft",
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                  "line": 30,
+                  "column": 83
+                }
+              }
+            ]
+          ],
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 21
+          }
+        }
+      },
+      "questions": [],
+      "for": "Invoice.total",
+      "dependencies": [
+        "billing.invoice.total"
+      ],
+      "diagnostics": [],
+      "subject": "billing.invoice.total",
+      "meaning": "resolved",
+      "own_hash": "e3a5252c2cc34365f714c87009049291cb82a9714252c70f11930a15655b6845",
+      "closure": [
+        "arithmetic.sum",
+        "arithmetic.sum.decimals",
+        "arithmetic.sum.empty",
+        "arithmetic.sum.large",
+        "arithmetic.sum.negative",
+        "billing.invoice",
+        "billing.invoice.total",
+        "billing.line",
+        "billing.total.empty",
+        "billing.total.three"
+      ],
+      "closure_hash": "28b0468c0dfbccee63cea0e26b9f80a024bda5334d46a54bed07e38a2a5d929a"
+    },
+    {
+      "kind": "action",
+      "id": "draft.cancel",
+      "name": "Cancel",
+      "revision": 1,
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+        "line": 18,
+        "column": 1
+      },
+      "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+      "inputs": [
+        {
+          "name": "invoice",
+          "type": {
+            "name": "Billing.Invoice",
+            "optional": false
+          },
+          "linked_type": {
+            "name": "billing.invoice",
+            "optional": false
+          }
+        }
+      ],
+      "fields": [],
+      "requires": [],
+      "ensures": [
+        {
+          "kind": "binary",
+          "op": "=",
+          "left": {
+            "kind": "get",
+            "value": {
+              "kind": "ref",
+              "name": "result",
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+                "line": 21,
+                "column": 13
+              },
+              "canonical_name": "result"
+            },
+            "field": "status",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+              "line": 21,
+              "column": 13
+            }
+          },
+          "right": {
+            "kind": "literal",
+            "value": "cancelled",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+              "line": 21,
+              "column": 29
+            }
+          },
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+            "line": 21,
+            "column": 13
+          }
+        },
+        {
+          "kind": "binary",
+          "op": "=",
+          "left": {
+            "kind": "get",
+            "value": {
+              "kind": "ref",
+              "name": "result",
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+                "line": 22,
+                "column": 13
+              },
+              "canonical_name": "result"
+            },
+            "field": "lines",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+              "line": 22,
+              "column": 13
+            }
+          },
+          "right": {
+            "kind": "get",
+            "value": {
+              "kind": "ref",
+              "name": "invoice",
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+                "line": 22,
+                "column": 28
+              },
+              "canonical_name": "invoice"
+            },
+            "field": "lines",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+              "line": 22,
+              "column": 28
+            }
+          },
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+            "line": 22,
+            "column": 13
+          }
+        }
+      ],
+      "expects": [],
+      "givens": {},
+      "questions": [],
+      "returns": {
+        "name": "Billing.Invoice",
+        "optional": false
+      },
+      "dependencies": [
+        "billing.invoice"
+      ],
+      "diagnostics": [],
+      "linked_returns": {
+        "name": "billing.invoice",
+        "optional": false
+      },
+      "meaning": "resolved",
+      "own_hash": "19db37d8015452a815b1ed27f9fa9d7a179bca076fbb7ad60d09140aaccd7159",
+      "closure": [
+        "billing.invoice",
+        "billing.line",
+        "draft.cancel"
+      ],
+      "closure_hash": "c9c86ab35e42a974b1ae58d9457b321d62902f6ef3c39777cd34b0856dd1ca46"
+    },
+    {
+      "kind": "derive",
+      "id": "draft.invoice.net",
+      "name": "Billing.Invoice.net",
+      "revision": 1,
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+        "line": 6,
+        "column": 1
+      },
+      "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+      "inputs": [],
+      "fields": [],
+      "requires": [],
+      "ensures": [],
+      "expects": [],
+      "givens": {},
+      "questions": [],
+      "returns": {
+        "name": "Decimal",
+        "optional": true
+      },
+      "expression": {
+        "kind": "call",
+        "callee": {
+          "kind": "ref",
+          "name": "TOTAL",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+            "line": 8,
+            "column": 8
+          }
+        },
+        "args": [
+          {
+            "kind": "get",
+            "value": {
+              "kind": "get",
+              "value": {
+                "kind": "ref",
+                "name": "Invoice",
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+                  "line": 8,
+                  "column": 14
+                },
+                "canonical_name": "$owner"
+              },
+              "field": "lines",
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+                "line": 8,
+                "column": 14
+              }
+            },
+            "field": "amount",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+              "line": 8,
+              "column": 14
+            }
+          }
+        ],
+        "source": {
+          "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+          "line": 8,
+          "column": 8
+        }
+      },
+      "dependencies": [
+        "billing.invoice"
+      ],
+      "diagnostics": [
+        {
+          "code": "unknown_reference",
+          "message": "No accepted definition for TOTAL",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+            "line": 8,
+            "column": 8
+          },
+          "intent_id": "draft.invoice.net",
+          "severity": "unresolved"
+        }
+      ],
+      "linked_returns": {
+        "name": "Decimal",
+        "optional": true
+      },
+      "owner_name": "Invoice",
+      "owner": "billing.invoice",
+      "meaning": "unresolved",
+      "own_hash": "628721b10668f43eaeb0a61fdffa5ffa5f7d11ead6049b3d5126b871eeeee5b0",
+      "closure": [
+        "billing.invoice",
+        "billing.line",
+        "draft.invoice.net"
+      ],
+      "closure_hash": "86d1eab279c93915dde0b3bdce7cd51da3a05c1d57dd0bb9c31a4ac2fd91831f"
+    },
+    {
+      "kind": "capability",
+      "id": "draft.tax",
+      "name": "Tax",
+      "revision": 1,
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+        "line": 11,
+        "column": 1
+      },
+      "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+      "inputs": [
+        {
+          "name": "invoice",
+          "type": {
+            "name": "Billing.Invoice",
+            "optional": false
+          },
+          "linked_type": {
+            "name": "billing.invoice",
+            "optional": false
+          }
+        }
+      ],
+      "fields": [],
+      "requires": [],
+      "ensures": [],
+      "expects": [],
+      "givens": {},
+      "questions": [
+        "Which tax jurisdiction and rounding policy apply?"
+      ],
+      "returns": {
+        "name": "Decimal",
+        "optional": false
+      },
+      "dependencies": [
+        "billing.invoice"
+      ],
+      "diagnostics": [
+        {
+          "code": "open_question",
+          "message": "Which tax jurisdiction and rounding policy apply?",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+            "line": 11,
+            "column": 1
+          },
+          "intent_id": "draft.tax",
+          "severity": "unresolved"
+        }
+      ],
+      "linked_returns": {
+        "name": "Decimal",
+        "optional": false
+      },
+      "meaning": "unresolved",
+      "own_hash": "f0e9cf9a6dd22ee75420211c57431edbd9b68c36554b9ba755b99e0ceb89f96f",
+      "closure": [
+        "billing.invoice",
+        "billing.line",
+        "draft.tax"
+      ],
+      "closure_hash": "f1b1688595687357b092b8f08dddf0f682a0e3062d8fae614101b684a8851686"
+    },
+    {
+      "kind": "entity",
+      "id": "sales.item",
+      "name": "Item",
+      "revision": 1,
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+        "line": 6,
+        "column": 1
+      },
+      "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+      "inputs": [],
+      "fields": [
+        {
+          "name": "amount",
+          "type": {
+            "name": "Decimal",
+            "optional": false
+          },
+          "linked_type": {
+            "name": "Decimal",
+            "optional": false
+          }
+        }
+      ],
+      "requires": [],
+      "ensures": [],
+      "expects": [],
+      "givens": {},
+      "questions": [],
+      "dependencies": [],
+      "diagnostics": [],
+      "meaning": "resolved",
+      "own_hash": "457109d625c3231ae45c18faea26a367ae07a0ef0d04e4feb0cdfb74eac81b8b",
+      "closure": [
+        "sales.item"
+      ],
+      "closure_hash": "afc15f67cf4d1e9a46baad4f9d784776d1daf72e411914da7242e3ae37316387"
+    },
+    {
+      "kind": "entity",
+      "id": "sales.order",
+      "name": "Order",
+      "revision": 1,
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+        "line": 10,
+        "column": 1
+      },
+      "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+      "inputs": [],
+      "fields": [
+        {
+          "name": "items",
+          "type": {
+            "name": "List",
+            "item": {
+              "name": "Item",
+              "optional": false
+            },
+            "optional": false
+          },
+          "linked_type": {
+            "name": "List",
+            "optional": false,
+            "item": {
+              "name": "sales.item",
+              "optional": false
+            }
+          }
+        }
+      ],
+      "requires": [],
+      "ensures": [],
+      "expects": [],
+      "givens": {},
+      "questions": [],
+      "dependencies": [
+        "sales.item"
+      ],
+      "diagnostics": [],
+      "meaning": "resolved",
+      "own_hash": "c80bcf20ff2589a61a507a2938b2dd0ac812695fbc0bbe77a8636c2fb716d2a5",
+      "closure": [
+        "sales.item",
+        "sales.order"
+      ],
+      "closure_hash": "06db63e34e36b3d0cf9ce4c8da810ba8fc53faa7e2d5ce5cbc6cf5d866f75c9c"
+    },
+    {
+      "kind": "derive",
+      "id": "sales.order.total",
+      "name": "Order.total",
+      "revision": 1,
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+        "line": 14,
+        "column": 1
+      },
+      "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+      "inputs": [],
+      "fields": [],
+      "requires": [],
+      "ensures": [],
+      "expects": [],
+      "givens": {},
+      "questions": [],
+      "returns": {
+        "name": "Decimal",
+        "optional": true
+      },
+      "expression": {
+        "kind": "call",
+        "callee": {
+          "kind": "ref",
+          "name": "TOTAL_OF",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+            "line": 16,
+            "column": 8
+          }
+        },
+        "args": [
+          {
+            "kind": "get",
+            "value": {
+              "kind": "get",
+              "value": {
+                "kind": "ref",
+                "name": "Order",
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+                  "line": 16,
+                  "column": 17
+                },
+                "canonical_name": "$owner"
+              },
+              "field": "items",
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+                "line": 16,
+                "column": 17
+              }
+            },
+            "field": "amount",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+              "line": 16,
+              "column": 17
+            }
+          }
+        ],
+        "source": {
+          "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+          "line": 16,
+          "column": 8
+        },
+        "target": "arithmetic.sum"
+      },
+      "dependencies": [
+        "arithmetic.sum",
+        "sales.order"
+      ],
+      "diagnostics": [],
+      "linked_returns": {
+        "name": "Decimal",
+        "optional": true
+      },
+      "owner_name": "Order",
+      "owner": "sales.order",
+      "meaning": "resolved",
+      "own_hash": "a019384a1b26db2a0c67c5e31569d33c5e5fe77c2985160d4564601d5ebd6558",
+      "closure": [
+        "arithmetic.sum",
+        "arithmetic.sum.decimals",
+        "arithmetic.sum.empty",
+        "arithmetic.sum.large",
+        "arithmetic.sum.negative",
+        "sales.item",
+        "sales.order",
+        "sales.order.total",
+        "sales.total.duplicates",
+        "sales.total.empty"
+      ],
+      "closure_hash": "e8efd40b06fff55c1e919504a401c00377f38446f2b4f60478a22c5977a1afe5"
+    },
+    {
+      "kind": "scenario",
+      "id": "sales.total.duplicates",
+      "name": "Duplicate amounts remain separate",
+      "revision": 1,
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+        "line": 19,
+        "column": 1
+      },
+      "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+      "inputs": [],
+      "fields": [],
+      "requires": [],
+      "ensures": [],
+      "expects": [
+        {
+          "kind": "binary",
+          "op": "=",
+          "left": {
+            "kind": "ref",
+            "name": "result",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+              "line": 22,
+              "column": 12
+            },
+            "canonical_name": "result"
+          },
+          "right": {
+            "kind": "decimal",
+            "value": "10",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+              "line": 22,
+              "column": 21
+            }
+          },
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+            "line": 22,
+            "column": 12
+          }
+        }
+      ],
+      "givens": {
+        "Order": {
+          "kind": "object",
+          "items": [
+            [
+              "items",
+              {
+                "kind": "list",
+                "items": [
+                  {
+                    "kind": "object",
+                    "items": [
+                      [
+                        "amount",
+                        {
+                          "kind": "decimal",
+                          "value": "5",
+                          "source": {
+                            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+                            "line": 21,
+                            "column": 37
+                          }
+                        }
+                      ]
+                    ],
+                    "source": {
+                      "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+                      "line": 21,
+                      "column": 28
+                    }
+                  },
+                  {
+                    "kind": "object",
+                    "items": [
+                      [
+                        "amount",
+                        {
+                          "kind": "decimal",
+                          "value": "5",
+                          "source": {
+                            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+                            "line": 21,
+                            "column": 50
+                          }
+                        }
+                      ]
+                    ],
+                    "source": {
+                      "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+                      "line": 21,
+                      "column": 41
+                    }
+                  }
+                ],
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+                  "line": 21,
+                  "column": 27
+                }
+              }
+            ]
+          ],
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+            "line": 21,
+            "column": 19
+          }
+        }
+      },
+      "questions": [],
+      "for": "Order.total",
+      "dependencies": [
+        "sales.order.total"
+      ],
+      "diagnostics": [],
+      "subject": "sales.order.total",
+      "meaning": "resolved",
+      "own_hash": "5e2d60e811a28d9ab754b5ccb2c467fc2214d7b636ed22752ce5c4284f1f4689",
+      "closure": [
+        "arithmetic.sum",
+        "arithmetic.sum.decimals",
+        "arithmetic.sum.empty",
+        "arithmetic.sum.large",
+        "arithmetic.sum.negative",
+        "sales.item",
+        "sales.order",
+        "sales.order.total",
+        "sales.total.duplicates",
+        "sales.total.empty"
+      ],
+      "closure_hash": "e8efd40b06fff55c1e919504a401c00377f38446f2b4f60478a22c5977a1afe5"
+    },
+    {
+      "kind": "scenario",
+      "id": "sales.total.empty",
+      "name": "Empty order",
+      "revision": 1,
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+        "line": 25,
+        "column": 1
+      },
+      "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+      "inputs": [],
+      "fields": [],
+      "requires": [],
+      "ensures": [],
+      "expects": [
+        {
+          "kind": "binary",
+          "op": "=",
+          "left": {
+            "kind": "ref",
+            "name": "result",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+              "line": 28,
+              "column": 12
+            },
+            "canonical_name": "result"
+          },
+          "right": {
+            "kind": "decimal",
+            "value": "0",
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+              "line": 28,
+              "column": 21
+            }
+          },
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+            "line": 28,
+            "column": 12
+          }
+        }
+      ],
+      "givens": {
+        "Order": {
+          "kind": "object",
+          "items": [
+            [
+              "items",
+              {
+                "kind": "list",
+                "items": [],
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+                  "line": 27,
+                  "column": 27
+                }
+              }
+            ]
+          ],
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+            "line": 27,
+            "column": 19
+          }
+        }
+      },
+      "questions": [],
+      "for": "Order.total",
+      "dependencies": [
+        "sales.order.total"
+      ],
+      "diagnostics": [],
+      "subject": "sales.order.total",
+      "meaning": "resolved",
+      "own_hash": "e12d17de92c1c41f13df6665a391205c88e95b8912f3d748ec9a1be77029675d",
+      "closure": [
+        "arithmetic.sum",
+        "arithmetic.sum.decimals",
+        "arithmetic.sum.empty",
+        "arithmetic.sum.large",
+        "arithmetic.sum.negative",
+        "sales.item",
+        "sales.order",
+        "sales.order.total",
+        "sales.total.duplicates",
+        "sales.total.empty"
+      ],
+      "closure_hash": "e8efd40b06fff55c1e919504a401c00377f38446f2b4f60478a22c5977a1afe5"
+    }
+  ],
+  "edges": [
+    {
+      "from": "arithmetic.sum.decimals",
+      "to": "arithmetic.sum",
+      "relation": "exercises"
+    },
+    {
+      "from": "arithmetic.sum.empty",
+      "to": "arithmetic.sum",
+      "relation": "exercises"
+    },
+    {
+      "from": "arithmetic.sum.large",
+      "to": "arithmetic.sum",
+      "relation": "exercises"
+    },
+    {
+      "from": "arithmetic.sum.negative",
+      "to": "arithmetic.sum",
+      "relation": "exercises"
+    },
+    {
+      "from": "billing.finalize.draft",
+      "to": "billing.invoice.finalize",
+      "relation": "exercises"
+    },
+    {
+      "from": "billing.invoice",
+      "to": "billing.line",
+      "relation": "typed-by"
+    },
+    {
+      "from": "billing.invoice.finalize",
+      "to": "billing.invoice",
+      "relation": "typed-by"
+    },
+    {
+      "from": "billing.invoice.total",
+      "to": "arithmetic.sum",
+      "relation": "calls"
+    },
+    {
+      "from": "billing.invoice.total",
+      "to": "billing.invoice",
+      "relation": "property-of"
+    },
+    {
+      "from": "billing.total.empty",
+      "to": "billing.invoice.total",
+      "relation": "exercises"
+    },
+    {
+      "from": "billing.total.three",
+      "to": "billing.invoice.total",
+      "relation": "exercises"
+    },
+    {
+      "from": "draft.cancel",
+      "to": "billing.invoice",
+      "relation": "typed-by"
+    },
+    {
+      "from": "draft.invoice.net",
+      "to": "billing.invoice",
+      "relation": "property-of"
+    },
+    {
+      "from": "draft.tax",
+      "to": "billing.invoice",
+      "relation": "typed-by"
+    },
+    {
+      "from": "sales.order",
+      "to": "sales.item",
+      "relation": "typed-by"
+    },
+    {
+      "from": "sales.order.total",
+      "to": "arithmetic.sum",
+      "relation": "calls"
+    },
+    {
+      "from": "sales.order.total",
+      "to": "sales.order",
+      "relation": "property-of"
+    },
+    {
+      "from": "sales.total.duplicates",
+      "to": "sales.order.total",
+      "relation": "exercises"
+    },
+    {
+      "from": "sales.total.empty",
+      "to": "sales.order.total",
+      "relation": "exercises"
+    }
+  ],
+  "occurrences": [
+    {
+      "kind": "alias",
+      "spelling": "SUM",
+      "target": "arithmetic.sum",
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "kind": "alias",
+      "spelling": "TOTAL_OF",
+      "target": "arithmetic.sum",
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "kind": "call",
+      "spelling": "SUM",
+      "target": "arithmetic.sum",
+      "intent_id": "billing.invoice.total",
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+        "line": 17,
+        "column": 8
+      }
+    },
+    {
+      "kind": "call",
+      "spelling": "TOTAL",
+      "target": null,
+      "intent_id": "draft.invoice.net",
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+        "line": 8,
+        "column": 8
+      }
+    },
+    {
+      "kind": "call",
+      "spelling": "TOTAL_OF",
+      "target": "arithmetic.sum",
+      "intent_id": "sales.order.total",
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent",
+        "line": 16,
+        "column": 8
+      }
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "open_question",
+      "message": "Which tax jurisdiction and rounding policy apply?",
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+        "line": 11,
+        "column": 1
+      },
+      "intent_id": "draft.tax",
+      "severity": "unresolved"
+    },
+    {
+      "code": "unknown_reference",
+      "message": "No accepted definition for TOTAL",
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+        "line": 8,
+        "column": 8
+      },
+      "intent_id": "draft.invoice.net",
+      "severity": "unresolved"
+    }
+  ],
+  "documents": [
+    "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+    "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/core.intent",
+    "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/incomplete.intent",
+    "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/sales.intent"
+  ],
+  "fingerprint": "fee263813ec74e6c44ea996c5a916ef85be4e6b860f740f29097ca7a5e746d29"
+}

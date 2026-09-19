@@ -1,0 +1,17 @@
+{
+  "protocol": "intent-json/1",
+  "targets": [
+    {
+      "id": "python",
+      "command": ["python3", "../adapters/python_target.py"],
+      "artifacts": ["../adapters/python_target.py"],
+      "bindings": {"arithmetic.sum": "sum", "billing.invoice.finalize": "finalize"}
+    },
+    {
+      "id": "javascript",
+      "command": ["node", "../adapters/javascript_target.mjs", "--legacy-empty"],
+      "artifacts": ["../adapters/javascript_target.mjs"],
+      "bindings": {"arithmetic.sum": "sum", "billing.invoice.finalize": "finalize"}
+    }
+  ]
+}

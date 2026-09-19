@@ -1,0 +1,33 @@
+INTENT 0.1
+DOMAIN Arithmetic
+
+CAPABILITY Sum ID "arithmetic.sum" REVISION 1
+    INPUT values: List<Decimal>
+    RETURNS Decimal?
+    MEANING "Return the exact arithmetic sum of all values, including duplicates."
+    ENSURES values != [] OR result = 0
+END
+
+SCENARIO "Empty input has an identity value" ID "arithmetic.sum.empty"
+    FOR Sum
+    GIVEN values = []
+    EXPECT result = 0
+END
+
+SCENARIO "Decimal addition is exact" ID "arithmetic.sum.decimals"
+    FOR Sum
+    GIVEN values = [0.1, 0.2]
+    EXPECT result = 0.3
+END
+
+SCENARIO "Large values retain cents" ID "arithmetic.sum.large"
+    FOR Sum
+    GIVEN values = [9007199254740993.01, 0.02]
+    EXPECT result = 9007199254740993.03
+END
+
+SCENARIO "Credits and cancellation" ID "arithmetic.sum.negative"
+    FOR Sum
+    GIVEN values = [-0.1, -0.2, 0.1]
+    EXPECT result = -0.2
+END

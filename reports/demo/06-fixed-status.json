@@ -1,0 +1,209 @@
+{
+  "schema": "intent-status/1",
+  "graph_fingerprint": "ab0cf8b68daf0261bd308808f324b97f0db0bb4b3bc4450b9824bfae877abe47",
+  "rows": [
+    {
+      "intent_id": "arithmetic.sum",
+      "name": "Sum",
+      "kind": "capability",
+      "target_id": "python",
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/reports/demo/project/examples/core.intent",
+        "line": 4,
+        "column": 1
+      },
+      "meaning": "resolved",
+      "binding": "bound",
+      "evidence": "passing-examples",
+      "freshness": "current",
+      "fingerprint": "70b9c33da757bc3c5c5a7f9e18c78b2fe799527e895fcd1c9db142c3cbdc4b6b",
+      "scenario_ids": [
+        "arithmetic.sum.decimals",
+        "arithmetic.sum.empty",
+        "arithmetic.sum.large",
+        "arithmetic.sum.negative"
+      ],
+      "stale_scenarios": [],
+      "missing_evidence": [],
+      "unbound_dependencies": [],
+      "missing_artifacts": [],
+      "reasons": []
+    },
+    {
+      "intent_id": "billing.invoice.finalize",
+      "name": "Finalize",
+      "kind": "action",
+      "target_id": "python",
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/reports/demo/project/examples/billing.intent",
+        "line": 20,
+        "column": 1
+      },
+      "meaning": "resolved",
+      "binding": "bound",
+      "evidence": "passing-examples",
+      "freshness": "current",
+      "fingerprint": "d886d39817d6c534bc766244d262082f293053605ec94c97dbf1cc494ec6f2dc",
+      "scenario_ids": [
+        "billing.finalize.draft"
+      ],
+      "stale_scenarios": [],
+      "missing_evidence": [],
+      "unbound_dependencies": [],
+      "missing_artifacts": [],
+      "reasons": []
+    },
+    {
+      "intent_id": "billing.invoice.total",
+      "name": "Invoice.total",
+      "kind": "derive",
+      "target_id": "python",
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/reports/demo/project/examples/billing.intent",
+        "line": 15,
+        "column": 1
+      },
+      "meaning": "resolved",
+      "binding": "derived",
+      "evidence": "passing-examples",
+      "freshness": "current",
+      "fingerprint": "28b0468c0dfbccee63cea0e26b9f80a024bda5334d46a54bed07e38a2a5d929a",
+      "scenario_ids": [
+        "billing.total.empty",
+        "billing.total.three"
+      ],
+      "stale_scenarios": [],
+      "missing_evidence": [],
+      "unbound_dependencies": [],
+      "missing_artifacts": [],
+      "reasons": []
+    },
+    {
+      "intent_id": "sales.order.total",
+      "name": "Order.total",
+      "kind": "derive",
+      "target_id": "python",
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/reports/demo/project/examples/sales.intent",
+        "line": 14,
+        "column": 1
+      },
+      "meaning": "resolved",
+      "binding": "derived",
+      "evidence": "passing-examples",
+      "freshness": "current",
+      "fingerprint": "e8efd40b06fff55c1e919504a401c00377f38446f2b4f60478a22c5977a1afe5",
+      "scenario_ids": [
+        "sales.total.duplicates",
+        "sales.total.empty"
+      ],
+      "stale_scenarios": [],
+      "missing_evidence": [],
+      "unbound_dependencies": [],
+      "missing_artifacts": [],
+      "reasons": []
+    },
+    {
+      "intent_id": "arithmetic.sum",
+      "name": "Sum",
+      "kind": "capability",
+      "target_id": "javascript",
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/reports/demo/project/examples/core.intent",
+        "line": 4,
+        "column": 1
+      },
+      "meaning": "resolved",
+      "binding": "bound",
+      "evidence": "passing-examples",
+      "freshness": "current",
+      "fingerprint": "70b9c33da757bc3c5c5a7f9e18c78b2fe799527e895fcd1c9db142c3cbdc4b6b",
+      "scenario_ids": [
+        "arithmetic.sum.decimals",
+        "arithmetic.sum.empty",
+        "arithmetic.sum.large",
+        "arithmetic.sum.negative"
+      ],
+      "stale_scenarios": [],
+      "missing_evidence": [],
+      "unbound_dependencies": [],
+      "missing_artifacts": [],
+      "reasons": []
+    },
+    {
+      "intent_id": "billing.invoice.finalize",
+      "name": "Finalize",
+      "kind": "action",
+      "target_id": "javascript",
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/reports/demo/project/examples/billing.intent",
+        "line": 20,
+        "column": 1
+      },
+      "meaning": "resolved",
+      "binding": "bound",
+      "evidence": "passing-examples",
+      "freshness": "current",
+      "fingerprint": "d886d39817d6c534bc766244d262082f293053605ec94c97dbf1cc494ec6f2dc",
+      "scenario_ids": [
+        "billing.finalize.draft"
+      ],
+      "stale_scenarios": [],
+      "missing_evidence": [],
+      "unbound_dependencies": [],
+      "missing_artifacts": [],
+      "reasons": []
+    },
+    {
+      "intent_id": "billing.invoice.total",
+      "name": "Invoice.total",
+      "kind": "derive",
+      "target_id": "javascript",
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/reports/demo/project/examples/billing.intent",
+        "line": 15,
+        "column": 1
+      },
+      "meaning": "resolved",
+      "binding": "derived",
+      "evidence": "passing-examples",
+      "freshness": "current",
+      "fingerprint": "28b0468c0dfbccee63cea0e26b9f80a024bda5334d46a54bed07e38a2a5d929a",
+      "scenario_ids": [
+        "billing.total.empty",
+        "billing.total.three"
+      ],
+      "stale_scenarios": [],
+      "missing_evidence": [],
+      "unbound_dependencies": [],
+      "missing_artifacts": [],
+      "reasons": []
+    },
+    {
+      "intent_id": "sales.order.total",
+      "name": "Order.total",
+      "kind": "derive",
+      "target_id": "javascript",
+      "source": {
+        "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/reports/demo/project/examples/sales.intent",
+        "line": 14,
+        "column": 1
+      },
+      "meaning": "resolved",
+      "binding": "derived",
+      "evidence": "passing-examples",
+      "freshness": "current",
+      "fingerprint": "e8efd40b06fff55c1e919504a401c00377f38446f2b4f60478a22c5977a1afe5",
+      "scenario_ids": [
+        "sales.total.duplicates",
+        "sales.total.empty"
+      ],
+      "stale_scenarios": [],
+      "missing_evidence": [],
+      "unbound_dependencies": [],
+      "missing_artifacts": [],
+      "reasons": []
+    }
+  ],
+  "diagnostics": []
+}

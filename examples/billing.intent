@@ -1,0 +1,45 @@
+INTENT 0.1
+DOMAIN Billing
+IMPORT "core.intent" AS Core
+ALIAS SUM = Core.Sum
+
+ENTITY Line ID "billing.line"
+    FIELD amount: Decimal
+END
+
+ENTITY Invoice ID "billing.invoice"
+    FIELD lines: List<Line>
+    FIELD status: String
+END
+
+DERIVE Invoice.total ID "billing.invoice.total"
+    RETURNS Decimal?
+    AS SUM(Invoice.lines.amount)
+END
+
+ACTION Finalize ID "billing.invoice.finalize"
+    INPUT invoice: Invoice
+    REQUIRES invoice.status = "draft"
+    RETURNS Invoice
+    ENSURES result.status = "finalized"
+    ENSURES result.lines = invoice.lines
+END
+
+SCENARIO "Three lines" ID "billing.total.three"
+    FOR Invoice.total
+    GIVEN Invoice = {lines: [{amount: 100}, {amount: 200}, {amount: 50}], status: "draft"}
+    EXPECT result = 350
+END
+
+SCENARIO "Empty invoice" ID "billing.total.empty"
+    FOR Invoice.total
+    GIVEN Invoice = {lines: [], status: "draft"}
+    EXPECT result = 0
+END
+
+SCENARIO "Finalize preserves the lines" ID "billing.finalize.draft"
+    FOR Finalize
+    GIVEN invoice = {lines: [{amount: 15.25}], status: "draft"}
+    EXPECT result.status = "finalized"
+    EXPECT result.lines = invoice.lines
+END

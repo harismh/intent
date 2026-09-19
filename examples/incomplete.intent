@@ -1,0 +1,23 @@
+INTENT 0.1
+DOMAIN Drafts
+IMPORT "billing.intent" AS Billing
+
+# Unknown meaning remains a clarification item. It is never guessed to be SUM.
+DERIVE Billing.Invoice.net ID "draft.invoice.net"
+    RETURNS Decimal?
+    AS TOTAL(Invoice.lines.amount)
+END
+
+CAPABILITY Tax ID "draft.tax"
+    INPUT invoice: Billing.Invoice
+    RETURNS Decimal
+    QUESTION "Which tax jurisdiction and rounding policy apply?"
+END
+
+# Known meaning, no target binding yet.
+ACTION Cancel ID "draft.cancel"
+    INPUT invoice: Billing.Invoice
+    RETURNS Billing.Invoice
+    ENSURES result.status = "cancelled"
+    ENSURES result.lines = invoice.lines
+END

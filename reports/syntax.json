@@ -1,0 +1,2899 @@
+{
+  "documents": [
+    {
+      "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+      "version": "0.1",
+      "domain": "Billing",
+      "imports": [
+        {
+          "path": "core.intent",
+          "name": "Core",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 3,
+            "column": 1
+          }
+        }
+      ],
+      "aliases": [
+        {
+          "name": "SUM",
+          "target": "Core.Sum",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 4,
+            "column": 1
+          }
+        }
+      ],
+      "declarations": [
+        {
+          "kind": "entity",
+          "id": "billing.line",
+          "name": "Line",
+          "revision": 1,
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 6,
+            "column": 1
+          },
+          "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+          "inputs": [],
+          "fields": [
+            {
+              "name": "amount",
+              "type": {
+                "name": "Decimal",
+                "optional": false
+              }
+            }
+          ],
+          "requires": [],
+          "ensures": [],
+          "expects": [],
+          "givens": {},
+          "questions": []
+        },
+        {
+          "kind": "entity",
+          "id": "billing.invoice",
+          "name": "Invoice",
+          "revision": 1,
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 10,
+            "column": 1
+          },
+          "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+          "inputs": [],
+          "fields": [
+            {
+              "name": "lines",
+              "type": {
+                "name": "List",
+                "item": {
+                  "name": "Line",
+                  "optional": false
+                },
+                "optional": false
+              }
+            },
+            {
+              "name": "status",
+              "type": {
+                "name": "String",
+                "optional": false
+              }
+            }
+          ],
+          "requires": [],
+          "ensures": [],
+          "expects": [],
+          "givens": {},
+          "questions": []
+        },
+        {
+          "kind": "derive",
+          "id": "billing.invoice.total",
+          "name": "Invoice.total",
+          "revision": 1,
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 15,
+            "column": 1
+          },
+          "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+          "inputs": [],
+          "fields": [],
+          "requires": [],
+          "ensures": [],
+          "expects": [],
+          "givens": {},
+          "questions": [],
+          "returns": {
+            "name": "Decimal",
+            "optional": true
+          },
+          "expression": {
+            "kind": "call",
+            "callee": {
+              "kind": "ref",
+              "name": "SUM",
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                "line": 17,
+                "column": 8
+              }
+            },
+            "args": [
+              {
+                "kind": "get",
+                "value": {
+                  "kind": "get",
+                  "value": {
+                    "kind": "ref",
+                    "name": "Invoice",
+                    "source": {
+                      "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                      "line": 17,
+                      "column": 12
+                    }
+                  },
+                  "field": "lines",
+                  "source": {
+                    "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                    "line": 17,
+                    "column": 12
+                  }
+                },
+                "field": "amount",
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                  "line": 17,
+                  "column": 12
+                }
+              }
+            ],
+            "source": {
+              "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+              "line": 17,
+              "column": 8
+            }
+          }
+        },
+        {
+          "kind": "action",
+          "id": "billing.invoice.finalize",
+          "name": "Finalize",
+          "revision": 1,
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 20,
+            "column": 1
+          },
+          "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+          "inputs": [
+            {
+              "name": "invoice",
+              "type": {
+                "name": "Invoice",
+                "optional": false
+              }
+            }
+          ],
+          "fields": [],
+          "requires": [
+            {
+              "kind": "binary",
+              "op": "=",
+              "left": {
+                "kind": "get",
+                "value": {
+                  "kind": "ref",
+                  "name": "invoice",
+                  "source": {
+                    "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                    "line": 22,
+                    "column": 14
+                  }
+                },
+                "field": "status",
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                  "line": 22,
+                  "column": 14
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": "draft",
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                  "line": 22,
+                  "column": 31
+                }
+              },
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                "line": 22,
+                "column": 14
+              }
+            }
+          ],
+          "ensures": [
+            {
+              "kind": "binary",
+              "op": "=",
+              "left": {
+                "kind": "get",
+                "value": {
+                  "kind": "ref",
+                  "name": "result",
+                  "source": {
+                    "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                    "line": 24,
+                    "column": 13
+                  }
+                },
+                "field": "status",
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                  "line": 24,
+                  "column": 13
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": "finalized",
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                  "line": 24,
+                  "column": 29
+                }
+              },
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                "line": 24,
+                "column": 13
+              }
+            },
+            {
+              "kind": "binary",
+              "op": "=",
+              "left": {
+                "kind": "get",
+                "value": {
+                  "kind": "ref",
+                  "name": "result",
+                  "source": {
+                    "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                    "line": 25,
+                    "column": 13
+                  }
+                },
+                "field": "lines",
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                  "line": 25,
+                  "column": 13
+                }
+              },
+              "right": {
+                "kind": "get",
+                "value": {
+                  "kind": "ref",
+                  "name": "invoice",
+                  "source": {
+                    "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                    "line": 25,
+                    "column": 28
+                  }
+                },
+                "field": "lines",
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                  "line": 25,
+                  "column": 28
+                }
+              },
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                "line": 25,
+                "column": 13
+              }
+            }
+          ],
+          "expects": [],
+          "givens": {},
+          "questions": [],
+          "returns": {
+            "name": "Invoice",
+            "optional": false
+          }
+        },
+        {
+          "kind": "scenario",
+          "id": "billing.total.three",
+          "name": "Three lines",
+          "revision": 1,
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 28,
+            "column": 1
+          },
+          "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+          "inputs": [],
+          "fields": [],
+          "requires": [],
+          "ensures": [],
+          "expects": [
+            {
+              "kind": "binary",
+              "op": "=",
+              "left": {
+                "kind": "ref",
+                "name": "result",
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                  "line": 31,
+                  "column": 12
+                }
+              },
+              "right": {
+                "kind": "decimal",
+                "value": "350",
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                  "line": 31,
+                  "column": 21
+                }
+              },
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                "line": 31,
+                "column": 12
+              }
+            }
+          ],
+          "givens": {
+            "Invoice": {
+              "kind": "object",
+              "items": [
+                [
+                  "lines",
+                  {
+                    "kind": "list",
+                    "items": [
+                      {
+                        "kind": "object",
+                        "items": [
+                          [
+                            "amount",
+                            {
+                              "kind": "decimal",
+                              "value": "100",
+                              "source": {
+                                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                                "line": 30,
+                                "column": 39
+                              }
+                            }
+                          ]
+                        ],
+                        "source": {
+                          "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                          "line": 30,
+                          "column": 30
+                        }
+                      },
+                      {
+                        "kind": "object",
+                        "items": [
+                          [
+                            "amount",
+                            {
+                              "kind": "decimal",
+                              "value": "200",
+                              "source": {
+                                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                                "line": 30,
+                                "column": 54
+                              }
+                            }
+                          ]
+                        ],
+                        "source": {
+                          "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                          "line": 30,
+                          "column": 45
+                        }
+                      },
+                      {
+                        "kind": "object",
+                        "items": [
+                          [
+                            "amount",
+                            {
+                              "kind": "decimal",
+                              "value": "50",
+                              "source": {
+                                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                                "line": 30,
+                                "column": 69
+                              }
+                            }
+                          ]
+                        ],
+                        "source": {
+                          "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                          "line": 30,
+                          "column": 60
+                        }
+                      }
+                    ],
+                    "source": {
+                      "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                      "line": 30,
+                      "column": 29
+                    }
+                  }
+                ],
+                [
+                  "status",
+                  {
+                    "kind": "literal",
+                    "value": "draft",
+                    "source": {
+                      "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                      "line": 30,
+                      "column": 83
+                    }
+                  }
+                ]
+              ],
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                "line": 30,
+                "column": 21
+              }
+            }
+          },
+          "questions": [],
+          "for": "Invoice.total"
+        },
+        {
+          "kind": "scenario",
+          "id": "billing.total.empty",
+          "name": "Empty invoice",
+          "revision": 1,
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 34,
+            "column": 1
+          },
+          "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+          "inputs": [],
+          "fields": [],
+          "requires": [],
+          "ensures": [],
+          "expects": [
+            {
+              "kind": "binary",
+              "op": "=",
+              "left": {
+                "kind": "ref",
+                "name": "result",
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                  "line": 37,
+                  "column": 12
+                }
+              },
+              "right": {
+                "kind": "decimal",
+                "value": "0",
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                  "line": 37,
+                  "column": 21
+                }
+              },
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                "line": 37,
+                "column": 12
+              }
+            }
+          ],
+          "givens": {
+            "Invoice": {
+              "kind": "object",
+              "items": [
+                [
+                  "lines",
+                  {
+                    "kind": "list",
+                    "items": [],
+                    "source": {
+                      "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                      "line": 36,
+                      "column": 29
+                    }
+                  }
+                ],
+                [
+                  "status",
+                  {
+                    "kind": "literal",
+                    "value": "draft",
+                    "source": {
+                      "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                      "line": 36,
+                      "column": 41
+                    }
+                  }
+                ]
+              ],
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                "line": 36,
+                "column": 21
+              }
+            }
+          },
+          "questions": [],
+          "for": "Invoice.total"
+        },
+        {
+          "kind": "scenario",
+          "id": "billing.finalize.draft",
+          "name": "Finalize preserves the lines",
+          "revision": 1,
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 40,
+            "column": 1
+          },
+          "document": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+          "inputs": [],
+          "fields": [],
+          "requires": [],
+          "ensures": [],
+          "expects": [
+            {
+              "kind": "binary",
+              "op": "=",
+              "left": {
+                "kind": "get",
+                "value": {
+                  "kind": "ref",
+                  "name": "result",
+                  "source": {
+                    "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                    "line": 43,
+                    "column": 12
+                  }
+                },
+                "field": "status",
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                  "line": 43,
+                  "column": 12
+                }
+              },
+              "right": {
+                "kind": "literal",
+                "value": "finalized",
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                  "line": 43,
+                  "column": 28
+                }
+              },
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                "line": 43,
+                "column": 12
+              }
+            },
+            {
+              "kind": "binary",
+              "op": "=",
+              "left": {
+                "kind": "get",
+                "value": {
+                  "kind": "ref",
+                  "name": "result",
+                  "source": {
+                    "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                    "line": 44,
+                    "column": 12
+                  }
+                },
+                "field": "lines",
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                  "line": 44,
+                  "column": 12
+                }
+              },
+              "right": {
+                "kind": "get",
+                "value": {
+                  "kind": "ref",
+                  "name": "invoice",
+                  "source": {
+                    "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                    "line": 44,
+                    "column": 27
+                  }
+                },
+                "field": "lines",
+                "source": {
+                  "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                  "line": 44,
+                  "column": 27
+                }
+              },
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                "line": 44,
+                "column": 12
+              }
+            }
+          ],
+          "givens": {
+            "invoice": {
+              "kind": "object",
+              "items": [
+                [
+                  "lines",
+                  {
+                    "kind": "list",
+                    "items": [
+                      {
+                        "kind": "object",
+                        "items": [
+                          [
+                            "amount",
+                            {
+                              "kind": "decimal",
+                              "value": "15.25",
+                              "source": {
+                                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                                "line": 42,
+                                "column": 39
+                              }
+                            }
+                          ]
+                        ],
+                        "source": {
+                          "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                          "line": 42,
+                          "column": 30
+                        }
+                      }
+                    ],
+                    "source": {
+                      "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                      "line": 42,
+                      "column": 29
+                    }
+                  }
+                ],
+                [
+                  "status",
+                  {
+                    "kind": "literal",
+                    "value": "draft",
+                    "source": {
+                      "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                      "line": 42,
+                      "column": 56
+                    }
+                  }
+                ]
+              ],
+              "source": {
+                "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+                "line": 42,
+                "column": 21
+              }
+            }
+          },
+          "questions": [],
+          "for": "Finalize"
+        }
+      ],
+      "tokens": [
+        {
+          "kind": "NAME",
+          "text": "INTENT",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 1,
+            "column": 1
+          }
+        },
+        {
+          "kind": "NUMBER",
+          "text": "0.1",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 1,
+            "column": 8
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 1,
+            "column": 11
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "DOMAIN",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 2,
+            "column": 1
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "Billing",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 2,
+            "column": 8
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 2,
+            "column": 15
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "IMPORT",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 3,
+            "column": 1
+          }
+        },
+        {
+          "kind": "STRING",
+          "text": "\"core.intent\"",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 3,
+            "column": 8
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "AS",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 3,
+            "column": 22
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "Core",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 3,
+            "column": 25
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 3,
+            "column": 29
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "ALIAS",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 4,
+            "column": 1
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "SUM",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 4,
+            "column": 7
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "=",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 4,
+            "column": 11
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "Core",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 4,
+            "column": 13
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ".",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 4,
+            "column": 17
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "Sum",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 4,
+            "column": 18
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 4,
+            "column": 21
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 5,
+            "column": 1
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "ENTITY",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 6,
+            "column": 1
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "Line",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 6,
+            "column": 8
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "ID",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 6,
+            "column": 13
+          }
+        },
+        {
+          "kind": "STRING",
+          "text": "\"billing.line\"",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 6,
+            "column": 16
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 6,
+            "column": 30
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "FIELD",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 7,
+            "column": 5
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "amount",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 7,
+            "column": 11
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ":",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 7,
+            "column": 17
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "Decimal",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 7,
+            "column": 19
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 7,
+            "column": 26
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "END",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 8,
+            "column": 1
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 8,
+            "column": 4
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 9,
+            "column": 1
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "ENTITY",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 10,
+            "column": 1
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "Invoice",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 10,
+            "column": 8
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "ID",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 10,
+            "column": 16
+          }
+        },
+        {
+          "kind": "STRING",
+          "text": "\"billing.invoice\"",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 10,
+            "column": 19
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 10,
+            "column": 36
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "FIELD",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 11,
+            "column": 5
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "lines",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 11,
+            "column": 11
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ":",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 11,
+            "column": 16
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "List",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 11,
+            "column": 18
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "<",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 11,
+            "column": 22
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "Line",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 11,
+            "column": 23
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ">",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 11,
+            "column": 27
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 11,
+            "column": 28
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "FIELD",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 12,
+            "column": 5
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "status",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 12,
+            "column": 11
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ":",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 12,
+            "column": 17
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "String",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 12,
+            "column": 19
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 12,
+            "column": 25
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "END",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 13,
+            "column": 1
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 13,
+            "column": 4
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 14,
+            "column": 1
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "DERIVE",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 15,
+            "column": 1
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "Invoice",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 15,
+            "column": 8
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ".",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 15,
+            "column": 15
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "total",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 15,
+            "column": 16
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "ID",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 15,
+            "column": 22
+          }
+        },
+        {
+          "kind": "STRING",
+          "text": "\"billing.invoice.total\"",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 15,
+            "column": 25
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 15,
+            "column": 48
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "RETURNS",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 16,
+            "column": 5
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "Decimal",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 16,
+            "column": 13
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "?",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 16,
+            "column": 20
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 16,
+            "column": 21
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "AS",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 17,
+            "column": 5
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "SUM",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 17,
+            "column": 8
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "(",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 17,
+            "column": 11
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "Invoice",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 17,
+            "column": 12
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ".",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 17,
+            "column": 19
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "lines",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 17,
+            "column": 20
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ".",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 17,
+            "column": 25
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "amount",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 17,
+            "column": 26
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ")",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 17,
+            "column": 32
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 17,
+            "column": 33
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "END",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 18,
+            "column": 1
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 18,
+            "column": 4
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 19,
+            "column": 1
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "ACTION",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 20,
+            "column": 1
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "Finalize",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 20,
+            "column": 8
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "ID",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 20,
+            "column": 17
+          }
+        },
+        {
+          "kind": "STRING",
+          "text": "\"billing.invoice.finalize\"",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 20,
+            "column": 20
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 20,
+            "column": 46
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "INPUT",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 21,
+            "column": 5
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "invoice",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 21,
+            "column": 11
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ":",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 21,
+            "column": 18
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "Invoice",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 21,
+            "column": 20
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 21,
+            "column": 27
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "REQUIRES",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 22,
+            "column": 5
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "invoice",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 22,
+            "column": 14
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ".",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 22,
+            "column": 21
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "status",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 22,
+            "column": 22
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "=",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 22,
+            "column": 29
+          }
+        },
+        {
+          "kind": "STRING",
+          "text": "\"draft\"",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 22,
+            "column": 31
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 22,
+            "column": 38
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "RETURNS",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 23,
+            "column": 5
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "Invoice",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 23,
+            "column": 13
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 23,
+            "column": 20
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "ENSURES",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 24,
+            "column": 5
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "result",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 24,
+            "column": 13
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ".",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 24,
+            "column": 19
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "status",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 24,
+            "column": 20
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "=",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 24,
+            "column": 27
+          }
+        },
+        {
+          "kind": "STRING",
+          "text": "\"finalized\"",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 24,
+            "column": 29
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 24,
+            "column": 40
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "ENSURES",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 25,
+            "column": 5
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "result",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 25,
+            "column": 13
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ".",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 25,
+            "column": 19
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "lines",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 25,
+            "column": 20
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "=",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 25,
+            "column": 26
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "invoice",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 25,
+            "column": 28
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ".",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 25,
+            "column": 35
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "lines",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 25,
+            "column": 36
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 25,
+            "column": 41
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "END",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 26,
+            "column": 1
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 26,
+            "column": 4
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 27,
+            "column": 1
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "SCENARIO",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 28,
+            "column": 1
+          }
+        },
+        {
+          "kind": "STRING",
+          "text": "\"Three lines\"",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 28,
+            "column": 10
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "ID",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 28,
+            "column": 24
+          }
+        },
+        {
+          "kind": "STRING",
+          "text": "\"billing.total.three\"",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 28,
+            "column": 27
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 28,
+            "column": 48
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "FOR",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 29,
+            "column": 5
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "Invoice",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 29,
+            "column": 9
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ".",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 29,
+            "column": 16
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "total",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 29,
+            "column": 17
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 29,
+            "column": 22
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "GIVEN",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 5
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "Invoice",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 11
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "=",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 19
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "{",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 21
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "lines",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 22
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ":",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 27
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "[",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 29
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "{",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 30
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "amount",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 31
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ":",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 37
+          }
+        },
+        {
+          "kind": "NUMBER",
+          "text": "100",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 39
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "}",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 42
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ",",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 43
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "{",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 45
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "amount",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 46
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ":",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 52
+          }
+        },
+        {
+          "kind": "NUMBER",
+          "text": "200",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 54
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "}",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 57
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ",",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 58
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "{",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 60
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "amount",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 61
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ":",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 67
+          }
+        },
+        {
+          "kind": "NUMBER",
+          "text": "50",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 69
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "}",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 71
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "]",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 72
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ",",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 73
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "status",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 75
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ":",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 81
+          }
+        },
+        {
+          "kind": "STRING",
+          "text": "\"draft\"",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 83
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "}",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 90
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 30,
+            "column": 91
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "EXPECT",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 31,
+            "column": 5
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "result",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 31,
+            "column": 12
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "=",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 31,
+            "column": 19
+          }
+        },
+        {
+          "kind": "NUMBER",
+          "text": "350",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 31,
+            "column": 21
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 31,
+            "column": 24
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "END",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 32,
+            "column": 1
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 32,
+            "column": 4
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 33,
+            "column": 1
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "SCENARIO",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 34,
+            "column": 1
+          }
+        },
+        {
+          "kind": "STRING",
+          "text": "\"Empty invoice\"",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 34,
+            "column": 10
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "ID",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 34,
+            "column": 26
+          }
+        },
+        {
+          "kind": "STRING",
+          "text": "\"billing.total.empty\"",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 34,
+            "column": 29
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 34,
+            "column": 50
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "FOR",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 35,
+            "column": 5
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "Invoice",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 35,
+            "column": 9
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ".",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 35,
+            "column": 16
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "total",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 35,
+            "column": 17
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 35,
+            "column": 22
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "GIVEN",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 36,
+            "column": 5
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "Invoice",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 36,
+            "column": 11
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "=",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 36,
+            "column": 19
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "{",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 36,
+            "column": 21
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "lines",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 36,
+            "column": 22
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ":",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 36,
+            "column": 27
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "[",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 36,
+            "column": 29
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "]",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 36,
+            "column": 30
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ",",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 36,
+            "column": 31
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "status",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 36,
+            "column": 33
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ":",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 36,
+            "column": 39
+          }
+        },
+        {
+          "kind": "STRING",
+          "text": "\"draft\"",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 36,
+            "column": 41
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "}",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 36,
+            "column": 48
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 36,
+            "column": 49
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "EXPECT",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 37,
+            "column": 5
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "result",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 37,
+            "column": 12
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "=",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 37,
+            "column": 19
+          }
+        },
+        {
+          "kind": "NUMBER",
+          "text": "0",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 37,
+            "column": 21
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 37,
+            "column": 22
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "END",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 38,
+            "column": 1
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 38,
+            "column": 4
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 39,
+            "column": 1
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "SCENARIO",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 40,
+            "column": 1
+          }
+        },
+        {
+          "kind": "STRING",
+          "text": "\"Finalize preserves the lines\"",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 40,
+            "column": 10
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "ID",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 40,
+            "column": 41
+          }
+        },
+        {
+          "kind": "STRING",
+          "text": "\"billing.finalize.draft\"",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 40,
+            "column": 44
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 40,
+            "column": 68
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "FOR",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 41,
+            "column": 5
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "Finalize",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 41,
+            "column": 9
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 41,
+            "column": 17
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "GIVEN",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 42,
+            "column": 5
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "invoice",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 42,
+            "column": 11
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "=",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 42,
+            "column": 19
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "{",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 42,
+            "column": 21
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "lines",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 42,
+            "column": 22
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ":",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 42,
+            "column": 27
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "[",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 42,
+            "column": 29
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "{",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 42,
+            "column": 30
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "amount",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 42,
+            "column": 31
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ":",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 42,
+            "column": 37
+          }
+        },
+        {
+          "kind": "NUMBER",
+          "text": "15.25",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 42,
+            "column": 39
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "}",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 42,
+            "column": 44
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "]",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 42,
+            "column": 45
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ",",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 42,
+            "column": 46
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "status",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 42,
+            "column": 48
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ":",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 42,
+            "column": 54
+          }
+        },
+        {
+          "kind": "STRING",
+          "text": "\"draft\"",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 42,
+            "column": 56
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "}",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 42,
+            "column": 63
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 42,
+            "column": 64
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "EXPECT",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 43,
+            "column": 5
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "result",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 43,
+            "column": 12
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ".",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 43,
+            "column": 18
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "status",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 43,
+            "column": 19
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "=",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 43,
+            "column": 26
+          }
+        },
+        {
+          "kind": "STRING",
+          "text": "\"finalized\"",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 43,
+            "column": 28
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 43,
+            "column": 39
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "EXPECT",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 44,
+            "column": 5
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "result",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 44,
+            "column": 12
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ".",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 44,
+            "column": 18
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "lines",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 44,
+            "column": 19
+          }
+        },
+        {
+          "kind": "OP",
+          "text": "=",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 44,
+            "column": 25
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "invoice",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 44,
+            "column": 27
+          }
+        },
+        {
+          "kind": "OP",
+          "text": ".",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 44,
+            "column": 34
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "lines",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 44,
+            "column": 35
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 44,
+            "column": 40
+          }
+        },
+        {
+          "kind": "NAME",
+          "text": "END",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 45,
+            "column": 1
+          }
+        },
+        {
+          "kind": "NL",
+          "text": "\n",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 45,
+            "column": 4
+          }
+        },
+        {
+          "kind": "EOF",
+          "text": "",
+          "source": {
+            "file": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/examples/billing.intent",
+            "line": 46,
+            "column": 1
+          }
+        }
+      ]
+    }
+  ]
+}

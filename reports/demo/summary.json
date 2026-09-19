@@ -1,0 +1,28 @@
+{
+  "checks": {
+    "shared_capability": true,
+    "distinct_properties": true,
+    "three_legacy_failures": true,
+    "fixed_targets_pass": true,
+    "dependent_evidence_stale": true,
+    "unrelated_action_current": true,
+    "changed_contract_rejects_old_implementations": true,
+    "unresolved_and_unbound_are_distinct": true
+  },
+  "baseline": {
+    "passing-examples": 15,
+    "failing": 3,
+    "blocked": 0
+  },
+  "fixed": {
+    "passing-examples": 18,
+    "failing": 0,
+    "blocked": 0
+  },
+  "revised": {
+    "passing-examples": 12,
+    "failing": 6,
+    "blocked": 0
+  },
+  "output": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/reports/demo"
+}
