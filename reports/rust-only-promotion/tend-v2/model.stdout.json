@@ -1,0 +1,30 @@
+{
+  "diagnostics": [],
+  "entities": [
+    {
+      "fields": [],
+      "kind": "internal",
+      "name": "CallingProcess"
+    }
+  ],
+  "value_types": [
+    {
+      "fields": [
+        {
+          "name": "stdout",
+          "type_expr": "List<Integer>"
+        },
+        {
+          "name": "stderr",
+          "type_expr": "List<Integer>"
+        },
+        {
+          "name": "exit_code",
+          "type_expr": "Integer"
+        }
+      ],
+      "name": "CommandCompletion"
+    }
+  ],
+  "version": 3
+}

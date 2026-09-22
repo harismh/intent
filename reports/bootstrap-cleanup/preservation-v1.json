@@ -1,0 +1,29 @@
+{
+  "schema": "intent-bootstrap-preservation/1",
+  "before": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/bootstrap-cleanup-2026-09-22/before.json",
+  "before_sha256": "85760f22ce5f757b87d6a69ee800511d3442e4542050fb07a6b69efb11ba97ef",
+  "preserved_paths": 1000,
+  "changes": [],
+  "frozen_inputs": 253,
+  "frozen_inputs_unchanged": true,
+  "native_source_binary_unchanged": true,
+  "prior_tests_reports_loop_records_unchanged": true,
+  "retired_installer_archived_exactly": true,
+  "real_git_unchanged": true,
+  "native_binary_sha256": "dfcaa8164e45923a6ff690ab4b8a7ddd2bf4db0827f4e2affe79286ab4f7addc",
+  "authorized_evolved_paths": [
+    "README.md",
+    "USER_GUIDE.md",
+    "ALLIUM_SPEC.md",
+    "MIGRATION.md",
+    "native/README.md",
+    "scripts/setup_allium.py",
+    "scripts/setup_native.sh",
+    "specs/harness/README.md"
+  ],
+  "implementation_sha256": {
+    "tools/bootstrap/src/main.rs": "577d277f16ceba544d395c89f303b21281c3b43b5129b22d55fdb42c913acc2d",
+    "scripts/setup_native.sh": "df82e28b9f838487aed6bcb0fd48521fe2b6bcfd36c60cb27f67b3ade298ab4d",
+    "scripts/setup_allium.sh": "582dac9576a92640da29b12bec8824f838e32fc51ae8034c73b77b73a2ed0dcc"
+  }
+}

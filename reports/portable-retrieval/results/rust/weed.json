@@ -1,0 +1,9 @@
+{
+  "phase": "weed",
+  "mode": "check",
+  "verdict": "clean",
+  "divergences": [],
+  "open_questions": [],
+  "artefacts": [],
+  "summary": "Rust source aligns with all 10 CompactDelivery invariants and HonestBoundary within the frozen profile; 20 contract groups and 42 supplemental review probes passed."
+}

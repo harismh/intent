@@ -1,0 +1,104 @@
+{
+  "schema": "intent-independent-weed-review/1",
+  "created_at": "2026-09-21T03:28:53.831537+00:00",
+  "mode": "check",
+  "verdict": "clean",
+  "reviewer": "/root/allium_propagate_work_execution",
+  "native_implementation_authorship": false,
+  "subject": "reports/work-execution/weed-v8/subject-before.json",
+  "binary_sha256": "a7ec38b03f98452e00620aafedd9a149a96680676404ede2374a343be8c7ac7f",
+  "prior_review": {
+    "path": "reports/work-execution/weed-v7-owner-amendment/review.json",
+    "sha256": "a9a2ef70439b3f1c441d12b8c1d1789642b5ae2e6ded6a8efb5dce02372b1b5a",
+    "verdict": "changes-needed",
+    "retained_unchanged": true
+  },
+  "review_scope": "Exact v7-to-v8 owner-state delta. Only native/src/codex_host.rs differs; all22 native sources and54 build inputs match the current build receipt. Earlier code/spec reviews remain retained and their limits are not expanded.",
+  "findings": [],
+  "open_questions": [],
+  "hardening_suggestions": [],
+  "resolved_findings": [
+    {
+      "id": "WEED-04",
+      "related_review_id": "WE-PROCESS-03",
+      "subject": "Recovery owner identity ambiguity",
+      "spec": "specs/harness/work-execution.allium:167-176; WORK_EXECUTION.md:208-214",
+      "code": "native/src/codex_host.rs:180-221 and1395-1403",
+      "resolution": "The owner gate now distinguishes live, ceased and unknown. Missing, malformed or out-of-range retained PID and missing/malformed birth stay unknown. Exact readable birth attaches to the existing nonterminal attempt. A different readable birth or explicit process absence permits inventory reconciliation. A failed birth observation without proved absence stays unknown; permission failures are not absence. Unknown takes the ordinary uncertain/nonquiescent/unknown outcome without replacing the retained inventory.",
+      "retained_pre_fix_red": {
+        "path": "reports/work-execution/owner-identity-regression/red-build-v7.json",
+        "sha256": "1b45c622dfe00dc00132960680182636872c285304f4c214e1d94d5a706eb67a",
+        "binary_sha256": "b29f6075f3ff6f7237bdcb231fee033f06bb79bf4ad1492a8e2fe1e49974262d"
+      },
+      "current_dynamic_evidence": "reports/work-execution/owner-identity-regression/green-build-v8.json",
+      "assurance_boundary": "One public case with two synthetic historical-projection subcases exercises missing and array saved owner birth, preserving exact inventory and authority/evidence. It does not inject unavailable current birth, reproduce an OS publication race or claim containment of unobserved descendants."
+    }
+  ],
+  "retained_alignment": [
+    "Tri-state owner resolution occurs before any root/descendant reconciliation and stopped publication, retaining the live-owner publication ordering. Unknown ownership does not reset or replace saved inventory.",
+    "The stopped-attempt early return retains terminal precedence. Nonobject process identity still takes the guarded uncertain fallback before indexed mutation.",
+    "Birth validation and signal-zero existence observation add no launch or termination authority. Actual termination remains restricted to owned Child/original-group paths; recovery sends no termination signal.",
+    "Known descendant uncertainty, natural cessation followed by explicit saved-session resume, durable hold cancellation and fresh pending launch all pass their unchanged public supplemental cases.",
+    "Semantic phase routing, trusted Git/CAS authority, exact-session control, candidate/adoption boundaries and original test bodies are unchanged."
+  ],
+  "verification": {
+    "allium_check": "reports/work-execution/weed-v8/allium-check.json",
+    "allium_analyse": "reports/work-execution/weed-v8/allium-analyse.json",
+    "supplemental_green": {
+      "reports/work-execution/owner-identity-regression/green-build-v8.json": {
+        "sha256": "75e56a9717444d2ad6eb2c977ab933809b25b29c4804fc61d296d683add21ed9",
+        "tests_run": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "reports/work-execution/recovery-shape-regression/green-build-v8.json": {
+        "sha256": "572c1b0fa4f844ac7697105e11e511b4684458417faf636dce859014bf1e1c3c",
+        "tests_run": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "reports/work-execution/descendant-regression/green-build-v8.json": {
+        "sha256": "809b9400ec350f81cf7c536300e9239f9a43fd3088bce244009b58376b5b38cd",
+        "tests_run": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "reports/work-execution/edge-regressions/green-build-v8.json": {
+        "sha256": "dc3e54583fc2f8c645e1fb2aa78c6db1322984edc441ead482fe64c88ba26473",
+        "tests_run": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "reports/work-execution/lifecycle-regression/green-build-v8.json": {
+        "sha256": "1e237d30b80b67b199d987b34ea49144d0727e4dae0bad38dbc0aae6e829f822",
+        "tests_run": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "supplemental_case_count": 6,
+    "supplemental_runner_count": 5,
+    "current_work43": {
+      "status": "pending-at-review-finalization",
+      "owner": "/root/allium_elicit_work_host",
+      "not_claimed_as_pass": true
+    },
+    "minimal_diff": "reports/work-execution/weed-v8/native-diff.patch",
+    "source_before_after_equal": true,
+    "binary_unchanged": true,
+    "build_inputs_matched": 54
+  },
+  "limits": [
+    "Clean denotes scoped code/spec alignment, not formal proof or actual-model convergence.",
+    "The approved pretrial v8 gate is work43 plus these six supplemental cases,49 total, only when both execute successfully on v8. Historical v7 results are not counted as v8 passes.",
+    "The actual final controller-built help candidate must pass all196 distinct cases across seven profiles before witness/adoption/install; help1 and the full main189 run remain separate future work.",
+    "Unreadable-current-birth and absence/reuse distinction is independently source-reviewed, not exercised by an OS fault injection. Known observed descendants do not imply universal containment.",
+    "All prior frozen test inputs, old fixtures, original146, historical reports, earlier dirty/clean reviews and failed actual v2 trial remain unchanged.",
+    "This reviewer authored no native implementation and ran no live model or actual-trial host stage."
+  ]
+}

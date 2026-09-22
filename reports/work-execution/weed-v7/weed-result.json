@@ -1,0 +1,9 @@
+{
+  "phase": "weed",
+  "mode": "check",
+  "verdict": "clean",
+  "divergences": [],
+  "open_questions": [],
+  "artefacts": [],
+  "summary": "Malformed identity recovery now stays uncertain; five supplemental cases pass on pinned v7, with the separate main189 result pending."
+}

@@ -1,0 +1,26 @@
+--- native_regression_probes_v1.py
++++ native_regression_probes.py
+@@ -98,13 +98,21 @@
+             str(config)], cwd=original, env={k: v for k, v in env.items() if k != 'INTENT_HOME'},
+             capture_output=True, text=True, timeout=20)
+         original_module = json.loads(reference.stdout) if reference.returncode == 0 else None
++        expected_exit = (int(bool(original_module['diagnostics'])
++                             or original_module['references_complete'] is not True)
++                         if original_module else None)
+         report['probes']['posix_backslash_path'] = {
+             'native_exit_code': done.returncode, 'native_stderr': done.stderr,
+             'reference_exit_code': reference.returncode,
++            'expected_cli_exit_code': expected_exit,
++            'expectation_note': 'Reference process calls the library and prints JSON; CLI exit is derived from the frozen lower diagnostic/completeness contract.',
+             'native_snapshot': native['snapshot'] if native else None,
+             'reference_snapshot': original_module['snapshot'] if original_module else None,
+-            'closed': bool(native and original_module and done.returncode == 0
+-                           and native['snapshot'] == original_module['snapshot'])}
++            'diagnostics_match': bool(native and original_module and native['diagnostics'] == original_module['diagnostics']),
++            'closed': bool(native and original_module and done.returncode == expected_exit
++                           and native['snapshot'] == original_module['snapshot']
++                           and native['references_complete'] == original_module['references_complete']
++                           and native['diagnostics'] == original_module['diagnostics'])}
+ 
+     sys.path.insert(0, str(root / 'tests'))
+     os.environ.update({'INTENT_ALLIUM': env['INTENT_ALLIUM'], 'INTENT_HOME': str(root)})

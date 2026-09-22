@@ -1,0 +1,216 @@
+{
+  "schema": "intent-test-design-review/1",
+  "baseline": {
+    "source_commit": null,
+    "files": {
+      "SPEC.md": "d1bed4110eea18b6988095233a77e46eb2da56dd3c79560e16a5356fb8da89f7",
+      "RETRIEVAL_SPEC.md": "672b5e12805b4b0f3fc38b470e5a6d95176615ccef5eb6587c9f8f304a71bb7b",
+      "TEST_REVIEW.md": "0373f4a3ef2389955baf872ec4ce11d11fda00e4a5ba8df8eca065194b006b57",
+      "GRAPH_SPEC.md": "729a435bdb17566ed9915e74ea2f53889445a77a9b810e464d27d7452fff65ec",
+      "WORKFLOW_SPEC.md": "1388fed771519188fe44f98f1452ae6153a1d1ae5811f5a8fbf11bf51ec03062",
+      "tests/test_retrieval.py": "18661bf77dde606cee23c094cbec3c8ed64aa34f6cf34033a49a6f438baca5fe",
+      "tests/support.py": "4a013f60378912ec4b9559e7978ecda7f7eaab9141fd8abd62cbd0cac102e3ee",
+      "tests/run_conformance.py": "24597a938b6cc78e795c0dd89aa3fda99438c8f5f11538286862f5c8ecb19950",
+      "tests/test_workflow.py": "2998dc1395e12143531207a77f400c7c805093ee6a346808bbf9d4767c54ef32",
+      "tests/test_readiness.py": "4851ea5dbee7caaaed76e7cc3eb9672653653d343f454f3d6046b5c04d0f1e3f",
+      "tests/test_graph.py": "5bacdb546276cc13e79779792aac02d0d499327b22d65de1f80f783feeb10f61",
+      "examples/billing/.gitignore": "f05a50e7c49a8860c7ca36a67414fe612abbeb2358839fbe5ebad555a78de016",
+      "examples/billing/README.md": "920000bdb6ce079737b322ed325fbf0ec232940e373f36bc5ed07cf7e25711fc",
+      "examples/billing/catalog.json": "2527038f306108f1d80d877f1b6242b86ab0c632f7a788e1e489201e7bb6476e",
+      "examples/billing/decisions/0001-exact-totals.md": "d9d1b83964d41432ae8257ade3b79b2512f47a63e4c1673c21aed95302e20916",
+      "examples/billing/decisions/README.md": "dc575189cb525d97c150a4f3489a9acc01da135f8af2782db29c4aefad545bc4",
+      "examples/billing/implementations/README.md": "6edc3a34b6779ac002e1fa7d749947c154a5ff4229b9f6d636a587892d062ec6",
+      "examples/billing/implementations/javascript/javascript_app.mjs": "b1bbb83ee946247adce81ee8cf3f75643550c1b65cf926a5e6cb3ac94c10a878",
+      "examples/billing/implementations/javascript/javascript_tests.mjs": "4bd5ad1a04b29dcdaf6f8e0a519c22e348b40aa0c016a21e453ee82e929c6577",
+      "examples/billing/implementations/python/python_app.py": "17b4536dbfb6c1090b765e09ebd32424570a764e5a92f6d7ddc65d8f9819407f",
+      "examples/billing/implementations/python/python_tests.py": "73ce5ef36707f2981ff24a5ebfad6fc856784eee0ff369f332f703756965da45",
+      "examples/billing/project.json": "27758f55a2cffa709dd3827aa3fce29eab803d7c8a179cd770185693bca52e9d",
+      "examples/billing/specs/README.md": "24c6ef954c1279b467a38785edf175ed5a66b371dde612bbb15afc239a97278c",
+      "examples/billing/specs/arithmetic/README.md": "0a435fddd2206f637886ae31de3b330f48d224a04e8dccc0cbe53c7db2c81782",
+      "examples/billing/specs/arithmetic/totals.allium": "200776f50a44f9baa462f0a8ec437b13f1118d46cbddb88a077af8ec305f3f39",
+      "examples/billing/specs/billing/README.md": "c1ffbcbcd7f5f341507cb7e32e1c56399862caf22f837bea463352e6e1d64ca9",
+      "examples/billing/specs/billing/invoices.allium": "1837fb0b2e27ff0c1e194d41463231ad8f0a3740ff1b7bd51c99b434b668cafd",
+      "examples/billing/specs/processes/README.md": "f792d99da74ab618c6411a65ab1f0171fdd8876808300e8eb8ef9140af3bfe29",
+      "examples/billing/specs/shared/README.md": "492918d274ff471ffc6dcbf19dd4c949c1535490f710925be088cf99019aa915",
+      "examples/billing/specs/shared/money.allium": "79be84596ef70b7ca0acb436b222925490314dce8fb754fcf668f4a27a6537b6",
+      "examples/billing/specs/telemetry/README.md": "c2a48fbf224ad22d55144c329d9fc762bf2ddc3c3f6761ea8e42436dc3856f3e",
+      "examples/billing/specs/telemetry/metrics.allium": "fe97c90319f77a4e539e85b7c344bad9e1ee3f023ba8360070cfba37fcb3a686",
+      "examples/billing/targets.json": "bad3a2cf0507e25d2df6e9708bff4242291b9ee029a11e8a46e5e50845d42efe",
+      "allium-tools.lock.json": "7bbdbb15470c86bc90d127378a1b44df3ce5dcbf541b0897dd2de882d61c5b7e",
+      "allium-workflow.lock.json": "9c5483ce4fc6775f294cf19833d8f1d31fcc0534e13a837469f5a1f57b666557"
+    },
+    "scope": [
+      "QUERY-03",
+      "QUERY-04",
+      "LOOP-07"
+    ],
+    "targets": [
+      "python"
+    ]
+  },
+  "reviewer": {
+    "kind": "agent",
+    "id": "/root/graph_alternatives",
+    "test_author": "/root"
+  },
+  "verdict": "changes-requested",
+  "checks": [
+    {
+      "name": "expectations",
+      "result": "fail",
+      "evidence": "The unsupported reduction ratio is removed and the new Unicode, frontier, readiness and live-drift expectations match the contract. The oversized list-entry test at tests/test_retrieval.py:225 assumes immediate failure even though a fitting prefix precedes the oversized item; the contract permits delivering that prefix before failing at the indivisible entry."
+    },
+    {
+      "name": "coverage",
+      "result": "fail",
+      "evidence": "Thirteen explicit Retrieval groups are registered once. Current-node reconstruction now includes a synthetic receipt and exact canonical Unicode; numeric budget bounds, cursor integrity, semantic frontier equality, canonical readiness and independent source/guide drift are improved. Remaining omissions from review 1 concern complete node-page envelope assertions, compact packet metadata/index ordering, exact changed-budget tail reconstruction, historical node bodies and target selection through the live read boundary."
+    },
+    {
+      "name": "observation",
+      "result": "pass",
+      "evidence": "Actual API/CLI boundaries and full-context equality oracles remain in use. The reused Workflow.prepare_native/witness/receipt methods are imported explicitly without inheriting its test cases, and their synthetic native judgments are clearly labeled. No target implementation or test suite was executed by this review. One read-only Allium lowering/graph-selection probe confirmed that billing.create precedes billing.goal.issue in the selected sorted scope."
+    },
+    {
+      "name": "judgment",
+      "result": "pass",
+      "evidence": "All remaining corrections are technical test-design issues decidable from the current requirements. No unresolved domain judgment or human authorization is needed. A synthetic receipt is appropriate input for exact serialization coverage and does not establish that a real upstream witness ran."
+    }
+  ],
+  "findings": [
+    {
+      "id": "CR2-01",
+      "source": "SPEC.md QUERY-04; RETRIEVAL_SPEC.md:52-56",
+      "test": "tests/test_retrieval.py:218-230",
+      "reason": "The oversized scope-entry assertion requires the first read to raise. The valid selected scope is sorted and begins with billing.create before the oversized billing.goal ID, so a correct pager may deliver the fitting prefix and return a continuation, then fail when the next entry cannot fit. Make the oversized ID sort first, or advance with bounded progress to the offending entry before asserting the explicit budget error. Preserve the larger-budget exact retrieval check. This corrects the test's page-boundary assumption; it does not change retrieval semantics.",
+      "prior_finding": "CR-04"
+    },
+    {
+      "id": "CR2-02",
+      "source": "SPEC.md QUERY-03/QUERY-04; RETRIEVAL_SPEC.md:25-27,41-51",
+      "test": "tests/test_retrieval.py:54-69,73-118",
+      "reason": "The metadata correction is incomplete. node_text and the Unicode-node loop call page_contract, but that helper does not check packet_id, graph_fingerprint or resource; those checks remain only in the list helper. Thus all node pages can misidentify their packet/graph/resource and pass. Compact packet purpose, focus, basis_id and max_definitions are also never compared to the requested full query; initial index offset/total and the full focus-first/definition-first/kind-ID order remain unchecked. Put shared pins in the common page assertion with an expected resource, and explicitly assert the remaining packet/index fields and complete documented ordering. Include encoding presence for list pages, as the contract requires pages to declare it.",
+      "prior_finding": "CR-03"
+    },
+    {
+      "id": "CR2-03",
+      "source": "SPEC.md QUERY-04; RETRIEVAL_SPEC.md:58-63",
+      "test": "tests/test_retrieval.py:198-202",
+      "reason": "Changed-budget continuation is only checked for the first wider page's offset and prefix. A wider response can return a next_cursor that skips or duplicates later items and still pass. Continue from that returned cursor, checking each page's offset, envelope and actual wire bound, and compare the entire reconstructed suffix to the exact full index sequence starting at the original cursor position. A bounded alternating-budget drain is sufficient. Retain deterministic same-budget replay.",
+      "prior_finding": "CR-05"
+    },
+    {
+      "id": "CR2-04",
+      "source": "SPEC.md QUERY-03; RETRIEVAL_SPEC.md:21-28",
+      "test": "tests/test_retrieval.py:232-245",
+      "reason": "Current selected bodies now roundtrip, but historical revisions are still only indexed. A node reader that can fetch current nodes but cannot retrieve an older selected definition/accepted provenance node would pass. Reuse node_text for every node in the full history slice and compare its canonical JSON text and decoded value, including both definition revisions.",
+      "prior_finding": "CR-02"
+    },
+    {
+      "id": "CR2-05",
+      "source": "SPEC.md LOOP-07; RETRIEVAL_SPEC.md:32-35",
+      "test": "tests/test_retrieval.py:265-279",
+      "reason": "The new direct read and stale-source/guide cases improve the live boundary, but exact target selection is still inferred from logical scope IDs. Those IDs do not vary by selected implementation target. An implementation that consistently prepares and rebuilds all manifest targets can pass the current compact tests despite a python-only request. Retrieve the index and relevant target/binding nodes through workflow.read_context, then assert their target IDs equal the requested python scope and exclude javascript.",
+      "prior_finding": "CR-08"
+    }
+  ],
+  "human_judgments": [],
+  "prior_findings": [
+    {
+      "id": "CR-01",
+      "status": "resolved",
+      "evidence": "The fourfold reduction assertion is removed."
+    },
+    {
+      "id": "CR-02",
+      "status": "partially-resolved",
+      "evidence": "Every current selected node including a synthetic receipt is compared to exact canonical JSON; historical bodies remain uncovered (CR2-04)."
+    },
+    {
+      "id": "CR-03",
+      "status": "partially-resolved",
+      "evidence": "Page schema/query/budget/content ID, packet authority/counts, descriptor byte sizes and truncation flags were added. Remaining pins and packet/index fields are CR2-02."
+    },
+    {
+      "id": "CR-04",
+      "status": "partially-resolved",
+      "evidence": "Oversized headers, entries, labels, noninteger budgets and the maximum budget are covered, but the entry fixture assumes an unspecified first-page failure (CR2-01)."
+    },
+    {
+      "id": "CR-05",
+      "status": "partially-resolved",
+      "evidence": "Replay, foreign purpose/semantic budget, bad digest and bounded initial pagination were added. Changed-budget continuation still needs a full suffix check (CR2-03)."
+    },
+    {
+      "id": "CR-06",
+      "status": "resolved",
+      "evidence": "Frontiers are compared exactly with definition-budget and unresolved-reference/unresolved-meaning cases; reason counts are checked; semantic completeness is asserted with unfinished delivery."
+    },
+    {
+      "id": "CR-07",
+      "status": "resolved",
+      "evidence": "Compact canonical source questions block selected preparation while unrelated arithmetic proceeds, with no-target and no-native-artifact observations."
+    },
+    {
+      "id": "CR-08",
+      "status": "partially-resolved",
+      "evidence": "Independent source and guide edits now produce explicit staleness checks, restored current reads work, and direct live reads are within the no-target trap. Explicit target/binding scope remains CR2-05."
+    }
+  ],
+  "observations": {
+    "reviewed_test_groups": [
+      "test_compact_packet_is_small_and_preserves_retrievable_scope",
+      "test_initial_index_cursor_continues_without_skipping",
+      "test_every_selected_node_including_receipts_roundtrips",
+      "test_large_unicode_node_is_losslessly_chunked",
+      "test_delivery_and_semantic_frontiers_remain_distinct",
+      "test_packet_tampering_and_stale_graphs_are_rejected",
+      "test_cursor_and_budget_validation",
+      "test_oversized_headers_entries_and_long_labels",
+      "test_history_keeps_contexts_and_definition_revisions",
+      "test_cli_compact_default_full_escape_and_output_protection",
+      "test_loop_compact_handoff_and_live_retrieval",
+      "test_compact_readiness_blocks_source_questions_but_allows_unrelated_scope",
+      "test_live_reads_detect_source_and_workspace_only_changes"
+    ],
+    "retrieval_implementation_present_at_review": false,
+    "read_only_reference_hashes": {
+      "intent/query.py": "28d09d841162be86bb55a20a9313fa8780d8c72b9773f97909b58a41f9ae8e74",
+      "intent/context_graph.py": "7d18c18fa7dbb1ca155ef311b2d795c59bf7433db2c9062934ea91c543a3b785",
+      "intent/workflow.py": "ff004330b9e5dcdb7f051c895024c8b627304f6218878f9ed8392777df60cb18",
+      "intent/workspace.py": "77ed45323d98fe6bce4ddf31eae4731d671497f4cd9c79722e019a2334576dbf",
+      "intent/catalog.py": "7ae53767630c2114c899159b33c2d3bb45301e864bb116e8f223a48c9a5ba19f"
+    },
+    "reference_hash_note": "Existing intent implementation files were read only to validate public bridges and fixture domains. Their hashes identify inspected references, not frozen implementation requirements.",
+    "baseline_note": "The baseline includes the entire copied billing fixture, target runner/helper files, test_workflow.py and support.py, conformance runner and the pinned Allium tool/workflow lock files. Billing implementation files here are test-fixture inputs; the new retrieval implementation does not yet exist.",
+    "read_only_probe": {
+      "operations": [
+        "intent.allium.lower",
+        "intent.frontend.to_linked",
+        "intent.verification.load_manifest",
+        "intent.context_graph.build",
+        "intent.context_graph.context"
+      ],
+      "focus": [
+        "billing.refinement.issue"
+      ],
+      "scope": [
+        "billing.create",
+        "billing.goal.issue",
+        "billing.import.money",
+        "billing.invoice",
+        "billing.issue",
+        "billing.module",
+        "billing.refinement.issue",
+        "billing.surface",
+        "money.module",
+        "money.value"
+      ],
+      "target_execution": false,
+      "source_mutation": false
+    },
+    "runtime_result": "Retrieval tests and target implementations not executed; no meaningful-red, green or witness result claimed.",
+    "source_commit_status": "Prototype has no Git repository; source_commit is null.",
+    "timing_and_token_usage": "unknown"
+  },
+  "summary": "Changes requested on the revised 13-test baseline. Several first-review findings are resolved; five concrete residual corrections remain. No source, test or implementation edits were made by the reviewer. No human decision or intended behavior change is required."
+}

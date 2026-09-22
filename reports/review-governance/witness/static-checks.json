@@ -1,0 +1,331 @@
+{
+  "schema": "intent-deterministic-witness-checks/1",
+  "created_at": "2026-09-20T13:04:22.069889+00:00",
+  "candidate_sha256": "8b18a652d85e27dfc32de4bbc611ca5fe0376723ed37e43156ef11bbd7e4b31a",
+  "schema_validation": {
+    "validator": "Fail-closed deterministic standard-library subset; not a general JSON Schema validator.",
+    "workflow_lock_sha256": "9c5483ce4fc6775f294cf19833d8f1d31fcc0534e13a837469f5a1f57b666557",
+    "vendor_files_verified": 42,
+    "schemas": {
+      "distill-result.schema.json": "138f5745f816b6e9fafb7d2addab94e2075a3966e0923485cc407d18ba99805e",
+      "ledger.schema.json": "ec714ab15da38edad55c5e220c5da8f434551d3480257b45e9c800be822cf0d0",
+      "propagate-result.schema.json": "a653b2921c4aabe9e8d54708df17a7540cd27652ffc0cb3378c753adf8339af5",
+      "tend-result.schema.json": "4c38cee772268f576d98a453ebe0f35f857cf9563f1a3e2b2c1db362f750763e",
+      "trace-entry.schema.json": "037853ee1a9b932a62a5f4c4a65e7a69cb000c0102346dcf7c94d350d28b7475",
+      "weed-result.schema.json": "556f1feb11fb57d10f8808b0bf03b61d897d8912c60e4ca6c9757253c1ad161a",
+      "witness-result.schema.json": "ea03ee7c93c7d668a42a8aaa51f79eadd9536886373b404df24e6dff81159f8c"
+    },
+    "negative_calibrations_rejected": [
+      "unknown-unused-keyword",
+      "unsupported-type",
+      "boolean-is-not-integer",
+      "missing-required",
+      "extra-property",
+      "wrong-enum",
+      "wrong-const"
+    ],
+    "validated_records": [
+      {
+        "record": ".allium-loop/review-governance.json",
+        "schema": "ledger"
+      },
+      {
+        "record": ".allium-loop/review-governance.trace.jsonl:1",
+        "schema": "trace-entry"
+      },
+      {
+        "record": ".allium-loop/review-governance.trace.jsonl:2",
+        "schema": "trace-entry"
+      },
+      {
+        "record": ".allium-loop/review-governance.trace.jsonl:3",
+        "schema": "trace-entry"
+      },
+      {
+        "record": "ledger.last_results.tend",
+        "schema": "tend-result"
+      },
+      {
+        "record": "ledger.last_results.propagate",
+        "schema": "propagate-result"
+      },
+      {
+        "record": "ledger.last_results.weed",
+        "schema": "weed-result"
+      },
+      {
+        "record": "reports/review-governance/tend-result-v2.json",
+        "schema": "tend-result"
+      },
+      {
+        "record": "reports/review-governance/tend-result.json",
+        "schema": "tend-result"
+      },
+      {
+        "record": "reports/review-governance/propagate-result-v2.json",
+        "schema": "propagate-result"
+      },
+      {
+        "record": "reports/review-governance/propagate-result-v3.json",
+        "schema": "propagate-result"
+      },
+      {
+        "record": "reports/review-governance/propagate-result.json",
+        "schema": "propagate-result"
+      },
+      {
+        "record": "reports/review-governance/weed-result-v2.json",
+        "schema": "weed-result"
+      },
+      {
+        "record": "reports/review-governance/weed-result-v3.json",
+        "schema": "weed-result"
+      },
+      {
+        "record": "reports/review-governance/weed-result.json",
+        "schema": "weed-result"
+      },
+      {
+        "record": "reports/review-governance/baselines/v1/reports/review-governance/propagate-result.json",
+        "schema": "propagate-result"
+      },
+      {
+        "record": "reports/review-governance/baselines/v2/reports/review-governance/propagate-result-v2.json",
+        "schema": "propagate-result"
+      },
+      {
+        "record": "reports/review-governance/baselines/v2/reports/review-governance/propagate-result.json",
+        "schema": "propagate-result"
+      }
+    ],
+    "history_detail_links": [
+      {
+        "detail": "reports/review-governance/reviews/weed-review-v1.json",
+        "typed_result": "reports/review-governance/weed-result.json"
+      }
+    ]
+  },
+  "generated_hashes": {
+    "tests/test_review_governance.py": "sha256:87a2a1307142b4f78430bcdbf0d21b9212f1b85bf41e2303057225c4231def4b",
+    "tests/run_review_governance.py": "sha256:9382ffcd6b04dabbcc2f85832a2227cb20c149ba5bf128c373e74c5b70c95390"
+  },
+  "original_tests": {
+    "cases": 102,
+    "source_and_helper_files_unchanged": 13
+  },
+  "test_preservation": [
+    {
+      "old": "reports/review-governance/baselines/v1/tests/test_review_governance.py",
+      "new": "reports/review-governance/baselines/v2/tests/test_review_governance.py",
+      "prior_methods_identical": 58,
+      "prior_test_cases": 35,
+      "added_methods": [
+        "adopt_profile_after_legacy_initialization",
+        "ignored_dependency_baseline",
+        "reviewed_output_aliases",
+        "test_adopted_late_opt_in_remains_required_at_both_git_boundaries",
+        "test_adopted_late_opt_in_remains_required_at_local_boundaries",
+        "test_broad_target_approval_allows_independently_prepared_narrow_checkpoint",
+        "test_broad_target_approval_allows_narrow_implementation_request",
+        "test_direct_baselines_require_canonical_runner_cwd",
+        "test_incoming_baseline_output_cannot_overwrite_newly_declared_dependency",
+        "test_manifest_relocation_changes_runner_baseline_and_requires_review",
+        "test_readonly_outputs_cannot_overwrite_ignored_reviewed_dependency_or_alias"
+      ],
+      "remaining_module_ast_identical": true
+    },
+    {
+      "old": "reports/review-governance/baselines/v2/tests/test_review_governance.py",
+      "new": "tests/test_review_governance.py",
+      "prior_methods_identical": 69,
+      "prior_test_cases": 43,
+      "added_methods": [
+        "test_legacy_registry_marker_cannot_hide_adopted_git_review_policy"
+      ],
+      "remaining_module_ast_identical": true
+    }
+  ],
+  "runner_unchanged_across_propagations": "9382ffcd6b04dabbcc2f85832a2227cb20c149ba5bf128c373e74c5b70c95390",
+  "coverage": {
+    "planner_occurrences": 76,
+    "manual_items": 18,
+    "obligations": {
+      "total": 94,
+      "covered": 94,
+      "uncovered": 0
+    },
+    "guide_cases": 26,
+    "limits": [
+      "44 finite CLI cases with subcases; mapping is not formal proof or exhaustive coverage.",
+      "The original 102 cases are unchanged and use the existing native test facade; new cases invoke the actual selected Rust CLI directly.",
+      "Fixture requirements, reviewers and human resolutions are synthetic metadata, not evidence of real semantic review or approval.",
+      "Authentication and the truth/adequacy of a review are outside the trusted-local profile.",
+      "Declared dependency hashes cannot prove completeness of undeclared imports.",
+      "Three concurrent CAS trials and malformed/partial-store rejection exercise atomic publication. Arbitrary crash timing and power-loss durability require implementation review or further fault injection.",
+      "The workflow checkpoint case uses synthetic phase records and real target tests; it does not claim a live upstream weed/witness agent executed.",
+      "Each CLI invocation starts a fresh process, exercising recovery of records and holds from persisted state."
+    ]
+  },
+  "documentation_amendment": {
+    "inverse_bytes_match": true,
+    "only_coverage_readme_hash_changed": true,
+    "record_sha256": "c9c40849a976116f9994838e8af8d52d7f9d07dd889bbb2ccfc93c335c014ddc"
+  },
+  "review_chronology": [
+    {
+      "version": 1,
+      "created_at": "2026-09-20T11:21:43.033992+00:00",
+      "review_sha256": "620619ef839f32b3d9ca410d1421a8dd770a711904b5c55eff7eecbbb6b610a2",
+      "freeze_sha256": "e12ca3c3f0d26184d64d28a620c1abcfc92d3d489d48073c86b099bc22836097"
+    },
+    {
+      "version": 2,
+      "created_at": "2026-09-20T11:37:44.046545+00:00",
+      "review_sha256": "cd2f46b783add5bc53c9925ae4023beb6e5bb11114c6c6ba743355a9f83374a7",
+      "freeze_sha256": "e4d9cbcdb6b36cf701ab6d82f7394097de1d1b7f6d87a33ab6b102dee69dbdcd"
+    },
+    {
+      "version": 3,
+      "created_at": "2026-09-20T12:07:52.108613+00:00",
+      "review_sha256": "343221d4ac3f1f98a15b9ae1cc13b8e6706aacb28fbb0b26033b3cf0305ae705",
+      "freeze_sha256": "90e14e4948e1d280ef5fe89cfb6824281611edeaa9fe0c599a724405c26bf9bb"
+    },
+    {
+      "version": 4,
+      "created_at": "2026-09-20T12:46:23.175177+00:00",
+      "review_sha256": "818b4ff8d075a3a778ffd0e59a4ed9cad0bf757626a8a7c137b71f174e721e70",
+      "freeze_sha256": "33f75636ade7e8d37b0a66fc27e72b71e0dba0e7c567bdaa408ce523160efba8"
+    }
+  ],
+  "source_open_questions": {
+    "specs/harness/review-governance.allium": [],
+    "reports/review-governance/baselines/v1/specs/harness/review-governance.allium": []
+  },
+  "trace": [
+    {
+      "open_questions": {
+        "blocking": 0,
+        "parked": 0
+      },
+      "phases": [
+        {
+          "name": "tend",
+          "reason": "Define durable requirements and enforced review as canonical Allium."
+        },
+        {
+          "name": "propagate",
+          "reason": "Generate and independently review a 137-case baseline before implementation."
+        },
+        {
+          "name": "implementation",
+          "reason": "Implement approved contract after initial meaningful red."
+        },
+        {
+          "name": "tests",
+          "reason": "Run the full release suite against the reviewed inputs."
+        },
+        {
+          "name": "weed",
+          "reason": "Independently compare code and canonical intent, including cross-boundary public probes."
+        }
+      ],
+      "tests": {
+        "failed": 0,
+        "passed": 137
+      },
+      "tick": 1,
+      "uncovered_obligations": 0,
+      "weed": "dirty"
+    },
+    {
+      "open_questions": {
+        "blocking": 0,
+        "parked": 0
+      },
+      "phases": [
+        {
+          "name": "tend",
+          "reason": "Clarify reviewed runner working context after independent counterexample."
+        },
+        {
+          "name": "propagate",
+          "reason": "Add and independently approve eight regressions before native fixes."
+        },
+        {
+          "name": "implementation",
+          "reason": "Correct four review findings under the frozen145-case baseline."
+        },
+        {
+          "name": "tests",
+          "reason": "Verify exact final03a60eec release after output path-order refinement."
+        },
+        {
+          "name": "weed",
+          "reason": "Independently revisit four fixes and policy boundaries; retain remaining legacy-registry counterexample."
+        }
+      ],
+      "tests": {
+        "failed": 0,
+        "passed": 145
+      },
+      "tick": 2,
+      "uncovered_obligations": 0,
+      "weed": "dirty"
+    },
+    {
+      "open_questions": {
+        "blocking": 0,
+        "parked": 0
+      },
+      "phases": [
+        {
+          "name": "propagate",
+          "reason": "Review and freeze one regression for coexisting legacy metadata after independently reproducing both local failures."
+        },
+        {
+          "name": "implementation",
+          "reason": "Read adopted Git review policy independently of legacy backend routing."
+        },
+        {
+          "name": "tests",
+          "reason": "Exact final release passes the full146-case reviewed suite."
+        },
+        {
+          "name": "weed",
+          "reason": "Independent incremental source and public-fixture review is clean; earlier code remains byte-identical."
+        }
+      ],
+      "tests": {
+        "failed": 0,
+        "passed": 146
+      },
+      "tick": 3,
+      "uncovered_obligations": 0,
+      "weed": "clean"
+    }
+  ],
+  "tool_installation": {
+    "schema": "intent-allium-toolchain/1",
+    "repository": "https://github.com/juxt/allium-tools.git",
+    "revision": "190ea5ce960785ba9a7caff58b673ce234ed41ca",
+    "version": "3.6.1",
+    "sha256": "94b007f70cd9a5ccb8b9a37b35ab228955c69ae996df5c13d579863bcb0910ba",
+    "version_output": "allium 3.6.1 (language versions: 1, 2, 3)"
+  },
+  "preexisting_preservation": {
+    "files_checked": 640,
+    "authorized_existing_changes": [
+      "README.md",
+      "SPEC.md",
+      "TEST_REVIEW.md",
+      "WORKFLOW_SPEC.md",
+      "native/src/cli.rs",
+      "native/src/git_registry.rs",
+      "native/src/lib.rs",
+      "native/src/workflow.rs",
+      "specs/harness/README.md"
+    ],
+    "head_refs_index_unchanged": true
+  },
+  "scope": "Deterministic validation of pinned typed records and exact bytes; no new semantic test-design or implementation review."
+}

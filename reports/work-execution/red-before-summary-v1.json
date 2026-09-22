@@ -1,0 +1,20 @@
+{
+  "schema": "intent-work-execution-red-summary/1",
+  "source_report": "reports/work-execution/red-before-v1.json",
+  "source_report_sha256": "1c2e8c6c904e0c1acecf03962070954e92e9ffd5591e7aa61a29f94decdff038",
+  "binary_sha256": "8b18a652d85e27dfc32de4bbc611ca5fe0376723ed37e43156ef11bbd7e4b31a",
+  "manifest_sha256": "d1c0662b595c8b3d7410bcea0fb37d283a8d3bd4ecec7d6ee750696821aabea4",
+  "test_cases_started": 43,
+  "test_cases_passed": 0,
+  "distinct_failed_test_cases": 43,
+  "failure_observations": 54,
+  "classification_counts": {
+    "unimplemented-public-interface": 53,
+    "meaningful-semantic-red": 1
+  },
+  "errors": 0,
+  "skipped": [],
+  "baseline_changes": [],
+  "interpretation": "Unknown work commands are unimplemented public interfaces, not semantic falsification. The existing successful --help response is a meaningful behavioral red against the newly explicit11-command discoverability contract. Subtests account for more failure observations than test identities.",
+  "failed_observation_identities": 54
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "intent-user-guide-publication/1",
+  "path": "USER_GUIDE.md",
+  "sha256": "2698df883ad54efac62709ea41d2fe614c46b51071d81610f15865e994ca1a4e",
+  "checked_local_links": [
+    "RETRIEVAL_SPEC.md",
+    "GRAPH_SPEC.md",
+    "WORKFLOW_SPEC.md",
+    "TEST_REVIEW.md",
+    "REVIEW_GOVERNANCE.md#commands",
+    "WORK_EXECUTION.md#cli-boundary",
+    "WORK_EXECUTION.md",
+    "SPEC.md#8-git-review-and-adoption",
+    "reports/rust-only-promotion/",
+    "MIGRATION.md"
+  ],
+  "actual_command_validation": "user-guide-command-validation.json",
+  "scope": "Documentation publication; full native conformance rerun remains in progress."
+}

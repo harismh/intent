@@ -1,0 +1,8 @@
+*   2ad1c45 Accept reviewed fictional policy revision
+|\  
+| * 5a57e85 Review new organizational policy and its test bindings
+* | c864bc2 Accept fictional Allium billing policy
+|\| 
+* | cb3d258 Initialize intent accepted basis
+|/  
+* fef5b6f Allium behavior and reviewed target tests

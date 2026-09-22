@@ -1,0 +1,41 @@
+{
+  "schema": "intent-work-execution-build/1",
+  "command": [
+    "cargo",
+    "build",
+    "--locked",
+    "--offline",
+    "--release",
+    "--manifest-path",
+    "native/Cargo.toml"
+  ],
+  "exit_code": 0,
+  "binary": "/Users/hareisu/Developer/intent-prototype/native/target/release/intent",
+  "sha256": "9d6c0a1515206df06e465b0f38fbf7941e6e2dfc189f0bdf19f33bba62a029d0",
+  "diagnostics": [],
+  "installation_changed": false,
+  "source_hashes": {
+    "native/src/allium.rs": "8183f4231d62eba0111237ecf5ff8024689cf85953ce5b8362ade10dea45f3e7",
+    "native/src/catalog.rs": "4f2fe9ca92452e01be3807fe60b3ad8284cf2b7502f4e77f9e191deb7731a4b1",
+    "native/src/cli.rs": "e5afb2a38e63cc6b33a4e11a5f2b75f751ec6428573c254a7c6c943432a502d4",
+    "native/src/codex_host.rs": "6338140167a89c120a3a593fd42a800829da57a3ae2419462e10b93b3f7d846b",
+    "native/src/context_graph.rs": "c3bf7ae3605f221d28fa6158ad5e7725adcfdfe5a4daeadcf3412060d2a1f19f",
+    "native/src/demo.rs": "1c4818fa4fb9740a1932e93d7d686946313da6e187eb2420cbdb313a2865c502",
+    "native/src/frontend.rs": "b7e9255d490b4386138ff3915bf94c17dd7e5f6d3183ba8c5243a89592883e90",
+    "native/src/git_registry.rs": "547115c4dbfee12d64d89e5003ef2aea6ec729c0d5061d23a7dc558d6118335f",
+    "native/src/lib.rs": "4692bfa99d8867e785c82b4738783a17ecb0779f29292b1db0fe1888500f75e8",
+    "native/src/linked.rs": "9fb1b06942e5f8d821c196a45d88591b7aa555d4838d83814e0a314ae6197b2b",
+    "native/src/main.rs": "ebce867a3f9d549d743c6de20241cd3267eb513f0ddf8c5de7255c37b6669f9f",
+    "native/src/query.rs": "65172d7bf44a4e02eccbc1ca681c7304c191ffc6b055502cf89dfc2afb2219fb",
+    "native/src/registry.rs": "967efa5de3a7bdda64760d9db4294c0016e6a554ef652a3bc8ed0f2ebc304210",
+    "native/src/retrieval.rs": "144864ee3ea3e57417c2ce0746fa95e6918a0b10e6735b764eb55505b898d191",
+    "native/src/review.rs": "df71bc392cdbb32a4c6142345b0d785dd1130dcc2ed9b58d57c80958bd6c7b7d",
+    "native/src/rpc.rs": "0f0fa91aa6b7273b7250dd15985bf4dc3aa14cc451cdc2ffd1b6360163239057",
+    "native/src/service.rs": "4ae48aa4772039159ed63e6871bf52af220621263ff64066f31f6d9869d9bb13",
+    "native/src/util.rs": "93f6638bff3efec211061980a4d2278f6d23c9247030e00c6c613c4b88dae03d",
+    "native/src/verification.rs": "66e80114c97333289a2a31f7b8cc3ac621a33a3b8309e2263872125d6a790c5e",
+    "native/src/work_execution.rs": "06491aaad08fee62f523dbf073b259043333aa6a73ef8a77b8154a926b4ffe79",
+    "native/src/workflow.rs": "cf9806c0e533c9cab640c95cda626bca26f60547fc79f8cbe342a17108af1ec2",
+    "native/src/workspace.rs": "5de0379824592661c69f69985bf6b58e88a749c9c3d4b8cde07f210923cada71"
+  }
+}

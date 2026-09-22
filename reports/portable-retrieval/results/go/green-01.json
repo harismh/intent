@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "python3",
+    "tests/contract_suite.py"
+  ],
+  "cwd": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/worktrees/go",
+  "environment": {
+    "GO": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/toolchains/go/go1.27.1.darwin-arm64/go/bin/go",
+    "GOTOOLCHAIN": "local",
+    "GOCACHE": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/toolchains/go/cache",
+    "GOENV": "off",
+    "GOWORK": "off",
+    "TEST_TELEMETRY_DIR": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/toolchains/go/telemetry",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "RETRIEVAL_COMMAND": "[\"/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/worktrees/go/.build/go/retrieval\"]"
+  },
+  "started_at": "2026-09-20T02:08:49.597868+00:00",
+  "elapsed_seconds": 0.5243989159935154,
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_bounds_and_defaults (__main__.ContractTests.test_bounds_and_defaults) ... ok\ntest_cursor_rejections_and_replay (__main__.ContractTests.test_cursor_rejections_and_replay) ... ok\ntest_encoding_vectors (__main__.ContractTests.test_encoding_vectors) ... ok\ntest_exact_lists_empty_and_frontier (__main__.ContractTests.test_exact_lists_empty_and_frontier) ... ok\ntest_freshness (__main__.ContractTests.test_freshness) ... ok\ntest_initial_packet_and_order (__main__.ContractTests.test_initial_packet_and_order) ... ok\ntest_invalid_transport_and_recovery (__main__.ContractTests.test_invalid_transport_and_recovery) ... ok\ntest_label_fallback_and_scalar_truncation (__main__.ContractTests.test_label_fallback_and_scalar_truncation) ... ok\ntest_large_index_maximal_prefix (__main__.ContractTests.test_large_index_maximal_prefix) ... ok\ntest_lossless_unicode_nodes_and_paths (__main__.ContractTests.test_lossless_unicode_nodes_and_paths) ... ok\ntest_nesting_profile_boundary (__main__.ContractTests.test_nesting_profile_boundary) ... ok\ntest_node_id_profile_boundaries (__main__.ContractTests.test_node_id_profile_boundaries) ... ok\ntest_oversized_entries_and_envelope (__main__.ContractTests.test_oversized_entries_and_envelope) ... ok\ntest_resealed_packet_tampering (__main__.ContractTests.test_resealed_packet_tampering) ... ok\ntest_revision_ids_distinct (__main__.ContractTests.test_revision_ids_distinct) ... ok\ntest_seeded_budget_matrix (__main__.ContractTests.test_seeded_budget_matrix) ... ok\ntest_selected_scope_only (__main__.ContractTests.test_selected_scope_only) ... ok\ntest_selection_validation (__main__.ContractTests.test_selection_validation) ... ok\ntest_stale_packet_still_validated (__main__.ContractTests.test_stale_packet_still_validated) ... ok\ntest_terminal_page_can_fit_when_prefix_does_not (__main__.ContractTests.test_terminal_page_can_fit_when_prefix_does_not) ... ok\n\n----------------------------------------------------------------------\nRan 20 tests in 0.458s\n\nOK\n"
+}

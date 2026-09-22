@@ -1,0 +1,9 @@
+{
+  "phase": "weed",
+  "mode": "check",
+  "verdict": "clean",
+  "divergences": [],
+  "open_questions": [],
+  "artefacts": [],
+  "summary": "Native engine aligns with frozen contracts; four new review defects and four prior utility defects are closed. Full102 passes; manual migration process duties remain outside automated coverage. Evidence: reports/rust-migration/reviews/native-weed-review.json."
+}

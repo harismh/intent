@@ -1,0 +1,9 @@
+{
+  "phase": "weed",
+  "mode": "check",
+  "verdict": "clean",
+  "divergences": [],
+  "open_questions": [],
+  "artefacts": [],
+  "summary": "DescriptorOrder now keeps exactly the first 96 Unicode scalars, including the definition prefix, and flags only lost scalars; all 20 unchanged reviewed groups pass."
+}

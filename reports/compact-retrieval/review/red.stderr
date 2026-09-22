@@ -1,0 +1,191 @@
+test_cli_compact_default_full_escape_and_output_protection (test_retrieval.Retrieval.test_cli_compact_default_full_escape_and_output_protection)
+LOOP-07 CLI-01: public retrieval defaults compact, supports full snapshots and protects input files. ... FAIL
+test_compact_packet_is_small_and_preserves_retrievable_scope (test_retrieval.Retrieval.test_compact_packet_is_small_and_preserves_retrievable_scope)
+QUERY-03: delivery is compact while preserving all selected nodes, edges, scope and provenance. ... FAIL
+test_compact_readiness_blocks_source_questions_but_allows_unrelated_scope (test_retrieval.Retrieval.test_compact_readiness_blocks_source_questions_but_allows_unrelated_scope)
+LOOP-06 LOOP-07: compact preparation cannot bypass canonical readiness or globally block a ready domain. ... FAIL
+test_cursor_and_budget_validation (test_retrieval.Retrieval.test_cursor_and_budget_validation)
+QUERY-04: cursors cannot be reused across resources or queries; invalid positions fail explicitly. ... FAIL
+test_delivery_and_semantic_frontiers_remain_distinct (test_retrieval.Retrieval.test_delivery_and_semantic_frontiers_remain_distinct)
+QUERY-02 QUERY-04: delivering every page cannot hide a definition budget or unresolved catalog. ... FAIL
+test_every_selected_node_including_receipts_roundtrips (test_retrieval.Retrieval.test_every_selected_node_including_receipts_roundtrips)
+QUERY-03: sources, work, observations and full receipts remain exactly fetchable, not just definitions. ... FAIL
+test_history_keeps_contexts_and_definition_revisions (test_retrieval.Retrieval.test_history_keeps_contexts_and_definition_revisions)
+QUERY-01 QUERY-03: compact history retains distinct revisions and exact contextual edge membership. ... FAIL
+test_initial_index_cursor_continues_without_skipping (test_retrieval.Retrieval.test_initial_index_cursor_continues_without_skipping)
+QUERY-04: the initial byte-bounded index and continuation pages form one exact sequence. ... FAIL
+test_large_unicode_node_is_losslessly_chunked (test_retrieval.Retrieval.test_large_unicode_node_is_losslessly_chunked)
+QUERY-03 QUERY-04: a single oversized source body stays retrievable exactly within wire limits. ... FAIL
+test_live_reads_detect_source_and_workspace_only_changes (test_retrieval.Retrieval.test_live_reads_detect_source_and_workspace_only_changes)
+LOOP-07 QUERY-02: live retrieval detects provenance-only source and workspace-guide edits independently. ... FAIL
+test_loop_compact_handoff_and_live_retrieval (test_retrieval.Retrieval.test_loop_compact_handoff_and_live_retrieval)
+LOOP-07: compact loop handoffs keep readiness and exact target scope, with read-only live retrieval. ... FAIL
+test_oversized_headers_entries_and_long_labels (test_retrieval.Retrieval.test_oversized_headers_entries_and_long_labels)
+QUERY-04: valid budgets fail explicitly for indivisible content; shortened labels remain marked hints. ... FAIL
+test_packet_tampering_and_stale_graphs_are_rejected (test_retrieval.Retrieval.test_packet_tampering_and_stale_graphs_are_rejected)
+QUERY-02 QUERY-04: changed pins or a self-rehashed compact omission cannot appear current. ... FAIL
+
+======================================================================
+FAIL: test_cli_compact_default_full_escape_and_output_protection (test_retrieval.Retrieval.test_cli_compact_default_full_escape_and_output_protection)
+LOOP-07 CLI-01: public retrieval defaults compact, supports full snapshots and protects input files.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 280, in test_cli_compact_default_full_escape_and_output_protection
+    self.api(); graph=self.graph(); graph_path=self.path/'graph.json'; packet_path=self.path/'packet.json'
+    ~~~~~~~~^^
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 30, in api
+    self.assertIsNotNone(importlib.util.find_spec('intent.retrieval'), 'Compact retrieval API is not implemented')
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : Compact retrieval API is not implemented
+
+======================================================================
+FAIL: test_compact_packet_is_small_and_preserves_retrievable_scope (test_retrieval.Retrieval.test_compact_packet_is_small_and_preserves_retrievable_scope)
+QUERY-03: delivery is compact while preserving all selected nodes, edges, scope and provenance.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 88, in test_compact_packet_is_small_and_preserves_retrievable_scope
+    api=self.api(); graph=self.graph(True); full=context(graph,['billing.issue'],'implementation')
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 30, in api
+    self.assertIsNotNone(importlib.util.find_spec('intent.retrieval'), 'Compact retrieval API is not implemented')
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : Compact retrieval API is not implemented
+
+======================================================================
+FAIL: test_compact_readiness_blocks_source_questions_but_allows_unrelated_scope (test_retrieval.Retrieval.test_compact_readiness_blocks_source_questions_but_allows_unrelated_scope)
+LOOP-06 LOOP-07: compact preparation cannot bypass canonical readiness or globally block a ready domain.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 346, in test_compact_readiness_blocks_source_questions_but_allows_unrelated_scope
+    self.api(); source=self.project/'specs/billing/invoices.allium'
+    ~~~~~~~~^^
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 30, in api
+    self.assertIsNotNone(importlib.util.find_spec('intent.retrieval'), 'Compact retrieval API is not implemented')
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : Compact retrieval API is not implemented
+
+======================================================================
+FAIL: test_cursor_and_budget_validation (test_retrieval.Retrieval.test_cursor_and_budget_validation)
+QUERY-04: cursors cannot be reused across resources or queries; invalid positions fail explicitly.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 207, in test_cursor_and_budget_validation
+    api=self.api(); graph=self.graph(); packet=api.compact(graph,['billing.issue'],max_bytes=2048)
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 30, in api
+    self.assertIsNotNone(importlib.util.find_spec('intent.retrieval'), 'Compact retrieval API is not implemented')
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : Compact retrieval API is not implemented
+
+======================================================================
+FAIL: test_delivery_and_semantic_frontiers_remain_distinct (test_retrieval.Retrieval.test_delivery_and_semantic_frontiers_remain_distinct)
+QUERY-02 QUERY-04: delivering every page cannot hide a definition budget or unresolved catalog.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 173, in test_delivery_and_semantic_frontiers_remain_distinct
+    api=self.api(); graph=self.graph(); packet=api.compact(graph,['billing.issue'],'implementation',1,max_bytes=2048)
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 30, in api
+    self.assertIsNotNone(importlib.util.find_spec('intent.retrieval'), 'Compact retrieval API is not implemented')
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : Compact retrieval API is not implemented
+
+======================================================================
+FAIL: test_every_selected_node_including_receipts_roundtrips (test_retrieval.Retrieval.test_every_selected_node_including_receipts_roundtrips)
+QUERY-03: sources, work, observations and full receipts remain exactly fetchable, not just definitions.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 139, in test_every_selected_node_including_receipts_roundtrips
+    api=self.api(); receipt=self.receipt(focus=['billing.issue'],targets=['python'])
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 30, in api
+    self.assertIsNotNone(importlib.util.find_spec('intent.retrieval'), 'Compact retrieval API is not implemented')
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : Compact retrieval API is not implemented
+
+======================================================================
+FAIL: test_history_keeps_contexts_and_definition_revisions (test_retrieval.Retrieval.test_history_keeps_contexts_and_definition_revisions)
+QUERY-01 QUERY-03: compact history retains distinct revisions and exact contextual edge membership.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 262, in test_history_keeps_contexts_and_definition_revisions
+    api=self.api(); self.init_repo(); self.accept()
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 30, in api
+    self.assertIsNotNone(importlib.util.find_spec('intent.retrieval'), 'Compact retrieval API is not implemented')
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : Compact retrieval API is not implemented
+
+======================================================================
+FAIL: test_initial_index_cursor_continues_without_skipping (test_retrieval.Retrieval.test_initial_index_cursor_continues_without_skipping)
+QUERY-04: the initial byte-bounded index and continuation pages form one exact sequence.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 123, in test_initial_index_cursor_continues_without_skipping
+    api=self.api(); graph=self.graph(); packet=api.compact(graph,['billing.issue'],max_bytes=2048)
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 30, in api
+    self.assertIsNotNone(importlib.util.find_spec('intent.retrieval'), 'Compact retrieval API is not implemented')
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : Compact retrieval API is not implemented
+
+======================================================================
+FAIL: test_large_unicode_node_is_losslessly_chunked (test_retrieval.Retrieval.test_large_unicode_node_is_losslessly_chunked)
+QUERY-03 QUERY-04: a single oversized source body stays retrievable exactly within wire limits.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 152, in test_large_unicode_node_is_losslessly_chunked
+    api=self.api(); catalog=read_json(self.project/'catalog.json')
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 30, in api
+    self.assertIsNotNone(importlib.util.find_spec('intent.retrieval'), 'Compact retrieval API is not implemented')
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : Compact retrieval API is not implemented
+
+======================================================================
+FAIL: test_live_reads_detect_source_and_workspace_only_changes (test_retrieval.Retrieval.test_live_reads_detect_source_and_workspace_only_changes)
+LOOP-07 QUERY-02: live retrieval detects provenance-only source and workspace-guide edits independently.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 359, in test_live_reads_detect_source_and_workspace_only_changes
+    self.api(); request=workflow.prepare(self.project,'Issue invoices','issue',['billing.issue'],['python'],self.binary,context_format='compact')
+    ~~~~~~~~^^
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 30, in api
+    self.assertIsNotNone(importlib.util.find_spec('intent.retrieval'), 'Compact retrieval API is not implemented')
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : Compact retrieval API is not implemented
+
+======================================================================
+FAIL: test_loop_compact_handoff_and_live_retrieval (test_retrieval.Retrieval.test_loop_compact_handoff_and_live_retrieval)
+LOOP-07: compact loop handoffs keep readiness and exact target scope, with read-only live retrieval.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 298, in test_loop_compact_handoff_and_live_retrieval
+    self.api()
+    ~~~~~~~~^^
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 30, in api
+    self.assertIsNotNone(importlib.util.find_spec('intent.retrieval'), 'Compact retrieval API is not implemented')
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : Compact retrieval API is not implemented
+
+======================================================================
+FAIL: test_oversized_headers_entries_and_long_labels (test_retrieval.Retrieval.test_oversized_headers_entries_and_long_labels)
+QUERY-04: valid budgets fail explicitly for indivisible content; shortened labels remain marked hints.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 248, in test_oversized_headers_entries_and_long_labels
+    api=self.api();catalog=read_json(self.project/'catalog.json');long_id='aaa.'+'雪'*1200
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 30, in api
+    self.assertIsNotNone(importlib.util.find_spec('intent.retrieval'), 'Compact retrieval API is not implemented')
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : Compact retrieval API is not implemented
+
+======================================================================
+FAIL: test_packet_tampering_and_stale_graphs_are_rejected (test_retrieval.Retrieval.test_packet_tampering_and_stale_graphs_are_rejected)
+QUERY-02 QUERY-04: changed pins or a self-rehashed compact omission cannot appear current.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 195, in test_packet_tampering_and_stale_graphs_are_rejected
+    api=self.api(); graph=self.graph(); packet=api.compact(graph,['billing.issue'])
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype/tests/test_retrieval.py", line 30, in api
+    self.assertIsNotNone(importlib.util.find_spec('intent.retrieval'), 'Compact retrieval API is not implemented')
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unexpectedly None : Compact retrieval API is not implemented
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.081s
+
+FAILED (failures=13)

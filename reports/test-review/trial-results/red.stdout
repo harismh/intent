@@ -1,0 +1,9 @@
+{
+  "output": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/test-review-v0.8/trial-results/red.json",
+  "exit_code": 1,
+  "summary": {
+    "blocked": 0,
+    "failing": 4,
+    "passing-tests": 0
+  }
+}

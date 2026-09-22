@@ -1,0 +1,12 @@
+{
+  "phase": "tend",
+  "spec_path": "specs/harness/bootstrap.allium",
+  "changes": [
+    "Added the installation supplement requiring a Python-free public setup path.",
+    "Required exact pinned-source validation, locked host builds and optional offline mode.",
+    "Preserved existing Allium installation on source/build/version refusal, with an honest receipt on success.",
+    "Separated normal installation/use from contributor and optional target requirements while preserving historical evidence."
+  ],
+  "open_questions": [],
+  "summary": "Specified Python-free setup with pinned Rust tooling and bounded installation failure behavior."
+}

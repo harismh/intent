@@ -1,0 +1,11 @@
+{
+  "schema": "intent-concurrent-documentation-change/1",
+  "path": "README.md",
+  "frozen_before_sha256": "b4ad6c414cff2887e818f0054aeb3319f7b12e68fd521f4b9b460a85f91c0a33",
+  "current_sha256": "a79477dabf4f653af01dbf8b5a8a101cdc7db571f014473e8c8d1c3cddfa0548",
+  "exact_added_text": "The [Racket DSL exploration](DSL_EXPLORATION.md) compares optional organizational\nauthoring, graph queries, and implementation generation against this design.\nIts language examples and integration routes are proposals.\n\n",
+  "proof": "Removing exactly this navigation/proposal-label addition reproduces the independently frozen README bytes. No other README content changed.",
+  "original_snapshot": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/review-governance-2026-09-20/README.frozen-before-concurrent-edit.md",
+  "source_action": "Preserve concurrent edit; amend our review metadata after independent documentation review.",
+  "current_coverage_manifest_sha256": "67050bb0ed45deca7412a43fb1c12ed4c3c3738c81186bac4fad82bfdf4cf7bc"
+}

@@ -1,0 +1,79 @@
+--- v7/codex_host.rs
++++ v8/codex_host.rs
+@@ -177,11 +177,45 @@
+         birth(pid as u32).as_deref() == value["birth"].as_str() && value["birth"].is_string()
+     })
+ }
+-fn supervisor_alive(value: &Value) -> bool {
+-    value["supervisor_pid"].as_u64().is_some_and(|pid| {
+-        birth(pid as u32).as_deref() == value["supervisor_birth"].as_str()
+-            && value["supervisor_birth"].is_string()
+-    })
++enum SupervisorState {
++    Live,
++    Ceased,
++    Unknown,
++}
++fn supervisor_state(value: &Value) -> SupervisorState {
++    let Some(pid) = value["supervisor_pid"]
++        .as_u64()
++        .filter(|pid| *pid > 0 && *pid <= i32::MAX as u64)
++    else {
++        return SupervisorState::Unknown;
++    };
++    let Some(expected) = value["supervisor_birth"].as_str() else {
++        return SupervisorState::Unknown;
++    };
++    // A malformed saved birth is not evidence that this PID was reused.
++    let parts: Vec<_> = expected.split(':').collect();
++    if parts.len() != 3
++        || !matches!(parts[0], "mach-start" | "linux-start")
++        || parts[1].len() != 36
++        || !parts[1].bytes().enumerate().all(|(index, byte)| {
++            if matches!(index, 8 | 13 | 18 | 23) {
++                byte == b'-'
++            } else {
++                byte.is_ascii_hexdigit()
++            }
++        })
++        || parts[2].is_empty()
++        || !parts[2].bytes().all(|byte| byte.is_ascii_digit())
++        || parts[2].parse::<u64>().is_err()
++    {
++        return SupervisorState::Unknown;
++    }
++    match birth(pid as u32) {
++        Some(actual) if actual == expected => SupervisorState::Live,
++        Some(_) => SupervisorState::Ceased,
++        None if process_absent(pid as u32) => SupervisorState::Ceased,
++        None => SupervisorState::Unknown,
++    }
+ }
+ const CENSUS_BYTES: usize = 1024 * 1024;
+ const CENSUS_ROWS: usize = 16_384;
+@@ -1358,14 +1392,19 @@
+         .filter(Value::is_object);
+     let artifacts = authority.artifacts(s(&state["definition"]["id"]), s(&attempt["id"]));
+     authority.owned_path(&artifacts, true)?;
++    // The owner may have discovered descendants before publishing them. Only
++    // proved cessation permits reconciling its saved inventory; uncertainty
++    // preserves that exact inventory and takes the ordinary uncertain path.
++    let identity = match identity {
++        Some(identity) => match supervisor_state(&identity) {
++            SupervisorState::Live => return Ok(attempt),
++            SupervisorState::Ceased => Some(identity),
++            SupervisorState::Unknown => None,
++        },
++        None => None,
++    };
+     if let Some(mut identity) = identity {
+         // The identity comes from the Git record, never mutable invocation.json.
+-        // The owner may have discovered descendants immediately before their
+-        // inventory publication. While it is alive, recovery must attach to
+-        // its nonterminal state rather than seal an older inventory as stopped.
+-        if supervisor_alive(&identity) {
+-            return Ok(attempt);
+-        }
+         let live = matches_process(&identity);
+         let read = observe_tree(&mut identity);
+         let evidence = a(&identity["descendants"]["evidence"]).to_vec();

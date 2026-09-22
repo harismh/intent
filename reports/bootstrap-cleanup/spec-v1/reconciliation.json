@@ -1,0 +1,54 @@
+{
+  "schema": "intent-bootstrap-reconciliation/1",
+  "canonical_spec": "specs/harness/bootstrap.allium",
+  "spec_sha256": "9f47e19daae59e65cfc9d1b6b88a7cbee643cad4423e92ba4f7281034c0e85c6",
+  "planner_suggestions": [
+    "value-equality.SetupCompletion",
+    "entity-fields.SetupCompletion",
+    "contract-signature.InstallToolchain.install",
+    "surface-actor.LocalSetup",
+    "surface-exposure.LocalSetup"
+  ],
+  "planner_interpretation": "Standard process stdout/stderr/status are the value, signature and exposure boundary. The OS caller is the actor; this creates no application authentication or custom value equality. These structural projections are not five additional independent behaviors.",
+  "prose_obligations": {
+    "NoPythonInstallation": [
+      "10 Rust process cases with positive controls",
+      "Real disposable two-tool setup with Python denial, paths with spaces, outside cwd"
+    ],
+    "PinnedSources": [
+      "rejects_modified_vendored_source_before_build_and_preserves_installation",
+      "rejects_undeclared_duplicate_escaping_and_symlink_source_paths",
+      "rejects_receipt_lock_mismatch_and_declared_upstream_modifications",
+      "rejects_source_changes_during_build",
+      "accepts_clean_pinned_checkout_without_changing_its_git_state",
+      "rejects_wrong_revision_and_dirty_checkout"
+    ],
+    "ExplicitBuild": [
+      "installs_pinned_vendored_cli_without_python_and_records_actual_bytes",
+      "Real offline setup with host target and Cargo argv recorded"
+    ],
+    "ValidatedInstallation": [
+      "installs_pinned_vendored_cli_without_python_and_records_actual_bytes",
+      "failed_build_preserves_existing_binary_and_receipt",
+      "wrong_or_unsuccessful_version_cannot_replace_existing_installation",
+      "reports_invalid_arguments_and_installation_io_failures"
+    ],
+    "SeparateRequirements": [
+      "Static review of six evolved guides",
+      "Real specification inspection with Python denial and no Node in PATH"
+    ],
+    "EvidenceRemainsHistorical": [
+      "Before/after historical file and Git preservation",
+      "Independent current-profile/lineage review",
+      "Unchanged runner with --scope promotion"
+    ]
+  },
+  "total": 11,
+  "covered": 11,
+  "uncovered": 0,
+  "limits": [
+    "Coverage maps proposed verification activities and is not an execution result.",
+    "SeparateRequirements and EvidenceRemainsHistorical use explicit static/preservation reviews, not claims that ten Rust cases execute all prose.",
+    "Real Cargo/tool installation supplements controlled subprocess fixtures; no new live agent or acceptance is claimed."
+  ]
+}

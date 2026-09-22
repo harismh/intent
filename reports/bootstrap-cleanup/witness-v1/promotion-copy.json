@@ -1,0 +1,7 @@
+{
+  "original_path": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-bootstrap-witness-b7qd6810/promotion-results.json",
+  "original_sha256": "c129317881bb09ef76288c9786a12df305200bae6d39b48a8fb223241123d2c6",
+  "retained_path": "reports/bootstrap-cleanup/witness-v1/promotion-results.json",
+  "retained_sha256": "c129317881bb09ef76288c9786a12df305200bae6d39b48a8fb223241123d2c6",
+  "byte_identical": true
+}

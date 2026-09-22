@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "python3",
+    "-m",
+    "intent",
+    "verify",
+    "--project",
+    "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/test-review-v0.8/trial/project.json",
+    "--manifest",
+    "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/test-review-v0.8/trial/targets.json",
+    "--output",
+    "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/test-review-v0.8/trial-results/green.json"
+  ],
+  "cwd": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/test-review-v0.8/prototype",
+  "started_at": "2026-09-20T00:40:34.392071+00:00",
+  "finished_at": "2026-09-20T00:40:34.513731+00:00",
+  "exit_code": 0,
+  "implementation_sha256": "a87022a3c713f820a4b9d9057acf56643d2261e2f0515dcac75d3493473fb720",
+  "review_sha256": "49ff09cfc901511f0b9adbfcad75c86cdc4b5e4e8930251b8948e1837b93c53e",
+  "baseline_unchanged": true
+}

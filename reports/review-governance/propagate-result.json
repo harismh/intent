@@ -1,0 +1,25 @@
+{
+  "phase": "propagate",
+  "obligations": {
+    "total": 94,
+    "covered": 94,
+    "uncovered": 0
+  },
+  "uncovered_obligations": [],
+  "generated_tests": [
+    {
+      "path": "tests/test_review_governance.py",
+      "hash": "sha256:87a2a1307142b4f78430bcdbf0d21b9212f1b85bf41e2303057225c4231def4b"
+    },
+    {
+      "path": "tests/run_review_governance.py",
+      "hash": "sha256:9382ffcd6b04dabbcc2f85832a2227cb20c149ba5bf128c373e74c5b70c95390"
+    }
+  ],
+  "test_paths": [
+    "tests/test_review_governance.py",
+    "tests/run_review_governance.py"
+  ],
+  "open_questions": [],
+  "summary": "94 obligations, 94 covered, 0 uncovered"
+}

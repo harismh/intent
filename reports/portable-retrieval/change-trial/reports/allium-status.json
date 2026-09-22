@@ -1,0 +1,22 @@
+{
+  "check": {
+    "exit": 0,
+    "warnings": 0,
+    "errors": 0
+  },
+  "plan": {
+    "exit": 0,
+    "warnings": 0,
+    "errors": 0
+  },
+  "model": {
+    "exit": 0,
+    "warnings": 0,
+    "errors": 0
+  },
+  "analyse": {
+    "exit": 0,
+    "warnings": 0,
+    "errors": 0
+  }
+}

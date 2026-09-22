@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "tests/run_rust_only_promotion.py",
+    "--binary",
+    ".tools/intent/bin/intent",
+    "--scope",
+    "full",
+    "--output",
+    "/Users/hareisu/Developer/intent-prototype/reports/rust-only-promotion/green-v1/results.json"
+  ],
+  "exit_code": 1
+}

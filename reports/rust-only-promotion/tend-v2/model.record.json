@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/Users/hareisu/Developer/intent-prototype/.tools/allium/bin/allium",
+    "model",
+    "specs/harness/rust-only-promotion.allium"
+  ],
+  "exit_code": 0,
+  "stdout": "model.stdout.json",
+  "stdout_sha256": "f066f82c2c541ebcea324abe172ec3c4ef80e1a8cdf7474dddc3dedcd0720f45",
+  "stderr": "model.stderr.txt",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "diagnostics": [],
+  "findings": []
+}

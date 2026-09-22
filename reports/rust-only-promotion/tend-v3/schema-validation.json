@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "python3",
+    "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/rust-only-promotion-2026-09-21/validate_handoff.py",
+    "/Users/hareisu/Developer/intent-prototype/reports/rust-only-promotion/tend-v3/tend-result.json",
+    "/Users/hareisu/Developer/intent-prototype/vendor/allium/skills/allium/references/schemas/tend-result.schema.json"
+  ],
+  "exit_code": 0,
+  "validator_sha256": "1326fbef786ada65f7cfe6b884f499bcdd881a4a26610b990d9d3b0fb8b50040",
+  "schema_sha256": "4c38cee772268f576d98a453ebe0f35f857cf9563f1a3e2b2c1db362f750763e",
+  "record_sha256": "36646b42d85e5cbdb3bd6bdcda9c5354f54c6a0a8632585acf43de558f66016e",
+  "stdout_sha256": "edfc9783670523cbab068adbb1682d5452ff8e2ebc4f0ce46f23263dc1544dbb",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "valid": true,
+  "limitation": "Coordination-only validator covers every assertion keyword in this pinned schema and rejects unsupported keywords; it is not a general JSON Schema engine."
+}

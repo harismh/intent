@@ -1,0 +1,13 @@
+{
+  "schema": "intent-allium-project/1",
+  "namespace": "work-dogfood",
+  "files": ["specs/command-discovery.allium"],
+  "identities": {
+    "specs/command-discovery.allium#Module": "help.module",
+    "specs/command-discovery.allium#Entity:LocalInvocation": "help.invocation",
+    "specs/command-discovery.allium#Rule:ShowHelp": "help.show",
+    "specs/command-discovery.allium#Actor:CommandLineCaller": "help.caller",
+    "specs/command-discovery.allium#Surface:HelpOutput": "help.surface"
+  },
+  "catalogs": ["catalog.json"]
+}

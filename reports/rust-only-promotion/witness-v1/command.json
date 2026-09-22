@@ -1,0 +1,24 @@
+{
+  "schema": "intent-independent-witness-test-command/1",
+  "reviewer": "/root/allium_work_host_architecture",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "tests/run_rust_only_promotion.py",
+    "--binary",
+    ".tools/intent/bin/intent",
+    "--scope",
+    "full",
+    "--output",
+    "/Users/hareisu/Developer/intent-prototype/reports/rust-only-promotion/witness-v1/results.json"
+  ],
+  "cwd": "/Users/hareisu/Developer/intent-prototype",
+  "started_at": "2026-09-21T15:27:41.283450+00:00",
+  "elapsed_seconds": 655.4431407500088,
+  "exit_code": 0,
+  "execution": "Approved process access outside sandbox for owned disposable test processes; exact frozen full profile, unchanged native binary.",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "66565770e1728db134eec3386b0860b45b59982d5fe0c4168a8d7976a22ead71",
+  "results_sha256": "2c4ec84f23dbba1cb3c67785184f8daaa532bf8a56af8a5b30023aedad743f13",
+  "subject_before_sha256": "724e90090aacab40658e4400403a5dea2c4221032fdf8f5a84112a1420499a76"
+}

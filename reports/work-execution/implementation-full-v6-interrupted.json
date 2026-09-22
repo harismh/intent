@@ -1,0 +1,28 @@
+{
+  "schema": "intent-work-execution-interrupted-run/1",
+  "created_at": "2026-09-21T02:45:44.167844+00:00",
+  "command": [
+    "python3",
+    "tests/run_work_execution.py",
+    "--manifest",
+    "reports/work-execution/test-coverage-v2.json",
+    "--binary",
+    "native/target/release/intent",
+    "--scope",
+    "full",
+    "--output",
+    "reports/work-execution/implementation-full-v6.json"
+  ],
+  "selected_test_count": 189,
+  "completed": false,
+  "conformance_claim": false,
+  "exit_code": 130,
+  "termination": "Control-C delivered through still-live owning exec session52471; no saved PID signal was used.",
+  "reason": "Root requested stopping the superseded candidate run after independent static review identified a missing non-object process identity guard.",
+  "interrupted_case": "test_work_execution.WorkExecution.test_common_git_aliases_share_one_authority",
+  "output_excerpt": "test_cancel_during_starting_revokes_goal_delivery (test_work_execution.WorkExecution.test_cancel_during_starting_revokes_goal_delivery)\nWE-03/08: same fence does not preserve permission after cancellation. ... ok\ntest_cancel_publishes_before_owned_signal_and_retains_evidence (test_work_execution.WorkExecution.test_cancel_publishes_before_owned_signal_and_retains_evidence)\nWE-08: durable intent is observable before termination signal. ... ok\ntest_changed_session_on_explicit_resume_cannot_certify_success (test_work_execution.WorkExecution.test_changed_session_on_explicit_resume_cannot_certify_success)\nWE-05/06/10: first continuation event must match the saved session. ... ok\ntest_common_git_aliases_share_one_authority (test_work_execution.WorkExecution.test_common_git_aliases_share_one_authority)\nWE-02/04: linked worktrees and path aliases cannot duplicate claims. ... Traceback (most recent call last):\n[intermediate traceback frames omitted from this retained excerpt]\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/selectors.py\", line 398, in select\n    fd_event_list = self._selector.poll(timeout)\nKeyboardInterrupt\n",
+  "binary_sha256": "9c357c64613ef28e8d7346bcaf13288bf89e6d4e37da39d8ad9b74ba968d9969",
+  "codex_host_sha256": "a1e54b160b0cab213a4c8a0300f86e4faa89742cb53e1dce75e2fd1586faf641",
+  "runner_full_report_exists": false,
+  "counts_note": "Interrupted runner did not emit a completed conformance report; no completed-run totals are inferred."
+}

@@ -1,0 +1,194 @@
+{
+  "schema": "intent-test-design-review/1",
+  "baseline": {
+    "source_commit": "2b694ababe4f01615f1d19b515153b2fdec86e96",
+    "files": {
+      "specs/retrieval/delivery.allium": "fd86e78d5cbaa8982c7cb1693e60d3ba2af7b25f36dbda735db3c46a1260dfc4",
+      "tests/contract_suite.py": "f571be8f23b52fd700918b425022c3b63a8b9a33794ca683f95de14acd07cd9d",
+      "tests/target_runner.py": "040d85c145a427ee40dda14c4fd50063b9c9d86796bc90810a30e91bf59ad61b",
+      "tests/coverage.json": "1917f12d572990717de277d2a60bf5379fd4da627135de774a67789937eb8cf2",
+      "tests/interop.py": "93a89682a361382ea5da74405c2e8b85b536451bafbc97ce803dc1369ad2c2da",
+      "host_bridge.py": "ab34bd9a1ab5352ce390ed75e6e4e33b49fb228ba632abe8ad99861c687717d6",
+      "build.py": "5a0aaafad96b00d1eb37d8fed06daa83c60a8cc33f303538060ad856e06b64e5",
+      "project.json": "522c237659136a87ae3875a259097d3cba157b6563871a7e3e079229484dd98b",
+      "targets.json": "dc9fab9de7af7084a820aa1010b46766527d553499b350d7fd3e09588e4f1574",
+      "allium-workspace.json": "7dc5eb353d617d0869c19a7cf1629b41312a29603f1718d278de94066842691a",
+      "README.md": "a0dd3f8cc32dce35aca6b331fec306dab02ad296596bb02eeda117c97d12ca8d",
+      ".gitignore": "0a58d0607f6a4bc18ae135e2d18ced14eaef4ea5ef42dc2a81f72169d682c583",
+      "implementations/go/go.mod": "54b57e5c1e6f091a14b199154fcf97af8599d50883c9267000305937d34757c7",
+      "implementations/rust/Cargo.toml": "f6601ec96be54ab272359df6e195095c715817b1610fbadd7654f8bee603d122",
+      "implementations/rust/Cargo.lock": "d7ac28b7e00e34fb349c80978cc814f7ea8709e746bf3b38da72377de2077de7",
+      "reports/allium-analyse.json": "53c357b59ddfb2fb70e1c98e4861f1e077e14bafed6b33d707604e88a4a30455",
+      "reports/allium-check.json": "7b9dc2734f35ebbdc2546351ded19bfbd1f6eb795b2b116c5bc357de64ce1314",
+      "reports/allium-model.json": "54b3f6893d45725004d75a91fea049cba3c0f5ca0590835641a53bc7186f6190",
+      "reports/allium-plan.json": "341306eccd11826492d33bd02ade437df16365195f984a45235019140b206a77",
+      "reports/allium-status.json": "8382ce94dd573ff6285c531835d97f1be48f50124c35693409e5a4a65c37d4dc",
+      "reports/discovery.json": "2cc4df0da99abae9317a4737bccea3185c9eeef3f3900ca067f0bdd431ebaa55",
+      "reports/real-fixture-profile.json": "96594ec5f99928a59c1b11d0c9d21e9d5480e1fa212179ccd6a538134c9a0cf7",
+      "reports/reconciliation.json": "76ac6db1690807cfa06bc146c3ebe2c9b6ba439ca0fe0e7335006ab8e48e7f6e",
+      "reports/requirements.json": "bd4ef635a19211e86bea18c3dab35aebf444f19e035fe1094c316c13811d8022",
+      "fixtures/documents.json": "a8dc53dddebec307d1263d92bd663b0d7eb8ab8cd02de43573d50a61d4822ae2",
+      "fixtures/equipment.json": "946c34ab3ac8b05c0627e2a11f8aa7c1ba49b956ca2239b5e0a8a00f7b01527f",
+      "fixtures/subscriptions.json": "b84d20f9e408547a8939415b8c8068f03a3ac03fcbb4b11d6f19c9f4819fc91a"
+    },
+    "scope": [
+      "retrieval.delivery",
+      "retrieval.surface",
+      "retrieval.selection",
+      "retrieval.packet",
+      "retrieval.page",
+      "retrieval.freshness"
+    ],
+    "targets": [
+      "go",
+      "rust"
+    ]
+  },
+  "reviewer": {
+    "kind": "agent",
+    "id": "/root/graph_alternatives",
+    "test_author": "/root"
+  },
+  "verdict": "approved",
+  "checks": [
+    {
+      "name": "expectations",
+      "result": "pass",
+      "evidence": "The isolated Allium change requires descriptor labels to contain at most 96 Unicode scalars, with label_truncated true exactly when scalars were lost. The revised test asserts 97 non-BMP scalars become 96 with truncation, exactly 96 remain unchanged without truncation, and the five-scalar definition prefix counts toward the total. Expected results follow the revised source, not a native implementation. The README identifies this as an isolated delivery experiment; the existing Python/default API is outside the changed baseline."
+    },
+    {
+      "name": "coverage",
+      "result": "pass",
+      "evidence": "AST comparison confirms that only test_label_fallback_and_scalar_truncation changed among the 20 executable groups. It retains fallback behavior and exercises just-over-limit, exact-limit, and prefix-inclusive limits using non-BMP text. DescriptorOrder remains mapped to this method plus ordering and revision tests. Unchanged exact resource/node reconstruction, budget, encoding, cursor, freshness and error-path groups remain approved through the frozen baseline. The revision changes no planner categories: 13 native planner occurrences plus six generic declaration units remain 19 harness requirement units."
+    },
+    {
+      "name": "observation",
+      "result": "pass",
+      "evidence": "The frozen commit matches all 27 hashes in the previous approved review. The current diff contains only the Allium limit, corresponding boundary constants, README drill note, regenerated plan/requirements and target against pins. All 12 target check mappings match current requirements and the new source fingerprint. The retained pre-repin host evidence records 12 revision-mismatch blocks and zero native passing/failing outcomes; this is a mapping-gate observation, not a native red run. No implementation body or native binary was inspected or executed for this review."
+    },
+    {
+      "name": "judgment",
+      "result": "pass",
+      "evidence": "No unresolved human/domain judgment is required for this authorized technical experiment. The behavior change is explicit and scoped to descriptor hints; full node content remains recoverable. Approval concerns the changed test design and hashed inputs only. Meaningful v2 red against completed v1 binaries, subsequent adaptation, interop and independent runtime witness remain separate evidence to obtain."
+    }
+  ],
+  "findings": [],
+  "human_judgments": [],
+  "affected_cases": [
+    {
+      "test": "test_label_fallback_and_scalar_truncation",
+      "case": "over-limit non-BMP label",
+      "input_scalars": 97,
+      "expected_label_scalars": 96,
+      "expected_truncated": true
+    },
+    {
+      "test": "test_label_fallback_and_scalar_truncation",
+      "case": "exact-limit non-BMP label",
+      "input_scalars": 96,
+      "expected_label_scalars": 96,
+      "expected_truncated": false
+    },
+    {
+      "test": "test_label_fallback_and_scalar_truncation",
+      "case": "definition prefix counts toward label cap",
+      "prefix": "rule ",
+      "prefix_scalars": 5,
+      "input_identifier_scalars": 95,
+      "expected_retained_identifier_scalars": 91,
+      "expected_label_scalars": 96,
+      "expected_truncated": true
+    }
+  ],
+  "reconciliation": {
+    "planner_occurrences": 13,
+    "generic_declaration_units": 6,
+    "harness_requirement_units": 19,
+    "executable_groups": 20,
+    "manual_contract_invariants": [
+      "InputDomain",
+      "SelectedBoundary",
+      "Encodings",
+      "QueryIdentity",
+      "DescriptorOrder",
+      "InitialPacket",
+      "BoundedProgress",
+      "ReadResources",
+      "CursorIntegrity",
+      "Freshness"
+    ],
+    "manual_surface_guarantees": [
+      "HonestBoundary"
+    ],
+    "source_requirement_fingerprint": "2794e1284bfb218a1c2c877a19b1f4d711efa11a8ef33dbc22154ab322182d28",
+    "runtime_assertion_count": "not observed"
+  },
+  "observations": {
+    "review_stage": "Independent pre-adaptation test-design review of the second portable-delivery baseline.",
+    "worktree": "work/portable-retrieval/worktrees/change-review",
+    "prior_approval": "test-design-review-2.json",
+    "frozen_matches_previous_approval": true,
+    "git_status_at_hashing": [
+      " M README.md",
+      " M reports/allium-plan.json",
+      " M reports/requirements.json",
+      " M specs/retrieval/delivery.allium",
+      " M targets.json",
+      " M tests/contract_suite.py"
+    ],
+    "source_commit_note": "The source_commit is the frozen v1 base; six reviewed working-tree files differ. This approval is bound to the current baseline.files hashes, not to HEAD alone.",
+    "changed_test_methods": [
+      "test_label_fallback_and_scalar_truncation"
+    ],
+    "target_implementation_inspected": false,
+    "target_implementation_executed": false,
+    "implementation_exclusions": [
+      "implementations/go/main.go",
+      "implementations/rust/src/main.rs",
+      ".build/**"
+    ],
+    "read_only_checks": [
+      "Compared all 27 previously approved file hashes with the frozen commit.",
+      "Inspected the complete six-file diff and compared test methods using ASTs.",
+      "Verified all 12 target checks' against fingerprints and covered requirements against the regenerated requirement inventory.",
+      "Checked the retained pre-repin host evidence for revision mismatch blocks without native suite execution."
+    ],
+    "official_reports": {
+      "check": {
+        "exit": 0,
+        "warnings": 0,
+        "errors": 0
+      },
+      "plan": {
+        "exit": 0,
+        "warnings": 0,
+        "errors": 0
+      },
+      "model": {
+        "exit": 0,
+        "warnings": 0,
+        "errors": 0
+      },
+      "analyse": {
+        "exit": 0,
+        "warnings": 0,
+        "errors": 0
+      },
+      "provenance": "Retained reports read; not independently rerun during this bounded review."
+    },
+    "unreviewed_mapping_observation": {
+      "path": "../results/change/unreviewed-mappings.json",
+      "sha256": "d6e3a28e4669b7c3371fd3ae9c582b395346a2c487682b95df5ffe34e9bd3fb4",
+      "schema": "intent-evidence/2",
+      "blocked_records": 12,
+      "failing": 0,
+      "passing_tests": 0,
+      "reason": "Tests were reviewed against a different Allium revision; review tests and update their explicit against pins",
+      "interpretation": "Host revision gate rejected old mappings before any native suite execution."
+    },
+    "expected_v1_discrimination": "Inferred from the old 160-scalar contract: a conforming v1 implementation retains the 97-scalar and prefixed 100-scalar labels without truncation, so both revised v2 expectations reject it. This inference is not an observed red test result.",
+    "runtime_result": "Not run. Current change-review native binaries are stubs; a meaningful v2 red must use completed v1 binaries after this review is frozen.",
+    "timing_and_token_usage": "unknown"
+  },
+  "summary": "Approved the isolated 160-to-96 Unicode-scalar descriptor-label change and corresponding tests. Freeze these 27 input hashes before native adaptation. The 20-group suite retains the previously approved contract coverage; runtime red/green, interoperability and witness remain pending."
+}

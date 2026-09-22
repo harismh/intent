@@ -1,0 +1,12 @@
+--- v6/native/src/codex_host.rs
++++ v7/native/src/codex_host.rs
+@@ -1354,7 +1354,8 @@
+     }
+     let identity = attempt["observation"]["process_identity"]
+         .as_str()
+-        .and_then(|s| parse_json(s).ok());
++        .and_then(|s| parse_json(s).ok())
++        .filter(Value::is_object);
+     let artifacts = authority.artifacts(s(&state["definition"]["id"]), s(&attempt["id"]));
+     authority.owned_path(&artifacts, true)?;
+     if let Some(mut identity) = identity {

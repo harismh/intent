@@ -1,0 +1,288 @@
+{
+  "schema": "intent-test-design-review/1",
+  "baseline": {
+    "source_commit": "f444d5416047dfc45c855ca1b1707201b69899fe",
+    "files": {
+      "specs/retrieval/delivery.allium": "5e4be8f8ecdd7dafe5faf8472db930a7353a2541cedd5a599814b5e0f46eaa02",
+      "tests/contract_suite.py": "09a333fa4cc51d5f910b6cf7a36e61afd7ba6a2d283fa89eec1ae143b9ea920a",
+      "tests/target_runner.py": "040d85c145a427ee40dda14c4fd50063b9c9d86796bc90810a30e91bf59ad61b",
+      "tests/coverage.json": "1917f12d572990717de277d2a60bf5379fd4da627135de774a67789937eb8cf2",
+      "tests/interop.py": "93a89682a361382ea5da74405c2e8b85b536451bafbc97ce803dc1369ad2c2da",
+      "host_bridge.py": "ab34bd9a1ab5352ce390ed75e6e4e33b49fb228ba632abe8ad99861c687717d6",
+      "build.py": "5a0aaafad96b00d1eb37d8fed06daa83c60a8cc33f303538060ad856e06b64e5",
+      "project.json": "522c237659136a87ae3875a259097d3cba157b6563871a7e3e079229484dd98b",
+      "targets.json": "8021e18ac3b75f1cedfa1f8cf609a88282128c7b92ef4863154337d71c0db3c1",
+      "allium-workspace.json": "7dc5eb353d617d0869c19a7cf1629b41312a29603f1718d278de94066842691a",
+      "README.md": "b7daf7fc186e389cc5309fc0a5fb417ac63a548544cd09c12cb0634877d022ea",
+      ".gitignore": "0a58d0607f6a4bc18ae135e2d18ced14eaef4ea5ef42dc2a81f72169d682c583",
+      "implementations/go/go.mod": "54b57e5c1e6f091a14b199154fcf97af8599d50883c9267000305937d34757c7",
+      "implementations/rust/Cargo.toml": "f6601ec96be54ab272359df6e195095c715817b1610fbadd7654f8bee603d122",
+      "implementations/rust/Cargo.lock": "d7ac28b7e00e34fb349c80978cc814f7ea8709e746bf3b38da72377de2077de7",
+      "reports/allium-analyse.json": "53c357b59ddfb2fb70e1c98e4861f1e077e14bafed6b33d707604e88a4a30455",
+      "reports/allium-check.json": "7b9dc2734f35ebbdc2546351ded19bfbd1f6eb795b2b116c5bc357de64ce1314",
+      "reports/allium-model.json": "54b3f6893d45725004d75a91fea049cba3c0f5ca0590835641a53bc7186f6190",
+      "reports/allium-plan.json": "13190cfd2703683fcb4446ff1bf67ba50c1d25043daa502ca6d1542cc54aab37",
+      "reports/allium-status.json": "8382ce94dd573ff6285c531835d97f1be48f50124c35693409e5a4a65c37d4dc",
+      "reports/discovery.json": "2cc4df0da99abae9317a4737bccea3185c9eeef3f3900ca067f0bdd431ebaa55",
+      "reports/real-fixture-profile.json": "96594ec5f99928a59c1b11d0c9d21e9d5480e1fa212179ccd6a538134c9a0cf7",
+      "reports/reconciliation.json": "76ac6db1690807cfa06bc146c3ebe2c9b6ba439ca0fe0e7335006ab8e48e7f6e",
+      "reports/requirements.json": "a31e0fce461c3904494d8283e3801f36d115e36697a71eaac056e01a667369f8",
+      "fixtures/documents.json": "a8dc53dddebec307d1263d92bd663b0d7eb8ab8cd02de43573d50a61d4822ae2",
+      "fixtures/equipment.json": "946c34ab3ac8b05c0627e2a11f8aa7c1ba49b956ca2239b5e0a8a00f7b01527f",
+      "fixtures/subscriptions.json": "b84d20f9e408547a8939415b8c8068f03a3ac03fcbb4b11d6f19c9f4819fc91a"
+    },
+    "scope": [
+      "retrieval.delivery",
+      "retrieval.surface",
+      "retrieval.selection",
+      "retrieval.packet",
+      "retrieval.page",
+      "retrieval.freshness"
+    ],
+    "targets": [
+      "go",
+      "rust"
+    ]
+  },
+  "reviewer": {
+    "kind": "agent",
+    "id": "/root/graph_alternatives",
+    "test_author": "/root"
+  },
+  "verdict": "approved",
+  "checks": [
+    {
+      "name": "expectations",
+      "result": "pass",
+      "evidence": "The final delivery.allium is the behavioral authority. It assigns graph validation/semantic selection/live refresh to the host and specifies the native JSON delivery profile, typed Selection/Packet/Page/Freshness values, conditional Page fields, exact encoding/identities, maximal paging and freshness. Assertions are justified by these constructs. Fixed encoding vectors independently check out. Node ID and nesting limits are explicit source decisions with accepted/rejected boundary tests; the terminal-null fixture asserts the intended maximal response exactly at 2048 bytes."
+    },
+    {
+      "name": "coverage",
+      "result": "pass",
+      "evidence": "Reviewed 20 actual black-box groups, the 13 official planner occurrences plus 6 generic declaration units, all ten named contract invariants and HonestBoundary. Tests cover structural request representation equivalence, packet field/pin/budget copying, descriptor fallback/order/scalar limits, exact resource and node reconstruction, integer/Unicode/depth domain errors, recovery, cursor canonicality/replay/query binding, resealed tampering, invalid-before-stale checks, empty/incomplete selections and oversized envelope/entry behavior. Interop alternates native consumers/producers over three required retained selections and compares every node's canonical text. Successful Page and Freshness tests now back the surface-exposure mapping."
+    },
+    {
+      "name": "observation",
+      "result": "pass",
+      "evidence": "The test adapter invokes native executables through NDJSON and imports no delivery implementation. Its deadline covers request writes and complete response reads, and stderr uses a temporary file. Subject results fail closed on setup/teardown/infrastructure failures and wrong executed test count. An in-memory helper probe confirmed the former teardown false-pass is now rejected. Coverage mappings refer to actual methods; both target manifests match current source requirement hashes and capture auxiliary interop/fixture/reconciliation inputs. No Go/Rust implementation or binary was inspected or executed by the reviewer."
+    },
+    {
+      "name": "judgment",
+      "result": "pass",
+      "evidence": "No unresolved human/domain judgment remains. The narrowed numeric, node-ID, nesting and encoding profile is explicit; all 296 retained nodes fit it. Native freshness is relative to the supplied selection, and neither checksums nor this review authenticate the host or prove traversal, comprehension, absence of all side effects, or correctness of target applications. Finite test-design approval is separate from runtime red/green, weed and the independent witness."
+    }
+  ],
+  "findings": [],
+  "human_judgments": [],
+  "prior_findings": [
+    {
+      "id": "PR-01",
+      "status": "resolved",
+      "evidence": "Engine uses a single monotonic deadline, select/os.write for bounded input writes, select/os.read until the complete response newline, and file-backed stderr."
+    },
+    {
+      "id": "PR-02",
+      "status": "resolved",
+      "evidence": "prepare asserts every query field, requested budget, query digest, packet seal and complete normative wire-byte bound. Nondefault fields and non-null basis are exercised."
+    },
+    {
+      "id": "PR-03",
+      "status": "resolved",
+      "evidence": "test_terminal_page_can_fit_when_prefix_does_not constructs an exact 2048-byte terminal response with an oversized shorter nonterminal response."
+    },
+    {
+      "id": "PR-04",
+      "status": "resolved",
+      "evidence": "Cursor tests reject noncanonical JSON spelling and resealed extra fields in addition to bad integrity, padding, foreign query/resource and invalid offsets."
+    },
+    {
+      "id": "PR-05",
+      "status": "resolved",
+      "evidence": "test_stale_packet_still_validated checks boolean/negative/inconsistent counts, index shape, oversized packet and invalid query types against changed pins, for read and check."
+    },
+    {
+      "id": "PR-06",
+      "status": "resolved",
+      "evidence": "SelectedBoundary now limits node IDs to 1..128 Unicode scalars; ASCII/non-BMP accepted limits and empty/129-scalar rejections are tested."
+    },
+    {
+      "id": "PR-07",
+      "status": "resolved",
+      "evidence": "Labels at 160 scalars stay untruncated; 161 scalars truncate; a definition's kind prefix counts toward the 160-scalar limit."
+    },
+    {
+      "id": "PR-08",
+      "status": "resolved",
+      "evidence": "Selection validation includes exact node keys, absent/empty kind, empty provenance, non-object data, nonboolean complete, duplicate scope and invalid definition field types."
+    },
+    {
+      "id": "PR-09",
+      "status": "resolved",
+      "evidence": "Interop requires exactly documents.json, equipment.json and subscriptions.json before reporting comparisons."
+    },
+    {
+      "id": "runner-infrastructure-followup",
+      "status": "resolved",
+      "evidence": "Target reporting gates mapped method successes on absence of suite-level errors and an exact discovered/executed test count."
+    },
+    {
+      "id": "typed-value-exposure-followup",
+      "status": "resolved",
+      "evidence": "Four explicit value shapes and Page/Freshness exposure replace warning-producing opaque entities; surface mapping now includes successful read/check groups."
+    },
+    {
+      "id": "selection-equality-followup",
+      "status": "resolved",
+      "evidence": "The same sealed selection with recursively reversed object insertion order, ordinary whitespace and literal UTF-8 must yield the same packet; selection mapping includes this test."
+    }
+  ],
+  "reconciliation": {
+    "planner_occurrences": 13,
+    "planner_categories": {
+      "value_equality": 4,
+      "entity_fields": 4,
+      "contract_signature": 3,
+      "surface_actor": 1,
+      "surface_exposure": 1
+    },
+    "generic_declaration_units": 6,
+    "harness_requirement_units": 19,
+    "manual_contract_invariants": [
+      "InputDomain",
+      "SelectedBoundary",
+      "Encodings",
+      "QueryIdentity",
+      "DescriptorOrder",
+      "InitialPacket",
+      "BoundedProgress",
+      "ReadResources",
+      "CursorIntegrity",
+      "Freshness"
+    ],
+    "manual_surface_guarantees": [
+      "HonestBoundary"
+    ],
+    "executable_groups": 20,
+    "executable_group_names": [
+      "test_encoding_vectors",
+      "test_initial_packet_and_order",
+      "test_label_fallback_and_scalar_truncation",
+      "test_bounds_and_defaults",
+      "test_large_index_maximal_prefix",
+      "test_lossless_unicode_nodes_and_paths",
+      "test_exact_lists_empty_and_frontier",
+      "test_revision_ids_distinct",
+      "test_cursor_rejections_and_replay",
+      "test_freshness",
+      "test_resealed_packet_tampering",
+      "test_stale_packet_still_validated",
+      "test_terminal_page_can_fit_when_prefix_does_not",
+      "test_selected_scope_only",
+      "test_selection_validation",
+      "test_node_id_profile_boundaries",
+      "test_invalid_transport_and_recovery",
+      "test_nesting_profile_boundary",
+      "test_oversized_entries_and_envelope",
+      "test_seeded_budget_matrix"
+    ],
+    "runtime_assertion_count": "not observed",
+    "source_requirement_fingerprint": "cadc19f6185207053c175d47b9142e41e923dc4e4fe287f3d2be10c5b7c42126",
+    "notes": [
+      "The generic surface actor item adds no identity restriction absent from the source.",
+      "Page.items and Page.text are conditional and exclusive; the generic planner field listing is reconciled with exact per-encoding page key assertions.",
+      "The planner does not enumerate the ten prose contract invariants or HonestBoundary. Their manual mappings and scope limitations are retained in coverage.json and reconciliation.json."
+    ]
+  },
+  "observations": {
+    "review_stage": "Final independent pre-implementation test-design review of the listed current working-tree bytes.",
+    "git_status_at_hashing": [
+      " M reports/reconciliation.json",
+      " M targets.json",
+      " M tests/contract_suite.py",
+      " M tests/coverage.json"
+    ],
+    "source_commit_note": "The recorded commit is the snapshot base. Four files have reviewed working-tree modifications: reports/reconciliation.json, targets.json, tests/contract_suite.py and tests/coverage.json. Approval is bound to baseline.files hashes, not to HEAD alone. Committing identical bytes does not change their reviewed content.",
+    "target_implementation_inspected": false,
+    "target_implementation_executed": false,
+    "implementation_exclusions": [
+      "implementations/go/main.go",
+      "implementations/rust/src/main.rs",
+      ".build/**"
+    ],
+    "dependency_review": "Go go.mod and Rust Cargo.toml/Cargo.lock are frozen; Rust directly pins serde 1.0.229. Build helper uses a local Go toolchain and offline locked Cargo build. No build was run by this reviewer.",
+    "read_only_checks": [
+      "Validated the fixed ASCII canonical JSON, empty-object SHA256 and pretty-wire vectors using only extracted pure test helpers.",
+      "Independently scanned retained selections for safe53 integer values, valid Unicode and valid selection seals; confirmed final node-ID and depth limits.",
+      "Confirmed the new nesting fixtures reach exactly 64 and 65 containers including the request wrapper.",
+      "Evaluated the corrected runner infrastructure-failure expression against an in-memory passing method plus failing tearDownClass; reporting now fails closed.",
+      "Checked every target check's requirement IDs and against hash against reports/requirements.json, and checked nonempty coverage lists against actual test methods."
+    ],
+    "encoding_vectors": "pass",
+    "nesting_fixture_depths": [
+      64,
+      65
+    ],
+    "retained_fixture_profile": {
+      "documents.json": {
+        "nodes": 99,
+        "prepare_request_depth": 24,
+        "node_ids_within_profile": true,
+        "seal_valid": true
+      },
+      "equipment.json": {
+        "nodes": 92,
+        "prepare_request_depth": 23,
+        "node_ids_within_profile": true,
+        "seal_valid": true
+      },
+      "subscriptions.json": {
+        "nodes": 105,
+        "prepare_request_depth": 21,
+        "node_ids_within_profile": true,
+        "seal_valid": true
+      }
+    },
+    "retained_nodes": 296,
+    "official_reports": {
+      "check": {
+        "exit": 0,
+        "warnings": 0,
+        "errors": 0
+      },
+      "plan": {
+        "exit": 0,
+        "warnings": 0,
+        "errors": 0
+      },
+      "model": {
+        "exit": 0,
+        "warnings": 0,
+        "errors": 0
+      },
+      "analyse": {
+        "exit": 0,
+        "warnings": 0,
+        "errors": 0
+      },
+      "provenance": "Read refreshed retained official outputs; not independently rerun by this reviewer."
+    },
+    "host_readiness_evidence": {
+      "path": "../results/draft-go-request.json",
+      "context_schema": "intent-agent-context/3",
+      "complete": true,
+      "scope_count": 7,
+      "node_count": 50,
+      "edge_count": 155,
+      "frontier_count": 0,
+      "authority": {
+        "adopt": false,
+        "merge": false,
+        "deploy": false
+      },
+      "limit": "A retained preparation observation, not a current native test result or authorization to adopt."
+    },
+    "runtime_result": "Native target tests, interop execution, red/green, model-heavy phases and witness were not run by this review.",
+    "timing_and_token_usage": "unknown"
+  },
+  "summary": "Approved the final shared Go/Rust portable-delivery test design: 20 executable groups, 13 native planner occurrences, 19 harness requirement units, ten manual contract invariants and one surface guarantee. All four review criteria pass and all prior findings are resolved. Freeze the listed hashes before implementation; runtime verification and the independent witness remain required."
+}

@@ -1,0 +1,12 @@
+{
+  "phase": "tend",
+  "spec_path": "specs/harness/rust-only-promotion.allium",
+  "changes": [
+    "Added the current native runtime contract with explicit launcher delegation and missing-native behavior.",
+    "Specified active Python retirement, exact historical byte/mode recovery, and the allowed test/bootstrap/target boundary.",
+    "Specified native complete/limited context projection and error propagation for the portable trial bridge.",
+    "Updated the approved current guides and CLI examples, preserving the historical migration spec and prior evidence."
+  ],
+  "open_questions": [],
+  "summary": "Specified Rust-only harness promotion; implementation retirement awaits independently reviewed tests."
+}

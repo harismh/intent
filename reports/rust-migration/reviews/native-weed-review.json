@@ -1,0 +1,123 @@
+{
+  "schema": "intent-independent-native-weed-review/1",
+  "created_at": "2026-09-20T05:44:08.460675+00:00",
+  "reviewer": "independent allium_review_migration agent; no production implementation or frozen test edits",
+  "mode": "check",
+  "verdict": "clean",
+  "findings": [
+    {
+      "id": "NATIVE-CLI-01",
+      "classification": "code-bug",
+      "spec": "SPEC.md:337 CLI-01 and SPEC.md:436 CLI-03 require protection of tool and pinned runtime inputs before output writes.",
+      "code_before": "native/src/cli.rs:446 run protected source/artifacts/selected CLI but omitted native source/build/provenance inputs.",
+      "evidence": "native-cli-tool-overwrite-before.json",
+      "resolution": "Central read-only runtime path and tree preflight now executes before commands and again before final output; it reserves native source/vendor/build files, workflow resources, launchers, active executables, installation receipts, and metadata aliases.",
+      "status": "resolved"
+    },
+    {
+      "id": "NATIVE-VERIFY-01",
+      "classification": "code-bug",
+      "spec": "SPEC.md:216 TEST-05 forbids passing evidence from malformed runner output; ALLIUM_SPEC requires faithful official text reports.",
+      "code_before": "native/src/util.rs:731 repaired invalid UTF-8; verification.rs:480 parsed repaired stdout; allium.rs:36 consumed repaired report streams.",
+      "evidence": "native-invalid-utf8-runner-before.json",
+      "resolution": "Verification and Allium consumers strictly decode both raw output streams before text processing; Git blobs retain exact byte handling. Invalid stdout/stderr blocks all 11 mapped tests in the finite target probe.",
+      "status": "resolved"
+    },
+    {
+      "id": "NATIVE-LOOP-01",
+      "classification": "code-bug",
+      "spec": "SPEC.md:426 LOOP-04 and WORKFLOW_SPEC.md:139 require deterministic receipt contradictions and failed current scoped target observations to remain blocked.",
+      "code_before": "native/src/workflow.rs:902 validate_receipt rechecked only native phase consistency and accepted a resealed witness-pass envelope retaining failing observations.",
+      "evidence": "native-receipt-contradiction-before.json",
+      "resolution": "A shared retained_blockers function rechecks generated-test pins, scoped failed/blocked observations and evidence graph/target/verifier pin mismatches. Resealing a 3-failing/19-passing broad receipt is rejected; a valid billing-only receipt with 3 arithmetic failures outside scope remains current/witness-pass.",
+      "status": "resolved"
+    },
+    {
+      "id": "NATIVE-PATH-01",
+      "classification": "code-bug",
+      "spec": "ALLIUM_SPEC.md source-root and snapshot identity contract plus specs/harness/rust-migration.allium service_contracts_preserved require accepted POSIX source path meaning to survive migration.",
+      "code_before": "native/src/allium.rs:256 and workspace.rs:77 replaced literal POSIX backslashes with slash separators.",
+      "evidence": "native-backslash-path-before.json",
+      "resolution": "Formatting replaces only MAIN_SEPARATOR; literal POSIX backslashes survive. Actual native/reference source snapshots and diagnostics match exactly. The corrected probe derives lower CLI exit1 from reference diagnostics, with original probe and unsuccessful first closure preserved.",
+      "status": "resolved"
+    }
+  ],
+  "unresolved_findings": [],
+  "scope": {
+    "engine": "Native adapter, frontend/catalog/linking, requirements/evidence, context graph/query/retrieval, workspace, workflow, Git registry, CLI/process utilities, build pin verification and launchers.",
+    "process": "Migration entity stages are explicit host gates, not an implemented controller. The 30 process planner occurrences remain manual/unmappable as reconciled; no native loop-ingest receipt or automated process coverage is claimed.",
+    "default_switch": "The current Python __main__ remains the original implementation. Dormant native launchers reviewed; activation must follow the separately scoped engine witness."
+  },
+  "assessments": [
+    "Official unchanged pinned Rust parser is the only native Allium grammar; CLI check/analyse/plan remain official and retain CLI source identity separately from parser provenance.",
+    "AST/span separation, conservative import components, cycle termination, source/tool stability checks, catalog-only organization and explicit unresolved states preserve the frozen service contract.",
+    "Semantic hashes retain the reviewed Python canonicalization. Evidence additionally includes native parser/build/executable provenance; parser-only mutation preserves semantics and stales observations in an actual native probe.",
+    "Graph identities, contextual resolutions and accepted/candidate distinctions remain explicit; queries and compact reads regenerate their pinned selection and enforce byte budgets, Unicode character offsets and authority=false.",
+    "Verification executes real declared targets with fresh nonces, exact result inventories, artifact rechecks and bounded process/pipe completion. An actual inherited-pipe probe blocks at 10.067 seconds.",
+    "Git snapshots read exact cat-file blobs and preserve the worktree/index; policy/basis/config/coverage review is repeated before explicit update-ref CAS adoption, with a private temporary index.",
+    "Receipt ingestion still reruns target tests; retained contradictions are scoped correctly. Receipts and tests confer no adoption authority.",
+    "No native source dispatches to a Python engine. Python/JavaScript target fixture programs remain independent test targets."
+  ],
+  "normative_input_hashes": {
+    "SPEC.md": "22aaed396cbd0a6bc944aca5879827fc31c254700985d2bbbea8856c069faeaa",
+    "ALLIUM_SPEC.md": "fc82e08c952d54db386b8117be888f9af4865938439bc3f57749c3449c0e1009",
+    "GRAPH_SPEC.md": "729a435bdb17566ed9915e74ea2f53889445a77a9b810e464d27d7452fff65ec",
+    "RETRIEVAL_SPEC.md": "672b5e12805b4b0f3fc38b470e5a6d95176615ccef5eb6587c9f8f304a71bb7b",
+    "WORKFLOW_SPEC.md": "1388fed771519188fe44f98f1452ae6153a1d1ae5811f5a8fbf11bf51ec03062",
+    "WORKSPACE_SPEC.md": "339c0712d512cb6fcb5add14520aa08f1e29c2948e88e77a8a9b930a5282b8b5",
+    "TEST_REVIEW.md": "0373f4a3ef2389955baf872ec4ce11d11fda00e4a5ba8df8eca065194b006b57",
+    "specs/harness/rust-migration.allium": "b421fc2ffb67c83110b9b6b7aeebc3a3fb59e39e29fe8728c2066646e101401e"
+  },
+  "reviewed_code_hashes": {
+    "native/src/allium.rs": "8183f4231d62eba0111237ecf5ff8024689cf85953ce5b8362ade10dea45f3e7",
+    "native/src/catalog.rs": "4f2fe9ca92452e01be3807fe60b3ad8284cf2b7502f4e77f9e191deb7731a4b1",
+    "native/src/cli.rs": "31059e8b1a7f4b747abc06af94a0085bd6585f15fb09dcb374c42712bb405929",
+    "native/src/context_graph.rs": "c3bf7ae3605f221d28fa6158ad5e7725adcfdfe5a4daeadcf3412060d2a1f19f",
+    "native/src/demo.rs": "1c4818fa4fb9740a1932e93d7d686946313da6e187eb2420cbdb313a2865c502",
+    "native/src/frontend.rs": "b7e9255d490b4386138ff3915bf94c17dd7e5f6d3183ba8c5243a89592883e90",
+    "native/src/git_registry.rs": "15ce7a09b43af48b3df5af94f6d59fe664775f88515719e556d12ef66f46b448",
+    "native/src/lib.rs": "f51fc78d3b2d31f283435df448fb6a4d1b57616fd89f1b05d91a4f4a1070fb79",
+    "native/src/linked.rs": "9fb1b06942e5f8d821c196a45d88591b7aa555d4838d83814e0a314ae6197b2b",
+    "native/src/main.rs": "ebce867a3f9d549d743c6de20241cd3267eb513f0ddf8c5de7255c37b6669f9f",
+    "native/src/query.rs": "65172d7bf44a4e02eccbc1ca681c7304c191ffc6b055502cf89dfc2afb2219fb",
+    "native/src/registry.rs": "967efa5de3a7bdda64760d9db4294c0016e6a554ef652a3bc8ed0f2ebc304210",
+    "native/src/retrieval.rs": "144864ee3ea3e57417c2ce0746fa95e6918a0b10e6735b764eb55505b898d191",
+    "native/src/rpc.rs": "0f0fa91aa6b7273b7250dd15985bf4dc3aa14cc451cdc2ffd1b6360163239057",
+    "native/src/service.rs": "4ae48aa4772039159ed63e6871bf52af220621263ff64066f31f6d9869d9bb13",
+    "native/src/util.rs": "93f6638bff3efec211061980a4d2278f6d23c9247030e00c6c613c4b88dae03d",
+    "native/src/verification.rs": "66e80114c97333289a2a31f7b8cc3ac621a33a3b8309e2263872125d6a790c5e",
+    "native/src/workflow.rs": "7ec7bd6cb241b800f5748d7ef80ebb72d66782284ede843a093609353c042424",
+    "native/src/workspace.rs": "5de0379824592661c69f69985bf6b58e88a749c9c3d4b8cde07f210923cada71",
+    "native/build.rs": "3d6cc6eeb1327d0df270441fb44157079d4bc51b6144a8e4f412fe5acc6e60ad",
+    "native/Cargo.toml": "db2e41e7bc846182b34e1e93e4597b46b858f39fcc7c38e4968fc9efe43d7ed5",
+    "native/Cargo.lock": "0fe3fbb321c9ebb54050afd94d3a25ef45600942ea59f85a9a54448ad972193f",
+    "intent/native_cli.py": "e5ce7085ed3ef2b5029ed58aa070ad1751c6a353ec719df5ca7536cd26d7fe14",
+    "intent/reference_cli.py": "650036d1f9339f847206ec32232df68f3254c01b5d37477eeffb3d8bbd79ad99",
+    "bin/intent": "88be1c1306683ea3bb359b1ce6e022b4d1c011a4e14bde77a9c727cc90f3c040",
+    "scripts/setup_native.sh": "64f9b9a6cc38950436f5b3f6f69874cf4ce353fa64a6052f49073c44fb9c7dde"
+  },
+  "binary": {
+    "path": "native/target/release/intent",
+    "sha256": "d5902f7de0df602a709771d078eea81f1358f858571747f052f9bc4f8b5240bf"
+  },
+  "deterministic_evidence": {
+    "full_conformance_report": "reports/rust-migration/native-conformance.json",
+    "report_sha256": "ca2ac02a72b1bb54703c56da72afbd1696a2a1c708bae84fe4ee0a8962c31f07",
+    "tests_run": 102,
+    "full_conformance_passes": true,
+    "frozen_baseline_changes": [],
+    "regressions": "native-regression-probes-after2.json",
+    "extended_controls": "native-extended-probes.json",
+    "parser_freshness": "native-parser-freshness-probe.json",
+    "allium_check_analyse": "native-weed-spec-check.json",
+    "earlier_utilities": "native-utils-git-review-resolution-2.json"
+  },
+  "oracle_correction": "native-regression-probes-oracle-correction.json",
+  "limits": [
+    "Finite conformance and code review are not proof of arbitrary target correctness or exhaustive coverage.",
+    "Local unsigned records do not authenticate an untrusted actor; adoption remains explicit repository authority.",
+    "Full coverage cannot be inferred from a standalone receipt without rebuilding its graph; adoption and ingestion retain the graph-backed assessment.",
+    "No semantic Allium phase was executed by the synthetic workflow fixture probes."
+  ],
+  "open_questions": []
+}

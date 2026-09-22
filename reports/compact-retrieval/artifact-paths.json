@@ -1,0 +1,5 @@
+{
+  "original_snapshot_root": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/compact-retrieval/prototype",
+  "repository_destination": "/Users/hareisu/Developer/intent-prototype",
+  "note": "Original review/run records are retained without edits. Reviewed baseline paths are relative to the repository root. Absolute paths under the original snapshot map to the same repository-relative paths. Frozen prior-family graph sources are copied under graphs as gzip, with original byte hashes in inputs.json."
+}

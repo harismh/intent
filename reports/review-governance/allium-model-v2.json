@@ -1,0 +1,537 @@
+{
+  "diagnostics": [],
+  "entities": [
+    {
+      "fields": [
+        {
+          "name": "revision",
+          "type_expr": "String"
+        },
+        {
+          "name": "review_required",
+          "type_expr": "Boolean"
+        },
+        {
+          "name": "requirements",
+          "type_expr": "Set<RequirementRevision>"
+        },
+        {
+          "name": "decisions",
+          "type_expr": "Set<DecisionRevision>"
+        },
+        {
+          "name": "baselines",
+          "type_expr": "Set<TestBaseline>"
+        },
+        {
+          "name": "reviews",
+          "type_expr": "Set<TestReview>"
+        },
+        {
+          "name": "observations",
+          "type_expr": "Set<BoundaryObservation>"
+        }
+      ],
+      "kind": "internal",
+      "name": "GovernanceStore"
+    },
+    {
+      "fields": [
+        {
+          "name": "identity",
+          "type_expr": "Contributor"
+        }
+      ],
+      "kind": "internal",
+      "name": "LocalContributor"
+    }
+  ],
+  "enums": [
+    {
+      "name": "ContributorKind",
+      "values": [
+        "human",
+        "agent"
+      ]
+    },
+    {
+      "name": "DecisionState",
+      "values": [
+        "open",
+        "resolved",
+        "deferred"
+      ]
+    },
+    {
+      "name": "ArtifactRole",
+      "values": [
+        "test",
+        "helper",
+        "reconciliation"
+      ]
+    },
+    {
+      "name": "ReviewCriterionName",
+      "values": [
+        "expectations",
+        "coverage",
+        "observation",
+        "judgment"
+      ]
+    },
+    {
+      "name": "CriterionOutcome",
+      "values": [
+        "pass",
+        "fail"
+      ]
+    },
+    {
+      "name": "ReviewVerdict",
+      "values": [
+        "approved",
+        "changes_requested",
+        "human_decision_required"
+      ]
+    },
+    {
+      "name": "BoundaryPhase",
+      "values": [
+        "elicit",
+        "propagate",
+        "review",
+        "implementation",
+        "adoption"
+      ]
+    },
+    {
+      "name": "GateOutcome",
+      "values": [
+        "permitted",
+        "blocked"
+      ]
+    }
+  ],
+  "value_types": [
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type_expr": "String"
+        },
+        {
+          "name": "kind",
+          "type_expr": "ContributorKind"
+        }
+      ],
+      "name": "Contributor"
+    },
+    {
+      "fields": [
+        {
+          "name": "subjects",
+          "type_expr": "Set<String>"
+        },
+        {
+          "name": "targets",
+          "type_expr": "Set<String>"
+        }
+      ],
+      "name": "ScopeSelection"
+    },
+    {
+      "fields": [
+        {
+          "name": "subject",
+          "type_expr": "String"
+        },
+        {
+          "name": "definition_hash",
+          "type_expr": "String"
+        }
+      ],
+      "name": "DefinitionPin"
+    },
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type_expr": "String"
+        },
+        {
+          "name": "revision",
+          "type_expr": "String"
+        }
+      ],
+      "name": "RevisionReference"
+    },
+    {
+      "fields": [
+        {
+          "name": "description",
+          "type_expr": "String"
+        },
+        {
+          "name": "reference",
+          "type_expr": "String"
+        },
+        {
+          "name": "intended_outcome",
+          "type_expr": "String"
+        }
+      ],
+      "name": "OriginatingNeed"
+    },
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type_expr": "String"
+        },
+        {
+          "name": "revision",
+          "type_expr": "String"
+        },
+        {
+          "name": "previous_revision",
+          "optional": true,
+          "type_expr": "String?"
+        },
+        {
+          "name": "need",
+          "type_expr": "OriginatingNeed"
+        },
+        {
+          "name": "supplier",
+          "type_expr": "Contributor"
+        },
+        {
+          "name": "scope",
+          "type_expr": "Set<String>"
+        },
+        {
+          "name": "definitions",
+          "type_expr": "Set<DefinitionPin>"
+        },
+        {
+          "name": "assumptions",
+          "type_expr": "Set<String>"
+        }
+      ],
+      "name": "RequirementRevision"
+    },
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type_expr": "String"
+        },
+        {
+          "name": "description",
+          "type_expr": "String"
+        }
+      ],
+      "name": "DecisionOption"
+    },
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type_expr": "String"
+        },
+        {
+          "name": "revision",
+          "type_expr": "String"
+        },
+        {
+          "name": "previous_revision",
+          "optional": true,
+          "type_expr": "String?"
+        },
+        {
+          "name": "scope",
+          "type_expr": "Set<String>"
+        },
+        {
+          "name": "definitions",
+          "type_expr": "Set<DefinitionPin>"
+        },
+        {
+          "name": "question",
+          "type_expr": "String"
+        },
+        {
+          "name": "options",
+          "type_expr": "Set<DecisionOption>"
+        },
+        {
+          "name": "state",
+          "type_expr": "DecisionState"
+        },
+        {
+          "name": "selected_option",
+          "optional": true,
+          "type_expr": "String?"
+        },
+        {
+          "name": "rationale",
+          "type_expr": "String"
+        },
+        {
+          "name": "supplier",
+          "type_expr": "Contributor"
+        },
+        {
+          "name": "human_required",
+          "type_expr": "Boolean"
+        },
+        {
+          "name": "blocks_dependent_work",
+          "type_expr": "Boolean"
+        }
+      ],
+      "name": "DecisionRevision"
+    },
+    {
+      "fields": [
+        {
+          "name": "path",
+          "type_expr": "String"
+        },
+        {
+          "name": "content_hash",
+          "type_expr": "String"
+        },
+        {
+          "name": "role",
+          "type_expr": "ArtifactRole"
+        }
+      ],
+      "name": "ArtifactPin"
+    },
+    {
+      "fields": [
+        {
+          "name": "target",
+          "type_expr": "String"
+        },
+        {
+          "name": "mappings_hash",
+          "type_expr": "String"
+        },
+        {
+          "name": "runner_configuration_hash",
+          "type_expr": "String"
+        }
+      ],
+      "name": "TargetReviewInput"
+    },
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type_expr": "String"
+        },
+        {
+          "name": "revision",
+          "type_expr": "String"
+        },
+        {
+          "name": "selection",
+          "type_expr": "ScopeSelection"
+        },
+        {
+          "name": "definitions",
+          "type_expr": "Set<DefinitionPin>"
+        },
+        {
+          "name": "requirements",
+          "type_expr": "Set<RevisionReference>"
+        },
+        {
+          "name": "decisions",
+          "type_expr": "Set<RevisionReference>"
+        },
+        {
+          "name": "artifacts",
+          "type_expr": "Set<ArtifactPin>"
+        },
+        {
+          "name": "target_inputs",
+          "type_expr": "Set<TargetReviewInput>"
+        },
+        {
+          "name": "test_author",
+          "type_expr": "Contributor"
+        },
+        {
+          "name": "source_commit",
+          "optional": true,
+          "type_expr": "String?"
+        },
+        {
+          "name": "correction_reason",
+          "optional": true,
+          "type_expr": "String?"
+        }
+      ],
+      "name": "TestBaseline"
+    },
+    {
+      "fields": [
+        {
+          "name": "name",
+          "type_expr": "ReviewCriterionName"
+        },
+        {
+          "name": "outcome",
+          "type_expr": "CriterionOutcome"
+        },
+        {
+          "name": "evidence",
+          "type_expr": "String"
+        }
+      ],
+      "name": "ReviewCriterion"
+    },
+    {
+      "fields": [
+        {
+          "name": "scope",
+          "type_expr": "Set<String>"
+        },
+        {
+          "name": "source_reference",
+          "type_expr": "String"
+        },
+        {
+          "name": "test_reference",
+          "type_expr": "String"
+        },
+        {
+          "name": "explanation",
+          "type_expr": "String"
+        }
+      ],
+      "name": "ReviewFinding"
+    },
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type_expr": "String"
+        },
+        {
+          "name": "revision",
+          "type_expr": "String"
+        },
+        {
+          "name": "baseline",
+          "type_expr": "RevisionReference"
+        },
+        {
+          "name": "reviewer",
+          "type_expr": "Contributor"
+        },
+        {
+          "name": "verdict",
+          "type_expr": "ReviewVerdict"
+        },
+        {
+          "name": "criteria",
+          "type_expr": "Set<ReviewCriterion>"
+        },
+        {
+          "name": "findings",
+          "type_expr": "Set<ReviewFinding>"
+        },
+        {
+          "name": "decisions",
+          "type_expr": "Set<RevisionReference>"
+        },
+        {
+          "name": "summary",
+          "type_expr": "String"
+        }
+      ],
+      "name": "TestReview"
+    },
+    {
+      "fields": [
+        {
+          "name": "code",
+          "type_expr": "String"
+        },
+        {
+          "name": "subjects",
+          "type_expr": "Set<String>"
+        },
+        {
+          "name": "targets",
+          "type_expr": "Set<String>"
+        },
+        {
+          "name": "explanation",
+          "type_expr": "String"
+        }
+      ],
+      "name": "GateDiagnostic"
+    },
+    {
+      "fields": [
+        {
+          "name": "phase",
+          "type_expr": "BoundaryPhase"
+        },
+        {
+          "name": "selection",
+          "type_expr": "ScopeSelection"
+        },
+        {
+          "name": "candidate_commit",
+          "optional": true,
+          "type_expr": "String?"
+        }
+      ],
+      "name": "BoundaryRequest"
+    },
+    {
+      "fields": [
+        {
+          "name": "request",
+          "type_expr": "BoundaryRequest"
+        },
+        {
+          "name": "governance_revision",
+          "type_expr": "String"
+        },
+        {
+          "name": "definitions",
+          "type_expr": "Set<DefinitionPin>"
+        },
+        {
+          "name": "baselines",
+          "type_expr": "Set<RevisionReference>"
+        },
+        {
+          "name": "reviews",
+          "type_expr": "Set<RevisionReference>"
+        },
+        {
+          "name": "decisions",
+          "type_expr": "Set<RevisionReference>"
+        },
+        {
+          "name": "outcome",
+          "type_expr": "GateOutcome"
+        },
+        {
+          "name": "diagnostics",
+          "type_expr": "Set<GateDiagnostic>"
+        }
+      ],
+      "name": "BoundaryObservation"
+    }
+  ],
+  "version": 3
+}

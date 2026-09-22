@@ -1,0 +1,137 @@
+{
+  "schema": "intent-independent-native-edge-review/1",
+  "reviewer": "/root/allium_work_host_architecture",
+  "verdict": "approved-for-disposable-snapshot-and-live-trial",
+  "inputs": {
+    "reports/work-execution/implementation-build-v5.json": "41e123e333d13113e4c066c924cb62d51ae114e2934ab07b815644ed9f9823e0",
+    "reports/work-execution/implementation-full-v5.json": "662e1ead07804d705620aae521b8a504c148947a4503cc49e75330e7f599daee",
+    "reports/work-execution/native-edge-review-v2.json": "0d41b2c2957cfe2ca0eb477035ecd2e37627b339e4c545ff04fe16549e43f056",
+    "reports/work-execution/lifecycle-regression/red-build-v4.json": "477a129953cd25efd3933175ae5abea78fcba0c3fc354da19aa6bcc53eaac821",
+    "reports/work-execution/lifecycle-regression/green-build-v5.json": "8980184f77b3d67a78cb77ac085deb8c5b2f3f05fede9a3a30c99f1a07c3f76b",
+    "reports/work-execution/lifecycle-regression/test-design-review-v1.json": "a466145f38cb1c8cb856aeb7cc6d66e2a7b970a8b5ea50a82dfb01a54fd0664a",
+    "reports/work-execution/edge-regressions/green-build-v5.json": "091af1a7d6be0a480344025db7c3879ac26285161d4126dd0f9d20095006c6ce",
+    "reports/work-execution/weed-v5/review.json": "2483b88f2fe13dc6fff340959b95f2866cff0763e779e99863a12d6066aeadd5",
+    "reports/work-execution/weed-v5/weed-result.json": "ace0e852672400b31bb98451eb8bfce6e7eae284f2f96873bd09364ba1b263a0",
+    "reports/work-execution/weed-v5/native-diff.patch": "bbbf62f5c0df18fbf1b4eff1cba14807520dc5d5d6aa89a9dae3e4c8000f5437",
+    "specs/harness/work-execution.allium": "32d946651a3290e41912b7cc2ef155e1ced772bc24a76990c6553b8f18d05998",
+    "WORK_EXECUTION.md": "3e9d04ac7c5fcfd580d2e9d3ad6513c466e1bad28ed60f447808160e3186bc94",
+    "native/src/work_execution.rs": "cd6e2c6190667b4bc02bc1df9a8728f67810e0ce36bb8f9c2bf6dc89cdec1eae",
+    "native/src/codex_host.rs": "6338140167a89c120a3a593fd42a800829da57a3ae2419462e10b93b3f7d846b"
+  },
+  "source_review": {
+    "prior_work_execution_sha256": "06491aaad08fee62f523dbf073b259043333aa6a73ef8a77b8154a926b4ffe79",
+    "current_work_execution_sha256": "cd6e2c6190667b4bc02bc1df9a8728f67810e0ce36bb8f9c2bf6dc89cdec1eae",
+    "changed_native_paths_since_v4": [
+      "native/src/work_execution.rs"
+    ],
+    "added_lines": 18,
+    "other_21_native_source_hashes_unchanged": true,
+    "assessment": "Exact hash-verified v4/v5 diff adds the canonical transition table after existing ownership/session/cancellation checks. Same-state observations remain legal. The internal observer verifies current attempt/fence before returning an already-stopped durable work unchanged for delayed non-stopped progress; stopped exit metadata may still be retained. No new outcome tuple, immutable metadata or lifecycle policy was added."
+  },
+  "verified_execution": {
+    "binary_sha256": "02156b6697e3f61e70fe9933f060c86ac1a11d2f0bf2e04d51098c44a2ba5ef8",
+    "main": {
+      "tests": 189,
+      "original": 146,
+      "work": 43,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "missing_or_duplicate": [],
+      "baseline_changes": []
+    },
+    "edges": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "baseline_changes": []
+    },
+    "lifecycle": {
+      "tests": 1,
+      "synthetic_corruption_subcases": 3,
+      "pre_fix_failed_subcases": 3,
+      "corrected_failed_subcases": 0,
+      "errors": 0,
+      "all_rejected_read_preservation": true,
+      "baseline_changes": []
+    },
+    "current_deterministic_passed_identities": 192
+  },
+  "resolved_findings": [
+    {
+      "id": "WE-EDGE-01",
+      "resolution": "Durable hold cancellation flag retained; unchanged two-case edge profile passes again on v5."
+    },
+    {
+      "id": "WE-EDGE-02",
+      "resolution": "Fresh pending invocation after all prior invocations are quiescent remains allowed; unchanged edge profile passes again on v5."
+    },
+    {
+      "id": "WE-EDGE-03",
+      "resolution": "No-output work-show remains independent of runtime path obstruction; unchanged full main profile passes on v5."
+    },
+    {
+      "id": "WE-EDGE-04",
+      "resolution": "Stopped is terminal during replay, backward status transitions are rejected, and stale same-fence owner progress cannot revive a stopped attempt. Exact frozen one-case regression fails on v4 and passes on v5; delayed-owner handling is independently source-reviewed."
+    }
+  ],
+  "findings": [],
+  "open_questions": [],
+  "independent_weed": {
+    "review_sha256": "2483b88f2fe13dc6fff340959b95f2866cff0763e779e99863a12d6066aeadd5",
+    "typed_result_sha256": "ace0e852672400b31bb98451eb8bfce6e7eae284f2f96873bd09364ba1b263a0",
+    "verdict": "clean",
+    "scope": "Current-source reconciliation and three corrected supplemental tests; the separately completed full189 result is pinned above. Earlier dirty weed and wording draft remain retained."
+  },
+  "preservation": {
+    "frozen_inputs": {
+      "reports/work-execution/frozen-test-design-v2.json": {
+        "sha256": "f554b46b208e6c505b81f2e4ac54daed24ec0babed15a1297d41b47170221a02",
+        "files_checked": 704,
+        "changes": []
+      },
+      "reports/work-execution/frozen-dogfood-control-v1.json": {
+        "sha256": "0e0116ba715615e154b42582cefeea32252b7dcd3e1a4f130c04eea9380d7e91",
+        "files_checked": 23,
+        "changes": []
+      },
+      "reports/work-execution/help-regression/frozen-test-design-v1.json": {
+        "sha256": "6203345ffb52ed0c32edf15e6f9aebbabaf574a01f59cd98a4a148f4c556f335",
+        "files_checked": 16,
+        "changes": []
+      },
+      "reports/work-execution/edge-regressions/frozen-test-design-v1.json": {
+        "sha256": "9b3f190a90349ea396fc168ff1e311450bc5dbac8e6593cb3bb91608c89a2ec2",
+        "files_checked": 187,
+        "changes": []
+      },
+      "reports/work-execution/lifecycle-regression/frozen-test-design-v1.json": {
+        "sha256": "6a907569bfdea3d70204b7f3d25cf0b24e2e7b074c91401df7e648431270acb8",
+        "files_checked": 187,
+        "changes": []
+      }
+    },
+    "pre_task_files": {
+      "tests/": {
+        "files_checked": 15,
+        "changes": []
+      },
+      "reports/": {
+        "files_checked": 541,
+        "changes": []
+      }
+    },
+    "real_head_unchanged": true,
+    "real_refs_unchanged": true,
+    "real_index_unchanged": true
+  },
+  "limits": [
+    "This is an independent architecture/source/evidence review, not the final native witness or an Allium convergence claim.",
+    "The terminal stimuli are synthetic corrupt-store appends. No live scheduling or process-reaping race was reproduced; the conservative owner-discard branch is source-reviewed.",
+    "All192 currently passing identities use deterministic conformance profiles. The separate actual-help regression remains intentionally red until the real Codex trial changes the help source.",
+    "Actual model source editing, supported interruption, exact-session continuation, final build/provenance, six-check witness, explicit review/adoption and work completion remain to be demonstrated.",
+    "The reference profile remains trusted local and POSIX. Process tests require scoped observation permissions; child execution uses workspace-write and no bypass flags."
+  ],
+  "decision": "The corrected current source may be snapshotted into a fresh disposable repository and used for the already-reviewed real-host trial. Keep snapshotv1 and all counterexamples; do not claim final work completion at this gate.",
+  "independence": "Reviewer authored no specification, test, runner, host fixture, native implementation, controller or weed result."
+}

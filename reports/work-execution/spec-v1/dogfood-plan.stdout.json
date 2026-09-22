@@ -1,0 +1,42 @@
+{
+  "diagnostics": [],
+  "obligations": [
+    {
+      "category": "rule_success",
+      "dependencies": {
+        "trigger_emissions": [
+          "HelpDisplayed"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ShowHelp succeeds when all preconditions are met",
+      "id": "rule-success.ShowHelp",
+      "source_construct": "ShowHelp",
+      "source_span": {
+        "end": 386,
+        "start": 194
+      }
+    },
+    {
+      "category": "surface_actor",
+      "description": "Verify surface HelpOutput is accessible only to the specified actor",
+      "id": "surface-actor.HelpOutput",
+      "source_construct": "HelpOutput",
+      "source_span": {
+        "end": 824,
+        "start": 452
+      }
+    },
+    {
+      "category": "surface_provides",
+      "description": "Verify provided operations on HelpOutput appear/hide based on when conditions",
+      "id": "surface-provides.HelpOutput",
+      "source_construct": "HelpOutput",
+      "source_span": {
+        "end": 543,
+        "start": 514
+      }
+    }
+  ],
+  "version": 3
+}

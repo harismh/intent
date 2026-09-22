@@ -1,161 +1,218 @@
-# Intent: a specification-driven prototype
+# Intent: Allium-driven specification graph
 
-**Write behavioral intent, link shared meanings, and inspect implementation evidence.**
+**Author behavior once in Allium. Connect it to goals, implementation tests, and explicit adoption.**
 
-This repository contains an original draft language/service specification and a working
-reference implementation built against its requirements. Start with [SPEC.md](SPEC.md).
-The implementation is local and needs no API key, model, network service, or third-party
-Python package.
+Version 0.8 runs the harness in Rust and consumes the pinned official `allium-parser`
+crate directly. The official Allium Tools CLI supplies checking, analysis and test planning.
+The service preserves its AST in a generated graph, tracks multiple implementations,
+and records accepted revisions in Git. There is no second behavioral DSL or expression runtime.
 
-## Run the complete demonstration
+[The user's guide](USER_GUIDE.md) covers common commands and day-to-day agentic workflows.
 
-Requires Python 3.11+ and Node.js 18+. From this directory:
+[The specification](SPEC.md) is the service contract. [Allium integration](ALLIUM_SPEC.md)
+and [graph interfaces](GRAPH_SPEC.md) describe its implementation boundaries.
+The [Racket DSL exploration](DSL_EXPLORATION.md) compares optional organizational
+authoring, graph queries, and implementation generation against this design.
+Its language examples and integration routes are proposals.
+
+[Workspace conventions](WORKSPACE_SPEC.md) and [hosting the Allium loop](WORKFLOW_SPEC.md)
+describe discovery, agent handoffs and retained workflow observations.
+[Test-design review](TEST_REVIEW.md) describes the reviewed baseline before implementation.
+The [readiness and review trial](reports/test-review/README.md) retains independent reviews,
+counterexamples and red/green evidence.
+
+The optional [requirements and review governance profile](REVIEW_GOVERNANCE.md) retains
+requirement revisions, scoped decisions, test baselines and review records in
+`review-governance.json`. Its canonical behavior is specified in
+[review-governance.allium](specs/harness/review-governance.allium). Enabling the profile adds
+implementation-entry, witness-checkpoint and committed-adoption checks; preparatory
+elicitation, propagation and review remain available. Existing projects without the profile
+retain the earlier host review procedure.
+
+The [local work execution profile](WORK_EXECUTION.md) adds Git-backed work items
+and one Codex CLI adapter for local macOS/Linux execution, explicit session
+continuation, recovery and human holds. It uses the configured model and saved
+authentication with workspace-write sandboxing. Review, witness and explicit Git
+adoption remain separate gates; host success alone does not complete work.
+
+## What is authored
+
+| Artifact | Responsibility |
+| --- | --- |
+| `.allium` files | Entities, behavior, rules, invariants, and unresolved questions |
+| `project.json` | Entry files, stable declaration identities, catalog locations |
+| `catalog.json` | Organizational goals, alternative refinements, references to Allium behavior |
+| Target source and ordinary tests | Independent implementations and checks of the Allium specification |
+| `targets.json` | Commands, artifact fingerprints, bindings, and reviewed test-to-Allium mappings |
+| Git adoption decisions | Which candidate interpretation and implementation revision is accepted |
+
+Catalogs and manifests contain no executable expectations. The graph, test plans, evidence,
+and agent contexts are derived artifacts. Tests are implementations of verification; Allium
+remains their behavioral authority.
+
+For example, [totals.allium](examples/billing/specs/arithmetic/totals.allium) declares:
+
+```allium
+entity Total {
+    values: List<Decimal>
+    amount: Decimal
+    invariant ExactTotal { this.amount = this.values.sum }
+    invariant EmptyIsZero { this.values.count != 0 or this.amount = 0 }
+}
+rule TotalValues {
+    when: TotalValues(values)
+    ensures: Total.created(values: values, amount: values.sum)
+}
+```
+
+The fixture independently implements this behavior in Python and JavaScript. The JavaScript
+implementation uses scaled BigInt arithmetic; Python uses Decimal. Their tests cover empty
+collections, duplicates, signed values, and amounts beyond JavaScript's safe integer range.
+Other Allium files describe invoice creation/issuance and an independent telemetry module.
+
+## Explore or start a workspace
+
+The [billing example](examples/billing/README.md) organizes canonical specs by context and
+keeps implementations in their native language folders. Linked guides, runtime reading paths
+and decisions provide human discovery. Tools infer locations and offer alternate graph views.
 
 ```sh
-python3 -m intent demo --output reports/demo
+bin/intent discover --root examples/billing
+bin/intent workspace-view --root examples/billing --by lifecycle
+bin/intent workspace-graph --root examples/billing --output /tmp/workspace-graph.json
+bin/intent workspace-init --root /tmp/new-allium-project --namespace commerce
 ```
 
-Read [the generated demonstration report](reports/demo/REPORT.md) or inspect
-[its JSON summary](reports/demo/summary.json).
+Existing layouts work through optional `allium-workspace.json` overrides. Discovery does not
+execute guessed commands or decide whether a specification has been adopted.
 
-The command runs actual Python and JavaScript implementations and checks these steps:
+The upstream Allium skills and phase schemas are pinned separately from the CLI and vendored
+unchanged. `loop-prepare` emits a scoped request for an agent host; `loop-checkpoint`,
+`loop-ingest` and `loop-check` bind its native ledger/trace/witness to current source and target
+revisions. [Follow the host contract](WORKFLOW_SPEC.md) to run this flow. `loop-prepare`
+prepares a request; `work-launch` provides the optional local Codex execution path.
+An optional `git-init --require-loop` policy makes retained current
+loop evidence an additional adoption gate. Tests passing, witness PASS and adoption remain
+separate states.
 
-1. Billing's `SUM` and Sales' `TOTAL_OF` resolve to `arithmetic.sum`.
-2. Invoice total and order total remain separate domain properties.
-3. JavaScript's explicit `--legacy-empty` fault injection returns NULL for an empty sum.
-   Three shared scenarios fail; Python passes the same contract.
-4. Removing that flag produces 18 passing examples across the two targets.
-5. The command changes a **copied** sum contract to require NULL for empty input.
-   Sum, invoice, and order evidence becomes stale. Finalization remains current.
-6. Rechecking the unchanged targets produces six fresh failures, demonstrating that stale
-   evidence cannot establish satisfaction of the changed contract.
-7. An incomplete document produces separate clarification and binding work items.
+## Run the prototype
 
-The deliberate defect is a controlled test fixture. The demo does not claim autonomous
-agent repair. Source examples remain unchanged. The copied project under `reports/demo`
-ends at revision 2, so its sources correspond to the revised graph/evidence; the original
-examples in this repository retain revision 1.
-
-## What the document looks like
-
-```text
-INTENT 0.1
-DOMAIN Billing
-IMPORT "core.intent" AS Core
-ALIAS SUM = Core.Sum
-
-ENTITY Line ID "billing.line"
-    FIELD amount: Decimal
-END
-
-ENTITY Invoice ID "billing.invoice"
-    FIELD lines: List<Line>
-    FIELD status: String
-END
-
-DERIVE Invoice.total ID "billing.invoice.total"
-    RETURNS Decimal?
-    AS SUM(Invoice.lines.amount)
-END
-
-SCENARIO "Three lines" ID "billing.total.three"
-    FOR Invoice.total
-    GIVEN Invoice = {lines: [{amount: 100}, {amount: 200}, {amount: 50}], status: "draft"}
-    EXPECT result = 350
-END
-```
-
-`Invoice.total` denotes a property. `SUM` denotes an operation used to derive it.
-The alias is an explicit accepted mapping. An undeclared `TOTAL(...)` produces an
-unresolved reference; the linker does not guess that it means summation.
-
-## Explore individual stages
+The harness requires its Rust executable, Git and the pinned Allium Tools 3.6.1 CLI.
+Building requires a current Rust/Cargo toolchain and cached dependencies or download access.
+Installation and normal harness use need no Python. The optional billing target checks and
+demo require Python 3.11+ and Node.js 18+; contributor conformance tests also use Python.
+Discovery, graph, test and Git commands need no model or API key.
+Running upstream semantic phases requires an agent host.
 
 ```sh
-# Lexical tokens, source positions, and document-local syntax.
-python3 -m intent parse examples/billing.intent --output reports/syntax.json
-
-# Cross-document meanings, references, dependencies, and fingerprints.
-python3 -m intent link examples/billing.intent examples/sales.intent --output reports/graph.json
-
-# The intentional defect returns exit code 1 and writes all evidence.
-python3 -m intent verify examples/billing.intent examples/sales.intent --manifest examples/targets.json --output reports/baseline.json
-
-# Both corrected targets pass.
-python3 -m intent verify examples/billing.intent examples/sales.intent --manifest examples/targets.fixed.json --output reports/passing.json
-
-# Independent meaning / binding / evidence / freshness dimensions.
-python3 -m intent check examples/billing.intent examples/sales.intent --manifest examples/targets.fixed.json --evidence reports/passing.json --output reports/status.json
-
-# Work packets for an engineer or future agent runner.
-python3 -m intent plan examples/billing.intent examples/sales.intent examples/incomplete.intent --manifest examples/targets.fixed.json --evidence reports/passing.json --output reports/work.json
-
-# Semantic impact between the two snapshots from the demo.
-python3 -m intent impact --before reports/demo/01-graph.json --after reports/demo/07-revised-graph.json
+sh scripts/setup_native.sh
+bin/intent lower --project examples/billing/project.json --output /tmp/billing-module.json
+bin/intent requirements --project examples/billing/project.json --output /tmp/billing-requirements.json
 ```
 
-Exit codes: `0` means the requested analysis completed; `1` means verification has failed
-or blocked examples; `2` means invalid source syntax, configuration, input, or I/O.
-Linking partial knowledge is a successful analysis with diagnostics in its output.
-
-## Implementation map
-
-| Component | Implementation | Specification |
-| --- | --- | --- |
-| Tokens, declarations, expressions | [intent/syntax.py](intent/syntax.py) | §§5–6 |
-| Identity, alias resolution, dependency graph, fingerprints | [intent/graph.py](intent/graph.py) | §§4, 7–8 |
-| Types, assertions, action snapshots, adapter calls | [intent/runtime.py](intent/runtime.py) | §§6, 9–10 |
-| Evidence, status, work packets | [intent/service.py](intent/service.py) | §§10–11 |
-| CLI | [intent/__main__.py](intent/__main__.py) | §12 |
-| Acceptance demonstration | [intent/demo.py](intent/demo.py) | §15 |
-| Target implementations | [Python](adapters/python_target.py), [JavaScript](adapters/javascript_target.mjs) | §9 |
-
-The lexer preserves source positions. Linking uses explicit IDs and scoped declarations.
-Semantic hashes resolve aliases to canonical IDs and exclude labels, comments, and paths.
-Dependency hashes include relevant scenarios. Target fingerprints cover command, bindings,
-and declared implementation artifacts; evidence also records the verifier's source hash.
-
-The same declared scenarios exercise both targets through a tagged-decimal JSON protocol.
-JavaScript uses scaled BigInt arithmetic; Python uses Decimal with sufficient precision.
-Examples include negative values, duplicates, and amounts beyond JavaScript's safe-integer
-range. Expected results are literal values written in the specification documents.
-
-## Verify the implementation against the specification
+To exercise the optional Python and JavaScript billing implementations, install their
+runtimes and then run:
 
 ```sh
-python3 tests/run_conformance.py --output reports/conformance.json
+bin/intent verify --project examples/billing/project.json --manifest examples/billing/targets.json --output /tmp/billing-evidence.json
+bin/intent check --project examples/billing/project.json --manifest examples/billing/targets.json --evidence /tmp/billing-evidence.json
+bin/intent plan --project examples/billing/project.json --manifest examples/billing/targets.json --evidence /tmp/billing-evidence.json
 ```
 
-This runs the acceptance suite and generates a [requirement-to-test matrix](reports/conformance.md)
-plus [structured results](reports/conformance.json). The tests cover both valid operation
-and failure modes: aliases, identity, incomplete meaning, precision, stale evidence,
-invalid inputs, cyclic references, protocol failures, and action contracts.
+Setup builds both tools from source and keeps them in the ignored `.tools` directory.
+Allium's vendored source is checked against its pinned inventory. Add `--offline` when
+Cargo dependencies are cached. `sh scripts/setup_allium.sh` installs only Allium and
+also accepts `--source PATH` for a clean checkout at the locked commit. Set `INTENT_ALLIUM` or use
+`--allium PATH` for an existing compatible installation. After setup, these operations work
+offline. [The tool lock](allium-tools.lock.json) records the upstream commit, and the native
+build verifies the captured official parser sources. `bin/intent` and its selected Rust
+executable are the supported harness entry points. The [Rust-only contract](specs/harness/rust-only-promotion.allium)
+retires the Python launcher and reference engine from the active distribution; historical
+sources remain recoverable in the [archive](archive/README.md). Missing native installations
+fail with setup guidance instead of selecting another engine.
 
-After changing verifier source, rerun the demo to refresh the bundled example evidence.
-Verifier changes intentionally invalidate previous evidence.
+`requirements` exposes Allium's generated obligations, subject eligibility and a review
+template. Actor declarations remain in context but are not standalone binding/catalog
+obligation subjects. `loop-prepare` and `loop-checkpoint` reject incomplete selected contexts;
+`check` returns nonzero for unresolved diagnostics even when target tests pass. A reviewer
+maps real tests to those obligations and records the reviewed semantic closure in each
+mapping's `against` field. Verification does not update those pins. Changing Allium behavior
+blocks the old mappings until their tests have been reviewed against the new specification.
+Comments and whitespace do not require semantic reapproval.
 
-## Scope of the prototype
+A passing suite reports `passing-tests`, with its declared coverage and revision. It does
+not prove that the tests are exhaustive or that a prose goal has been achieved.
 
-The draft uses a deliberately bounded executable profile. It supports records, lists,
-exact decimals, derived properties, abstract capability contracts, action pre/post-state
-snapshots, scenarios, explicit aliases, and blocking questions.
+## Inspect the graph and scoped agent context
 
-Derived properties execute in the service using each target's capability bindings. The
-prototype therefore demonstrates portable domain composition, not an independently
-generated invoice application in each language. Actions do execute target code and
-validate its returned state. External effects and persistent state are outside the model.
+```sh
+bin/intent graph --project examples/billing/project.json --manifest examples/billing/targets.json --evidence /tmp/billing-evidence.json --output /tmp/billing-graph.json
+bin/intent graph-check --graph /tmp/billing-graph.json
+bin/intent trace --graph /tmp/billing-graph.json --intent billing.issue
+bin/intent context --graph /tmp/billing-graph.json --focus billing.issue --purpose implementation --output /tmp/billing-context.json
+bin/intent context-check --graph /tmp/billing-graph.json --packet /tmp/billing-context.json
+bin/intent context-read --graph /tmp/billing-graph.json --packet /tmp/billing-context.json --resource index --max-bytes 8192
+bin/intent context-read --graph /tmp/billing-graph.json --packet /tmp/billing-context.json --resource scope
+```
 
-Passing evidence means **the authored examples passed**. Normative prose is fingerprinted
-but is not automatically evaluated. The system does not prove completeness or universal
-correctness. It does not discover all existing code, automatically reconcile synonyms,
-dispatch agents, generate full applications, or call a theorem prover.
+Contexts retain the relevant import component, source anchors, observations, and outstanding
+work. Independent modules stay outside that slice. Traversal terminates through visited
+context/definition pairs; an optional definition budget exposes its remaining frontier.
+The `context` command produces packets for agents; it does not launch agents or grant adoption authority.
 
-Adapters execute as trusted local subprocesses selected by the manifest. Source files
-and evidence are not executed as code. Runtime versions are recorded during verification;
-freshness checks compare declared artifacts and configuration without re-running runtime
-probes. Environment changes beyond those fingerprints are not fully attested.
+The default packet is a compact index with references, capped at 16 KiB. Follow its
+`next_cursor` using `--cursor TOKEN`, or fetch a listed reference with
+`--resource 'node:<node ID>'`. Definition bodies, source anchors, bindings, evidence and
+work remain available exactly; large nodes arrive as JSON-text chunks. Read the relevant
+source before acting. `closure.complete` describes traversal, while `next_cursor` describes
+delivery. Use `--format full` for the earlier embedded packet. See
+[the retrieval contract](RETRIEVAL_SPEC.md) for wire limits and freshness rules.
+The [retained retrieval comparison](reports/compact-retrieval/README.md) measures initial
+packets and verifies exact retrieval against the earlier lifecycle trial graphs.
 
-The next design decision is whether this language should remain its own small frontend or
-become an interchange layer beneath Allium or another authoring format. The prototype
-makes the graph, adapter protocol, and evidence model explicit so that decision can be
-made independently of the syntax.
+## Review and adopt through Git
+
+All Git operations read committed blobs. A dedicated accepted ref records decisions without
+checking out another branch or changing the user's index. Local repository access is the
+authority boundary. The full command sequence is in [SPEC §8](SPEC.md#8-git-review-and-adoption).
+
+Passing tests leave candidate alternatives unselected. Adoption requires a prepared attempt,
+current evidence, full declared coverage of selected obligations, and an explicit decision.
+Changes to selected Allium behavior or organizational intent require a policy attempt even
+when every implementation test passes. Implementation-only changes can retain the policy.
+
+## Reproduce the checks
+
+```sh
+bin/intent verify --project examples/billing/project.json --manifest examples/billing/targets.json --output /tmp/billing-evidence.json
+bin/intent check --project examples/billing/project.json --manifest examples/billing/targets.json --evidence /tmp/billing-evidence.json
+# Choose a fresh directory; existing reports are preserved.
+bin/intent demo --output /tmp/intent-allium-demo
+```
+
+The [current conformance profile](reports/bootstrap-cleanup/profile-v1/conformance.json)
+preserves the 205 cases from the [Rust-only promotion](reports/rust-only-promotion/),
+including all 196 earlier case bodies and identities. Pass it with the runner's `--manifest`
+option; the [user guide](USER_GUIDE.md#check-changes-to-the-harness-itself) gives the command.
+Python runners and the test-only
+RPC facade execute the native engine. Earlier runners and frozen manifests retain their
+original scope and hashes; they are historical evidence, not interchangeable current baselines.
+
+The [migration report](reports/rust-migration/README.md) retains the reviewed baseline,
+staged native conformance and independent review. Its 102 cases include all 93 original
+service cases unchanged. The [conformance matrix](reports/conformance.md) maps the original
+service requirements to executable checks. The [executed Rust demo](reports/rust-migration/demo-native-final/REPORT.md) detects an injected JavaScript defect,
+passes 22 target checks after removing it, blocks old tests after a spec change, and completes
+review/adoption and policy revision in a fictional temporary Git repository. Its exported
+Git bundle retains accepted history. It does not initialize an accepted ref in this repository.
+
+## Migration and limits
+
+The previous prototype is preserved in [archive/prototype-0.5.zip](archive/prototype-0.5.zip).
+Its custom parser, evaluator, native examples, and credential registry are retired from the
+active code. Old evidence and accepted-state schemas are rejected; see [MIGRATION.md](MIGRATION.md).
+
+Dependencies currently use conservative module/import components. Coverage mappings are
+reviewer claims, and target results are unsigned local process observations. This prototype
+does not implement formal proofs, authenticate an untrusted runner, configure remote Git
+permissions, deploy applications, or maintain a durable simulation/event store.

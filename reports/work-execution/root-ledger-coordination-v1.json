@@ -1,0 +1,565 @@
+{
+  "goal": "Implement minimal Git work items and a Codex CLI reference host, with reviewed Allium behavior, interruption/resumption and explicit adoption.",
+  "mode": "spec-first",
+  "tick": 4,
+  "active_inner_loop": "actual-git-adoption-and-work-completion",
+  "completed_sub_goals": [
+    "pre-change146 baseline passes",
+    "live Codex start and exact-session resume interface checked",
+    "independent spec architecture review approved; six findings resolved",
+    "corrected native build passes main189 plus edge2/lifecycle1 with clean independent weed"
+  ],
+  "open_questions": [],
+  "generated_test_hashes": {
+    "tests/run_conformance.py": "24597a938b6cc78e795c0dd89aa3fda99438c8f5f11538286862f5c8ecb19950",
+    "tests/run_review_governance.py": "9382ffcd6b04dabbcc2f85832a2227cb20c149ba5bf128c373e74c5b70c95390",
+    "tests/run_work_execution.py": "5547acbd3f32f30c4d5f4b7bad8d0c90af48bd749ee4d42a106eb91a6f524c65",
+    "tests/rust_conformance.py": "12705d2566c44119b587e3840574922296243b249a122ad405d831b0d5d63284",
+    "tests/rust_facade.py": "2f910b6c8d73a1c1e312d744a2f9cbad3dc7704d13c39e9c5afcce7a7c7e197c",
+    "tests/rust_migration_contract.py": "9b2d2c9af1fefaf99559e411774e026d024de0904a3f67683ff1c3bbc0e5ea35",
+    "tests/support.py": "4a013f60378912ec4b9559e7978ecda7f7eaab9141fd8abd62cbd0cac102e3ee",
+    "tests/test_allium.py": "10e131611f6396afb96e7e3d8535fc775bfef48f0a79f3ced590768407af2c44",
+    "tests/test_graph.py": "5bacdb546276cc13e79779792aac02d0d499327b22d65de1f80f783feeb10f61",
+    "tests/test_pipeline.py": "0374922865323250b52152a687fb2de51dbb8682d52210044d79746df6248f2d",
+    "tests/test_readiness.py": "4851ea5dbee7caaaed76e7cc3eb9672653653d343f454f3d6046b5c04d0f1e3f",
+    "tests/test_registry.py": "00c7aa332df7d0eefc5a4fd2b0134e104ecd513902dd67ba49f6043c0b27d7f4",
+    "tests/test_retrieval.py": "fcd7419a49876b5ed9f2948ef06d333acc6ff59252e4b7254ed5394294674ba3",
+    "tests/test_review_governance.py": "87a2a1307142b4f78430bcdbf0d21b9212f1b85bf41e2303057225c4231def4b",
+    "tests/test_work_execution.py": "1fdffb2c8bbdb78bf52f049d1a29f3f0f7169ed10dcc3cf93293dc6612f533e3",
+    "tests/test_workflow.py": "2998dc1395e12143531207a77f400c7c805093ee6a346808bbf9d4767c54ef32",
+    "tests/test_workspace.py": "54e899d933eaabd3ec75fea54832b6cddc0a6e8923599268bd13414ee3646449",
+    "tests/work_execution_host_fixture.py": "545700bfcb39e38b307cd9989cd9473f14d66af0134247fdd9f9913bebdadcf3",
+    "tests/work_execution_support.py": "e49e51744f93cb3c3220a05d7e1981663a8717907ce16c5ba4e8f3e1caa7d5f8",
+    "tests/test_help_discovery.py": "398d7cc288f786d9057afb46ccbd87e56f0635b27c9edc33c787136636a8bdba",
+    "tests/run_help_discovery.py": "65592543df681c613b68cdf7eb127874cb9bc90edeb07779809fe66c4b44be1e",
+    "tests/run_work_execution_edges.py": "a0be01af75891f5e5bd5086fb672b2bb115b2eca035737f77eb02a2a87d553aa",
+    "tests/test_work_execution_edges.py": "89cfbc3910502dfa59326b0dc47874efe07080006dc5dd072ab6b076781f4ffa",
+    "tests/run_work_execution_lifecycle.py": "884a93f2ed6aca2f3105a4ec9ef2def8f6caa2e4f7a67ccf7306efc241c54e60",
+    "tests/test_work_execution_lifecycle.py": "a06050178ac5b3e749931c21b21028106845ebf85bbc474f489a9fdb440ee880",
+    "tests/run_work_execution_descendants.py": "5b234040a9a7e6fa2adaa106ed0b5f2a892d166bea35be7a78dd4052aa93f509",
+    "tests/test_work_execution_descendants.py": "3bc40dda80b73e0a8a5faa6c1818d8ff3b1524361a9b8aa3e5c4afda920eda25",
+    "tests/work_execution_descendant_fixture.py": "a99f6f8642f448eef3f095277260a7dd691bb5bd86f79eb86abb08af92801d0e",
+    "tests/run_work_execution_recovery_shape.py": "d69a8b04d9e3e708862ef160a1ac9cdb532d22e492a7edb140c137b6d32ac333",
+    "tests/test_work_execution_recovery_shape.py": "4c0c0d10ba8ac1df81fc7412df63c876b88e755f1955998cd6c2f85bb85f9341",
+    "tests/run_work_execution_owner_identity.py": "e54ffc6b2806a4fcfcf8511d207f72e1c30cc9d51df32a50bcdd213233bdb8d7",
+    "tests/test_work_execution_owner_identity.py": "1541a1fec937b233605a3a71f618e4ffdba391731947ddf1701140de4cd79a87"
+  },
+  "last_results": {
+    "baseline": {
+      "status": "pass",
+      "path": "reports/work-execution/legacy-before.json",
+      "sha256": "09cf0b1d546910cf6ae9e0aa6afce4d326622cad65442b63ce2cb3bf91eaba88",
+      "tests": 146
+    },
+    "host_interface": {
+      "status": "pass",
+      "path": "reports/work-execution/host-interface.json",
+      "scope": "connectivity and explicit session continuation; not interrupted work/adoption"
+    },
+    "propagation": {
+      "status": "v2 translation approved/frozen; three separate supplemental profiles approved/frozen",
+      "agent": "allium_propagate_work_execution"
+    },
+    "architecture": {
+      "path": "reports/work-execution/architecture-review.json",
+      "verdict": "buildable-with-bounded-invariants",
+      "sha256": "2ca86b4f3fc588bd059f8f68da98d0428704cce1e63eb3cc4a033c6105de35f1"
+    },
+    "spec_review": {
+      "path": "reports/work-execution/spec-architecture-review-v3.json",
+      "sha256": "3cf662f3d0a4a894dbecdeda8123eab17b15dd3997ec91a9627376949601e36c"
+    },
+    "tend": {
+      "status": "complete",
+      "artifacts_directory": "reports/work-execution/spec-v3",
+      "open_questions": [],
+      "amendments": [
+        "work help discoverability",
+        "source/build provenance bindings",
+        "supported SIGTERM interruption",
+        "exact managed-worktree HEAD candidate"
+      ]
+    },
+    "test_design": {
+      "status": "v2 independently approved/frozen; v1 history retained",
+      "review": "reports/work-execution/test-design-review-v3.json",
+      "frozen_baseline": "reports/work-execution/frozen-test-design-v2.json",
+      "frozen_baseline_sha256": "f554b46b208e6c505b81f2e4ac54daed24ec0babed15a1297d41b47170221a02",
+      "manifest_sha256": "6deee563b6fc3c88e58c38e6d207b36fa0a8c83022c9e9f79834509fc6aac2c3",
+      "new_tests": 43,
+      "full_tests": 189,
+      "root_hash_check": {
+        "schema": "intent.work-execution.freeze-check.v2",
+        "frozen_baseline": "reports/work-execution/frozen-test-design-v2.json",
+        "frozen_baseline_sha256": "f554b46b208e6c505b81f2e4ac54daed24ec0babed15a1297d41b47170221a02",
+        "files_checked": 704,
+        "mismatches": [],
+        "pass": true,
+        "snapshot": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/frozen-work-v2"
+      }
+    },
+    "implementation_readiness": {
+      "path": "reports/work-execution/implementation-plan.json",
+      "sha256": "87eb2ebb326a43e4775f2a746bca9be90f906e8b7f435ed4cb5d19069242aff3",
+      "native_edits_started": true
+    },
+    "red": {
+      "path": "reports/work-execution/red-before-v1.json",
+      "sha256": "1c2e8c6c904e0c1acecf03962070954e92e9ffd5591e7aa61a29f94decdff038",
+      "tests_run": 43,
+      "passed": 0,
+      "failure_observations": 54,
+      "unimplemented_public_interface_observations": 53,
+      "meaningful_help_semantic_red": 1,
+      "errors": 0
+    },
+    "implementation": {
+      "status": "v8 approved pretrial49 actual pass; final196 and real-host trial pending",
+      "agent": "allium_elicit_work_host",
+      "latest_report": "reports/work-execution/implementation-work-v8.json",
+      "report_sha256": "70a7c8d6a9b744efa1122ef0efdf9de4928fd5e073b488e1907651641ca2b2c9",
+      "scope": "work43 + supplemental6 on one corrected candidate",
+      "passed_cases": 49,
+      "failures": 0,
+      "errors": 0,
+      "candidate_sha256": "a7ec38b03f98452e00620aafedd9a149a96680676404ede2374a343be8c7ac7f",
+      "latest_build": "reports/work-execution/implementation-build-v8.json",
+      "retained_driver": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/intent-work-host-v8"
+    },
+    "propagate": {
+      "path": "reports/work-execution/propagate-result-v2.json",
+      "sha256": "0c1da8f11858fb4e21f171c963a01024d765885aac38a9b99af28d28bae3febe"
+    },
+    "propagate_schema": {
+      "path": "reports/work-execution/propagate-schema-validation-v2.json",
+      "sha256": "74ce5e54b3cff95e9792374598c787ae3824f873b20e36400cfb713f6ed64c74"
+    },
+    "red_classification": {
+      "path": "reports/work-execution/red-before-summary-v1.json",
+      "sha256": "11300a93795a918ea6083c26daf32b4672424a4dcf4172c106fb73c2408cc48d"
+    },
+    "dogfood_helper": {
+      "status": "genuine witness PASS ingested; proposal current with no blockers; explicit adoption running",
+      "profile": "intent-dogfood-deferred-cessation/1",
+      "snapshot_commit": "1db7e51c4cec1b45d835f456778e98150017d562",
+      "source_files": 1012,
+      "snapshot_manifest": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-snapshot-v3.json",
+      "control_directory": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3",
+      "driver_sha256": "a7ec38b03f98452e00620aafedd9a149a96680676404ede2374a343be8c7ac7f",
+      "source_transfer_authorization": "User explicitly approved source/context transfer to OpenAI with sure; same repository/destination retry",
+      "actual_trial_started": true,
+      "model_invocation_started": true,
+      "session_id": "01a0c211-3bcd-7d03-8585-a865ce6bf839",
+      "actual_baseline": "e7d89fa4fda99047c9423562bcaf3715c128809dde3fa31583f9e3dde76cac8b",
+      "actual_review_sha256": "d9d2a15ea0884cf06e1a9a998af5a4bf4183425f1397519d9e818913143ad799",
+      "work_base_revision": "31e1170c22e79638695a3b6ef1b19d83000839a8",
+      "launch_evidence": "live-trial-control-v3/runs/1789962296363279000-launch-and-interrupt-d249193417e94491acb3e3e46c6765ca",
+      "interruption_stage": "supervisor_exited_quiescence_pending",
+      "work_fence": 3,
+      "recovery_evidence": "live-trial-control-v3/runs/1789962722436972000-recover-7044497ebb4740f0a5a3a939bf69e861",
+      "resume_completed": true,
+      "resume_failure": "live-trial-control-v3/runs/1789962781073519000-resume-9bfb115c6f1d4a6a97c47b804f7278f0",
+      "final_gate_pending": true,
+      "resume_failure_scope": "controller observation before goal delivery; no request or raw thread.started for cancelled trial-resume-1",
+      "native_candidate_changed": false,
+      "frozen_inputs_changed": false,
+      "attempt": "trial-resume-2",
+      "resume_goal_delivery_observed": true,
+      "work_status": "pending",
+      "attempt_status": "stopped",
+      "quiescent": true,
+      "outcome": "succeeded",
+      "candidate": "b17888eba311f3b4ecd1fa70e429148ba214c25f",
+      "final_binary_sha256": "dfcaa8164e45923a6ff690ab4b8a7ddd2bf4db0827f4e2affe79286ab4f7addc",
+      "retry_evidence": "live-trial-control-v3/runs/1789964050535292000-retry-resume-f39ce80610fd445dbdb09cf1d2333ad4",
+      "checkpoint_failure": "live-trial-control-v3/runs/1789964360871219000-checkpoint-96f0fc56c82a4a6fbf7d2abddd597447",
+      "checkpoint": "live-trial-control-v3/runs/1789965404796361000-checkpoint-994e14db3339460283c84d4fe1e6aaf4/checkpoint.json"
+    },
+    "test_translation_review": {
+      "path": "reports/work-execution/test-translation-review-v1.json",
+      "sha256": "10574987c139a69e55039c769e11253a75691793ab61f46e3eff1d8c22da0f3c",
+      "decision": "synchronization/coherent-snapshot correction authorized; preserve all assertions and test identities"
+    },
+    "help_regression_review": {
+      "path": "reports/work-execution/help-regression/test-design-review-v1.json",
+      "sha256": "32f60884c396dfd58f90e9fc98d35738d9617eaacb04a485901cd50a92cd443c"
+    },
+    "help_regression_freeze": {
+      "path": "reports/work-execution/help-regression/frozen-test-design-v1.json",
+      "sha256": "6203345ffb52ed0c32edf15e6f9aebbabaf574a01f59cd98a4a148f4c556f335"
+    },
+    "help_regression_red": {
+      "path": "reports/work-execution/help-regression/red-before-help-fix-v1.json",
+      "sha256": "880b7999351ff6e32d4fe41023b6b6f5c33f5ced8ac9a7bea205e5584028afb4"
+    },
+    "amended_red": {
+      "path": "reports/work-execution/red-post-discovery-translation-v2.json",
+      "sha256": "af870765a9e7aa89b3267078b79951e25715593200fd4b7941ceef0e846514b2"
+    },
+    "native_edge_review": {
+      "path": "reports/work-execution/native-edge-review-v3.json",
+      "sha256": "4ab7130411e21e4020c40b530213138ecfbed17e2240501d98d4e127750d3ca2",
+      "status": "all four findings resolved; approved for actual trial"
+    },
+    "implementation_build": {
+      "path": "reports/work-execution/implementation-build-v8.json",
+      "sha256": "270b2547c651818bd86a05dde09002d2b2bb1ddccaf4b4b68c6513f0a727bf25"
+    },
+    "weed": {
+      "path": "reports/work-execution/weed-v8/weed-result.json",
+      "sha256": "cd74c1ddb7062865081333c37043589960a48d3860b36e0da68d99a8c73e2f79",
+      "status": "clean on pinned v8; approved actual pretrial49 passed"
+    },
+    "terminal_regression": {
+      "status": "approved red1/3 semantic failures then corrected green1/3; independent source review and clean weed retained",
+      "review": "reports/work-execution/lifecycle-regression/test-design-review-v1.json",
+      "freeze": "reports/work-execution/lifecycle-regression/frozen-test-design-v1.json",
+      "freeze_sha256": "6a907569bfdea3d70204b7f3d25cf0b24e2e7b074c91401df7e648431270acb8",
+      "tests": 1,
+      "synthetic_subcases": 3,
+      "red": "reports/work-execution/lifecycle-regression/red-build-v4.json"
+    },
+    "weed_schema": {
+      "path": "reports/work-execution/weed-v8/schema-validation.json",
+      "sha256": "202d1fce1a8cc12d4ddc6c8e520b932c11908e1806740c29e8262db186b6449e"
+    },
+    "edge_green": {
+      "path": "reports/work-execution/edge-regressions/green-build-v5.json",
+      "sha256": "091af1a7d6be0a480344025db7c3879ac26285161d4126dd0f9d20095006c6ce"
+    },
+    "lifecycle_green": {
+      "path": "reports/work-execution/lifecycle-regression/green-build-v5.json",
+      "sha256": "8980184f77b3d67a78cb77ac085deb8c5b2f3f05fede9a3a30c99f1a07c3f76b"
+    },
+    "live_quiescence_review": {
+      "status": "canonical defect confirmed; new reviewed regression pending",
+      "native_claim": "stopped/quiescent:true after owned group ceased",
+      "independent_observation": "two previously attributed tool process identities remained; retained snapshots lack stat/pgid, so active-vs-zombie and exact escape mechanism remain inference",
+      "later_observation": "all nine observed IDs absent at2026-09-21T02:03:48UTC; no signals; does not relabel failed bounded gate",
+      "approved_direction": "birth-bound observed-descendant inventory; fail closed on remaining/ambiguous observations; unchanged owned-group-only signalling; read-only recovery",
+      "trial_resolution": "Fresh corrected snapshot; retain uncertain interruption; independently observe cessation; read-only recovery before explicit saved-session resume. Original failed v2 stage remains unchanged."
+    },
+    "native_process_review": {
+      "path": "reports/work-execution/native-process-review-v4.json",
+      "sha256": "a80b54ede551d56e237ab4a5a0ebe66f80dacbb961ae9d86e00c146650854128",
+      "status": "approved-for-disposable-trial; exact v8 actual49 and all preservation gates confirmed"
+    },
+    "descendant_regression": {
+      "status": "approved actual v5 red then same frozen case green on v6 and v7",
+      "manifest": "reports/work-execution/descendant-regression/test-coverage-v1.json",
+      "manifest_sha256": "cafeb4dcb55e331265900eb42d33b69c96b6bf21c309c854a2c0643ea242f072",
+      "tests": 1,
+      "author": "allium_propagate_work_execution",
+      "reviewer": "allium_work_host_architecture",
+      "initial_manifest_sha256": "490cad4e369206dc1d7babe99a1aaab44909f92077ab038f1fe241741c4c2146",
+      "review_feedback": [
+        "Process-query errors never count as absence",
+        "Observed birth and fixture identity remain consistent on every live observation"
+      ],
+      "review": "reports/work-execution/descendant-regression/test-design-review-v1.json",
+      "review_sha256": "b96b4e9993d6da7b5d60633c96e59574199004bb072ed3e7c9cec0e8a9d93fac",
+      "freeze": "reports/work-execution/descendant-regression/frozen-test-design-v1.json",
+      "freeze_sha256": "c8f083d7d623cac718ba47027395d21736a400159abab9fbb532f9e0837e4eda",
+      "files_checked": 188,
+      "mismatches": [],
+      "red": "reports/work-execution/descendant-regression/red-build-v5.json",
+      "red_sha256": "1d65261467d097bb783fea143e2584fe4057750a5a4fdffbf629a29125d38ecd",
+      "red_tests": 1,
+      "red_failures": 1,
+      "red_errors": 0
+    },
+    "descendant_implementation_review": {
+      "status": "v6 lifecycle recovery correction verified; non-object JSON identity guard required",
+      "finding": "Concurrent recovery must not seal stopped while the birth-bound owner can still publish a newer descendant inventory",
+      "evidence_kind": "static source review; scheduler race not reproduced",
+      "correction": "attach to still-live verified supervisor before recovery terminalization",
+      "reviewer": "allium_work_host_architecture",
+      "additional_finding": "Reject scalar/array process identities before object-field reconciliation; source finding, no runtime malformed-input probe claimed"
+    },
+    "deferred_dogfood_helper": {
+      "status": "independently approved/frozen; no actual stage run",
+      "entrypoint": "reports/work-execution/dogfood_deferred_control.py",
+      "manifest": "reports/work-execution/dogfood-deferred-control-manifest-v1.json",
+      "manifest_sha256": "97c294c223354802489158c1d1aa10d6cc8fe7ebb3ad25733fadb1e512155bd5",
+      "review": "reports/work-execution/dogfood-deferred-control-review-v1.json",
+      "review_sha256": "1189123f058e31e0bcfb754e56e7c3c883a1dd74484f1515e867864e98486546",
+      "freeze": "reports/work-execution/frozen-dogfood-deferred-control-v1.json",
+      "freeze_sha256": "467a297c51d6305911b3416109c11c40cd13e9fc2957e9a60958cc13a250ef34",
+      "files_checked": 30,
+      "external_files_checked": 1,
+      "mismatches": []
+    },
+    "v6_supplemental_green": {
+      "descendant-regression/green-build-v6.json": {
+        "path": "reports/work-execution/descendant-regression/green-build-v6.json",
+        "sha256": "80833cc47f2bbdf142bfc196ec64e0e0615e17d420fd16bbcfe19eea2b7f580f",
+        "binary_sha256": "9c357c64613ef28e8d7346bcaf13288bf89e6d4e37da39d8ad9b74ba968d9969",
+        "tests_run": 1,
+        "failures": 0,
+        "errors": 0,
+        "baseline_changes": []
+      },
+      "edge-regressions/green-build-v6.json": {
+        "path": "reports/work-execution/edge-regressions/green-build-v6.json",
+        "sha256": "7b6670cde6e648d73050d6d1f9836d91d97d25a6b0158d54934f62fac1d95da3",
+        "binary_sha256": "9c357c64613ef28e8d7346bcaf13288bf89e6d4e37da39d8ad9b74ba968d9969",
+        "tests_run": 2,
+        "failures": 0,
+        "errors": 0,
+        "baseline_changes": []
+      },
+      "lifecycle-regression/green-build-v6.json": {
+        "path": "reports/work-execution/lifecycle-regression/green-build-v6.json",
+        "sha256": "f4cac6b6bf267170e914b497ce26f3f5f8cc9114b41cdb8b10b814e908267e56",
+        "binary_sha256": "9c357c64613ef28e8d7346bcaf13288bf89e6d4e37da39d8ad9b74ba968d9969",
+        "tests_run": 1,
+        "failures": 0,
+        "errors": 0,
+        "baseline_changes": []
+      }
+    },
+    "v6_main_interrupted": {
+      "path": "reports/work-execution/implementation-full-v6-interrupted.json",
+      "sha256": "0b6868a43a3c262c4ee6f9a773baf6c447abc4d8b4b5a575d11e9e9b8a403c90",
+      "status": "controlled interruption through live session; partial output retained; no completed main report or pass claim"
+    },
+    "malformed_identity_regression": {
+      "status": "approved actual red1/2 then same frozen case green1/2 on v7",
+      "canonical_behavior": "ambiguous stored process identity retains uncertainty",
+      "author": "allium_propagate_work_execution",
+      "reviewer": "allium_work_host_architecture",
+      "tests": 1,
+      "subcases": 2,
+      "runtime_red_observed": true,
+      "manifest": "reports/work-execution/recovery-shape-regression/test-coverage-v1.json",
+      "manifest_sha256": "ab4b277b837cd6714dbc5f485283c0cb8683b4e5e058fcaab5ae929b0d9fa2f0",
+      "review": "reports/work-execution/recovery-shape-regression/test-design-review-v1.json",
+      "review_sha256": "a6873f0b0782cbe29bf11fcf9a6a9a9d0b5daed06383023c18d7627be9cb234a",
+      "freeze": "reports/work-execution/recovery-shape-regression/frozen-test-design-v1.json",
+      "freeze_sha256": "34ad948e618206389f3948a54e577cdf103eb08f856755f9130235c3e1293ade",
+      "files_checked": 187,
+      "mismatches": [],
+      "red": "reports/work-execution/recovery-shape-regression/red-build-v6.json",
+      "red_sha256": "dc3866254f13c2a13fae31654e730f2223ca8ead0673640691ea697017240ecb",
+      "red_tests": 1,
+      "red_failure_observations": 2,
+      "red_errors": 0,
+      "reporting_boundary": "Agent reporting turn stopped by automated content filter after saving actual result; retained result independently inspected, no repeat execution."
+    },
+    "root_trace_format": {
+      "status": "coordination journal preserved byte-exact; canonical final tick pending genuine final phase evidence",
+      "archive": "reports/work-execution/root-coordination-journal-v1.jsonl",
+      "sha256": "1bb3197690c36753527e8ef3898ee5c4cb5eaf1fbc59ecd23fde4473afbb6785",
+      "events": 25,
+      "historical_trace_rewritten": false,
+      "live_trial_trace_changed": false,
+      "limit": "The coordination events are not canonical typed tick records; no past phase/timing records will be invented."
+    },
+    "v7_supplemental_green": {
+      "edge-regressions/green-build-v7.json": {
+        "path": "reports/work-execution/edge-regressions/green-build-v7.json",
+        "sha256": "a148ba8487fe6c168018dc324609f5204f0fcbbf87e9998dcf9326ebc6eaf183",
+        "binary_sha256": "b29f6075f3ff6f7237bdcb231fee033f06bb79bf4ad1492a8e2fe1e49974262d",
+        "tests_run": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "baseline_changes": []
+      },
+      "lifecycle-regression/green-build-v7.json": {
+        "path": "reports/work-execution/lifecycle-regression/green-build-v7.json",
+        "sha256": "c6707588b440c29e04dce4a50939a79e716b78aef7161859891e932e08cd44ac",
+        "binary_sha256": "b29f6075f3ff6f7237bdcb231fee033f06bb79bf4ad1492a8e2fe1e49974262d",
+        "tests_run": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "baseline_changes": []
+      },
+      "descendant-regression/green-build-v7.json": {
+        "path": "reports/work-execution/descendant-regression/green-build-v7.json",
+        "sha256": "eef8e5a4b21065f495d42d410b90960aebb4160a2ed28e9b46fe8d0baad28edd",
+        "binary_sha256": "b29f6075f3ff6f7237bdcb231fee033f06bb79bf4ad1492a8e2fe1e49974262d",
+        "tests_run": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "baseline_changes": []
+      },
+      "recovery-shape-regression/green-build-v7.json": {
+        "path": "reports/work-execution/recovery-shape-regression/green-build-v7.json",
+        "sha256": "4aa51b44840f317a3657881a82aa23e46e388f58e3e15ea1f95a17dc19c8d802",
+        "binary_sha256": "b29f6075f3ff6f7237bdcb231fee033f06bb79bf4ad1492a8e2fe1e49974262d",
+        "tests_run": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "baseline_changes": []
+      }
+    },
+    "owner_identity_regression": {
+      "status": "approved actual v7 red1/2 followed by v8 green1/2; frozen inputs unchanged",
+      "scope": "Missing/malformed supervisor birth must not be treated as owner cessation",
+      "evidence_kind": "static source finding; no OS race claimed",
+      "author": "allium_propagate_work_execution",
+      "reviewer": "allium_work_host_architecture",
+      "test_count": 1,
+      "manifest": "reports/work-execution/owner-identity-regression/test-coverage-v1.json",
+      "manifest_sha256": "2ae9f4be48a5cab0626ae37df9bfdb907d72db862febfc3fa2066c65f6be29cc",
+      "review": "reports/work-execution/owner-identity-regression/test-design-review-v1.json",
+      "review_sha256": "f5389bb1609972c7b923dbc9ef6ab8875c7885da4ade5552c37e35e64a98c964",
+      "freeze": "reports/work-execution/owner-identity-regression/frozen-test-design-v1.json",
+      "freeze_sha256": "e506476488b373b6faa79df63f2fd835e5181bc9ace3d2ecd7d4eea3912acdbf",
+      "files_checked": 187,
+      "mismatches": [],
+      "red": "reports/work-execution/owner-identity-regression/red-build-v7.json",
+      "red_sha256": "1b45c622dfe00dc00132960680182636872c285304f4c214e1d94d5a706eb67a",
+      "red_tests": 1,
+      "red_failure_observations": 2,
+      "red_errors": 0
+    },
+    "v7_full_gate": {
+      "status": "actual194 cases pass; later owner-identity finding remains open",
+      "main_report": "reports/work-execution/implementation-full-v7.json",
+      "main_report_sha256": "e78373598c53d395c21002ade568ede5d88a67ef5f94592659873effb700713f",
+      "main_passed": 189,
+      "supplemental_passed": 5,
+      "binary_sha256": "b29f6075f3ff6f7237bdcb231fee033f06bb79bf4ad1492a8e2fe1e49974262d"
+    },
+    "implementation_handoff": {
+      "path": "reports/work-execution/implementation-result-v4.json",
+      "sha256": "379fbaaedca8b8dbd63faac3bd72aafa4e48afa38547a5bb39bd78c444f9e520",
+      "status": "v8 scoped49; actual trial and final196 still required"
+    },
+    "verification_sequence_amendment": {
+      "reviewer": "allium_work_host_architecture",
+      "status": "independent procedural amendment retained",
+      "pretrial": "Confined v8 owner-recovery delta: unchanged work43 and supplemental6 =49, clean review/weed/frozen hashes",
+      "final": "All196 cases across7 unchanged/additive profiles on one actual controller-built help candidate before witness/adoption/installation",
+      "prior_v7": "194 historical passes; not counted as a mixed-build v8 gate",
+      "path": "reports/work-execution/pretrial-verification-amendment-v1.json",
+      "sha256": "ad2462eb1f59dab74eafe0f5c2f44babb843362a68649dfabab933d8bb298bf4"
+    },
+    "v8_supplemental_green": {
+      "edge-regressions": {
+        "path": "reports/work-execution/edge-regressions/green-build-v8.json",
+        "sha256": "dc3e54583fc2f8c645e1fb2aa78c6db1322984edc441ead482fe64c88ba26473",
+        "tests_run": 2,
+        "binary_sha256": "a7ec38b03f98452e00620aafedd9a149a96680676404ede2374a343be8c7ac7f"
+      },
+      "lifecycle-regression": {
+        "path": "reports/work-execution/lifecycle-regression/green-build-v8.json",
+        "sha256": "1e237d30b80b67b199d987b34ea49144d0727e4dae0bad38dbc0aae6e829f822",
+        "tests_run": 1,
+        "binary_sha256": "a7ec38b03f98452e00620aafedd9a149a96680676404ede2374a343be8c7ac7f"
+      },
+      "descendant-regression": {
+        "path": "reports/work-execution/descendant-regression/green-build-v8.json",
+        "sha256": "809b9400ec350f81cf7c536300e9239f9a43fd3088bce244009b58376b5b38cd",
+        "tests_run": 1,
+        "binary_sha256": "a7ec38b03f98452e00620aafedd9a149a96680676404ede2374a343be8c7ac7f"
+      },
+      "recovery-shape-regression": {
+        "path": "reports/work-execution/recovery-shape-regression/green-build-v8.json",
+        "sha256": "572c1b0fa4f844ac7697105e11e511b4684458417faf636dce859014bf1e1c3c",
+        "tests_run": 1,
+        "binary_sha256": "a7ec38b03f98452e00620aafedd9a149a96680676404ede2374a343be8c7ac7f"
+      },
+      "owner-identity-regression": {
+        "path": "reports/work-execution/owner-identity-regression/green-build-v8.json",
+        "sha256": "75e56a9717444d2ad6eb2c977ab933809b25b29c4804fc61d296d683add21ed9",
+        "tests_run": 1,
+        "binary_sha256": "a7ec38b03f98452e00620aafedd9a149a96680676404ede2374a343be8c7ac7f"
+      }
+    },
+    "failed_actual_trial_v2": {
+      "status": "actual live edit and supervisor interruption observed; independent process gate failed; no recovery/resume",
+      "author": "allium_propagate_work_execution",
+      "reviewer": "allium_work_host_architecture",
+      "review": "reports/work-execution/dogfood-control-review-v2.json",
+      "freeze": "reports/work-execution/frozen-dogfood-control-v1.json",
+      "freeze_sha256": "0e0116ba715615e154b42582cefeea32252b7dcd3e1a4f130c04eea9380d7e91",
+      "actual_trial_started": true,
+      "model_invocation_started": true,
+      "snapshot_commit": "207577598d6cafdc525587fa5e46fa54bd668cd1",
+      "snapshot_manifest": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-snapshot-v2.json",
+      "control_directory": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v2",
+      "actual_baseline": "4b16b35bca662ba95c2110e215ead31342f2de0fb2f7141c619e2c4aabe0738c",
+      "actual_review_sha256": "9bf17ed0d31829fff2758acd916a66fcbfee8f1377f803df1e1275d08f22b349",
+      "runtime_cleanup_approval_sha256": "29143acf096aba6a73fd0bfd82ed6995e720796e4eafe82edfb549c07f97a4d0",
+      "approval_block": "reports/work-execution/live-trial-approval-block-v1.json",
+      "work_revision": "b98cab192e0e243dc9d59b2ff61747998e998ea7",
+      "work_status": "pending as reported by defective v5; quiescence claim independently rejected",
+      "work_fence": 1,
+      "session_id": "01a0c1ab-76d3-7cc2-afd6-1fa33477ee64",
+      "attempt": "trial-start-1",
+      "failure_directory": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v2/runs/1789955628595765000-launch-and-interrupt-99ab8c2a02d54ff2add6b5d5a6120452"
+    },
+    "resume_retry_procedure": {
+      "status": "actual continuation succeeded with same session, new attempt fence3, real goal events, quiescent native and independent observations",
+      "folder": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/retry-continuation-v1",
+      "helper_sha256": "a31427e4b630d75fced97a211a37bc11c2895a7a8353d8982bd44c6c71dbe816",
+      "manifest_sha256": "8385ff51979600b189deb36be3d60ae54556c160e371a35a8e8402bc4776fcbc",
+      "checks_sha256": "ed394b6165f70513093e670df00bf50fa670814de6173da37e78b665c588de3d",
+      "checks_scope": "13 procedural guards and real read-only state/build pins; not native conformance identities",
+      "diagnosis": "live-trial-control-v3/reviews/resume-failure-v1/diagnosis.json",
+      "diagnosis_sha256": "12085e83570118096bf5d946a631d8d8294943d1b78d7d982d3633dc2d2057c5",
+      "source_tests_changed": false,
+      "actual_retry_launched": true,
+      "review_sha256": "3a6d9de19c4e28f2707be1b132a0d3652de59c47d5150f6641d2a29710531f19"
+    },
+    "actual_help_delta_review": {
+      "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/reviews/help-delta-v1/review.json",
+      "sha256": "e8c5a6c85035dd8b8a18a86cd59a8176551fa0488b7baf0c627dffeb09033ae2",
+      "scope": "Four intended help names only; other53 runtime inputs equal reviewedv8; final validation remains pending"
+    },
+    "final_conformance": {
+      "status": "independent gate closed:196 distinct actual passes,0failures/errors/skips;7exit0;all pins stable",
+      "candidate": "b17888eba311f3b4ecd1fa70e429148ba214c25f",
+      "binary_sha256": "dfcaa8164e45923a6ff690ab4b8a7ddd2bf4db0827f4e2affe79286ab4f7addc",
+      "profiles": 7,
+      "expected_cases": 196,
+      "evidence_directory": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/final-conformance-v1",
+      "review_sha256": "db415031a8f3e6c634b86a128afd11032958b2bb8faca116e31231939bce6b06"
+    },
+    "final_harness_weed": {
+      "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/reviews/final-harness-weed-v1/weed-result.json",
+      "sha256": "b06b4a56c3e4455a1772227bd7a3b88144d48cf72d1b2f7169706562d8513a83",
+      "verdict": "clean",
+      "candidate": "b17888eba311f3b4ecd1fa70e429148ba214c25f",
+      "binary_sha256": "dfcaa8164e45923a6ff690ab4b8a7ddd2bf4db0827f4e2affe79286ab4f7addc",
+      "scope": "current final54 source/build pins, retained unchangedv8 scope, reviewed help-only delta and fresh structural checks; final196 remains separate"
+    },
+    "native_ledger_projection": {
+      "status": "exact reviewed bytes applied after final196 bracket; actual trace unchanged",
+      "review": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/reviews/native-ledger-normalization-v1/review.json",
+      "review_sha256": "1dd4d4bce5deba78515c316932bb3e13f45ac5e840b5a2b6d42c3f5bbbd9f071",
+      "proposed_sha256": "efb5dc3ecf87dd3f3321c5da3ce7f0a6a6892a8a785f069578ae379e8a53adb6",
+      "changes": "Relocate3 existing auxiliary result objects; project2 retained test paths via existing materialization; all other values and trace unchanged",
+      "application_sha256": "8aacd37ce0203201cf8f0e67b36390e9ed6951f68ce11dab2d8e0ffddddf6421"
+    },
+    "actual_native_witness": {
+      "verdict": "PASS",
+      "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-repository-v3/.intent/worktrees/help-discovery/trial-start-1/.allium-loop/work-fa1d69af3f5c98bcfce92567.witness.json",
+      "sha256": "db7db8d174c3616dcc2836e49487bcf7af10bbae63b52d4faf5a0e750a5594d1",
+      "checks": "Six required checks plus best-effort red-before-green",
+      "ingested": true,
+      "loop_receipt": "live-trial-control-v3/runs/1789965755003580000-ingest-2d81ab3decb140278d41528df870a75e/loop-receipt.json"
+    }
+  },
+  "witness_records": [],
+  "baseline_record": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/before.json",
+  "initial_binary": {
+    "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/intent-before",
+    "sha256": "8b18a652d85e27dfc32de4bbc611ca5fe0376723ed37e43156ef11bbd7e4b31a"
+  },
+  "scope": {
+    "authority": "trusted local Git repository",
+    "host": "Codex CLI",
+    "internal_routing": "pinned upstream Allium loop",
+    "real_user_git_mutations": false
+  },
+  "iteration_cap": 6,
+  "no_progress_cap": 2,
+  "frozen_input_snapshot": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/frozen-work-v2"
+}

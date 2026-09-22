@@ -1,0 +1,9 @@
+{
+  "authority": "read-only-preflight; adoption must recheck the live registry",
+  "packet_id": "b8fca1ef699fe77e20792070068b0c0b5281ef0e33b617aa60fa8aa13f0ae885",
+  "reasons": [
+    "graph_changed"
+  ],
+  "schema": "intent-context-check/1",
+  "status": "stale"
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "intent-bounded-code-review-probe/1",
+  "reviewer": "/root/allium_review_migration",
+  "library_sha256": "56692745028c401ee24c0ede455f28e0a5d533c6a0911fffa3dc2e29fecfc285",
+  "probe_source": "\nuse intent_harness::{git_registry,util};\nfn main(){let repo=std::env::args().nth(1).unwrap();match git_registry::snapshot(std::path::Path::new(&repo),\"HEAD\"){\n Ok(snapshot)=>{println!(\"SOURCE\\t{}\",snapshot.source);for path in util::files(snapshot.path()).unwrap(){\n #[cfg(unix)] {use std::os::unix::fs::PermissionsExt;println!(\"FILE\\t{}\\t{}\\t{:o}\",path.strip_prefix(snapshot.path()).unwrap().display(),util::sha256(&std::fs::read(&path).unwrap()),std::fs::metadata(&path).unwrap().permissions().mode()&0o777);}\n }},Err(e)=>println!(\"ERROR\\t{}\",e.detail[\"code\"].as_str().unwrap_or(\"unknown\"))}}\n",
+  "results": [
+    {
+      "format": "sha1",
+      "source_commit_matches": true,
+      "source_commit_length": 40,
+      "exact_blob_hashes_and_modes": true,
+      "checkout_and_index_unchanged": true,
+      "symlink_rejected": true
+    },
+    {
+      "format": "sha256",
+      "source_commit_matches": true,
+      "source_commit_length": 64,
+      "exact_blob_hashes_and_modes": true,
+      "checkout_and_index_unchanged": true,
+      "symlink_rejected": true
+    }
+  ],
+  "scope": "Temporary fictional Git repositories only. Exact blob/mode preservation, archive-attribute irrelevance, dirty checkout/index preservation and symlink rejection observed for SHA-1 and SHA-256. Not full adoption conformance."
+}

@@ -1,0 +1,142 @@
+{
+  "schema": "intent-test-design-review/1",
+  "baseline": {
+    "source_commit": null,
+    "files": {
+      "SPEC.md": "5b8d0fb183165fb9cc029e8295547531289317d5781e3e08a2f6ecdfece554de",
+      "RETRIEVAL_SPEC.md": "f743262a204aef76a2d784a80d29f5f1d14892dd14e325ea250e0bfe222026d1",
+      "TEST_REVIEW.md": "0373f4a3ef2389955baf872ec4ce11d11fda00e4a5ba8df8eca065194b006b57",
+      "GRAPH_SPEC.md": "729a435bdb17566ed9915e74ea2f53889445a77a9b810e464d27d7452fff65ec",
+      "WORKFLOW_SPEC.md": "1388fed771519188fe44f98f1452ae6153a1d1ae5811f5a8fbf11bf51ec03062",
+      "tests/test_retrieval.py": "86422d806878b4cd1ebd7d24f8d6f302ee28da3c1fa61d2bfd957aa9530b7e61",
+      "tests/support.py": "4a013f60378912ec4b9559e7978ecda7f7eaab9141fd8abd62cbd0cac102e3ee",
+      "tests/run_conformance.py": "24597a938b6cc78e795c0dd89aa3fda99438c8f5f11538286862f5c8ecb19950",
+      "tests/test_readiness.py": "4851ea5dbee7caaaed76e7cc3eb9672653653d343f454f3d6046b5c04d0f1e3f",
+      "tests/test_workflow.py": "2998dc1395e12143531207a77f400c7c805093ee6a346808bbf9d4767c54ef32",
+      "tests/test_graph.py": "5bacdb546276cc13e79779792aac02d0d499327b22d65de1f80f783feeb10f61",
+      "examples/billing/project.json": "27758f55a2cffa709dd3827aa3fce29eab803d7c8a179cd770185693bca52e9d",
+      "examples/billing/catalog.json": "2527038f306108f1d80d877f1b6242b86ab0c632f7a788e1e489201e7bb6476e",
+      "examples/billing/targets.json": "bad3a2cf0507e25d2df6e9708bff4242291b9ee029a11e8a46e5e50845d42efe",
+      "examples/billing/specs/arithmetic/totals.allium": "200776f50a44f9baa462f0a8ec437b13f1118d46cbddb88a077af8ec305f3f39",
+      "examples/billing/specs/billing/invoices.allium": "1837fb0b2e27ff0c1e194d41463231ad8f0a3740ff1b7bd51c99b434b668cafd",
+      "examples/billing/specs/shared/money.allium": "79be84596ef70b7ca0acb436b222925490314dce8fb754fcf668f4a27a6537b6",
+      "examples/billing/specs/telemetry/metrics.allium": "fe97c90319f77a4e539e85b7c344bad9e1ee3f023ba8360070cfba37fcb3a686"
+    },
+    "scope": [
+      "QUERY-03",
+      "QUERY-04",
+      "LOOP-07"
+    ],
+    "targets": [
+      "python"
+    ]
+  },
+  "reviewer": {
+    "kind": "agent",
+    "id": "/root/graph_alternatives",
+    "test_author": "/root"
+  },
+  "verdict": "changes-requested",
+  "checks": [
+    {
+      "name": "expectations",
+      "result": "fail",
+      "evidence": "Most expected results follow SPEC.md and RETRIEVAL_SPEC.md and correctly use the existing full context as the delivery-equivalence oracle. tests/test_retrieval.py:54 additionally requires a fourfold compression ratio that neither contract specifies; the normative guarantee is a declared wire-byte bound."
+    },
+    {
+      "name": "coverage",
+      "result": "fail",
+      "evidence": "Nine proposed groups cover normal index/scope/edge retrieval, one large node, basic cursor rejection, target drift, historical revisions, CLI defaults and one compact readiness failure. Missing acceptance cases are enumerated in findings CR-02 through CR-08. tests/run_conformance.py registers Retrieval exactly once; registration is not evidence of complete behavioral coverage."
+    },
+    {
+      "name": "observation",
+      "result": "pass",
+      "evidence": "The proposed tests call the real compact/read API, context checker, workflow preparation and CLI boundaries, compare list results to the existing full context, measure actual pretty-JSON UTF-8 bytes including newline, and use a narrow no-target-execution trap around compact preparation. The mutation strings preserve the complete Decimal/localcontext import. This review executed no target implementation or test suite; runtime and meaningful-red evidence remain unobserved."
+    },
+    {
+      "name": "judgment",
+      "result": "pass",
+      "evidence": "The identified corrections can be decided from the written retrieval contract and valid fixture domain. No blocking domain judgment or human approval is required. Delivery completeness does not establish comprehension, test adequacy, adoption authority or formal correctness; the test-design verdict is limited to the proposed acceptance baseline."
+    }
+  ],
+  "findings": [
+    {
+      "id": "CR-01",
+      "source": "SPEC.md QUERY-03/QUERY-04; RETRIEVAL_SPEC.md:10-11,52-56",
+      "test": "tests/test_retrieval.py:54",
+      "reason": "The assertion packet_bytes < full_bytes // 4 adds an unspecified compression threshold. A compliant packet can remain within its declared budget and preserve every selected item while failing that ratio. Remove the ratio from conformance acceptance, or retain it only as separately reported benchmark evidence. No change to intended retrieval behavior is required."
+    },
+    {
+      "id": "CR-02",
+      "source": "SPEC.md QUERY-03; RETRIEVAL_SPEC.md:21-29,49-51",
+      "test": "tests/test_retrieval.py:57-68,83-100,147-160",
+      "reason": "An exact index does not establish exact node retrieval. Only one goal definition is fetched, so a reader that rejects or summarizes source, binding, observation, work, historical or receipt bodies could pass. Reconstruct every indexed node in the representative current and historical fixtures and include a valid retained receipt case, asserting equality to the selected full nodes. For the Unicode fixture, also compare the concatenated text to json.dumps(node, sort_keys=True, separators=(',', ':'), ensure_ascii=False); json.loads equality alone permits the wrong canonical serialization, including ASCII-escaped Unicode."
+    },
+    {
+      "id": "CR-03",
+      "source": "SPEC.md QUERY-03/QUERY-04; RETRIEVAL_SPEC.md:16-17,25-27,41-47",
+      "test": "tests/test_retrieval.py:31-44,51-65,70-81,93-100",
+      "reason": "The tests omit most required wire metadata. A page can omit its schema, query pin, declared budget or content ID and still pass; descriptors can omit label-truncation and full-node byte size. Assert the packet/page schemas, requested purpose/focus/basis and query pins, content digests, actual declared budgets, full fixed authority map, collection counts, initial offset/total, and descriptor sizes. Use a long label to assert an explicit truncation flag and a navigation-only label. Verify the complete documented index order, rather than only the first focus node. Include node pages in the envelope assertions."
+    },
+    {
+      "id": "CR-04",
+      "source": "SPEC.md QUERY-04; RETRIEVAL_SPEC.md:52-56",
+      "test": "tests/test_retrieval.py:129-145",
+      "reason": "Invalid budgets below 2048 do not exercise the required failure when an allowed budget cannot fit an envelope or one indivisible list entry. Add valid large-input fixtures that force each condition, assert an explicit IntentError/CLI diagnostic rather than omission or an empty nonterminal page, then show that a sufficiently larger supported budget delivers the exact data. The catalog permits nonempty long IDs, which can make a valid focus header or scope entry oversized. Also test noninteger budgets such as 2048.0 and the accepted 1048576 upper boundary; a boolean-only type check does not cover these."
+    },
+    {
+      "id": "CR-05",
+      "source": "SPEC.md QUERY-04; RETRIEVAL_SPEC.md:58-63",
+      "test": "tests/test_retrieval.py:70-81,129-145",
+      "reason": "The cursor tests do not establish deterministic replay or continuation when delivery max_bytes changes. Add repeated reads from one cursor with the same budget, then reads with different budgets that preserve the same starting offset and reconstruct exactly without omissions or duplicates. Reject a cursor for the same focus under a different purpose or semantic max_definitions query, and reject a decoded token with changed content but its old integrity digest. The existing cross-query case changes focus, so an implementation binding tokens only to focus could pass. Bound the initial-index while loop so a nonadvancing cursor fails diagnostically instead of hanging the suite."
+    },
+    {
+      "id": "CR-06",
+      "source": "SPEC.md QUERY-03/QUERY-04; RETRIEVAL_SPEC.md:18-20,44-45,65-73",
+      "test": "tests/test_retrieval.py:70-81,102-115",
+      "reason": "Frontier checks only require a definition-budget reason or a nonempty list, allowing missing, substituted or duplicated frontier entries and incorrect reason counts. Compare retrieved frontiers and all closure counts to the corresponding full slice for definition-budget, unresolved-reference and unresolved-meaning cases. Explicitly assert that a complete semantic closure can have a nonterminal index cursor, and that draining every page leaves each incomplete query incomplete."
+    },
+    {
+      "id": "CR-07",
+      "source": "SPEC.md LOOP-07 with LOOP-06; RETRIEVAL_SPEC.md:31-37",
+      "test": "tests/test_retrieval.py:180-205; tests/test_readiness.py:35-53",
+      "reason": "The compact readiness path is tested only for an unknown catalog obligation. Existing open-question and unrelated-unresolved positive tests use workflow.prepare's full default, so compact preparation could implement a weaker or whole-repository preflight while the combined suite stays green. Add compact cases where a selected canonical Allium open question blocks dispatch and where unrelated unresolved meaning permits a ready slice. Retain no-target-execution and no-native-artifact assertions for the compact preparation cases, and assert the actual incomplete-context diagnostic for rejection."
+    },
+    {
+      "id": "CR-08",
+      "source": "SPEC.md LOOP-07; RETRIEVAL_SPEC.md:32-35,69-70",
+      "test": "tests/test_retrieval.py:180-202",
+      "reason": "Live retrieval staleness is exercised only by a target-artifact change. Add separate fresh-request cases for canonical source-only drift and workspace metadata/guide-only drift, and assert that loop-read rejects them specifically as stale. These should be independent mutations so a target-only freshness implementation cannot satisfy all cases. Successful live reads should continue to use the request's selected targets; inspect retrieved target/binding nodes to make that contract explicit rather than relying solely on logical scope IDs."
+    }
+  ],
+  "human_judgments": [],
+  "observations": {
+    "review_mode": "Static independent test-design review before implementation; no target implementations, tests, conformance runner or model-heavy phases executed.",
+    "executable_groups_reviewed": [
+      "test_compact_packet_is_small_and_preserves_retrievable_scope",
+      "test_initial_index_cursor_continues_without_skipping",
+      "test_large_unicode_node_is_losslessly_chunked",
+      "test_delivery_and_semantic_frontiers_remain_distinct",
+      "test_packet_tampering_and_stale_graphs_are_rejected",
+      "test_cursor_and_budget_validation",
+      "test_history_keeps_contexts_and_definition_revisions",
+      "test_cli_compact_default_full_escape_and_output_protection",
+      "test_loop_compact_handoff_and_live_retrieval"
+    ],
+    "retrieval_implementation_present_at_review": false,
+    "source_commit_status": "No Git repository is present in this prototype directory or its ancestors; source_commit is null.",
+    "reference_file_hashes": {
+      "intent/catalog.py": "7ae53767630c2114c899159b33c2d3bb45301e864bb116e8f223a48c9a5ba19f",
+      "intent/query.py": "28d09d841162be86bb55a20a9313fa8780d8c72b9773f97909b58a41f9ae8e74",
+      "intent/context_graph.py": "7d18c18fa7dbb1ca155ef311b2d795c59bf7433db2c9062934ea91c543a3b785",
+      "intent/workflow.py": "ff004330b9e5dcdb7f051c895024c8b627304f6218878f9ed8392777df60cb18",
+      "intent/workspace.py": "77ed45323d98fe6bce4ddf31eae4731d671497f4cd9c79722e019a2334576dbf"
+    },
+    "reference_hash_note": "Existing implementation files were read only to validate fixture domains and public bridge interfaces. Their hashes identify the inspected references and are not part of the frozen test-design files; implementation changes remain expected.",
+    "fixture_hygiene": "Reviewed final test bytes preserve 'from decimal import Decimal, localcontext' in both comment-only drift mutations.",
+    "timing_and_token_usage": "unknown",
+    "runtime_result": "not observed",
+    "mutation_execution": "none"
+  },
+  "summary": "Changes requested for the nine proposed compact-retrieval test groups. Eight concrete test-design corrections are required before approval; none requires a human decision or changes the intended retrieval contract. The test author and reviewer are distinct. This record does not claim runtime conformance, a native witness, adoption or formal proof."
+}

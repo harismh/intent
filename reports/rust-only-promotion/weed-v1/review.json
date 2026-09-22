@@ -1,0 +1,207 @@
+{
+  "schema": "intent-independent-weed-review/1",
+  "created_at": "2026-09-21T15:10:40.267181+00:00",
+  "reviewer": "/root/allium_work_host_architecture",
+  "implementation_author": "/root/allium_elicit_work_host",
+  "retirement_controller": "/root",
+  "mode": "check",
+  "verdict": "clean",
+  "scope": "Current Rust-only runtime retirement, unchanged native command boundary, portable selection bridge and the 13 evolved active guides. No full-suite execution or new-guide publication is inferred.",
+  "findings": [],
+  "alignment": [
+    {
+      "contract": "NativeRuntimeOnly / ExistingServiceMeaning",
+      "spec": "specs/harness/rust-only-promotion.allium:19",
+      "implementation": [
+        "bin/intent:1",
+        "native/src/cli.rs",
+        "native/src/rpc.rs",
+        "native/src/lib.rs"
+      ],
+      "assessment": "The shell launcher directly execs the selected native executable; all 54 native source/build inputs and the installed executable exactly match the accepted pre-promotion identity. Normal code has no Python harness dispatch. The native __rpc strings identify native test transport operations, and Python demo targets remain independent programs."
+    },
+    {
+      "contract": "LauncherPreservesInvocation / MissingNativeIsExplicit",
+      "spec": "specs/harness/rust-only-promotion.allium:26",
+      "implementation": [
+        "bin/intent:1",
+        "scripts/setup_native.sh:1"
+      ],
+      "assessment": "The unchanged launcher quotes argument boundaries, inherits process streams, defaults native/resource paths to its own root, preserves explicit overrides and exits 2 with setup guidance before exec when the selected executable is unavailable. Setup remains an explicit command, with no launcher build/download/Python fallback."
+    },
+    {
+      "contract": "PythonRuntimeRetired / ExactHistoricalRecovery",
+      "spec": "specs/harness/rust-only-promotion.allium:59",
+      "implementation": [
+        "archive/python-harness-pre-rust-only.zip",
+        "archive/python-harness-pre-rust-only.manifest.json",
+        "archive/README.md:1"
+      ],
+      "assessment": "The 19 authored intent modules and old direct Python conformance runner are absent, and the intent directory is absent. Every one of the 34 production ZIP members matches the independent pre-change snapshot bytes and Unix regular-file modes. The manifest names exact original paths, member names, digests, modes and historical roles. Active code does not restore, import or execute this archive."
+    },
+    {
+      "contract": "PythonToolingIsNotAnEngine / TrialSelectionUsesNativeContext",
+      "spec": "specs/harness/rust-only-promotion.allium:75",
+      "implementation": [
+        "trials/portable-retrieval/host_bridge.py:11",
+        "trials/portable-retrieval/host_bridge.py:31",
+        "trials/portable-retrieval/host_bridge.py:40",
+        "tests/rust_facade.py"
+      ],
+      "assessment": "The bridge invokes <host>/bin/intent context --format full with each focus and optional limit as distinct arguments. Native failure stops projection, preserves stderr and produces nonzero status. Successful projection copies all required native top-level/graph fields and computes only the existing transport digest. The callable wrapper writes supplied JSON into a temporary file and delegates to the same path; it contains no graph parser/validator/selector, archive fallback or invented completeness. Existing test transport and independent Go/Rust trial targets remain byte-identical."
+    },
+    {
+      "contract": "CurrentGuidanceAndHistoricalEvidence",
+      "spec": "specs/harness/rust-only-promotion.allium:97",
+      "implementation": [
+        "README.md",
+        "MIGRATION.md",
+        "SPEC.md",
+        "ALLIUM_SPEC.md",
+        "GRAPH_SPEC.md",
+        "WORKFLOW_SPEC.md",
+        "WORKSPACE_SPEC.md",
+        "WORK_EXECUTION.md",
+        "native/README.md",
+        "specs/harness/README.md",
+        "archive/README.md",
+        "examples/billing/README.md",
+        "trials/portable-retrieval/README.md"
+      ],
+      "assessment": "Active usage names native entry points. Remaining Python module/reference mentions in active guides have explicit historical/retirement scope. Existing service/graph prose no longer claims a current Python engine or that all commands cannot launch agents. The new profile preserves old case bodies and historical report bytes with explicit archive/document-lineage accounting. USER_GUIDE.md publication is separately pending and is not certified by this scoped weed."
+    }
+  ],
+  "process_level_assessment": "This module is a mature process-boundary contract with prose invariants/guarantees, a value envelope and an empty calling-process identity. It declares no state machine or migration controller. No transition, producer, authenticated actor, scheduler or separate evaluator should be invented. The callable process surface is implemented by the native launcher/executable; all contract signatures and prose boundaries have reviewed executable/profile mappings.",
+  "official_structural_checks": {
+    "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/rust-only-promotion-2026-09-21/weed-v1/structural-checks.json",
+    "sha256": "b2922349f713b407821ce86dac1295e7d6876f59d4b1e69edc33e209ba7e9c3d",
+    "check": "exit 0; no diagnostics/findings",
+    "analyse": "exit 0; no diagnostics/findings",
+    "allium_sha256": "94b007f70cd9a5ccb8b9a37b35ab228955c69ae996df5c13d579863bcb0910ba"
+  },
+  "preservation": {
+    "frozen_design_sha256": "34158a004fa2884f0395270787945e7d2328ee71105fff78e574987dfcb2d63b",
+    "frozen_input_count": 240,
+    "frozen_changes": [],
+    "original_snapshot_count": 1015,
+    "exact_authorized_retirements": [
+      "intent/__init__.py",
+      "intent/__main__.py",
+      "intent/allium.py",
+      "intent/catalog.py",
+      "intent/context_graph.py",
+      "intent/demo.py",
+      "intent/errors.py",
+      "intent/frontend.py",
+      "intent/git_registry.py",
+      "intent/graph.py",
+      "intent/native_cli.py",
+      "intent/query.py",
+      "intent/reference_cli.py",
+      "intent/registry.py",
+      "intent/retrieval.py",
+      "intent/service.py",
+      "intent/verification.py",
+      "intent/workflow.py",
+      "intent/workspace.py",
+      "tests/run_conformance.py"
+    ],
+    "exact_authorized_changes": [
+      "ALLIUM_SPEC.md",
+      "GRAPH_SPEC.md",
+      "MIGRATION.md",
+      "README.md",
+      "SPEC.md",
+      "WORKFLOW_SPEC.md",
+      "WORKSPACE_SPEC.md",
+      "WORK_EXECUTION.md",
+      "archive/README.md",
+      "examples/billing/README.md",
+      "native/README.md",
+      "specs/harness/README.md",
+      "trials/portable-retrieval/README.md",
+      "trials/portable-retrieval/host_bridge.py"
+    ],
+    "unexpected_original_deltas": [],
+    "prior_report_count": 790,
+    "prior_loop_records": {
+      ".allium-loop/work-execution.json": "67ff896ac34b055cd7fb3963969ca18552c4e712213b0638f50df3cc33b66ddd",
+      ".allium-loop/work-execution.trace.jsonl": "8af336e34478ee92096930dc569c8d88ac257fe6beaee37809714ce3395fd885",
+      ".allium-loop/work-execution.witness.json": "e157f5c661ebe1bab91d6b3056085ba3428f6e45f2be73003eaaa0352e4cde27"
+    },
+    "production_archive_sha256": "80f4dacd36fd120a59ecbab92d98034cbae6f83583e5d480fb550dc757651a2d",
+    "production_manifest_sha256": "2cbcd6df6825d71a3de655521ca140768aa9825fd13419b430062058de42eca2",
+    "archive_members_verified_against_original": [
+      "ALLIUM_SPEC.md",
+      "GRAPH_SPEC.md",
+      "MIGRATION.md",
+      "README.md",
+      "SPEC.md",
+      "WORKFLOW_SPEC.md",
+      "WORKSPACE_SPEC.md",
+      "WORK_EXECUTION.md",
+      "archive/README.md",
+      "examples/billing/README.md",
+      "intent/__init__.py",
+      "intent/__main__.py",
+      "intent/allium.py",
+      "intent/catalog.py",
+      "intent/context_graph.py",
+      "intent/demo.py",
+      "intent/errors.py",
+      "intent/frontend.py",
+      "intent/git_registry.py",
+      "intent/graph.py",
+      "intent/native_cli.py",
+      "intent/query.py",
+      "intent/reference_cli.py",
+      "intent/registry.py",
+      "intent/retrieval.py",
+      "intent/service.py",
+      "intent/verification.py",
+      "intent/workflow.py",
+      "intent/workspace.py",
+      "native/README.md",
+      "specs/harness/README.md",
+      "tests/run_conformance.py",
+      "trials/portable-retrieval/README.md",
+      "trials/portable-retrieval/host_bridge.py"
+    ],
+    "native_input_count": 54,
+    "native_input_changes": [],
+    "installed_binary_sha256": "dfcaa8164e45923a6ff690ab4b8a7ddd2bf4db0827f4e2affe79286ab4f7addc",
+    "authority": {
+      "head": "16e415f1dcc7237909f19a41e1e0018ade7688c6",
+      "refs": "16e415f1dcc7237909f19a41e1e0018ade7688c6 refs/heads/exercise/02-alternative-models\n16e415f1dcc7237909f19a41e1e0018ade7688c6 refs/heads/exercise/05-changing-basis\n16e415f1dcc7237909f19a41e1e0018ade7688c6 refs/heads/exercise/06-disputed-intent\n16e415f1dcc7237909f19a41e1e0018ade7688c6 refs/heads/main",
+      "index_sha256": "26c38a9416d37162bf44958e68c199c1b827a6ceff0aee755bf34e09cb7a4058"
+    },
+    "subject_before": {
+      "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/rust-only-promotion-2026-09-21/weed-v1/subject-before.json",
+      "sha256": "d9a7fb56621b909971eefbeeb8ab03f824a96c79994b87b13aea2aee71efde30"
+    },
+    "subject_after": {
+      "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/rust-only-promotion-2026-09-21/weed-v1/subject-after.json",
+      "sha256": "d9a7fb56621b909971eefbeeb8ab03f824a96c79994b87b13aea2aee71efde30"
+    },
+    "subject_drift": []
+  },
+  "red_evidence": {
+    "path": "/Users/hareisu/Developer/intent-prototype/reports/rust-only-promotion/red-v1/results.json",
+    "sha256": "5a569ebc7982776c6613952816a7b0c52d64d8d3e93211abf1367f1aad2706da",
+    "tests_run": 9,
+    "failures": 6,
+    "errors": 0,
+    "preservation_passes": true,
+    "meaning": "Observed active retired paths, absent production archive, missing native delegation and unavailable-native fallback; launcher checks already passed. This review did not execute or fabricate that retained run."
+  },
+  "pending_separate_gates": [
+    "Parent current full205 run has not been inferred or rerun by weed.",
+    "Publication and pinning of the separately reviewed user guide and genuine guide command observations.",
+    "Final ledger/trace and deterministic witness ground-truth checks after actual conformance completion."
+  ],
+  "limits": [
+    "This is finite code/spec alignment and exact preservation evidence, not a universal proof of all possible delegation or service correctness.",
+    "Earlier native/model/adoption reports remain historical; this task performs no model invocation or actual adoption.",
+    "No source/spec/test/bridge/archive or prior report was edited by this reviewer."
+  ]
+}

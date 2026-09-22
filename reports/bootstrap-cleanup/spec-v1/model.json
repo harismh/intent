@@ -1,0 +1,30 @@
+{
+  "diagnostics": [],
+  "entities": [
+    {
+      "fields": [],
+      "kind": "internal",
+      "name": "Installer"
+    }
+  ],
+  "value_types": [
+    {
+      "fields": [
+        {
+          "name": "stdout",
+          "type_expr": "String"
+        },
+        {
+          "name": "stderr",
+          "type_expr": "String"
+        },
+        {
+          "name": "exit_code",
+          "type_expr": "Integer"
+        }
+      ],
+      "name": "SetupCompletion"
+    }
+  ],
+  "version": 3
+}

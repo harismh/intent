@@ -1,0 +1,125 @@
+{
+  "schema": "intent-bounded-code-review-probe/1",
+  "reviewer": "/root/allium_review_migration",
+  "compile_mode": "Fresh isolated Rust probe imports actual native/src/util.rs by path; full crate integration is not asserted.",
+  "source_file": "native/src/util.rs",
+  "source_sha256": "09b65ccb9299819ab8d162929ce24988131b2ce5c39201ef719b0afcc2aca92c",
+  "source_unchanged_during_probe": true,
+  "probe_source": "#[path = \"/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/rust-migration/project/native/src/util.rs\"]\nmod util;\n\nuse std::path::Path;\nfn main(){let args:Vec<String>=std::env::args().skip(1).collect();\n if args[0]==\"paths\" {for input in &args[1..]{match util::resolve(Path::new(input)){\n  Ok(path)=>{let again=util::resolve(&path);println!(\"{}\",serde_json::json!({\"input\":input,\"ok\":true,\"resolved\":path.to_string_lossy(),\"resolve_again\":again.as_ref().ok().map(|p|p.to_string_lossy()),\"second_ok\":again.is_ok()}));},\n  Err(error)=>println!(\"{}\",serde_json::json!({\"input\":input,\"ok\":false,\"error\":error.detail}))\n }}return;}\n if args[0]==\"temp-mode\" {let d=util::TempDir::new(\"intent-review-mode-\").unwrap();\n #[cfg(unix)] {use std::os::unix::fs::PermissionsExt;println!(\"{}\",serde_json::json!({\"mode\":format!(\"{:03o}\",std::fs::metadata(d.path()).unwrap().permissions().mode()&0o777)}));}return;}\n let command=if args[0]==\"pipe-exit\" {\"sleep 3 & printf sample\"} else {\"sleep 3 & sleep 3\"};let begin=std::time::Instant::now();let result=util::run(&[\"/bin/sh\".into(),\"-c\".into(),command.into()],None,None,1);\n match result{Ok(p)=>println!(\"{}\",serde_json::json!({\"elapsed_seconds\":begin.elapsed().as_secs_f64(),\"ok\":true,\"status\":p.status})),Err(e)=>println!(\"{}\",serde_json::json!({\"elapsed_seconds\":begin.elapsed().as_secs_f64(),\"ok\":false,\"code\":e.detail[\"code\"]}))}\n}\n",
+  "dependency_libraries": {
+    "base64": {
+      "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/rust-migration/project/native/target/debug/deps/libbase64-a230da8b9d39debd.rlib",
+      "sha256": "3bfd46b6d3ae69f4d4cc70387ce912d17f2d2bc57078758db7e3abeac56ea002"
+    },
+    "serde_json": {
+      "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/rust-migration/project/native/target/debug/deps/libserde_json-f592dfe7d0c6ca56.rlib",
+      "sha256": "a7a39c806dbcc83aaea3d16ca383dfb216e50ddd5df0fa34a27f97d75a2ea83f"
+    },
+    "sha2": {
+      "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/rust-migration/project/native/target/debug/deps/libsha2-68b4f9ded94760e5.rlib",
+      "sha256": "e2295b3341251f9de00ee811e5e41ffeee7c47b3151e49f7ac0e0e4a8fb54434"
+    },
+    "libc": {
+      "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/rust-migration/project/native/target/debug/deps/liblibc-ce59e22636671157.rlib",
+      "sha256": "a7d83338c701c2958aecc8a978178f90a15c73c2ece110b6ef6c873021a30d59"
+    }
+  },
+  "paths": [
+    {
+      "input": "/private/tmp/intent-fallible-review-bufae1tu/missing/../output.json",
+      "ok": true,
+      "resolve_again": "/private/tmp/intent-fallible-review-bufae1tu/output.json",
+      "resolved": "/private/tmp/intent-fallible-review-bufae1tu/output.json",
+      "second_ok": true,
+      "expected": "/private/tmp/intent-fallible-review-bufae1tu/output.json",
+      "passed": true
+    },
+    {
+      "input": "/private/tmp/intent-fallible-review-bufae1tu/missing/../../outside.json",
+      "ok": true,
+      "resolve_again": "/private/tmp/outside.json",
+      "resolved": "/private/tmp/outside.json",
+      "second_ok": true,
+      "expected": "/private/tmp/outside.json",
+      "passed": true
+    },
+    {
+      "input": "/private/tmp/intent-fallible-review-bufae1tu/missing/..",
+      "ok": true,
+      "resolve_again": "/private/tmp/intent-fallible-review-bufae1tu",
+      "resolved": "/private/tmp/intent-fallible-review-bufae1tu",
+      "second_ok": true,
+      "expected": "/private/tmp/intent-fallible-review-bufae1tu",
+      "passed": true
+    },
+    {
+      "input": "/private/tmp/intent-fallible-review-bufae1tu/alias/missing/../output.json",
+      "ok": true,
+      "resolve_again": "/private/tmp/intent-fallible-review-bufae1tu/real/output.json",
+      "resolved": "/private/tmp/intent-fallible-review-bufae1tu/real/output.json",
+      "second_ok": true,
+      "expected": "/private/tmp/intent-fallible-review-bufae1tu/real/output.json",
+      "passed": true
+    },
+    {
+      "input": "/private/tmp/intent-fallible-review-bufae1tu/link0/output.json",
+      "ok": true,
+      "resolve_again": "/private/tmp/intent-fallible-review-bufae1tu/real/output.json",
+      "resolved": "/private/tmp/intent-fallible-review-bufae1tu/real/output.json",
+      "second_ok": true,
+      "expected": "/private/tmp/intent-fallible-review-bufae1tu/real/output.json",
+      "passed": true
+    },
+    {
+      "input": "/private/tmp/intent-fallible-review-bufae1tu/alias/../alias/output.json",
+      "ok": true,
+      "resolve_again": "/private/tmp/intent-fallible-review-bufae1tu/real/output.json",
+      "resolved": "/private/tmp/intent-fallible-review-bufae1tu/real/output.json",
+      "second_ok": true,
+      "expected": "/private/tmp/intent-fallible-review-bufae1tu/real/output.json",
+      "passed": true
+    },
+    {
+      "input": "/private/tmp/intent-fallible-review-bufae1tu/jump/../../jump/output.json",
+      "ok": true,
+      "resolve_again": "/private/tmp/intent-fallible-review-bufae1tu/real/inner/output.json",
+      "resolved": "/private/tmp/intent-fallible-review-bufae1tu/real/inner/output.json",
+      "second_ok": true,
+      "expected": "/private/tmp/intent-fallible-review-bufae1tu/real/inner/output.json",
+      "passed": true
+    },
+    {
+      "error": {
+        "code": "invalid_input",
+        "message": "Symlink cycle at /private/tmp/intent-fallible-review-bufae1tu/cycle-a",
+        "source": null
+      },
+      "input": "/private/tmp/intent-fallible-review-bufae1tu/cycle-a/output.json",
+      "ok": false,
+      "expected": "Explicit invalid_input for an active two-link symlink cycle",
+      "passed": true
+    }
+  ],
+  "utility": {
+    "pipe-exit": {
+      "code": "process_timeout",
+      "elapsed_seconds": 1.002518458,
+      "ok": false
+    },
+    "pipe-kill": {
+      "code": "process_timeout",
+      "elapsed_seconds": 1.004770167,
+      "ok": false
+    },
+    "temp-mode": {
+      "mode": "700"
+    }
+  },
+  "passed": true,
+  "probe_correction": "First isolated probe compared cycle behavior to local Python non-strict Path.resolve, which retains an unresolved cycle. That probe oracle was corrected to the requested explicit-error contract; native cycle behavior was already correct. No frozen test or production change was involved.",
+  "limits": [
+    "Finite resolver/deadline/privacy correction probe only.",
+    "No production source, frozen test or baseline file modified.",
+    "Full crate build and existing102-case suite remain separate integration gates."
+  ]
+}

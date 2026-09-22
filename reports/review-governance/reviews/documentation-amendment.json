@@ -1,0 +1,49 @@
+{
+  "schema": "intent-test-design-documentation-amendment/1",
+  "created_at": "2026-09-20T11:37:44.046545+00:00",
+  "reviewer": {
+    "kind": "agent",
+    "id": "/root/allium_review_integration_design"
+  },
+  "verdict": "approved",
+  "chronology": "This amendment was reviewed after native implementation began and after an initial development conformance run. The original preimplementation review, freeze, red evidence and coverage remain retained byte-exact. This does not assert a new preimplementation test-design review or a green candidate.",
+  "reason": "Preserve a concurrent unrelated README navigation/proposal-label addition rather than overwrite user work. It changes no reviewed behavioral requirement, test design, helper or runner.",
+  "readme": {
+    "path": "README.md",
+    "before_sha256": "b4ad6c414cff2887e818f0054aeb3319f7b12e68fd521f4b9b460a85f91c0a33",
+    "after_sha256": "a79477dabf4f653af01dbf8b5a8a101cdc7db571f014473e8c8d1c3cddfa0548",
+    "exact_added_text": "The [Racket DSL exploration](DSL_EXPLORATION.md) compares optional organizational\nauthoring, graph queries, and implementation generation against this design.\nIts language examples and integration routes are proposals.\n\n",
+    "independent_proof": "Independently compared current README bytes with reconstructed frozen README and verified removing exactly the three navigation/proposal lines plus trailing blank reproduces the original frozen SHA256. No other README byte changed.",
+    "diff": "--- README.md (frozen v1)\n+++ README.md (amended)\n@@ -9,6 +9,10 @@\n \n [The specification](SPEC.md) is the service contract. [Allium integration](ALLIUM_SPEC.md)\n and [graph interfaces](GRAPH_SPEC.md) describe its implementation boundaries.\n+The [Racket DSL exploration](DSL_EXPLORATION.md) compares optional organizational\n+authoring, graph queries, and implementation generation against this design.\n+Its language examples and integration routes are proposals.\n+\n [Workspace conventions](WORKSPACE_SPEC.md) and [hosting the Allium loop](WORKFLOW_SPEC.md)\n describe discovery, agent handoffs and retained workflow observations.\n [Test-design review](TEST_REVIEW.md) describes the reviewed baseline before implementation.\n"
+  },
+  "coverage": {
+    "previous_path": "reports/review-governance/test-coverage-v1.json",
+    "previous_sha256": "67050bb0ed45deca7412a43fb1c12ed4c3c3738c81186bac4fad82bfdf4cf7bc",
+    "current_path": "reports/review-governance/test-coverage.json",
+    "current_sha256": "8a9824c72fe02ffc7da6ad17063d7d040b5ee8d6bc313b27c6600c273cbc65dc",
+    "exact_change": "baseline_files.README.md only",
+    "independent_json_equality_verified": true
+  },
+  "original_approval": {
+    "review_path": "reports/review-governance/reviews/test-design-review-v1.json",
+    "review_sha256": "620619ef839f32b3d9ca410d1421a8dd770a711904b5c55eff7eecbbb6b610a2",
+    "freeze_path": "reports/review-governance/reviews/frozen-baseline-v1.json",
+    "freeze_sha256": "e12ca3c3f0d26184d64d28a620c1abcfc92d3d489d48073c86b099bc22836097",
+    "approved_at": "2026-09-20T11:21:43.033992+00:00"
+  },
+  "unchanged": {
+    "canonical_spec": true,
+    "wire_guide": true,
+    "generated_tests": true,
+    "runner": true,
+    "all_test_helpers_and_fixtures": true,
+    "original_102_test_sources": true,
+    "propagate_result": true,
+    "red_before": true,
+    "all_other_original_frozen_paths": true
+  },
+  "scope_limit": "The linked DSL exploration is an optional proposal, not part of this behavior contract or acceptance baseline; its contents are not approved by this amendment.",
+  "findings": [],
+  "human_judgments": [],
+  "required_followup": "Run the full unchanged 137-case suite and final witness against the candidate and this amended baseline. Earlier development results remain observations under their original inputs."
+}

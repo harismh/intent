@@ -1,0 +1,72 @@
+{
+  "schema": "intent-independent-test-translation-review/1",
+  "reviewer": "/root/allium_work_host_architecture",
+  "verdict": "bounded-amendment-authorized-pending-exact-design-review",
+  "inputs": {
+    "tests/work_execution_support.py": "244528ff63dde69c51c2486dfb0c561d9039758969c63101d8e10429542d8eac",
+    "tests/test_work_execution.py": "ef7365845789b7a21649b0a56f44f5e840df2649d1620fdc86104d0b1efb4df3",
+    "tests/work_execution_host_fixture.py": "545700bfcb39e38b307cd9989cd9473f14d66af0134247fdd9f9913bebdadcf3",
+    "reports/work-execution/implementation-cancel-v1.json": "3e4a21cd56446e18c36351512b298e7665f88f3d70677c33018a622516e13adc",
+    "reports/work-execution/implementation-work-v2.json": "24cc2d5d564c240fa1254e4cd9df7947056a49f5fc46d0a4b68d08532818a016",
+    "reports/work-execution/frozen-test-design-v1.json": "0576a584bd11c1263dfc20158780fe0bffcefad5b1c64771ec4f5c6fc5b05257",
+    "reports/work-execution/test-coverage-v1.json": "d1c0662b595c8b3d7410bcea0fb37d283a8d3bd4ecec7d6ee750696821aabea4",
+    "specs/harness/work-execution.allium": "32d946651a3290e41912b7cc2ef155e1ced772bc24a76990c6553b8f18d05998",
+    "WORK_EXECUTION.md": "3e9d04ac7c5fcfd580d2e9d3ad6513c466e1bad28ed60f447808160e3186bc94"
+  },
+  "counterexamples": [
+    {
+      "report": "reports/work-execution/implementation-cancel-v1.json",
+      "tests_run": 1,
+      "failures": 1,
+      "errors": 0,
+      "finding": "Running cancellation used an expected revision read before a distinct work-show fence read; a legitimate supervisor publication made the supplied revision stale."
+    },
+    {
+      "report": "reports/work-execution/implementation-work-v2.json",
+      "tests_run": 43,
+      "passed": 37,
+      "failures": 6,
+      "errors": 0,
+      "baseline_changes": [],
+      "finding": "Three expected-success controls encounter stale revisions; three preservation/read-only assertions compare authority across an independently publishing supervisor."
+    }
+  ],
+  "affected_tests": [
+    "test_cancel_during_starting_revokes_goal_delivery",
+    "test_cancel_publishes_before_owned_signal_and_retains_evidence",
+    "test_hold_requires_human_resolution_and_release_does_not_launch",
+    "test_foreign_attempts_and_live_predecessors_cannot_control_work",
+    "test_only_current_quiescent_committed_candidate_can_be_handed_off",
+    "test_status_is_read_only_and_recovery_does_not_duplicate_live_host"
+  ],
+  "contract_basis": [
+    {
+      "path": "WORK_EXECUTION.md",
+      "lines": [
+        87,
+        91
+      ],
+      "reason": "Mutations bind an expected revision and fence; the live supervisor may publish observations under its current claim."
+    },
+    {
+      "path": "specs/harness/work-execution.allium",
+      "lines": [
+        129,
+        149,
+        439,
+        452
+      ],
+      "reason": "Strict expected-revision guards coexist with legitimate host progress publications. A CAS conflict does not permit repeating a launch."
+    }
+  ],
+  "diagnosis": "The retained errors are consistent with a frozen test translation race. They are not authorization to accept stale native mutations or to ignore preservation differences. The original simultaneous launch, stale-revision, stale-fence, foreign ownership and effect-preservation assertions remain required.",
+  "authorized_scope": [
+    "Build default revision and fence from one public work-show snapshot; retain every explicitly supplied stale revision or fence exactly.",
+    "Synchronize fixture barriers with the corresponding durable public attempt/session/process observation before attributing subsequent no-mutation differences to the tested command. Preserve the full work-ref/HEAD/index/nonwork-ref/config/artifact comparisons.",
+    "If expected-success controls still encounter legitimate progress publication, a bounded test-controller retry may apply only to the exact structured stale-revision rejection, after a fresh coherent snapshot confirms the same work/current attempt/fence and eligible disposition. Never retry launch/resume, explicit-stale rejection tests, a changed fence/attempt, or any other diagnostic; retain each invocation and final assertion.",
+    "If preservation assertions require stronger attribution, stop only the live Popen-owned test supervisor during the read-only/rejected-operation observation interval and resume it in cleanup. Do not weaken the compared state or treat unrelated publications as permitted mutation by the tested command.",
+    "Keep all 43 work test identities, original 146 sources and original semantic/preservation assertions. No native/spec changes are authorized by this review.",
+    "Create a new test-coverage-v2.json and new exact independent review/freeze after authoring. Keep v1 manifest/review/freeze/red/counterexample reports immutable. Use the existing runner --manifest option; no runner change is necessary."
+  ],
+  "approval_limits": "This approves the bounded correction category, not unseen test bytes. The author must submit the exact diff and new manifest for independent review before amended evidence is used as the final gate. No successful execution is claimed."
+}

@@ -1,0 +1,6 @@
+{
+  "schema": "intent-allium-toolchain/1",
+  "repository": "https://github.com/juxt/allium-tools.git",
+  "revision": "190ea5ce960785ba9a7caff58b673ce234ed41ca",
+  "version": "3.6.1"
+}

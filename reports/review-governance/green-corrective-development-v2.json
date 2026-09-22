@@ -1,0 +1,1972 @@
+{
+  "schema": "intent-review-governance-conformance/1",
+  "created_at": "2026-09-20T12:26:11.578315+00:00",
+  "binary": "/Users/hareisu/Developer/intent-prototype/native/target/release/intent",
+  "binary_sha256": "c0ce25164ef1796e0b68e71fcd00e25cdebe8587549c60116443830fd60defc5",
+  "coverage_manifest_sha256": "9894d36534b0f3d6dae6cac414602db4371717e14fa2c5147f841c3747e3034a",
+  "historical_manifest_sha256": "7fe6029d30335c75068e0d5711d929a967372d1c59f14fc4beb052ac23712942",
+  "scope": "selected",
+  "legacy_expected": 102,
+  "governance_expected": 43,
+  "selected_tests": [
+    "test_review_governance.ReviewGovernance.test_adopted_late_opt_in_remains_required_at_both_git_boundaries",
+    "test_review_governance.ReviewGovernance.test_adopted_late_opt_in_remains_required_at_local_boundaries",
+    "test_review_governance.ReviewGovernance.test_broad_target_approval_allows_independently_prepared_narrow_checkpoint",
+    "test_review_governance.ReviewGovernance.test_broad_target_approval_allows_narrow_implementation_request",
+    "test_review_governance.ReviewGovernance.test_direct_baselines_require_canonical_runner_cwd",
+    "test_review_governance.ReviewGovernance.test_incoming_baseline_output_cannot_overwrite_newly_declared_dependency",
+    "test_review_governance.ReviewGovernance.test_manifest_relocation_changes_runner_baseline_and_requires_review",
+    "test_review_governance.ReviewGovernance.test_readonly_outputs_cannot_overwrite_ignored_reviewed_dependency_or_alias"
+  ],
+  "started_tests": [
+    "test_review_governance.ReviewGovernance.test_adopted_late_opt_in_remains_required_at_both_git_boundaries",
+    "test_review_governance.ReviewGovernance.test_adopted_late_opt_in_remains_required_at_local_boundaries",
+    "test_review_governance.ReviewGovernance.test_broad_target_approval_allows_independently_prepared_narrow_checkpoint",
+    "test_review_governance.ReviewGovernance.test_broad_target_approval_allows_narrow_implementation_request",
+    "test_review_governance.ReviewGovernance.test_direct_baselines_require_canonical_runner_cwd",
+    "test_review_governance.ReviewGovernance.test_incoming_baseline_output_cannot_overwrite_newly_declared_dependency",
+    "test_review_governance.ReviewGovernance.test_manifest_relocation_changes_runner_baseline_and_requires_review",
+    "test_review_governance.ReviewGovernance.test_readonly_outputs_cannot_overwrite_ignored_reviewed_dependency_or_alias"
+  ],
+  "passed_tests": [
+    "test_review_governance.ReviewGovernance.test_adopted_late_opt_in_remains_required_at_both_git_boundaries",
+    "test_review_governance.ReviewGovernance.test_adopted_late_opt_in_remains_required_at_local_boundaries",
+    "test_review_governance.ReviewGovernance.test_broad_target_approval_allows_independently_prepared_narrow_checkpoint",
+    "test_review_governance.ReviewGovernance.test_broad_target_approval_allows_narrow_implementation_request",
+    "test_review_governance.ReviewGovernance.test_direct_baselines_require_canonical_runner_cwd",
+    "test_review_governance.ReviewGovernance.test_incoming_baseline_output_cannot_overwrite_newly_declared_dependency",
+    "test_review_governance.ReviewGovernance.test_manifest_relocation_changes_runner_baseline_and_requires_review",
+    "test_review_governance.ReviewGovernance.test_readonly_outputs_cannot_overwrite_ignored_reviewed_dependency_or_alias"
+  ],
+  "tests_run": 8,
+  "failures": 0,
+  "errors": 0,
+  "skipped": [],
+  "missing_or_unexecuted": [],
+  "unexpected_or_duplicate": [],
+  "baseline_changes": [],
+  "selected_conformance_passes": true,
+  "full_conformance_passes": false,
+  "failures_and_errors": [],
+  "governance_cli_observations": {
+    "test_review_governance.ReviewGovernance.test_adopted_late_opt_in_remains_required_at_both_git_boundaries": [
+      {
+        "command": [
+          "git-init",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/repository",
+          "--project",
+          "project.json",
+          "--manifest",
+          "targets.json",
+          "--scope",
+          "billing",
+          "--required-goal",
+          "billing.goal.issue",
+          "--required-goal",
+          "arithmetic.goal.exact",
+          "--required-target",
+          "python"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"accepted_ref\": \"refs/heads/intent-accepted\",\n  \"backend\": \"git\",\n  \"basis_id\": \"f0bf86a756a624afafd3accfe22014542fc945d9\",\n  \"repository\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/repository\",\n  \"source_commit\": \"8bea11efba580b5fb7b05d6b828e18b00210034b\"\n}\n",
+        "stderr": "",
+        "stdout_sha256": "c51a1fd7b22cbb3d9a9282f7c0a75fae584700d7482c616c5be51dbb40568591",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "graph",
+          "--project",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/repository/project.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-context-graph/2\", \"fingerprint\": \"a596fff9ef2e90fdfbdeec18de010383160e82adddbc3a896d0fee54e9f0e65b\", \"node_count\": 85}",
+        "stderr": "",
+        "stdout_sha256": "ef7e76dd8817e11e79aa4f3fc5d375883deb58fbe1e7fbfd828b88595d72cb87",
+        "stdout_original_bytes": 234251,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/record-1.json",
+          "--expected",
+          "fee604c101c1f695f74e1ade70696d520151212bbc9cb95738d69eb3fd74cce0"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"fingerprint\": \"e3a17992429786d3e2d78b26b5e13c8a0c2f26f111dcf928960cdbd1d510a158\",\n  \"profile\": \"review-enforced\",\n  \"records\": [\n    {\n      \"assumptions\": [\n        \"Synthetic test metadata; no real human approval.\"\n      ],\n      \"definitions\": {\n        \"arithmetic.goal.exact\": \"c897cf537fdb1a91b2c264e62c066e948e98f3bef15a713728b3789ced77e3db\",\n        \"arithmetic.module\": \"7fb3ce051d536ede0edc1736486d30edd7757cda24dbc49f9f863c72e567c348\",\n        \"arithmetic.refinement.sum\": \"09368cffa69f5fa2541e507012c850de1240f709c2cc97b62ce41d9e3c8be243\",\n        \"arithmetic.sum\": \"ea09331e180a8fcad311910d16f532afce1e0f6c74e834e93919059dbfa5b9f6\",\n        \"arithmetic.surface\": \"a0a5d20473eb2aa348c89d59168e3bd184e5eb1419070a6f355a51f798b7c5a1\",\n        \"arithmetic.total\": \"c193a829eeafb712fd75b1b167dc994fed8f6c88b1f11c98b5f2ebcc8f0a522b\",\n        \"billing.create\": \"8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77\",\n        \"billing.goal.issue\": \"fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808\",\n        \"billing.import.money\": \"c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a\",\n        \"billing.invoice\": \"a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4\",\n        \"billing.issue\": \"157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede\",\n        \"billing.module\": \"7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099\",\n        \"billing.refinement.issue\": \"cf360a743325efecfb0320a1b247566ef77f553c904a02600c0eb14e274872ed\",\n        \"billing.surface\": \"8913da1fb6ff86d45fb2990d38779f50d04e6fa9423599349e6a95134053d81c\",\n        \"money.module\": \"ab3fc62f8ca33eb24d6d78c4175249c45758cb340e6df9e7fc71c169bcca6016\",\n        \"money.value\": \"4246e6708a7a42fb3ee5950a41c1f7ffaab5910922e58369a72bc2293dc7a35b\"\n      },\n      \"fingerprint\": \"4cddd566c3b2d62049d3ad5f10dc515781477d93bd98430def3108d4067696ed\",\n      \"id\": \"need.full\",\n      \"origin\": {\n        \"kind\": \"user\",\n        \"reference\": \"fixture:original-need\",\n        \"summary\": \"Retain an issued record for customer billing.\"\n      },\n      \"outcome\": \"Customers can inspect the issued record.\",\n      \"previous\": null,\n      \"revision\": 1,\n      \"schema\": \"intent-requirement-revision/1\",\n      \"scope\": [\n        \"arithmetic.refinement.sum\",\n        \"billing.refinement.issue\"\n      ],\n      \"supplied_by\": {\n        \"id\": \"fixture-requester\",\n        \"kind\": \"human\"\n      }\n    }\n  ],\n  \"schema\": \"intent-review-governance/1\"\n}\n",
+        "stderr": "",
+        "stdout_sha256": "14f9aa26d83b41cc68169de639b6d140379514109a9effe12370f071b4efe802",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-baseline",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/repository",
+          "--focus",
+          "billing.refinement.issue",
+          "--focus",
+          "arithmetic.refinement.sum",
+          "--target",
+          "python",
+          "--target",
+          "javascript",
+          "--test",
+          "implementations/python/python_tests.py",
+          "--test",
+          "implementations/javascript/javascript_tests.mjs",
+          "--helper",
+          "implementations/python/review_fixture_helper.py",
+          "--reconciliation",
+          "review-fixture-reconciliation.json",
+          "--test-author",
+          "fixture-test-author",
+          "--test-author-kind",
+          "agent",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/output-2.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"exit_code\": 0,\n  \"output\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/output-2.json\",\n  \"summary\": null\n}\n",
+        "stderr": "",
+        "stdout_sha256": "3b965b131ca7806199d87837d33537813495486a5bc39c09303a3b3e9dca84c0",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/record-3.json",
+          "--expected",
+          "e3a17992429786d3e2d78b26b5e13c8a0c2f26f111dcf928960cdbd1d510a158"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-review-governance/1\", \"fingerprint\": \"e51c9e75e399a9f9363ef8f8aba316af066563cb76aa4befcf4272ef0ce9ef94\"}",
+        "stderr": "",
+        "stdout_sha256": "b4697f5bc10d86ab4f3b58c287e046e779cec196c531cde88fbd54734bf52050",
+        "stdout_original_bytes": 14425,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/record-4.json",
+          "--expected",
+          "e51c9e75e399a9f9363ef8f8aba316af066563cb76aa4befcf4272ef0ce9ef94"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-review-governance/1\", \"fingerprint\": \"f9395d94b37b0ebdf56f1715fd30ec8bcddde76cff4cbc6aafe3e2fc4ca4962c\"}",
+        "stderr": "",
+        "stdout_sha256": "806a2de13f6ad1e2c80a8d82635deec26f962b7055324b92b34e8d42840a6933",
+        "stdout_original_bytes": 15703,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "git-propose",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/repository",
+          "--kind",
+          "policy",
+          "--select",
+          "billing.goal.issue=billing.refinement.issue",
+          "--select",
+          "arithmetic.goal.exact=arithmetic.refinement.sum",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/output-5.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"exit_code\": 0,\n  \"output\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/output-5.json\",\n  \"summary\": null\n}\n",
+        "stderr": "",
+        "stdout_sha256": "cc80ab56e432a7430537881e171d6ad741640a22fcf17f271af5b1482847a472",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "git-verify",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/repository",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/output-6.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"exit_code\": 0,\n  \"output\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/output-6.json\",\n  \"summary\": {\n    \"blocked\": 0,\n    \"failing\": 0,\n    \"passing-tests\": 22\n  }\n}\n",
+        "stderr": "",
+        "stdout_sha256": "dc45b50f7e2f5c48110f752c78175a35c246e90bff9a77b6cbbc2d707b3494ca",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "git-adopt",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/repository",
+          "--attempt",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/output-5.json",
+          "--evidence",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/output-6.json",
+          "--reason",
+          "Enable durable reviewed policy"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-review/1\", \"adoption\": \"adopted\", \"blockers\": []}",
+        "stderr": "",
+        "stdout_sha256": "e29ee2699e4f84d3fb284835dde9e132e76b8d0480f63adc0f2362f50e6f66b4",
+        "stdout_original_bytes": 72319,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "git-propose",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/repository",
+          "--kind",
+          "implementation",
+          "--select",
+          "billing.goal.issue=billing.refinement.issue",
+          "--select",
+          "arithmetic.goal.exact=arithmetic.refinement.sum",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/output-7.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"exit_code\": 0,\n  \"output\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/output-7.json\",\n  \"summary\": null\n}\n",
+        "stderr": "",
+        "stdout_sha256": "abc588a8c3fcd901d37c82a3b5b9cf9653d3529ca9b338327c0a45e1ad485732",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "git-verify",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/repository",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/output-8.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"exit_code\": 0,\n  \"output\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/output-8.json\",\n  \"summary\": {\n    \"blocked\": 0,\n    \"failing\": 0,\n    \"passing-tests\": 22\n  }\n}\n",
+        "stderr": "",
+        "stdout_sha256": "54ffcaab0cd43e85d39e9718715c454856ae223db91bf463327862b75e864b6f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "git-review",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/repository",
+          "--attempt",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/output-7.json",
+          "--evidence",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/output-8.json"
+        ],
+        "exit_code": 1,
+        "stdout": "{\"schema\": \"intent-review/1\", \"adoption\": \"blocked\", \"blockers\": [{\"code\": \"review_required\", \"message\": \"Required review governance metadata is missing\", \"subjects\": [\"arithmetic.goal.exact\", \"arithmetic.module\", \"arithmetic.refinement.sum\", \"arithmetic.sum\", \"arithmetic.surface\", \"arithmetic.total\", \"billing.create\", \"billing.goal.issue\", \"billing.import.money\", \"billing.invoice\", \"billing.issue\", \"billing.module\", \"billing.refinement.issue\", \"billing.surface\", \"money.module\", \"money.value\"], \"targets\": [\"javascript\", \"python\"]}]}",
+        "stderr": "",
+        "stdout_sha256": "9f7e3eb21859a30dafce4fcc4ec76301016567ebabf45cd32cfe53e37aba7437",
+        "stdout_original_bytes": 72462,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "git-adopt",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/repository",
+          "--attempt",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/output-7.json",
+          "--evidence",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/output-8.json",
+          "--reason",
+          "Previously enabled profile must remain required"
+        ],
+        "exit_code": 1,
+        "stdout": "{\"schema\": \"intent-review/1\", \"adoption\": \"blocked\", \"blockers\": [{\"code\": \"review_required\", \"message\": \"Required review governance metadata is missing\", \"subjects\": [\"arithmetic.goal.exact\", \"arithmetic.module\", \"arithmetic.refinement.sum\", \"arithmetic.sum\", \"arithmetic.surface\", \"arithmetic.total\", \"billing.create\", \"billing.goal.issue\", \"billing.import.money\", \"billing.invoice\", \"billing.issue\", \"billing.module\", \"billing.refinement.issue\", \"billing.surface\", \"money.module\", \"money.value\"], \"targets\": [\"javascript\", \"python\"]}]}",
+        "stderr": "",
+        "stdout_sha256": "9f7e3eb21859a30dafce4fcc4ec76301016567ebabf45cd32cfe53e37aba7437",
+        "stdout_original_bytes": 72462,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "git-propose",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/repository",
+          "--kind",
+          "implementation",
+          "--select",
+          "billing.goal.issue=billing.refinement.issue",
+          "--select",
+          "arithmetic.goal.exact=arithmetic.refinement.sum",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/output-9.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"exit_code\": 0,\n  \"output\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/output-9.json\",\n  \"summary\": null\n}\n",
+        "stderr": "",
+        "stdout_sha256": "c381f743af03280e204402e2a88ad7a20450380ef3cb166f6a461830899585d5",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "git-verify",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/repository",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/output-10.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"exit_code\": 0,\n  \"output\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/output-10.json\",\n  \"summary\": {\n    \"blocked\": 0,\n    \"failing\": 0,\n    \"passing-tests\": 22\n  }\n}\n",
+        "stderr": "",
+        "stdout_sha256": "0aebfdacf954bccab566a022897bc301e1ea4827487f013400b32566f418dd35",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "git-review",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/repository",
+          "--attempt",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/output-9.json",
+          "--evidence",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-i8masgrj/output-10.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-review/1\", \"adoption\": \"ready-for-decision\", \"blockers\": []}",
+        "stderr": "",
+        "stdout_sha256": "b66aea22a163ff7df22c4578d118e7a8bce4b888997bc425169320c512110e53",
+        "stdout_original_bytes": 71332,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "test_review_governance.ReviewGovernance.test_adopted_late_opt_in_remains_required_at_local_boundaries": [
+      {
+        "command": [
+          "git-init",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/repository",
+          "--project",
+          "project.json",
+          "--manifest",
+          "targets.json",
+          "--scope",
+          "billing",
+          "--required-goal",
+          "billing.goal.issue",
+          "--required-goal",
+          "arithmetic.goal.exact",
+          "--required-target",
+          "python"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"accepted_ref\": \"refs/heads/intent-accepted\",\n  \"backend\": \"git\",\n  \"basis_id\": \"c9a29b9156a9ab88b0a2ecdfb94e463fd09bc6f4\",\n  \"repository\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/repository\",\n  \"source_commit\": \"882681868c3db5472ec95475fe6ad50031083d2f\"\n}\n",
+        "stderr": "",
+        "stdout_sha256": "3f95c2f9019f17781e656d7397ffcb0e6635af4cf6b82437af625c4ff33fe670",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "graph",
+          "--project",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/repository/project.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-context-graph/2\", \"fingerprint\": \"a596fff9ef2e90fdfbdeec18de010383160e82adddbc3a896d0fee54e9f0e65b\", \"node_count\": 85}",
+        "stderr": "",
+        "stdout_sha256": "ef7e76dd8817e11e79aa4f3fc5d375883deb58fbe1e7fbfd828b88595d72cb87",
+        "stdout_original_bytes": 234251,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/record-1.json",
+          "--expected",
+          "fee604c101c1f695f74e1ade70696d520151212bbc9cb95738d69eb3fd74cce0"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"fingerprint\": \"e3a17992429786d3e2d78b26b5e13c8a0c2f26f111dcf928960cdbd1d510a158\",\n  \"profile\": \"review-enforced\",\n  \"records\": [\n    {\n      \"assumptions\": [\n        \"Synthetic test metadata; no real human approval.\"\n      ],\n      \"definitions\": {\n        \"arithmetic.goal.exact\": \"c897cf537fdb1a91b2c264e62c066e948e98f3bef15a713728b3789ced77e3db\",\n        \"arithmetic.module\": \"7fb3ce051d536ede0edc1736486d30edd7757cda24dbc49f9f863c72e567c348\",\n        \"arithmetic.refinement.sum\": \"09368cffa69f5fa2541e507012c850de1240f709c2cc97b62ce41d9e3c8be243\",\n        \"arithmetic.sum\": \"ea09331e180a8fcad311910d16f532afce1e0f6c74e834e93919059dbfa5b9f6\",\n        \"arithmetic.surface\": \"a0a5d20473eb2aa348c89d59168e3bd184e5eb1419070a6f355a51f798b7c5a1\",\n        \"arithmetic.total\": \"c193a829eeafb712fd75b1b167dc994fed8f6c88b1f11c98b5f2ebcc8f0a522b\",\n        \"billing.create\": \"8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77\",\n        \"billing.goal.issue\": \"fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808\",\n        \"billing.import.money\": \"c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a\",\n        \"billing.invoice\": \"a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4\",\n        \"billing.issue\": \"157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede\",\n        \"billing.module\": \"7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099\",\n        \"billing.refinement.issue\": \"cf360a743325efecfb0320a1b247566ef77f553c904a02600c0eb14e274872ed\",\n        \"billing.surface\": \"8913da1fb6ff86d45fb2990d38779f50d04e6fa9423599349e6a95134053d81c\",\n        \"money.module\": \"ab3fc62f8ca33eb24d6d78c4175249c45758cb340e6df9e7fc71c169bcca6016\",\n        \"money.value\": \"4246e6708a7a42fb3ee5950a41c1f7ffaab5910922e58369a72bc2293dc7a35b\"\n      },\n      \"fingerprint\": \"4cddd566c3b2d62049d3ad5f10dc515781477d93bd98430def3108d4067696ed\",\n      \"id\": \"need.full\",\n      \"origin\": {\n        \"kind\": \"user\",\n        \"reference\": \"fixture:original-need\",\n        \"summary\": \"Retain an issued record for customer billing.\"\n      },\n      \"outcome\": \"Customers can inspect the issued record.\",\n      \"previous\": null,\n      \"revision\": 1,\n      \"schema\": \"intent-requirement-revision/1\",\n      \"scope\": [\n        \"arithmetic.refinement.sum\",\n        \"billing.refinement.issue\"\n      ],\n      \"supplied_by\": {\n        \"id\": \"fixture-requester\",\n        \"kind\": \"human\"\n      }\n    }\n  ],\n  \"schema\": \"intent-review-governance/1\"\n}\n",
+        "stderr": "",
+        "stdout_sha256": "14f9aa26d83b41cc68169de639b6d140379514109a9effe12370f071b4efe802",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-baseline",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/repository",
+          "--focus",
+          "billing.refinement.issue",
+          "--focus",
+          "arithmetic.refinement.sum",
+          "--target",
+          "python",
+          "--target",
+          "javascript",
+          "--test",
+          "implementations/python/python_tests.py",
+          "--test",
+          "implementations/javascript/javascript_tests.mjs",
+          "--helper",
+          "implementations/python/review_fixture_helper.py",
+          "--reconciliation",
+          "review-fixture-reconciliation.json",
+          "--test-author",
+          "fixture-test-author",
+          "--test-author-kind",
+          "agent",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/output-2.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"exit_code\": 0,\n  \"output\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/output-2.json\",\n  \"summary\": null\n}\n",
+        "stderr": "",
+        "stdout_sha256": "4e4291e1030dc2f3822918c75fc5e2090003544115ca2bf9f1c58b36c254502c",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/record-3.json",
+          "--expected",
+          "e3a17992429786d3e2d78b26b5e13c8a0c2f26f111dcf928960cdbd1d510a158"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-review-governance/1\", \"fingerprint\": \"5f1ac76e8813064a179af9b3714bf7000eac379769194f259860577419986f50\"}",
+        "stderr": "",
+        "stdout_sha256": "54b8c37417ce4921a21f00ae6eb687d62b6a6fdfe5d5f1755cd1f521c050308e",
+        "stdout_original_bytes": 14425,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/record-4.json",
+          "--expected",
+          "5f1ac76e8813064a179af9b3714bf7000eac379769194f259860577419986f50"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-review-governance/1\", \"fingerprint\": \"818129ddbdc52dfb0ce246d230b67d44cf0ca50a865ff3f8a9c20a992ced145e\"}",
+        "stderr": "",
+        "stdout_sha256": "409beb68e5e4cdfaaafd9d70be5bbf419bf80d0c97b3b578e9d82b5a7f0eb5b5",
+        "stdout_original_bytes": 15703,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "git-propose",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/repository",
+          "--kind",
+          "policy",
+          "--select",
+          "billing.goal.issue=billing.refinement.issue",
+          "--select",
+          "arithmetic.goal.exact=arithmetic.refinement.sum",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/output-5.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"exit_code\": 0,\n  \"output\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/output-5.json\",\n  \"summary\": null\n}\n",
+        "stderr": "",
+        "stdout_sha256": "0ffb2745d171b3b74be5bf5852ebcb3bc3fc3da026c094eca3d153372592a0f7",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "git-verify",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/repository",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/output-6.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"exit_code\": 0,\n  \"output\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/output-6.json\",\n  \"summary\": {\n    \"blocked\": 0,\n    \"failing\": 0,\n    \"passing-tests\": 22\n  }\n}\n",
+        "stderr": "",
+        "stdout_sha256": "bbf5ea07f0455a3ff23cd6935605312225ca6683a08b2859c48a19e47ef4d753",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "git-adopt",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/repository",
+          "--attempt",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/output-5.json",
+          "--evidence",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/output-6.json",
+          "--reason",
+          "Enable durable reviewed policy"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-review/1\", \"adoption\": \"adopted\", \"blockers\": []}",
+        "stderr": "",
+        "stdout_sha256": "a4f02e79c6cef58b4c27c68fb9752e47b86bf862e78bca00404f192557cf7fbd",
+        "stdout_original_bytes": 72319,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-check",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/repository",
+          "--phase",
+          "implementation",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python"
+        ],
+        "exit_code": 1,
+        "stdout": "{\n  \"baselines\": [],\n  \"decisions\": {},\n  \"diagnostics\": [\n    {\n      \"code\": \"review_required\",\n      \"message\": \"Required review governance metadata is missing\",\n      \"subjects\": [\n        \"billing.create\",\n        \"billing.goal.issue\",\n        \"billing.import.money\",\n        \"billing.invoice\",\n        \"billing.issue\",\n        \"billing.module\",\n        \"billing.refinement.issue\",\n        \"billing.surface\",\n        \"money.module\",\n        \"money.value\"\n      ],\n      \"targets\": [\n        \"python\"\n      ]\n    }\n  ],\n  \"focus\": [\n    \"billing.refinement.issue\"\n  ],\n  \"phase\": \"implementation\",\n  \"requirements\": {},\n  \"reviews\": [],\n  \"schema\": \"intent-review-check/1\",\n  \"scope\": {\n    \"billing.create\": \"8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77\",\n    \"billing.goal.issue\": \"fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808\",\n    \"billing.import.money\": \"c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a\",\n    \"billing.invoice\": \"a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4\",\n    \"billing.issue\": \"157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede\",\n    \"billing.module\": \"7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099\",\n    \"billing.refinement.issue\": \"cf360a743325efecfb0320a1b247566ef77f553c904a02600c0eb14e274872ed\",\n    \"billing.surface\": \"8913da1fb6ff86d45fb2990d38779f50d04e6fa9423599349e6a95134053d81c\",\n    \"money.module\": \"ab3fc62f8ca33eb24d6d78c4175249c45758cb340e6df9e7fc71c169bcca6016\",\n    \"money.value\": \"4246e6708a7a42fb3ee5950a41c1f7ffaab5910922e58369a72bc2293dc7a35b\"\n  },\n  \"status\": \"blocked\",\n  \"targets\": [\n    \"python\"\n  ]\n}\n",
+        "stderr": "",
+        "stdout_sha256": "b9355354888687880d0991cd660df3b51f0e830f01ada1725d9574b677fa6f0f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "loop-prepare",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/repository",
+          "--goal",
+          "Required after opt in",
+          "--slug",
+          "late-required",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python"
+        ],
+        "exit_code": 1,
+        "stdout": "{\n  \"baselines\": [],\n  \"decisions\": {},\n  \"diagnostics\": [\n    {\n      \"code\": \"review_required\",\n      \"message\": \"Required review governance metadata is missing\",\n      \"subjects\": [\n        \"billing.create\",\n        \"billing.goal.issue\",\n        \"billing.import.money\",\n        \"billing.invoice\",\n        \"billing.issue\",\n        \"billing.module\",\n        \"billing.refinement.issue\",\n        \"billing.surface\",\n        \"money.module\",\n        \"money.value\"\n      ],\n      \"targets\": [\n        \"python\"\n      ]\n    }\n  ],\n  \"focus\": [\n    \"billing.refinement.issue\"\n  ],\n  \"phase\": \"implementation\",\n  \"requirements\": {},\n  \"reviews\": [],\n  \"schema\": \"intent-review-check/1\",\n  \"scope\": {\n    \"billing.create\": \"8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77\",\n    \"billing.goal.issue\": \"fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808\",\n    \"billing.import.money\": \"c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a\",\n    \"billing.invoice\": \"a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4\",\n    \"billing.issue\": \"157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede\",\n    \"billing.module\": \"7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099\",\n    \"billing.refinement.issue\": \"cf360a743325efecfb0320a1b247566ef77f553c904a02600c0eb14e274872ed\",\n    \"billing.surface\": \"8913da1fb6ff86d45fb2990d38779f50d04e6fa9423599349e6a95134053d81c\",\n    \"money.module\": \"ab3fc62f8ca33eb24d6d78c4175249c45758cb340e6df9e7fc71c169bcca6016\",\n    \"money.value\": \"4246e6708a7a42fb3ee5950a41c1f7ffaab5910922e58369a72bc2293dc7a35b\"\n  },\n  \"status\": \"blocked\",\n  \"targets\": [\n    \"python\"\n  ]\n}\n",
+        "stderr": "",
+        "stdout_sha256": "b9355354888687880d0991cd660df3b51f0e830f01ada1725d9574b677fa6f0f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-check",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/repository",
+          "--phase",
+          "implementation",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_review_governance\",\n    \"message\": \"Invalid review governance envelope\",\n    \"source\": null\n  }\n}\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "eede6eb78964f5f5b924589ff39070765b0acb71aa028cd8bd4fcf12e0a66c16"
+      },
+      {
+        "command": [
+          "loop-prepare",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/repository",
+          "--goal",
+          "Required after opt in",
+          "--slug",
+          "late-required",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_review_governance\",\n    \"message\": \"Invalid review governance envelope\",\n    \"source\": null\n  }\n}\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "eede6eb78964f5f5b924589ff39070765b0acb71aa028cd8bd4fcf12e0a66c16"
+      },
+      {
+        "command": [
+          "review-check",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/repository",
+          "--phase",
+          "implementation",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"baselines\": [\n    \"4082d5a30a8d936f02c43282f96de20784dc314b9ee9c9f0f5985b6d8dcba874\"\n  ],\n  \"decisions\": {},\n  \"diagnostics\": [],\n  \"focus\": [\n    \"billing.refinement.issue\"\n  ],\n  \"phase\": \"implementation\",\n  \"requirements\": {\n    \"need.full\": \"4cddd566c3b2d62049d3ad5f10dc515781477d93bd98430def3108d4067696ed\"\n  },\n  \"reviews\": [\n    \"238b331518d2abc8cb892ed438525f367d92b452422709e4ea3c0619f18527b5\"\n  ],\n  \"schema\": \"intent-review-check/1\",\n  \"scope\": {\n    \"billing.create\": \"8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77\",\n    \"billing.goal.issue\": \"fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808\",\n    \"billing.import.money\": \"c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a\",\n    \"billing.invoice\": \"a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4\",\n    \"billing.issue\": \"157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede\",\n    \"billing.module\": \"7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099\",\n    \"billing.refinement.issue\": \"cf360a743325efecfb0320a1b247566ef77f553c904a02600c0eb14e274872ed\",\n    \"billing.surface\": \"8913da1fb6ff86d45fb2990d38779f50d04e6fa9423599349e6a95134053d81c\",\n    \"money.module\": \"ab3fc62f8ca33eb24d6d78c4175249c45758cb340e6df9e7fc71c169bcca6016\",\n    \"money.value\": \"4246e6708a7a42fb3ee5950a41c1f7ffaab5910922e58369a72bc2293dc7a35b\"\n  },\n  \"status\": \"permitted\",\n  \"targets\": [\n    \"python\"\n  ]\n}\n",
+        "stderr": "",
+        "stdout_sha256": "96e0d15c51a51d2a3c3046f3c7f5181ad15181a47e4ae1143247d629e897afdd",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "loop-prepare",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-iya2wo7t/repository",
+          "--goal",
+          "Exercise review gate",
+          "--slug",
+          "review-conformance",
+          "--target",
+          "python",
+          "--focus",
+          "billing.refinement.issue"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-loop-request/1\", \"fingerprint\": \"098951e993f0538031d8b1bb27d598873a61c40d04d635b69898c687a2bb0317\"}",
+        "stderr": "",
+        "stdout_sha256": "130cfeecd77631895dd0d9ff03e943115435a1e1a8f9d588cac42e1e6acaef20",
+        "stdout_original_bytes": 19694,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "test_review_governance.ReviewGovernance.test_broad_target_approval_allows_independently_prepared_narrow_checkpoint": [
+      {
+        "command": [
+          "loop-prepare",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-aiv44d0j/repository",
+          "--phase",
+          "propagate",
+          "--goal",
+          "Checkpoint a narrow target after broad review",
+          "--slug",
+          "narrow-checkpoint",
+          "--focus",
+          "billing.refinement.issue",
+          "--focus",
+          "arithmetic.refinement.sum",
+          "--target",
+          "python",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-aiv44d0j/output-1.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"exit_code\": 0,\n  \"output\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-aiv44d0j/output-1.json\",\n  \"summary\": null\n}\n",
+        "stderr": "",
+        "stdout_sha256": "56e9ff73df5d9073a8c716caa0b572cb308815c9b7047157d2275cd0ad24a892",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "graph",
+          "--project",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-aiv44d0j/repository/project.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-context-graph/2\", \"fingerprint\": \"a596fff9ef2e90fdfbdeec18de010383160e82adddbc3a896d0fee54e9f0e65b\", \"node_count\": 85}",
+        "stderr": "",
+        "stdout_sha256": "ef7e76dd8817e11e79aa4f3fc5d375883deb58fbe1e7fbfd828b88595d72cb87",
+        "stdout_original_bytes": 234251,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-aiv44d0j/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-aiv44d0j/record-2.json",
+          "--expected",
+          "fee604c101c1f695f74e1ade70696d520151212bbc9cb95738d69eb3fd74cce0"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"fingerprint\": \"e3a17992429786d3e2d78b26b5e13c8a0c2f26f111dcf928960cdbd1d510a158\",\n  \"profile\": \"review-enforced\",\n  \"records\": [\n    {\n      \"assumptions\": [\n        \"Synthetic test metadata; no real human approval.\"\n      ],\n      \"definitions\": {\n        \"arithmetic.goal.exact\": \"c897cf537fdb1a91b2c264e62c066e948e98f3bef15a713728b3789ced77e3db\",\n        \"arithmetic.module\": \"7fb3ce051d536ede0edc1736486d30edd7757cda24dbc49f9f863c72e567c348\",\n        \"arithmetic.refinement.sum\": \"09368cffa69f5fa2541e507012c850de1240f709c2cc97b62ce41d9e3c8be243\",\n        \"arithmetic.sum\": \"ea09331e180a8fcad311910d16f532afce1e0f6c74e834e93919059dbfa5b9f6\",\n        \"arithmetic.surface\": \"a0a5d20473eb2aa348c89d59168e3bd184e5eb1419070a6f355a51f798b7c5a1\",\n        \"arithmetic.total\": \"c193a829eeafb712fd75b1b167dc994fed8f6c88b1f11c98b5f2ebcc8f0a522b\",\n        \"billing.create\": \"8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77\",\n        \"billing.goal.issue\": \"fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808\",\n        \"billing.import.money\": \"c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a\",\n        \"billing.invoice\": \"a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4\",\n        \"billing.issue\": \"157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede\",\n        \"billing.module\": \"7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099\",\n        \"billing.refinement.issue\": \"cf360a743325efecfb0320a1b247566ef77f553c904a02600c0eb14e274872ed\",\n        \"billing.surface\": \"8913da1fb6ff86d45fb2990d38779f50d04e6fa9423599349e6a95134053d81c\",\n        \"money.module\": \"ab3fc62f8ca33eb24d6d78c4175249c45758cb340e6df9e7fc71c169bcca6016\",\n        \"money.value\": \"4246e6708a7a42fb3ee5950a41c1f7ffaab5910922e58369a72bc2293dc7a35b\"\n      },\n      \"fingerprint\": \"4cddd566c3b2d62049d3ad5f10dc515781477d93bd98430def3108d4067696ed\",\n      \"id\": \"need.full\",\n      \"origin\": {\n        \"kind\": \"user\",\n        \"reference\": \"fixture:original-need\",\n        \"summary\": \"Retain an issued record for customer billing.\"\n      },\n      \"outcome\": \"Customers can inspect the issued record.\",\n      \"previous\": null,\n      \"revision\": 1,\n      \"schema\": \"intent-requirement-revision/1\",\n      \"scope\": [\n        \"arithmetic.refinement.sum\",\n        \"billing.refinement.issue\"\n      ],\n      \"supplied_by\": {\n        \"id\": \"fixture-requester\",\n        \"kind\": \"human\"\n      }\n    }\n  ],\n  \"schema\": \"intent-review-governance/1\"\n}\n",
+        "stderr": "",
+        "stdout_sha256": "14f9aa26d83b41cc68169de639b6d140379514109a9effe12370f071b4efe802",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-baseline",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-aiv44d0j/repository",
+          "--focus",
+          "billing.refinement.issue",
+          "--focus",
+          "arithmetic.refinement.sum",
+          "--target",
+          "python",
+          "--target",
+          "javascript",
+          "--test",
+          "implementations/python/python_tests.py",
+          "--test",
+          "implementations/javascript/javascript_tests.mjs",
+          "--helper",
+          "implementations/python/review_fixture_helper.py",
+          "--reconciliation",
+          "review-fixture-reconciliation.json",
+          "--test-author",
+          "fixture-test-author",
+          "--test-author-kind",
+          "agent",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-aiv44d0j/output-3.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"exit_code\": 0,\n  \"output\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-aiv44d0j/output-3.json\",\n  \"summary\": null\n}\n",
+        "stderr": "",
+        "stdout_sha256": "3b8352453d3fa71f2d577219c8eda4da2bb9bbb0dc787ad839cc5d6be56ea6fd",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-aiv44d0j/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-aiv44d0j/record-4.json",
+          "--expected",
+          "e3a17992429786d3e2d78b26b5e13c8a0c2f26f111dcf928960cdbd1d510a158"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-review-governance/1\", \"fingerprint\": \"d5f7cacdd2020ed6dcf078ec6a5c95da6de88b1d8ff197c905f61c950525b08e\"}",
+        "stderr": "",
+        "stdout_sha256": "43188678a25d5e41c9bfb6d8673ee347415de5de848d50a308d2e685562786d8",
+        "stdout_original_bytes": 14425,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-aiv44d0j/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-aiv44d0j/record-5.json",
+          "--expected",
+          "d5f7cacdd2020ed6dcf078ec6a5c95da6de88b1d8ff197c905f61c950525b08e"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-review-governance/1\", \"fingerprint\": \"18e97f73bef04a1817afbd73061ae787be85aa517022751558f118164012b038\"}",
+        "stderr": "",
+        "stdout_sha256": "6f1b730a65023c1d79a9bb4cfbef06553dbd3ea81b819a853e61accf10300a1c",
+        "stdout_original_bytes": 15703,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-check",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-aiv44d0j/repository",
+          "--phase",
+          "implementation",
+          "--focus",
+          "billing.refinement.issue",
+          "--focus",
+          "arithmetic.refinement.sum",
+          "--target",
+          "python"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"baselines\": [\n    \"4082d5a30a8d936f02c43282f96de20784dc314b9ee9c9f0f5985b6d8dcba874\"\n  ],\n  \"decisions\": {},\n  \"diagnostics\": [],\n  \"focus\": [\n    \"arithmetic.refinement.sum\",\n    \"billing.refinement.issue\"\n  ],\n  \"phase\": \"implementation\",\n  \"requirements\": {\n    \"need.full\": \"4cddd566c3b2d62049d3ad5f10dc515781477d93bd98430def3108d4067696ed\"\n  },\n  \"reviews\": [\n    \"238b331518d2abc8cb892ed438525f367d92b452422709e4ea3c0619f18527b5\"\n  ],\n  \"schema\": \"intent-review-check/1\",\n  \"scope\": {\n    \"arithmetic.goal.exact\": \"c897cf537fdb1a91b2c264e62c066e948e98f3bef15a713728b3789ced77e3db\",\n    \"arithmetic.module\": \"7fb3ce051d536ede0edc1736486d30edd7757cda24dbc49f9f863c72e567c348\",\n    \"arithmetic.refinement.sum\": \"09368cffa69f5fa2541e507012c850de1240f709c2cc97b62ce41d9e3c8be243\",\n    \"arithmetic.sum\": \"ea09331e180a8fcad311910d16f532afce1e0f6c74e834e93919059dbfa5b9f6\",\n    \"arithmetic.surface\": \"a0a5d20473eb2aa348c89d59168e3bd184e5eb1419070a6f355a51f798b7c5a1\",\n    \"arithmetic.total\": \"c193a829eeafb712fd75b1b167dc994fed8f6c88b1f11c98b5f2ebcc8f0a522b\",\n    \"billing.create\": \"8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77\",\n    \"billing.goal.issue\": \"fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808\",\n    \"billing.import.money\": \"c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a\",\n    \"billing.invoice\": \"a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4\",\n    \"billing.issue\": \"157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede\",\n    \"billing.module\": \"7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099\",\n    \"billing.refinement.issue\": \"cf360a743325efecfb0320a1b247566ef77f553c904a02600c0eb14e274872ed\",\n    \"billing.surface\": \"8913da1fb6ff86d45fb2990d38779f50d04e6fa9423599349e6a95134053d81c\",\n    \"money.module\": \"ab3fc62f8ca33eb24d6d78c4175249c45758cb340e6df9e7fc71c169bcca6016\",\n    \"money.value\": \"4246e6708a7a42fb3ee5950a41c1f7ffaab5910922e58369a72bc2293dc7a35b\"\n  },\n  \"status\": \"permitted\",\n  \"targets\": [\n    \"python\"\n  ]\n}\n",
+        "stderr": "",
+        "stdout_sha256": "61c3fefd447e7edfa29e093fc02a46b9d42bce1f1b1ec73c90a50768b2e223a3",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "loop-checkpoint",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-aiv44d0j/repository",
+          "--request",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-aiv44d0j/output-1.json",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-aiv44d0j/output-6.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"exit_code\": 0,\n  \"output\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-aiv44d0j/output-6.json\",\n  \"summary\": null\n}\n",
+        "stderr": "",
+        "stdout_sha256": "86d6286bb783786e0a7b88ed999b5cb05706a993de9da6fac651540fe3c201c2",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "loop-ingest",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-aiv44d0j/repository",
+          "--checkpoint",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-aiv44d0j/output-6.json",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-aiv44d0j/output-7.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"exit_code\": 0,\n  \"output\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-aiv44d0j/output-7.json\",\n  \"summary\": null\n}\n",
+        "stderr": "",
+        "stdout_sha256": "a4cb163db68af1bf4b4161af3cefba0714e9b3f1ff32fd3e174fa4ad03d2e04f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "test_review_governance.ReviewGovernance.test_broad_target_approval_allows_narrow_implementation_request": [
+      {
+        "command": [
+          "graph",
+          "--project",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-upjtd12x/repository/project.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-context-graph/2\", \"fingerprint\": \"a596fff9ef2e90fdfbdeec18de010383160e82adddbc3a896d0fee54e9f0e65b\", \"node_count\": 85}",
+        "stderr": "",
+        "stdout_sha256": "ef7e76dd8817e11e79aa4f3fc5d375883deb58fbe1e7fbfd828b88595d72cb87",
+        "stdout_original_bytes": 234251,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-upjtd12x/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-upjtd12x/record-1.json",
+          "--expected",
+          "fee604c101c1f695f74e1ade70696d520151212bbc9cb95738d69eb3fd74cce0"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"fingerprint\": \"3934af09a2fc6071023165598a8f5b48f9d597c70581de2113adfec24cbd26ef\",\n  \"profile\": \"review-enforced\",\n  \"records\": [\n    {\n      \"assumptions\": [\n        \"Synthetic test metadata; no real human approval.\"\n      ],\n      \"definitions\": {\n        \"billing.create\": \"8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77\",\n        \"billing.goal.issue\": \"fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808\",\n        \"billing.import.money\": \"c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a\",\n        \"billing.invoice\": \"a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4\",\n        \"billing.issue\": \"157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede\",\n        \"billing.module\": \"7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099\",\n        \"billing.refinement.issue\": \"cf360a743325efecfb0320a1b247566ef77f553c904a02600c0eb14e274872ed\",\n        \"billing.surface\": \"8913da1fb6ff86d45fb2990d38779f50d04e6fa9423599349e6a95134053d81c\",\n        \"money.module\": \"ab3fc62f8ca33eb24d6d78c4175249c45758cb340e6df9e7fc71c169bcca6016\",\n        \"money.value\": \"4246e6708a7a42fb3ee5950a41c1f7ffaab5910922e58369a72bc2293dc7a35b\"\n      },\n      \"fingerprint\": \"cc78422f13e955e9319378b63d89b482167d8b41af6617973844b27fbadf4b28\",\n      \"id\": \"need.billing\",\n      \"origin\": {\n        \"kind\": \"user\",\n        \"reference\": \"fixture:original-need\",\n        \"summary\": \"Retain an issued record for customer billing.\"\n      },\n      \"outcome\": \"Customers can inspect the issued record.\",\n      \"previous\": null,\n      \"revision\": 1,\n      \"schema\": \"intent-requirement-revision/1\",\n      \"scope\": [\n        \"billing.refinement.issue\"\n      ],\n      \"supplied_by\": {\n        \"id\": \"fixture-requester\",\n        \"kind\": \"human\"\n      }\n    }\n  ],\n  \"schema\": \"intent-review-governance/1\"\n}\n",
+        "stderr": "",
+        "stdout_sha256": "faa3286c676ee93d8a48e8fdd2754a0b539231649ee22070aacada2c1c1079b0",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-baseline",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-upjtd12x/repository",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python",
+          "--target",
+          "javascript",
+          "--test",
+          "implementations/python/python_tests.py",
+          "--test",
+          "implementations/javascript/javascript_tests.mjs",
+          "--helper",
+          "implementations/python/review_fixture_helper.py",
+          "--reconciliation",
+          "review-fixture-reconciliation.json",
+          "--test-author",
+          "fixture-test-author",
+          "--test-author-kind",
+          "agent",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-upjtd12x/output-2.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"exit_code\": 0,\n  \"output\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-upjtd12x/output-2.json\",\n  \"summary\": null\n}\n",
+        "stderr": "",
+        "stdout_sha256": "060e2a3b233b541ade6890bf7792774b0f40e5710e4c0e3619bfa6b3c7446cd1",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-upjtd12x/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-upjtd12x/record-3.json",
+          "--expected",
+          "3934af09a2fc6071023165598a8f5b48f9d597c70581de2113adfec24cbd26ef"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-review-governance/1\", \"fingerprint\": \"f8dc10319b6a9ba2ad68984d42d3da3517c683028890cb48341a8c86c2cf2652\"}",
+        "stderr": "",
+        "stdout_sha256": "efabe3136affb85b0ce204677321be2c01e15d9db6be12eda2daa1ac56515c67",
+        "stdout_original_bytes": 10335,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-upjtd12x/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-upjtd12x/record-4.json",
+          "--expected",
+          "f8dc10319b6a9ba2ad68984d42d3da3517c683028890cb48341a8c86c2cf2652"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-review-governance/1\", \"fingerprint\": \"a6c4b72f1aed3d7112f6298eec68a910e832d39773477881971c01436848bfb6\"}",
+        "stderr": "",
+        "stdout_sha256": "85cc4721a1ca54e03b356d3be0a7997707cf36c2f4c300953223a2ac277110a4",
+        "stdout_original_bytes": 11616,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-check",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-upjtd12x/repository",
+          "--phase",
+          "implementation",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"baselines\": [\n    \"a5b4fd4bdc978c4419e369b21bcce32177e3a76488ab8aebbf4af7dfc40a16fc\"\n  ],\n  \"decisions\": {},\n  \"diagnostics\": [],\n  \"focus\": [\n    \"billing.refinement.issue\"\n  ],\n  \"phase\": \"implementation\",\n  \"requirements\": {\n    \"need.billing\": \"cc78422f13e955e9319378b63d89b482167d8b41af6617973844b27fbadf4b28\"\n  },\n  \"reviews\": [\n    \"785416c55984ff2cf50bdb777ae6863fa8aedff59a2ccc5c6994266241d2901a\"\n  ],\n  \"schema\": \"intent-review-check/1\",\n  \"scope\": {\n    \"billing.create\": \"8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77\",\n    \"billing.goal.issue\": \"fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808\",\n    \"billing.import.money\": \"c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a\",\n    \"billing.invoice\": \"a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4\",\n    \"billing.issue\": \"157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede\",\n    \"billing.module\": \"7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099\",\n    \"billing.refinement.issue\": \"cf360a743325efecfb0320a1b247566ef77f553c904a02600c0eb14e274872ed\",\n    \"billing.surface\": \"8913da1fb6ff86d45fb2990d38779f50d04e6fa9423599349e6a95134053d81c\",\n    \"money.module\": \"ab3fc62f8ca33eb24d6d78c4175249c45758cb340e6df9e7fc71c169bcca6016\",\n    \"money.value\": \"4246e6708a7a42fb3ee5950a41c1f7ffaab5910922e58369a72bc2293dc7a35b\"\n  },\n  \"status\": \"permitted\",\n  \"targets\": [\n    \"python\"\n  ]\n}\n",
+        "stderr": "",
+        "stdout_sha256": "323a92e4f160870f74da554ca8a378c52ea41e170878025a75a1f12a927c2af4",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "loop-prepare",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-upjtd12x/repository",
+          "--phase",
+          "implementation",
+          "--goal",
+          "Use a broad approval for a narrow implementation",
+          "--slug",
+          "narrow-approved",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-upjtd12x/output-5.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"exit_code\": 0,\n  \"output\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-upjtd12x/output-5.json\",\n  \"summary\": null\n}\n",
+        "stderr": "",
+        "stdout_sha256": "1286362c0acee7f3ee706defd9e5198a928d41bf8bfc7ef6bc4e9766cbe7ffe5",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "loop-read",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-upjtd12x/repository",
+          "--request",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-upjtd12x/output-5.json",
+          "--resource",
+          "scope"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"encoding\": \"json-items\",\n  \"graph_fingerprint\": \"3b3de013f8f00e84cde5c1c0a3f1de9705326652b28bf06da73556432f7ca584\",\n  \"id\": \"26f020707e984eba6e28391153cd0ab07156611fc71ea0c85aa52ea235b61aeb\",\n  \"items\": [\n    \"billing.create\",\n    \"billing.goal.issue\",\n    \"billing.import.money\",\n    \"billing.invoice\",\n    \"billing.issue\",\n    \"billing.module\",\n    \"billing.refinement.issue\",\n    \"billing.surface\",\n    \"money.module\",\n    \"money.value\"\n  ],\n  \"max_bytes\": 16384,\n  \"next_cursor\": null,\n  \"offset\": 0,\n  \"packet_id\": \"e7f92e4e524efec113ab5f8d10d4f4b10aa35374f3d7536ee37a2202e5e103ca\",\n  \"query_id\": \"6c2b4c65bef7a93784f5d7fae9021356fd37396cdcba141dc888b2ada78d2922\",\n  \"resource\": \"scope\",\n  \"schema\": \"intent-context-page/1\",\n  \"total\": 10\n}\n",
+        "stderr": "",
+        "stdout_sha256": "ea1250e1ec0893ea05bb33b151eeefb2f613e4946684dc5801452df56b8f2a16",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "test_review_governance.ReviewGovernance.test_direct_baselines_require_canonical_runner_cwd": [
+      {
+        "command": [
+          "graph",
+          "--project",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-dml_6ysk/repository/project.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-context-graph/2\", \"fingerprint\": \"a596fff9ef2e90fdfbdeec18de010383160e82adddbc3a896d0fee54e9f0e65b\", \"node_count\": 85}",
+        "stderr": "",
+        "stdout_sha256": "ef7e76dd8817e11e79aa4f3fc5d375883deb58fbe1e7fbfd828b88595d72cb87",
+        "stdout_original_bytes": 234251,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-dml_6ysk/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-dml_6ysk/record-1.json",
+          "--expected",
+          "fee604c101c1f695f74e1ade70696d520151212bbc9cb95738d69eb3fd74cce0"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"fingerprint\": \"3934af09a2fc6071023165598a8f5b48f9d597c70581de2113adfec24cbd26ef\",\n  \"profile\": \"review-enforced\",\n  \"records\": [\n    {\n      \"assumptions\": [\n        \"Synthetic test metadata; no real human approval.\"\n      ],\n      \"definitions\": {\n        \"billing.create\": \"8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77\",\n        \"billing.goal.issue\": \"fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808\",\n        \"billing.import.money\": \"c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a\",\n        \"billing.invoice\": \"a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4\",\n        \"billing.issue\": \"157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede\",\n        \"billing.module\": \"7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099\",\n        \"billing.refinement.issue\": \"cf360a743325efecfb0320a1b247566ef77f553c904a02600c0eb14e274872ed\",\n        \"billing.surface\": \"8913da1fb6ff86d45fb2990d38779f50d04e6fa9423599349e6a95134053d81c\",\n        \"money.module\": \"ab3fc62f8ca33eb24d6d78c4175249c45758cb340e6df9e7fc71c169bcca6016\",\n        \"money.value\": \"4246e6708a7a42fb3ee5950a41c1f7ffaab5910922e58369a72bc2293dc7a35b\"\n      },\n      \"fingerprint\": \"cc78422f13e955e9319378b63d89b482167d8b41af6617973844b27fbadf4b28\",\n      \"id\": \"need.billing\",\n      \"origin\": {\n        \"kind\": \"user\",\n        \"reference\": \"fixture:original-need\",\n        \"summary\": \"Retain an issued record for customer billing.\"\n      },\n      \"outcome\": \"Customers can inspect the issued record.\",\n      \"previous\": null,\n      \"revision\": 1,\n      \"schema\": \"intent-requirement-revision/1\",\n      \"scope\": [\n        \"billing.refinement.issue\"\n      ],\n      \"supplied_by\": {\n        \"id\": \"fixture-requester\",\n        \"kind\": \"human\"\n      }\n    }\n  ],\n  \"schema\": \"intent-review-governance/1\"\n}\n",
+        "stderr": "",
+        "stdout_sha256": "faa3286c676ee93d8a48e8fdd2754a0b539231649ee22070aacada2c1c1079b0",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-baseline",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-dml_6ysk/repository",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python",
+          "--test",
+          "implementations/python/python_tests.py",
+          "--helper",
+          "implementations/python/review_fixture_helper.py",
+          "--reconciliation",
+          "review-fixture-reconciliation.json",
+          "--test-author",
+          "fixture-test-author",
+          "--test-author-kind",
+          "agent",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-dml_6ysk/output-2.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"exit_code\": 0,\n  \"output\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-dml_6ysk/output-2.json\",\n  \"summary\": null\n}\n",
+        "stderr": "",
+        "stdout_sha256": "b926093f2195395cb187e3986af69b60eb3e04e91e597656f44cc8a867b61b9e",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-dml_6ysk/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-dml_6ysk/record-3.json",
+          "--expected",
+          "3934af09a2fc6071023165598a8f5b48f9d597c70581de2113adfec24cbd26ef"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_review_governance\",\n    \"message\": \"Invalid baseline target declaration\",\n    \"source\": null\n  }\n}\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "57995f96fc32dcaa25cad53fb4fafbb30544282d59981f360186d42598f84bab"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-dml_6ysk/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-dml_6ysk/record-4.json",
+          "--expected",
+          "3934af09a2fc6071023165598a8f5b48f9d597c70581de2113adfec24cbd26ef"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_review_governance\",\n    \"message\": \"Invalid baseline target declaration\",\n    \"source\": null\n  }\n}\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "57995f96fc32dcaa25cad53fb4fafbb30544282d59981f360186d42598f84bab"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-dml_6ysk/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-dml_6ysk/record-5.json",
+          "--expected",
+          "3934af09a2fc6071023165598a8f5b48f9d597c70581de2113adfec24cbd26ef"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_review_governance\",\n    \"message\": \"Invalid baseline target declaration\",\n    \"source\": null\n  }\n}\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "57995f96fc32dcaa25cad53fb4fafbb30544282d59981f360186d42598f84bab"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-dml_6ysk/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-dml_6ysk/record-6.json",
+          "--expected",
+          "3934af09a2fc6071023165598a8f5b48f9d597c70581de2113adfec24cbd26ef"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_review_governance\",\n    \"message\": \"Invalid baseline target declaration\",\n    \"source\": null\n  }\n}\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "57995f96fc32dcaa25cad53fb4fafbb30544282d59981f360186d42598f84bab"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-dml_6ysk/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-dml_6ysk/record-7.json",
+          "--expected",
+          "3934af09a2fc6071023165598a8f5b48f9d597c70581de2113adfec24cbd26ef"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_review_governance\",\n    \"message\": \"Invalid baseline target declaration\",\n    \"source\": null\n  }\n}\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "57995f96fc32dcaa25cad53fb4fafbb30544282d59981f360186d42598f84bab"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-dml_6ysk/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-dml_6ysk/record-8.json",
+          "--expected",
+          "3934af09a2fc6071023165598a8f5b48f9d597c70581de2113adfec24cbd26ef"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_review_governance\",\n    \"message\": \"Invalid baseline target declaration\",\n    \"source\": null\n  }\n}\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "57995f96fc32dcaa25cad53fb4fafbb30544282d59981f360186d42598f84bab"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-dml_6ysk/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-dml_6ysk/record-9.json",
+          "--expected",
+          "3934af09a2fc6071023165598a8f5b48f9d597c70581de2113adfec24cbd26ef"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-review-governance/1\", \"fingerprint\": \"185ea5fe2d5276ada9fe14452fc537a6bf930693f74634d0856a1dd9d3a62db7\"}",
+        "stderr": "",
+        "stdout_sha256": "c28a9f51e4c5857d6aae05da4641f7b2dd7b1e913f3e3a91438ae6150ff206ac",
+        "stdout_original_bytes": 7154,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-dml_6ysk/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-dml_6ysk/record-10.json",
+          "--expected",
+          "185ea5fe2d5276ada9fe14452fc537a6bf930693f74634d0856a1dd9d3a62db7"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-review-governance/1\", \"fingerprint\": \"33d1eb3ef37f9aeb87f4948c45320e44c8592b4cdfe247f5eb535fddd4d87782\"}",
+        "stderr": "",
+        "stdout_sha256": "8990517b7bdbcd8246ef293795ca8d5fd6c5370534d549e5f7f205b39cf51d2a",
+        "stdout_original_bytes": 8435,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-check",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-dml_6ysk/repository",
+          "--phase",
+          "implementation",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"baselines\": [\n    \"7b710ebd7a84b20bbabeae9c04d517bb30d0035e12c9bc42d5f8b88a10335934\"\n  ],\n  \"decisions\": {},\n  \"diagnostics\": [],\n  \"focus\": [\n    \"billing.refinement.issue\"\n  ],\n  \"phase\": \"implementation\",\n  \"requirements\": {\n    \"need.billing\": \"cc78422f13e955e9319378b63d89b482167d8b41af6617973844b27fbadf4b28\"\n  },\n  \"reviews\": [\n    \"51f88ac313b22e5ab43615117916a1ed130775a44d2c1dee85f622de26a81830\"\n  ],\n  \"schema\": \"intent-review-check/1\",\n  \"scope\": {\n    \"billing.create\": \"8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77\",\n    \"billing.goal.issue\": \"fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808\",\n    \"billing.import.money\": \"c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a\",\n    \"billing.invoice\": \"a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4\",\n    \"billing.issue\": \"157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede\",\n    \"billing.module\": \"7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099\",\n    \"billing.refinement.issue\": \"cf360a743325efecfb0320a1b247566ef77f553c904a02600c0eb14e274872ed\",\n    \"billing.surface\": \"8913da1fb6ff86d45fb2990d38779f50d04e6fa9423599349e6a95134053d81c\",\n    \"money.module\": \"ab3fc62f8ca33eb24d6d78c4175249c45758cb340e6df9e7fc71c169bcca6016\",\n    \"money.value\": \"4246e6708a7a42fb3ee5950a41c1f7ffaab5910922e58369a72bc2293dc7a35b\"\n  },\n  \"status\": \"permitted\",\n  \"targets\": [\n    \"python\"\n  ]\n}\n",
+        "stderr": "",
+        "stdout_sha256": "9b85130fa4cdb1a87c2e7a7e43dc65acc0c6907c46c3f8b2e659441c0b015109",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "test_review_governance.ReviewGovernance.test_incoming_baseline_output_cannot_overwrite_newly_declared_dependency": [
+      {
+        "command": [
+          "graph",
+          "--project",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-fq4ymoed/repository/project.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-context-graph/2\", \"fingerprint\": \"a596fff9ef2e90fdfbdeec18de010383160e82adddbc3a896d0fee54e9f0e65b\", \"node_count\": 85}",
+        "stderr": "",
+        "stdout_sha256": "ef7e76dd8817e11e79aa4f3fc5d375883deb58fbe1e7fbfd828b88595d72cb87",
+        "stdout_original_bytes": 234251,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-fq4ymoed/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-fq4ymoed/record-1.json",
+          "--expected",
+          "fee604c101c1f695f74e1ade70696d520151212bbc9cb95738d69eb3fd74cce0"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"fingerprint\": \"3934af09a2fc6071023165598a8f5b48f9d597c70581de2113adfec24cbd26ef\",\n  \"profile\": \"review-enforced\",\n  \"records\": [\n    {\n      \"assumptions\": [\n        \"Synthetic test metadata; no real human approval.\"\n      ],\n      \"definitions\": {\n        \"billing.create\": \"8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77\",\n        \"billing.goal.issue\": \"fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808\",\n        \"billing.import.money\": \"c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a\",\n        \"billing.invoice\": \"a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4\",\n        \"billing.issue\": \"157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede\",\n        \"billing.module\": \"7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099\",\n        \"billing.refinement.issue\": \"cf360a743325efecfb0320a1b247566ef77f553c904a02600c0eb14e274872ed\",\n        \"billing.surface\": \"8913da1fb6ff86d45fb2990d38779f50d04e6fa9423599349e6a95134053d81c\",\n        \"money.module\": \"ab3fc62f8ca33eb24d6d78c4175249c45758cb340e6df9e7fc71c169bcca6016\",\n        \"money.value\": \"4246e6708a7a42fb3ee5950a41c1f7ffaab5910922e58369a72bc2293dc7a35b\"\n      },\n      \"fingerprint\": \"cc78422f13e955e9319378b63d89b482167d8b41af6617973844b27fbadf4b28\",\n      \"id\": \"need.billing\",\n      \"origin\": {\n        \"kind\": \"user\",\n        \"reference\": \"fixture:original-need\",\n        \"summary\": \"Retain an issued record for customer billing.\"\n      },\n      \"outcome\": \"Customers can inspect the issued record.\",\n      \"previous\": null,\n      \"revision\": 1,\n      \"schema\": \"intent-requirement-revision/1\",\n      \"scope\": [\n        \"billing.refinement.issue\"\n      ],\n      \"supplied_by\": {\n        \"id\": \"fixture-requester\",\n        \"kind\": \"human\"\n      }\n    }\n  ],\n  \"schema\": \"intent-review-governance/1\"\n}\n",
+        "stderr": "",
+        "stdout_sha256": "faa3286c676ee93d8a48e8fdd2754a0b539231649ee22070aacada2c1c1079b0",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-baseline",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-fq4ymoed/repository",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python",
+          "--test",
+          "implementations/python/python_tests.py",
+          "--helper",
+          "implementations/python/review_fixture_helper.py",
+          "--reconciliation",
+          "reports/reviewed-reconciliation.json",
+          "--test-author",
+          "fixture-test-author",
+          "--test-author-kind",
+          "agent",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-fq4ymoed/output-2.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"exit_code\": 0,\n  \"output\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-fq4ymoed/output-2.json\",\n  \"summary\": null\n}\n",
+        "stderr": "",
+        "stdout_sha256": "7d8416909c0946e8a8b026e2b5f7bce96a411407f8c182080b62c90e5dea9622",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-fq4ymoed/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-fq4ymoed/incoming-reviewed-baseline.json",
+          "--expected",
+          "3934af09a2fc6071023165598a8f5b48f9d597c70581de2113adfec24cbd26ef",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-fq4ymoed/repository/reports/reviewed-reconciliation.json"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_input\",\n    \"message\": \"Output would overwrite an input or Git metadata\",\n    \"source\": null\n  }\n}\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "9c66009a31ebe992bb2ed4d77e506d81b097d314b76e795cc11e3c7a1e10defd"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-fq4ymoed/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-fq4ymoed/incoming-reviewed-baseline.json",
+          "--expected",
+          "3934af09a2fc6071023165598a8f5b48f9d597c70581de2113adfec24cbd26ef",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-fq4ymoed/repository/reports/../reports/reviewed-reconciliation.json"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_input\",\n    \"message\": \"Output would overwrite an input or Git metadata\",\n    \"source\": null\n  }\n}\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "9c66009a31ebe992bb2ed4d77e506d81b097d314b76e795cc11e3c7a1e10defd"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-fq4ymoed/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-fq4ymoed/incoming-reviewed-baseline.json",
+          "--expected",
+          "3934af09a2fc6071023165598a8f5b48f9d597c70581de2113adfec24cbd26ef",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-fq4ymoed/reviewed-symbolic-alias.json"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_input\",\n    \"message\": \"Output would overwrite an input or Git metadata\",\n    \"source\": null\n  }\n}\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "9c66009a31ebe992bb2ed4d77e506d81b097d314b76e795cc11e3c7a1e10defd"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-fq4ymoed/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-fq4ymoed/incoming-reviewed-baseline.json",
+          "--expected",
+          "3934af09a2fc6071023165598a8f5b48f9d597c70581de2113adfec24cbd26ef",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-fq4ymoed/reviewed-hard-alias.json"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_input\",\n    \"message\": \"Output would overwrite an input or Git metadata\",\n    \"source\": null\n  }\n}\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "9c66009a31ebe992bb2ed4d77e506d81b097d314b76e795cc11e3c7a1e10defd"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-fq4ymoed/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-fq4ymoed/record-3.json",
+          "--expected",
+          "3934af09a2fc6071023165598a8f5b48f9d597c70581de2113adfec24cbd26ef"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-review-governance/1\", \"fingerprint\": \"93b8181dad8212b21c6a3714b3f91c78fe805bf2cc229927a8499decca009ece\"}",
+        "stderr": "",
+        "stdout_sha256": "f573da228598bce3b8334a4eed4dc0d91eb5d9a5e198b61ebcb3557bd30bcdca",
+        "stdout_original_bytes": 7158,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-fq4ymoed/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-fq4ymoed/record-4.json",
+          "--expected",
+          "93b8181dad8212b21c6a3714b3f91c78fe805bf2cc229927a8499decca009ece"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-review-governance/1\", \"fingerprint\": \"31c7d7419672d8674c8f7dc1085383be75e575455079e9eebb45812a1ee7b833\"}",
+        "stderr": "",
+        "stdout_sha256": "d67e3f5a444c8519d70a04537bb3489bf45d08261511c080a8f2574fc7a313d5",
+        "stdout_original_bytes": 8439,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-check",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-fq4ymoed/repository",
+          "--phase",
+          "implementation",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"baselines\": [\n    \"31d94aeeb0c3363f8d6f2fa2f652942af70716bbd4cd9803872068bbf224cd11\"\n  ],\n  \"decisions\": {},\n  \"diagnostics\": [],\n  \"focus\": [\n    \"billing.refinement.issue\"\n  ],\n  \"phase\": \"implementation\",\n  \"requirements\": {\n    \"need.billing\": \"cc78422f13e955e9319378b63d89b482167d8b41af6617973844b27fbadf4b28\"\n  },\n  \"reviews\": [\n    \"e47ed095fd28479de02c3da6aee373c8f5bc3b10bde533b5ae01cb5a1b421e3a\"\n  ],\n  \"schema\": \"intent-review-check/1\",\n  \"scope\": {\n    \"billing.create\": \"8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77\",\n    \"billing.goal.issue\": \"fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808\",\n    \"billing.import.money\": \"c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a\",\n    \"billing.invoice\": \"a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4\",\n    \"billing.issue\": \"157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede\",\n    \"billing.module\": \"7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099\",\n    \"billing.refinement.issue\": \"cf360a743325efecfb0320a1b247566ef77f553c904a02600c0eb14e274872ed\",\n    \"billing.surface\": \"8913da1fb6ff86d45fb2990d38779f50d04e6fa9423599349e6a95134053d81c\",\n    \"money.module\": \"ab3fc62f8ca33eb24d6d78c4175249c45758cb340e6df9e7fc71c169bcca6016\",\n    \"money.value\": \"4246e6708a7a42fb3ee5950a41c1f7ffaab5910922e58369a72bc2293dc7a35b\"\n  },\n  \"status\": \"permitted\",\n  \"targets\": [\n    \"python\"\n  ]\n}\n",
+        "stderr": "",
+        "stdout_sha256": "d067d33597ccf0472ea7abf75d0aae8d4b483872ef608cfdd60b82835a819499",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "test_review_governance.ReviewGovernance.test_manifest_relocation_changes_runner_baseline_and_requires_review": [
+      {
+        "command": [
+          "graph",
+          "--project",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/repository/project.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-context-graph/2\", \"fingerprint\": \"a596fff9ef2e90fdfbdeec18de010383160e82adddbc3a896d0fee54e9f0e65b\", \"node_count\": 85}",
+        "stderr": "",
+        "stdout_sha256": "ef7e76dd8817e11e79aa4f3fc5d375883deb58fbe1e7fbfd828b88595d72cb87",
+        "stdout_original_bytes": 234251,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/record-1.json",
+          "--expected",
+          "fee604c101c1f695f74e1ade70696d520151212bbc9cb95738d69eb3fd74cce0"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"fingerprint\": \"3934af09a2fc6071023165598a8f5b48f9d597c70581de2113adfec24cbd26ef\",\n  \"profile\": \"review-enforced\",\n  \"records\": [\n    {\n      \"assumptions\": [\n        \"Synthetic test metadata; no real human approval.\"\n      ],\n      \"definitions\": {\n        \"billing.create\": \"8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77\",\n        \"billing.goal.issue\": \"fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808\",\n        \"billing.import.money\": \"c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a\",\n        \"billing.invoice\": \"a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4\",\n        \"billing.issue\": \"157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede\",\n        \"billing.module\": \"7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099\",\n        \"billing.refinement.issue\": \"cf360a743325efecfb0320a1b247566ef77f553c904a02600c0eb14e274872ed\",\n        \"billing.surface\": \"8913da1fb6ff86d45fb2990d38779f50d04e6fa9423599349e6a95134053d81c\",\n        \"money.module\": \"ab3fc62f8ca33eb24d6d78c4175249c45758cb340e6df9e7fc71c169bcca6016\",\n        \"money.value\": \"4246e6708a7a42fb3ee5950a41c1f7ffaab5910922e58369a72bc2293dc7a35b\"\n      },\n      \"fingerprint\": \"cc78422f13e955e9319378b63d89b482167d8b41af6617973844b27fbadf4b28\",\n      \"id\": \"need.billing\",\n      \"origin\": {\n        \"kind\": \"user\",\n        \"reference\": \"fixture:original-need\",\n        \"summary\": \"Retain an issued record for customer billing.\"\n      },\n      \"outcome\": \"Customers can inspect the issued record.\",\n      \"previous\": null,\n      \"revision\": 1,\n      \"schema\": \"intent-requirement-revision/1\",\n      \"scope\": [\n        \"billing.refinement.issue\"\n      ],\n      \"supplied_by\": {\n        \"id\": \"fixture-requester\",\n        \"kind\": \"human\"\n      }\n    }\n  ],\n  \"schema\": \"intent-review-governance/1\"\n}\n",
+        "stderr": "",
+        "stdout_sha256": "faa3286c676ee93d8a48e8fdd2754a0b539231649ee22070aacada2c1c1079b0",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-baseline",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/repository",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python",
+          "--test",
+          "implementations/python/python_tests.py",
+          "--helper",
+          "implementations/python/review_fixture_helper.py",
+          "--reconciliation",
+          "review-fixture-reconciliation.json",
+          "--test-author",
+          "fixture-test-author",
+          "--test-author-kind",
+          "agent",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/output-2.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"exit_code\": 0,\n  \"output\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/output-2.json\",\n  \"summary\": null\n}\n",
+        "stderr": "",
+        "stdout_sha256": "58baf2c435978969f098bcd8e080b2fa68c7b706e51058a092de82fc88e46602",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/record-3.json",
+          "--expected",
+          "3934af09a2fc6071023165598a8f5b48f9d597c70581de2113adfec24cbd26ef"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-review-governance/1\", \"fingerprint\": \"9d4a22f6573ab9ecbbfa69ae0244b8b6e13de912c4b8dd353020e7122db2fb1a\"}",
+        "stderr": "",
+        "stdout_sha256": "db83e46f920bf907b08f8e687b45a60b681d29f29f49424c4f0844b7f20b52af",
+        "stdout_original_bytes": 7154,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/record-4.json",
+          "--expected",
+          "9d4a22f6573ab9ecbbfa69ae0244b8b6e13de912c4b8dd353020e7122db2fb1a"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-review-governance/1\", \"fingerprint\": \"bf328db1ff58157828734e7d72aad4243b67865d7cbbe3558aab563f3f32b85e\"}",
+        "stderr": "",
+        "stdout_sha256": "1593d1561a0d120b73d9d7b9ff91ebcf9841f1289d6f0d06d465a94075691e79",
+        "stdout_original_bytes": 8435,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "loop-prepare",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/repository",
+          "--goal",
+          "Exercise review gate",
+          "--slug",
+          "review-conformance",
+          "--target",
+          "python",
+          "--focus",
+          "billing.refinement.issue"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-loop-request/1\", \"fingerprint\": \"098951e993f0538031d8b1bb27d598873a61c40d04d635b69898c687a2bb0317\"}",
+        "stderr": "",
+        "stdout_sha256": "130cfeecd77631895dd0d9ff03e943115435a1e1a8f9d588cac42e1e6acaef20",
+        "stdout_original_bytes": 19694,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "loop-prepare",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/repository",
+          "--goal",
+          "Exercise review gate",
+          "--slug",
+          "review-conformance",
+          "--target",
+          "python",
+          "--focus",
+          "billing.refinement.issue",
+          "--phase",
+          "propagate"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-loop-request/1\", \"fingerprint\": \"cf1fabc5d2454a3a38ef0ab9f34c31b2c6716505661b78d536a9586bdebe9e96\"}",
+        "stderr": "",
+        "stdout_sha256": "44104af5bbccb9a85e228d3f4f2ceb7d04657d805205e00b0caa303e56c5daad",
+        "stdout_original_bytes": 19704,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "verify",
+          "--project",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/repository/project.json",
+          "--manifest",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/repository/alternate/targets.json",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/output-5.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"exit_code\": 0,\n  \"output\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/output-5.json\",\n  \"summary\": {\n    \"blocked\": 0,\n    \"failing\": 0,\n    \"passing-tests\": 22\n  }\n}\n",
+        "stderr": "",
+        "stdout_sha256": "dab7f7c53a7717199260f05d8256a291a8d90d8f378ee7cc58ae7883f9cc72f5",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-baseline",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/repository",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python",
+          "--test",
+          "implementations/python/python_tests.py",
+          "--helper",
+          "implementations/python/review_fixture_helper.py",
+          "--reconciliation",
+          "review-fixture-reconciliation.json",
+          "--test-author",
+          "fixture-test-author",
+          "--test-author-kind",
+          "agent",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/output-6.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"exit_code\": 0,\n  \"output\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/output-6.json\",\n  \"summary\": null\n}\n",
+        "stderr": "",
+        "stdout_sha256": "abb442d5be01e677d26941794a2da3a94a15931b63e4c4f78517cb22f3e4feba",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-check",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/repository",
+          "--phase",
+          "implementation",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python"
+        ],
+        "exit_code": 1,
+        "stdout": "{\n  \"baselines\": [],\n  \"decisions\": {},\n  \"diagnostics\": [\n    {\n      \"code\": \"review_required\",\n      \"message\": \"Current approved test designs must cover every behavioral subject and target pair\",\n      \"subjects\": [\n        \"billing.create\",\n        \"billing.goal.issue\",\n        \"billing.import.money\",\n        \"billing.invoice\",\n        \"billing.issue\",\n        \"billing.module\",\n        \"billing.refinement.issue\",\n        \"billing.surface\",\n        \"money.module\",\n        \"money.value\"\n      ],\n      \"targets\": [\n        \"python\"\n      ]\n    },\n    {\n      \"code\": \"review_stale\",\n      \"message\": \"Reviewed inputs changed; stale baselines contribute no coverage\",\n      \"subjects\": [\n        \"billing.create\",\n        \"billing.goal.issue\",\n        \"billing.import.money\",\n        \"billing.invoice\",\n        \"billing.issue\",\n        \"billing.module\",\n        \"billing.refinement.issue\",\n        \"billing.surface\",\n        \"money.module\",\n        \"money.value\"\n      ],\n      \"targets\": [\n        \"python\"\n      ]\n    }\n  ],\n  \"focus\": [\n    \"billing.refinement.issue\"\n  ],\n  \"phase\": \"implementation\",\n  \"requirements\": {\n    \"need.billing\": \"cc78422f13e955e9319378b63d89b482167d8b41af6617973844b27fbadf4b28\"\n  },\n  \"reviews\": [],\n  \"schema\": \"intent-review-check/1\",\n  \"scope\": {\n    \"billing.create\": \"8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77\",\n    \"billing.goal.issue\": \"fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808\",\n    \"billing.import.money\": \"c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a\",\n    \"billing.invoice\": \"a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4\",\n    \"billing.issue\": \"157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede\",\n    \"billing.module\": \"7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099\",\n    \"billing.refinement.issue\": \"cf360a743325efecfb0320a1b247566ef77f553c904a02600c0eb14e274872ed\",\n    \"billing.surface\": \"8913da1fb6ff86d45fb2990d38779f50d04e6fa9423599349e6a95134053d81c\",\n    \"money.module\": \"ab3fc62f8ca33eb24d6d78c4175249c45758cb340e6df9e7fc71c169bcca6016\",\n    \"money.value\": \"4246e6708a7a42fb3ee5950a41c1f7ffaab5910922e58369a72bc2293dc7a35b\"\n  },\n  \"status\": \"blocked\",\n  \"targets\": [\n    \"python\"\n  ]\n}\n",
+        "stderr": "",
+        "stdout_sha256": "ebc9b32f3a5043b2a3d08807d5cca0d02179e3badd755f4b3eda1a1db968afaa",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/record-7.json",
+          "--expected",
+          "bf328db1ff58157828734e7d72aad4243b67865d7cbbe3558aab563f3f32b85e"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-review-governance/1\", \"fingerprint\": \"3aab1bbc1a870d2d3a128fca69daff37eba21d7adc89f5ba834e579c439522f2\"}",
+        "stderr": "",
+        "stdout_sha256": "d686b1bdd45855eea5247c083ab9f354f2035932aaa1757e43580ed745c4e676",
+        "stdout_original_bytes": 13738,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/record-8.json",
+          "--expected",
+          "3aab1bbc1a870d2d3a128fca69daff37eba21d7adc89f5ba834e579c439522f2"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-review-governance/1\", \"fingerprint\": \"8e6d2391f36717044ed02e9bc8f5401eaf6b5892137986c9f70769305ae5daf4\"}",
+        "stderr": "",
+        "stdout_sha256": "f6326f1d51b70e2523587fa222c8329a278701ecd1f533b2b89af9069b057a4b",
+        "stdout_original_bytes": 15028,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-check",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/repository",
+          "--phase",
+          "implementation",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"baselines\": [\n    \"16413c79b88b47b3faec2b66c41abdd2966786c0fdcd450b8c79226f88d5dcbe\"\n  ],\n  \"decisions\": {},\n  \"diagnostics\": [],\n  \"focus\": [\n    \"billing.refinement.issue\"\n  ],\n  \"phase\": \"implementation\",\n  \"requirements\": {\n    \"need.billing\": \"cc78422f13e955e9319378b63d89b482167d8b41af6617973844b27fbadf4b28\"\n  },\n  \"reviews\": [\n    \"6ec4c1a19852ceb2a46e5c91ce0e397b0f79ad3fac43be65fb6523ff622133ef\"\n  ],\n  \"schema\": \"intent-review-check/1\",\n  \"scope\": {\n    \"billing.create\": \"8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77\",\n    \"billing.goal.issue\": \"fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808\",\n    \"billing.import.money\": \"c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a\",\n    \"billing.invoice\": \"a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4\",\n    \"billing.issue\": \"157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede\",\n    \"billing.module\": \"7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099\",\n    \"billing.refinement.issue\": \"cf360a743325efecfb0320a1b247566ef77f553c904a02600c0eb14e274872ed\",\n    \"billing.surface\": \"8913da1fb6ff86d45fb2990d38779f50d04e6fa9423599349e6a95134053d81c\",\n    \"money.module\": \"ab3fc62f8ca33eb24d6d78c4175249c45758cb340e6df9e7fc71c169bcca6016\",\n    \"money.value\": \"4246e6708a7a42fb3ee5950a41c1f7ffaab5910922e58369a72bc2293dc7a35b\"\n  },\n  \"status\": \"permitted\",\n  \"targets\": [\n    \"python\"\n  ]\n}\n",
+        "stderr": "",
+        "stdout_sha256": "5b53c9e99472031f843ba85d7eae9568407837065272ec3df81a93928209b813",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "loop-prepare",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-6pztldjm/repository",
+          "--goal",
+          "Exercise review gate",
+          "--slug",
+          "review-conformance",
+          "--target",
+          "python",
+          "--focus",
+          "billing.refinement.issue",
+          "--phase",
+          "implementation"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-loop-request/1\", \"fingerprint\": \"a4683c4d9e3a36f122736949a1c1122f673b23c8a413da5ec2e20b02e2289679\"}",
+        "stderr": "",
+        "stdout_sha256": "abf533d28f6260b1fb08c65813792267f9a4aee7a7d7427c4ff5ae895fedd48e",
+        "stdout_original_bytes": 19712,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "test_review_governance.ReviewGovernance.test_readonly_outputs_cannot_overwrite_ignored_reviewed_dependency_or_alias": [
+      {
+        "command": [
+          "graph",
+          "--project",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/repository/project.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-context-graph/2\", \"fingerprint\": \"a596fff9ef2e90fdfbdeec18de010383160e82adddbc3a896d0fee54e9f0e65b\", \"node_count\": 85}",
+        "stderr": "",
+        "stdout_sha256": "ef7e76dd8817e11e79aa4f3fc5d375883deb58fbe1e7fbfd828b88595d72cb87",
+        "stdout_original_bytes": 234251,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/record-1.json",
+          "--expected",
+          "fee604c101c1f695f74e1ade70696d520151212bbc9cb95738d69eb3fd74cce0"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"fingerprint\": \"3934af09a2fc6071023165598a8f5b48f9d597c70581de2113adfec24cbd26ef\",\n  \"profile\": \"review-enforced\",\n  \"records\": [\n    {\n      \"assumptions\": [\n        \"Synthetic test metadata; no real human approval.\"\n      ],\n      \"definitions\": {\n        \"billing.create\": \"8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77\",\n        \"billing.goal.issue\": \"fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808\",\n        \"billing.import.money\": \"c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a\",\n        \"billing.invoice\": \"a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4\",\n        \"billing.issue\": \"157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede\",\n        \"billing.module\": \"7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099\",\n        \"billing.refinement.issue\": \"cf360a743325efecfb0320a1b247566ef77f553c904a02600c0eb14e274872ed\",\n        \"billing.surface\": \"8913da1fb6ff86d45fb2990d38779f50d04e6fa9423599349e6a95134053d81c\",\n        \"money.module\": \"ab3fc62f8ca33eb24d6d78c4175249c45758cb340e6df9e7fc71c169bcca6016\",\n        \"money.value\": \"4246e6708a7a42fb3ee5950a41c1f7ffaab5910922e58369a72bc2293dc7a35b\"\n      },\n      \"fingerprint\": \"cc78422f13e955e9319378b63d89b482167d8b41af6617973844b27fbadf4b28\",\n      \"id\": \"need.billing\",\n      \"origin\": {\n        \"kind\": \"user\",\n        \"reference\": \"fixture:original-need\",\n        \"summary\": \"Retain an issued record for customer billing.\"\n      },\n      \"outcome\": \"Customers can inspect the issued record.\",\n      \"previous\": null,\n      \"revision\": 1,\n      \"schema\": \"intent-requirement-revision/1\",\n      \"scope\": [\n        \"billing.refinement.issue\"\n      ],\n      \"supplied_by\": {\n        \"id\": \"fixture-requester\",\n        \"kind\": \"human\"\n      }\n    }\n  ],\n  \"schema\": \"intent-review-governance/1\"\n}\n",
+        "stderr": "",
+        "stdout_sha256": "faa3286c676ee93d8a48e8fdd2754a0b539231649ee22070aacada2c1c1079b0",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-baseline",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/repository",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python",
+          "--test",
+          "implementations/python/python_tests.py",
+          "--helper",
+          "implementations/python/review_fixture_helper.py",
+          "--reconciliation",
+          "reports/reviewed-reconciliation.json",
+          "--test-author",
+          "fixture-test-author",
+          "--test-author-kind",
+          "agent",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/output-2.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"exit_code\": 0,\n  \"output\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/output-2.json\",\n  \"summary\": null\n}\n",
+        "stderr": "",
+        "stdout_sha256": "30b36b1c636c9ab1ad5523a6d32d98611bcb843bebade3d2e2006d5081925c84",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/record-3.json",
+          "--expected",
+          "3934af09a2fc6071023165598a8f5b48f9d597c70581de2113adfec24cbd26ef"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-review-governance/1\", \"fingerprint\": \"3e377c8bd0638c54a171e28348b742e683277d3867979466109b5955f3c8582a\"}",
+        "stderr": "",
+        "stdout_sha256": "716a2c390e88ef5569104be100ec40ddc4c66cc2623980973f4bf6e260a4446c",
+        "stdout_original_bytes": 7158,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/record-4.json",
+          "--expected",
+          "3e377c8bd0638c54a171e28348b742e683277d3867979466109b5955f3c8582a"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"schema\": \"intent-review-governance/1\", \"fingerprint\": \"d0a003d5e510f954b0a32d51415222bd1ab691d1e78752ab2a8c99934f7622ea\"}",
+        "stderr": "",
+        "stdout_sha256": "f552455b40af887719f12ffa88e650d69c1d073c5ad26f63f848b6a3586a0442",
+        "stdout_original_bytes": 8439,
+        "stdout_compacted": true,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-check",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/repository",
+          "--phase",
+          "implementation",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/repository/reports/reviewed-reconciliation.json"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_input\",\n    \"message\": \"Output would overwrite an input or Git metadata\",\n    \"source\": null\n  }\n}\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "9c66009a31ebe992bb2ed4d77e506d81b097d314b76e795cc11e3c7a1e10defd"
+      },
+      {
+        "command": [
+          "review-check",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/repository",
+          "--phase",
+          "implementation",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/repository/reports/../reports/reviewed-reconciliation.json"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_input\",\n    \"message\": \"Output would overwrite an input or Git metadata\",\n    \"source\": null\n  }\n}\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "9c66009a31ebe992bb2ed4d77e506d81b097d314b76e795cc11e3c7a1e10defd"
+      },
+      {
+        "command": [
+          "review-check",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/repository",
+          "--phase",
+          "implementation",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/reviewed-symbolic-alias.json"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_input\",\n    \"message\": \"Output would overwrite an input or Git metadata\",\n    \"source\": null\n  }\n}\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "9c66009a31ebe992bb2ed4d77e506d81b097d314b76e795cc11e3c7a1e10defd"
+      },
+      {
+        "command": [
+          "review-check",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/repository",
+          "--phase",
+          "implementation",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/reviewed-hard-alias.json"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_input\",\n    \"message\": \"Output would overwrite an input or Git metadata\",\n    \"source\": null\n  }\n}\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "9c66009a31ebe992bb2ed4d77e506d81b097d314b76e795cc11e3c7a1e10defd"
+      },
+      {
+        "command": [
+          "loop-prepare",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/repository",
+          "--phase",
+          "implementation",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python",
+          "--goal",
+          "Protect reviewed inputs",
+          "--slug",
+          "protected-output",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/repository/reports/reviewed-reconciliation.json"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_input\",\n    \"message\": \"Output would overwrite an input or Git metadata\",\n    \"source\": null\n  }\n}\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "9c66009a31ebe992bb2ed4d77e506d81b097d314b76e795cc11e3c7a1e10defd"
+      },
+      {
+        "command": [
+          "loop-prepare",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/repository",
+          "--phase",
+          "implementation",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python",
+          "--goal",
+          "Protect reviewed inputs",
+          "--slug",
+          "protected-output",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/repository/reports/../reports/reviewed-reconciliation.json"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_input\",\n    \"message\": \"Output would overwrite an input or Git metadata\",\n    \"source\": null\n  }\n}\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "9c66009a31ebe992bb2ed4d77e506d81b097d314b76e795cc11e3c7a1e10defd"
+      },
+      {
+        "command": [
+          "loop-prepare",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/repository",
+          "--phase",
+          "implementation",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python",
+          "--goal",
+          "Protect reviewed inputs",
+          "--slug",
+          "protected-output",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/reviewed-symbolic-alias.json"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_input\",\n    \"message\": \"Output would overwrite an input or Git metadata\",\n    \"source\": null\n  }\n}\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "9c66009a31ebe992bb2ed4d77e506d81b097d314b76e795cc11e3c7a1e10defd"
+      },
+      {
+        "command": [
+          "loop-prepare",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/repository",
+          "--phase",
+          "implementation",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python",
+          "--goal",
+          "Protect reviewed inputs",
+          "--slug",
+          "protected-output",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/reviewed-hard-alias.json"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_input\",\n    \"message\": \"Output would overwrite an input or Git metadata\",\n    \"source\": null\n  }\n}\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "9c66009a31ebe992bb2ed4d77e506d81b097d314b76e795cc11e3c7a1e10defd"
+      },
+      {
+        "command": [
+          "review-check",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/repository",
+          "--phase",
+          "implementation",
+          "--focus",
+          "billing.refinement.issue",
+          "--target",
+          "python",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/output-5.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"exit_code\": 0,\n  \"output\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-conformance-zp9blggz/output-5.json\",\n  \"summary\": null\n}\n",
+        "stderr": "",
+        "stdout_sha256": "fac457e3bc53a1076899450e1e00ea408c3ed8c2aa2225031052769b11970183",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "legacy_rpc_operations": {},
+  "limits": [
+    "43 finite CLI cases with subcases; mapping is not formal proof or exhaustive coverage.",
+    "The original 102 cases are unchanged and use the existing native test facade; new cases invoke the actual selected Rust CLI directly.",
+    "Fixture requirements, reviewers and human resolutions are synthetic metadata, not evidence of real semantic review or approval.",
+    "Authentication and the truth/adequacy of a review are outside the trusted-local profile.",
+    "Declared dependency hashes cannot prove completeness of undeclared imports.",
+    "Three concurrent CAS trials and malformed/partial-store rejection exercise atomic publication. Arbitrary crash timing and power-loss durability require implementation review or further fault injection.",
+    "The workflow checkpoint case uses synthetic phase records and real target tests; it does not claim a live upstream weed/witness agent executed.",
+    "Each CLI invocation starts a fresh process, exercising recovery of records and holds from persisted state."
+  ]
+}

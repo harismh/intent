@@ -1,0 +1,9 @@
+{
+  "schema": "intent-context-check/1",
+  "packet_id": "6774200debd33a735866ade0c86c3196510a5965c6b1f123d0e32bf1d50514bd",
+  "status": "stale",
+  "reasons": [
+    "graph_changed"
+  ],
+  "authority": "read-only-preflight; adoption must recheck the live registry"
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "intent-rust-demo-validation/1",
+  "binary": "native/target/release/intent",
+  "binary_sha256": "d5902f7de0df602a709771d078eea81f1358f858571747f052f9bc4f8b5240bf",
+  "command": [
+    "demo",
+    "--output",
+    "reports/rust-migration/demo-native-final"
+  ],
+  "exit_code": 0,
+  "summary_sha256": "c06d3b2029dfe4e2ef63793dbac78617408d505ac95ffb34a117ff271c84fe34",
+  "checks_passed": 15,
+  "checks_total": 15,
+  "passing_target_checks": 22,
+  "graph_nodes": 154,
+  "implementation_context_nodes": 72,
+  "graph_checks": {
+    "05-graph.json": {
+      "exit_code": 0,
+      "authenticated": false,
+      "fingerprint": "4efdf448103144078c345e8b0d91af0abbb8761a5e3ebe40c9ce9129f4322e91",
+      "valid": true
+    },
+    "16-accepted-graph.json": {
+      "exit_code": 0,
+      "authenticated": false,
+      "fingerprint": "5b011ecf001236b6d7354f9a33f314520494f82c3141354ba48cc35817c0e8e5",
+      "valid": true
+    }
+  },
+  "context_check": {
+    "exit_code": 0,
+    "authority": "read-only-preflight; adoption must recheck the live registry",
+    "packet_id": "b8fca1ef699fe77e20792070068b0c0b5281ef0e33b617aa60fa8aa13f0ae885",
+    "reasons": [],
+    "schema": "intent-context-check/1",
+    "status": "current"
+  },
+  "bundle": {
+    "path": "fixture.bundle",
+    "sha256": "db7a59a0f195e41257b544a00969c1c23231d0d036431d3272e673209790c187",
+    "verification_exit_code": 0,
+    "stdout": "The bundle contains these 3 refs:\n29bb62dc638563ca5ecd8d4dde78aeba3fa8670d refs/heads/intent-accepted\n2584eae7abbdb9e492337b504bb698f00090f97b refs/heads/main\n2584eae7abbdb9e492337b504bb698f00090f97b HEAD\nThe bundle records a complete history.\nThe bundle uses this hash algorithm: sha1\n",
+    "stderr": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/rust-migration/project/reports/rust-migration/demo-native-final/fixture.bundle is okay\n",
+    "refs": [
+      "29bb62dc638563ca5ecd8d4dde78aeba3fa8670d refs/heads/intent-accepted",
+      "2584eae7abbdb9e492337b504bb698f00090f97b refs/heads/main",
+      "2584eae7abbdb9e492337b504bb698f00090f97b HEAD"
+    ]
+  },
+  "source_changes_during_run": false,
+  "all_valid": true
+}

@@ -1,0 +1,381 @@
+{
+  "schema": "intent-work-execution-conformance/1",
+  "created_at": "2026-09-21T00:17:54.712374+00:00",
+  "binary": "/Users/hareisu/Developer/intent-prototype/native/target/release/intent",
+  "binary_sha256": "6ec6b40ece89f69ac7df72f012d6f138ab4fa45ed81a2568ae2f954bd59d56a0",
+  "manifest": "reports/work-execution/test-coverage-v2.json",
+  "manifest_sha256": "6deee563b6fc3c88e58c38e6d207b36fa0a8c83022c9e9f79834509fc6aac2c3",
+  "independent_review_sha256": "63dc44a2124788c47ac4a8bad088423a45f6334faceeb8d5abf682acf7afb210",
+  "scope": "selected",
+  "legacy_expected": 146,
+  "work_expected": 43,
+  "selected_tests": [
+    "test_work_execution.WorkExecution.test_managed_paths_and_output_aliases_are_rejected_before_effects"
+  ],
+  "started_tests": [
+    "test_work_execution.WorkExecution.test_managed_paths_and_output_aliases_are_rejected_before_effects"
+  ],
+  "passed_tests": [],
+  "tests_run": 1,
+  "failures": 1,
+  "errors": 0,
+  "skipped": [],
+  "missing_or_unexecuted": [],
+  "unexpected_or_duplicate": [],
+  "baseline_changes": [],
+  "selected_conformance_passes": false,
+  "full_conformance_passes": false,
+  "failures_and_errors": [
+    {
+      "test": "test_work_execution.WorkExecution.test_managed_paths_and_output_aliases_are_rejected_before_effects",
+      "classification": "conformance-failure",
+      "traceback": "Traceback (most recent call last):\n  File \"/Users/hareisu/Developer/intent-prototype/tests/test_work_execution.py\", line 565, in test_managed_paths_and_output_aliases_are_rejected_before_effects\n    self.reject(self.launch_args())\n                ~~~~~~~~~~~~~~~~^^\n  File \"/Users/hareisu/Developer/intent-prototype/tests/work_execution_support.py\", line 411, in launch_args\n    return self.work_args(\"work-resume\" if previous else \"work-launch\", identity,\n           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                          *extra, expected=expected)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/hareisu/Developer/intent-prototype/tests/work_execution_support.py\", line 325, in work_args\n    state = self.show(identity) if (command not in (\"work-show\", \"work-status\") and\n            ~~~~~~~~~^^^^^^^^^^\n  File \"/Users/hareisu/Developer/intent-prototype/tests/work_execution_support.py\", line 272, in show\n    result = self.cli(command, \"--repository\", self.repo, \"--work\", identity)\n  File \"/Users/hareisu/Developer/intent-prototype/tests/work_execution_support.py\", line 124, in cli\n    self.assertEqual(result.returncode, code,\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n                     f\"{args[0]} exit {result.returncode}: {result.stderr}{result.stdout}\")\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 2 != 0 : work-show exit 2: {\n  \"error\": {\n    \"code\": \"invalid_work_execution\",\n    \"message\": \"Managed work/control paths must not use symlinks\",\n    \"source\": null\n  }\n}\n\n"
+    }
+  ],
+  "cli_observations": {
+    "test_work_execution.WorkExecution.test_managed_paths_and_output_aliases_are_rejected_before_effects": [
+      {
+        "command": [
+          "graph",
+          "--project",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/repository/project.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"edges\": [\n    {\n      \"context\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"from\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"relation\": \"has-choice\",\n      \"to\": \"choice:03dfd39af28761b481a0b5f447814b900b360226c50db16ea54f39c9f77f7793\"\n    },\n    {\n      \"context\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"from\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"relation\": \"has-choice\",\n      \"to\": \"choice:967bbbf4688fea1510583414047d3ebc65091f64390b2585cadac687d3997cff\"\n    },\n    {\n      \"context\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"from\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"relation\": \"contains\",\n      \"to\": \"definition:29790677ba33bc360b48a3779cae8c40298b6fdd811ca7c46db70de71dcb7803\"\n    },\n    {\n      \"context\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"from\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"relation\": \"contains\",\n      \"to\": \"definition:3162ceab460e7e1a26182e293560dabbfbde6fd617100629366f7aedf4c6c05f\"\n    },\n    {\n      \"context\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"from\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"relation\": \"contains\",\n      \"to\": \"definition:3c3c160b5ca2c1034890498fe17ae302dde4b1cf63eae560a213349b9f44ea46\"\n    },\n    {\n      \"context\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"from\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"relation\": \"contains\",\n      \"to\": \"definition:3cb38a89b5d3d4320353cb2ba1298d2473a5d6d8f4ebfb6744bff5643c40d94d\"\n    },\n    {\n      \"context\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"from\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"relation\": \"contains\",\n      \"to\": \"definition:405826f8f558deef86242b42dc90f47dfe26ec6086c9c626249a4736fe8435db\"\n    },\n    {\n      \"context\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"from\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"relation\": \"contains\",\n      \"to\": \"definition:41ac28df4bed899fe270b5cc974da7920b4e6ef67bcfdd15a4ad2c1ece74adb0\"\n    },\n    {\n      \"context\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"from\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"relation\": \"contains\",\n      \"to\": \"definition:4ad350cb861be4a3820cf96bfef252c590efa1db36708ed52bb1fbea2ef55596\"\n    },\n    {\n      \"context\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"from\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"relation\": \"contains\",\n      \"to\": \"definition:54febdde14a73330a31ddf5d0317a1788cca0b8c431e07fb39a2ed010e752147\"\n    },\n    {\n      \"context\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"from\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"relation\": \"contains\",\n      \"to\": \"definition:5b7eb5e15df374a9490d5f16cf2ceb28762ca9d598dd1840a222556100b41903\"\n    },\n    {\n      \"context\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"from\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"relation\": \"contains\",\n      \"to\": \"definition:5d80cc33b4cc974dfb315a28937e88a3174844c48d904beaa025b1c7a2081844\"\n    },\n    {\n      \"context\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"from\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"relation\": \"contains\",\n      \"to\": \"definition:774cbc4dd96d6354e4f71e16a4c3a351abefb42f5e5cbd3c5a2353ab21d739e7\"\n    },\n    {\n      \"context\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"from\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\",\n      \"relation\": \"contains\",\n      \"to\": \"definition:85e12a6b3060d83f5be6f15ce38981b08cbd7230619b3321b551b4903e447356\"\n    },\n    {\n   \n... compacted; full stream identity retained ...\null,\n        \"source\": {\n          \"column\": 1,\n          \"file\": \"catalog.json\",\n          \"line\": 1,\n          \"pointer\": \"/goals/1\"\n        }\n      },\n      \"id\": \"work:65c3081f40f67e01cf47ab283ad2a1228a09e254034702244589ebe0d96fd21e\",\n      \"kind\": \"work\",\n      \"provenance\": \"derived\"\n    }\n  ],\n  \"roots\": {\n    \"accepted_head\": null,\n    \"attempts\": [],\n    \"candidate\": \"candidate:74db069314b4992ab33bb9df9b428d5d6808e8aa94df869fa88a9026dab9c272\"\n  },\n  \"schema\": \"intent-context-graph/2\"\n}\n",
+        "stderr": "",
+        "stdout_sha256": "ef7e76dd8817e11e79aa4f3fc5d375883deb58fbe1e7fbfd828b88595d72cb87",
+        "stdout_original_bytes": 234251,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/record-1.json",
+          "--expected",
+          "fee604c101c1f695f74e1ade70696d520151212bbc9cb95738d69eb3fd74cce0"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"fingerprint\": \"e8050c56e2a1edef0b7facc0e1de00b9ba18d6a158df1b167ccb4b8640f1e3f3\",\n  \"profile\": \"review-enforced\",\n  \"records\": [\n    {\n      \"assumptions\": [\n        \"Synthetic metadata exercises enforcement only.\"\n      ],\n      \"definitions\": {\n        \"arithmetic.goal.exact\": \"c897cf537fdb1a91b2c264e62c066e948e98f3bef15a713728b3789ced77e3db\",\n        \"arithmetic.module\": \"7fb3ce051d536ede0edc1736486d30edd7757cda24dbc49f9f863c72e567c348\",\n        \"arithmetic.refinement.sum\": \"09368cffa69f5fa2541e507012c850de1240f709c2cc97b62ce41d9e3c8be243\",\n        \"arithmetic.sum\": \"ea09331e180a8fcad311910d16f532afce1e0f6c74e834e93919059dbfa5b9f6\",\n        \"arithmetic.surface\": \"a0a5d20473eb2aa348c89d59168e3bd184e5eb1419070a6f355a51f798b7c5a1\",\n        \"arithmetic.total\": \"c193a829eeafb712fd75b1b167dc994fed8f6c88b1f11c98b5f2ebcc8f0a522b\",\n        \"billing.create\": \"8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77\",\n        \"billing.goal.issue\": \"fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808\",\n        \"billing.import.money\": \"c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a\",\n        \"billing.invoice\": \"a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4\",\n        \"billing.issue\": \"157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede\",\n        \"billing.module\": \"7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099\",\n        \"billing.refinement.issue\": \"cf360a743325efecfb0320a1b247566ef77f553c904a02600c0eb14e274872ed\",\n        \"billing.surface\": \"8913da1fb6ff86d45fb2990d38779f50d04e6fa9423599349e6a95134053d81c\",\n        \"money.module\": \"ab3fc62f8ca33eb24d6d78c4175249c45758cb340e6df9e7fc71c169bcca6016\",\n        \"money.value\": \"4246e6708a7a42fb3ee5950a41c1f7ffaab5910922e58369a72bc2293dc7a35b\"\n      },\n      \"fingerprint\": \"bc3f3a1342deebe764a31b3c4b075d14cf950c8388642b769a4fd6516a7094ef\",\n      \"id\": \"need.work\",\n      \"origin\": {\n        \"kind\": \"user\",\n        \"reference\": \"fixture:work\",\n        \"summary\": \"Synthetic fixture origin, not a real requested product change.\"\n      },\n      \"outcome\": \"Billing and arithmetic satisfy their canonical Allium.\",\n      \"previous\": null,\n      \"revision\": 1,\n      \"schema\": \"intent-requirement-revision/1\",\n      \"scope\": [\n        \"arithmetic.refinement.sum\",\n        \"billing.refinement.issue\"\n      ],\n      \"supplied_by\": {\n        \"id\": \"synthetic-requester\",\n        \"kind\": \"human\"\n      }\n    }\n  ],\n  \"schema\": \"intent-review-governance/1\"\n}\n",
+        "stderr": "",
+        "stdout_sha256": "0abebcda72c4c824e2b3a660b0a31bcb7fb52d9f15fdea30c6edfded108258cb",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-baseline",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/repository",
+          "--focus",
+          "billing.refinement.issue",
+          "--focus",
+          "arithmetic.refinement.sum",
+          "--target",
+          "python",
+          "--target",
+          "javascript",
+          "--test",
+          "implementations/python/python_tests.py",
+          "--test",
+          "implementations/javascript/javascript_tests.mjs",
+          "--reconciliation",
+          "work-reconciliation.json",
+          "--test-author",
+          "synthetic-test-author",
+          "--test-author-kind",
+          "agent",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/output-2.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"exit_code\": 0,\n  \"output\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/output-2.json\",\n  \"summary\": null\n}\n",
+        "stderr": "",
+        "stdout_sha256": "4869e185f8b0cf134580d6ee230b8aacb9798cd35901e35feaf5978f48adebb1",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/record-3.json",
+          "--expected",
+          "e8050c56e2a1edef0b7facc0e1de00b9ba18d6a158df1b167ccb4b8640f1e3f3"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"fingerprint\": \"11a809c0f06df00c196b3202b02ed0d3a23a5ae291085a2916d6de88cecb44bf\",\n  \"profile\": \"review-enforced\",\n  \"records\": [\n    {\n      \"assumptions\": [\n        \"Synthetic metadata exercises enforcement only.\"\n      ],\n      \"definitions\": {\n        \"arithmetic.goal.exact\": \"c897cf537fdb1a91b2c264e62c066e948e98f3bef15a713728b3789ced77e3db\",\n        \"arithmetic.module\": \"7fb3ce051d536ede0edc1736486d30edd7757cda24dbc49f9f863c72e567c348\",\n        \"arithmetic.refinement.sum\": \"09368cffa69f5fa2541e507012c850de1240f709c2cc97b62ce41d9e3c8be243\",\n        \"arithmetic.sum\": \"ea09331e180a8fcad311910d16f532afce1e0f6c74e834e93919059dbfa5b9f6\",\n        \"arithmetic.surface\": \"a0a5d20473eb2aa348c89d59168e3bd184e5eb1419070a6f355a51f798b7c5a1\",\n        \"arithmetic.total\": \"c193a829eeafb712fd75b1b167dc994fed8f6c88b1f11c98b5f2ebcc8f0a522b\",\n        \"billing.create\": \"8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77\",\n        \"billing.goal.issue\": \"fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808\",\n        \"billing.import.money\": \"c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a\",\n        \"billing.invoice\": \"a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4\",\n        \"billing.issue\": \"157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede\",\n        \"billing.module\": \"7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099\",\n        \"billing.refinement.issue\": \"cf360a743325efecfb0320a1b247566ef77f553c904a02600c0eb14e274872ed\",\n        \"billing.surface\": \"8913da1fb6ff86d45fb2990d38779f50d04e6fa9423599349e6a95134053d81c\",\n        \"money.module\": \"ab3fc62f8ca33eb24d6d78c4175249c45758cb340e6df9e7fc71c169bcca6016\",\n        \"money.value\": \"4246e6708a7a42fb3ee5950a41c1f7ffaab5910922e58369a72bc2293dc7a35b\"\n      },\n      \"fingerprint\": \"bc3f3a1342deebe764a31b3c4b075d14cf950c8388642b769a4fd6516a7094ef\",\n      \"id\": \"need.work\",\n      \"origin\": {\n        \"kind\": \"user\",\n        \"reference\": \"fixture:work\",\n        \"summary\": \"Synthetic fixture origin, not a real requested product change.\"\n      },\n      \"outcome\": \"Billing and arithmetic satisfy their canonical Allium.\",\n      \"previous\": null,\n      \"revision\": 1,\n      \"schema\": \"intent-requirement-revision/1\",\n      \"scope\": [\n        \"arithmetic.refinement.sum\",\n        \"billing.refinement.issue\"\n      ],\n      \"supplied_by\": {\n        \"id\": \"synthetic-requester\",\n        \"kind\": \"human\"\n      }\n    },\n    {\n      \"correction_reason\": null,\n      \"fingerprint\": \"1ffe053ce813e341ce8029b4e73485155dce8cdad20ef6072e5dedf313e5902a\",\n      \"id\": \"775a459f358ad60e6e29b2935fe7b5848a85cc5520d19ce8a87f921169a9d60f\",\n      \"inputs\": {\n        \"decisions\": {},\n        \"files\": {\n          \"implementations/javascript/javascript_tests.mjs\": \"4bd5ad1a04b29dcdaf6f8e0a519c22e348b40aa0c016a21e453ee82e929c6577\",\n          \"implementations/python/python_tests.py\": \"73ce5ef36707f2981ff24a5ebfad6fc856784eee0ff369f332f703756965da45\",\n          \"work-reconciliation.json\": \"b4d463c5e9735ce1f50235c4ff4965dfb49f37e54a63625d26cf46f77c1c28d9\"\n        },\n        \"focus\": [\n          \"arithmetic.refinement.sum\",\n          \"billing.refinement.issue\"\n        ],\n        \"helper_files\": [],\n        \"reconciliation\": \"work-reconciliation.json\",\n        \"requirements\": {\n          \"need.work\": \"bc3f3a1342deebe764a31b3c4b075d14cf950c8388642b769a4fd6516a7094ef\"\n        },\n        \"scope\": {\n          \"arithmetic.goal.exact\": \"c897cf537fdb1a91b2c264e62c066e948e98f3bef15a713728b3789ced77e3db\",\n          \"arithmetic.module\": \"7fb3ce051d536ede0edc1736486d30edd7757cda24dbc49f9f863c72e567c348\",\n          \"arithmetic.refinement.sum\": \"09368cffa69f5fa2541e507012c850de1240f709c2cc97b62ce41d9e3c8be243\",\n          \"arithmetic.sum\": \"ea09331e180a8fcad311910d16f532afce1e0f6c74e834e93919059dbfa5b9f6\",\n          \"arithmetic.surface\": \"a0a5d20473eb2aa348c89d59168e3bd184e5eb1419070a6f355a51f798b7c5a1\",\n          \"arithmetic.total\": \"c193a829eeafb712fd75b1b167dc994fed8f6c88b1f11c98b5f2ebcc8f0a522b\",\n          \"billing.create\": \"8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77\",\n          \"billing.goal.issue\": \"fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808\",\n          \"billing.import.money\": \"c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a\",\n          \"billing.invoice\": \"a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4\",\n          \"billing.issue\": \"157b1fa1110331d23375b4c3a766f4444e0515bb69e467\n... compacted; full stream identity retained ...\nn/python_tests.py\"\n            ],\n            \"cwd\": \".\"\n          }\n        },\n        \"test_author\": {\n          \"id\": \"synthetic-test-author\",\n          \"kind\": \"agent\"\n        },\n        \"test_files\": [\n          \"implementations/javascript/javascript_tests.mjs\",\n          \"implementations/python/python_tests.py\"\n        ]\n      },\n      \"schema\": \"intent-test-baseline/1\",\n      \"source_commit\": \"3df1b75e67d113d89bd262db7ac547aa5f2e5546\"\n    }\n  ],\n  \"schema\": \"intent-review-governance/1\"\n}\n",
+        "stderr": "",
+        "stdout_sha256": "88260c90d880c47bef285d412317634935c98b8727feccad71dce4498fd84258",
+        "stdout_original_bytes": 14231,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "review-record",
+          "--root",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/repository",
+          "--record",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/record-4.json",
+          "--expected",
+          "11a809c0f06df00c196b3202b02ed0d3a23a5ae291085a2916d6de88cecb44bf"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"fingerprint\": \"c99cecf93a18922acda713638fb7b63a8d4a9ee35b28cb1fe6ecdc7bfab34561\",\n  \"profile\": \"review-enforced\",\n  \"records\": [\n    {\n      \"assumptions\": [\n        \"Synthetic metadata exercises enforcement only.\"\n      ],\n      \"definitions\": {\n        \"arithmetic.goal.exact\": \"c897cf537fdb1a91b2c264e62c066e948e98f3bef15a713728b3789ced77e3db\",\n        \"arithmetic.module\": \"7fb3ce051d536ede0edc1736486d30edd7757cda24dbc49f9f863c72e567c348\",\n        \"arithmetic.refinement.sum\": \"09368cffa69f5fa2541e507012c850de1240f709c2cc97b62ce41d9e3c8be243\",\n        \"arithmetic.sum\": \"ea09331e180a8fcad311910d16f532afce1e0f6c74e834e93919059dbfa5b9f6\",\n        \"arithmetic.surface\": \"a0a5d20473eb2aa348c89d59168e3bd184e5eb1419070a6f355a51f798b7c5a1\",\n        \"arithmetic.total\": \"c193a829eeafb712fd75b1b167dc994fed8f6c88b1f11c98b5f2ebcc8f0a522b\",\n        \"billing.create\": \"8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77\",\n        \"billing.goal.issue\": \"fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808\",\n        \"billing.import.money\": \"c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a\",\n        \"billing.invoice\": \"a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4\",\n        \"billing.issue\": \"157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede\",\n        \"billing.module\": \"7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099\",\n        \"billing.refinement.issue\": \"cf360a743325efecfb0320a1b247566ef77f553c904a02600c0eb14e274872ed\",\n        \"billing.surface\": \"8913da1fb6ff86d45fb2990d38779f50d04e6fa9423599349e6a95134053d81c\",\n        \"money.module\": \"ab3fc62f8ca33eb24d6d78c4175249c45758cb340e6df9e7fc71c169bcca6016\",\n        \"money.value\": \"4246e6708a7a42fb3ee5950a41c1f7ffaab5910922e58369a72bc2293dc7a35b\"\n      },\n      \"fingerprint\": \"bc3f3a1342deebe764a31b3c4b075d14cf950c8388642b769a4fd6516a7094ef\",\n      \"id\": \"need.work\",\n      \"origin\": {\n        \"kind\": \"user\",\n        \"reference\": \"fixture:work\",\n        \"summary\": \"Synthetic fixture origin, not a real requested product change.\"\n      },\n      \"outcome\": \"Billing and arithmetic satisfy their canonical Allium.\",\n      \"previous\": null,\n      \"revision\": 1,\n      \"schema\": \"intent-requirement-revision/1\",\n      \"scope\": [\n        \"arithmetic.refinement.sum\",\n        \"billing.refinement.issue\"\n      ],\n      \"supplied_by\": {\n        \"id\": \"synthetic-requester\",\n        \"kind\": \"human\"\n      }\n    },\n    {\n      \"correction_reason\": null,\n      \"fingerprint\": \"1ffe053ce813e341ce8029b4e73485155dce8cdad20ef6072e5dedf313e5902a\",\n      \"id\": \"775a459f358ad60e6e29b2935fe7b5848a85cc5520d19ce8a87f921169a9d60f\",\n      \"inputs\": {\n        \"decisions\": {},\n        \"files\": {\n          \"implementations/javascript/javascript_tests.mjs\": \"4bd5ad1a04b29dcdaf6f8e0a519c22e348b40aa0c016a21e453ee82e929c6577\",\n          \"implementations/python/python_tests.py\": \"73ce5ef36707f2981ff24a5ebfad6fc856784eee0ff369f332f703756965da45\",\n          \"work-reconciliation.json\": \"b4d463c5e9735ce1f50235c4ff4965dfb49f37e54a63625d26cf46f77c1c28d9\"\n        },\n        \"focus\": [\n          \"arithmetic.refinement.sum\",\n          \"billing.refinement.issue\"\n        ],\n        \"helper_files\": [],\n        \"reconciliation\": \"work-reconciliation.json\",\n        \"requirements\": {\n          \"need.work\": \"bc3f3a1342deebe764a31b3c4b075d14cf950c8388642b769a4fd6516a7094ef\"\n        },\n        \"scope\": {\n          \"arithmetic.goal.exact\": \"c897cf537fdb1a91b2c264e62c066e948e98f3bef15a713728b3789ced77e3db\",\n          \"arithmetic.module\": \"7fb3ce051d536ede0edc1736486d30edd7757cda24dbc49f9f863c72e567c348\",\n          \"arithmetic.refinement.sum\": \"09368cffa69f5fa2541e507012c850de1240f709c2cc97b62ce41d9e3c8be243\",\n          \"arithmetic.sum\": \"ea09331e180a8fcad311910d16f532afce1e0f6c74e834e93919059dbfa5b9f6\",\n          \"arithmetic.surface\": \"a0a5d20473eb2aa348c89d59168e3bd184e5eb1419070a6f355a51f798b7c5a1\",\n          \"arithmetic.total\": \"c193a829eeafb712fd75b1b167dc994fed8f6c88b1f11c98b5f2ebcc8f0a522b\",\n          \"billing.create\": \"8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77\",\n          \"billing.goal.issue\": \"fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808\",\n          \"billing.import.money\": \"c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a\",\n          \"billing.invoice\": \"a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4\",\n          \"billing.issue\": \"157b1fa1110331d23375b4c3a766f4444e0515bb69e467\n... compacted; full stream identity retained ...\n\"\n        }\n      ],\n      \"findings\": [],\n      \"fingerprint\": \"73149dad5d5e48e05966159dbe11f9580c28a8776c9c58052a92b3947b1aaae2\",\n      \"human_judgments\": [],\n      \"id\": \"review.work\",\n      \"previous\": null,\n      \"reviewer\": {\n        \"id\": \"synthetic-independent\",\n        \"kind\": \"agent\"\n      },\n      \"revision\": 1,\n      \"schema\": \"intent-test-design-review/2\",\n      \"summary\": \"Enforcement fixture only.\",\n      \"verdict\": \"approved\"\n    }\n  ],\n  \"schema\": \"intent-review-governance/1\"\n}\n",
+        "stderr": "",
+        "stdout_sha256": "c4fe7d43bb285271e204c9a3449c3ee7a9ccc38e367668a621ccb20d9624906c",
+        "stdout_original_bytes": 15448,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "git-init",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/repository",
+          "--project",
+          "project.json",
+          "--manifest",
+          "targets.json",
+          "--scope",
+          "billing",
+          "--required-goal",
+          "billing.goal.issue",
+          "--required-goal",
+          "arithmetic.goal.exact",
+          "--required-target",
+          "python",
+          "--required-target",
+          "javascript",
+          "--require-review"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"accepted_ref\": \"refs/heads/intent-accepted\",\n  \"backend\": \"git\",\n  \"basis_id\": \"645fafc791ea58fef3b1392d4723fc21f1cc520b\",\n  \"repository\": \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/repository\",\n  \"source_commit\": \"68f3c9ea57ce27e8083027809539c76d6df3b5b6\"\n}\n",
+        "stderr": "",
+        "stdout_sha256": "7ad4ee0f36f74f1072dca26e76c43a716c0f16f533a9b61a9abd88423d4b5ecf",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "git-show",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/repository"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"basis\": {\n    \"authority_fingerprint\": \"fcef52e246c674a8b3461d2f3e661d4bdd51c58d053c1d2d1d6c9c073ec57b72\",\n    \"decision\": null,\n    \"evidence\": null,\n    \"graph\": null,\n    \"kind\": \"accepted_revision\",\n    \"parent\": null,\n    \"projection\": {},\n    \"revision\": 0,\n    \"schema\": \"intent-basis/2\",\n    \"scope\": \"billing\",\n    \"selections\": {},\n    \"source_commit\": \"68f3c9ea57ce27e8083027809539c76d6df3b5b6\",\n    \"targets\": {}\n  },\n  \"edges\": [],\n  \"head\": \"645fafc791ea58fef3b1392d4723fc21f1cc520b\",\n  \"nodes\": [\n    {\n      \"id\": \"645fafc791ea58fef3b1392d4723fc21f1cc520b\",\n      \"kind\": \"accepted_revision\",\n      \"revision\": 0,\n      \"scope\": \"billing\",\n      \"selections\": {}\n    }\n  ],\n  \"schema\": \"intent-registry-view/1\",\n  \"scope\": \"billing\"\n}\n",
+        "stderr": "",
+        "stdout_sha256": "ad582a37a64eb4ecb8dc58d1e36e01f226fddd684fd95bb2bbad45d3a3c503ef",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "work-create",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/repository",
+          "--definition",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/work-definition.json",
+          "--expected-revision",
+          "none"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"attempts\": [],\n  \"completion\": null,\n  \"current_attempt\": null,\n  \"definition\": {\n    \"base_revision\": \"68f3c9ea57ce27e8083027809539c76d6df3b5b6\",\n    \"dependencies\": [],\n    \"focus\": [\n      \"arithmetic.refinement.sum\",\n      \"billing.refinement.issue\"\n    ],\n    \"id\": \"work\",\n    \"preparation_phase\": \"implementation\",\n    \"required_acceptance\": {\n      \"accepted_ref\": \"refs/heads/intent-accepted\",\n      \"authority_fingerprint\": \"fcef52e246c674a8b3461d2f3e661d4bdd51c58d053c1d2d1d6c9c073ec57b72\",\n      \"configuration_fingerprint\": \"87c306fa17b59a39cc512d6e5d9a9116b1d26e1678570b1f0a64b606993747a8\",\n      \"focus\": [\n        \"arithmetic.refinement.sum\",\n        \"billing.refinement.issue\"\n      ],\n      \"require_loop\": false,\n      \"require_review\": true,\n      \"selections\": {\n        \"arithmetic.goal.exact\": \"arithmetic.refinement.sum\",\n        \"billing.goal.issue\": \"billing.refinement.issue\"\n      },\n      \"targets\": [\n        \"javascript\",\n        \"python\"\n      ]\n    },\n    \"requirements\": [\n      {\n        \"id\": \"need.work\",\n        \"revision\": \"bc3f3a1342deebe764a31b3c4b075d14cf950c8388642b769a4fd6516a7094ef\"\n      }\n    ],\n    \"schema\": \"intent-work-definition/1\",\n    \"targets\": [\n      \"javascript\",\n      \"python\"\n    ]\n  },\n  \"diagnostics\": [],\n  \"fence\": 0,\n  \"handoff\": null,\n  \"hold\": null,\n  \"resolutions\": [],\n  \"revision\": \"5a0e1701c631142f6a089d58976fecc3d226d466\",\n  \"schema\": \"intent-work-status/1\",\n  \"status\": \"pending\"\n}\n",
+        "stderr": "",
+        "stdout_sha256": "d77e8844ba832d1344a3ade7fd6bbfd1d6a2d4ec8940de4030c289be1d52acb9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "work-show",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/repository",
+          "--work",
+          "work"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"attempts\": [],\n  \"completion\": null,\n  \"current_attempt\": null,\n  \"definition\": {\n    \"base_revision\": \"68f3c9ea57ce27e8083027809539c76d6df3b5b6\",\n    \"dependencies\": [],\n    \"focus\": [\n      \"arithmetic.refinement.sum\",\n      \"billing.refinement.issue\"\n    ],\n    \"id\": \"work\",\n    \"preparation_phase\": \"implementation\",\n    \"required_acceptance\": {\n      \"accepted_ref\": \"refs/heads/intent-accepted\",\n      \"authority_fingerprint\": \"fcef52e246c674a8b3461d2f3e661d4bdd51c58d053c1d2d1d6c9c073ec57b72\",\n      \"configuration_fingerprint\": \"87c306fa17b59a39cc512d6e5d9a9116b1d26e1678570b1f0a64b606993747a8\",\n      \"focus\": [\n        \"arithmetic.refinement.sum\",\n        \"billing.refinement.issue\"\n      ],\n      \"require_loop\": false,\n      \"require_review\": true,\n      \"selections\": {\n        \"arithmetic.goal.exact\": \"arithmetic.refinement.sum\",\n        \"billing.goal.issue\": \"billing.refinement.issue\"\n      },\n      \"targets\": [\n        \"javascript\",\n        \"python\"\n      ]\n    },\n    \"requirements\": [\n      {\n        \"id\": \"need.work\",\n        \"revision\": \"bc3f3a1342deebe764a31b3c4b075d14cf950c8388642b769a4fd6516a7094ef\"\n      }\n    ],\n    \"schema\": \"intent-work-definition/1\",\n    \"targets\": [\n      \"javascript\",\n      \"python\"\n    ]\n  },\n  \"diagnostics\": [],\n  \"fence\": 0,\n  \"handoff\": null,\n  \"hold\": null,\n  \"resolutions\": [],\n  \"revision\": \"5a0e1701c631142f6a089d58976fecc3d226d466\",\n  \"schema\": \"intent-work-status/1\",\n  \"status\": \"pending\"\n}\n",
+        "stderr": "",
+        "stdout_sha256": "d77e8844ba832d1344a3ade7fd6bbfd1d6a2d4ec8940de4030c289be1d52acb9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "work-launch",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/repository",
+          "--work",
+          "work",
+          "--attempt",
+          "first",
+          "--host-executable",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/protocol host ; $(not-a-command).py",
+          "--expected-revision",
+          "5a0e1701c631142f6a089d58976fecc3d226d466",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/repository/.git/intent-registry.json"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_input\",\n    \"message\": \"Output would overwrite an input or Git metadata\",\n    \"source\": null\n  }\n}\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "9c66009a31ebe992bb2ed4d77e506d81b097d314b76e795cc11e3c7a1e10defd"
+      },
+      {
+        "command": [
+          "work-show",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/repository",
+          "--work",
+          "work"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"attempts\": [],\n  \"completion\": null,\n  \"current_attempt\": null,\n  \"definition\": {\n    \"base_revision\": \"68f3c9ea57ce27e8083027809539c76d6df3b5b6\",\n    \"dependencies\": [],\n    \"focus\": [\n      \"arithmetic.refinement.sum\",\n      \"billing.refinement.issue\"\n    ],\n    \"id\": \"work\",\n    \"preparation_phase\": \"implementation\",\n    \"required_acceptance\": {\n      \"accepted_ref\": \"refs/heads/intent-accepted\",\n      \"authority_fingerprint\": \"fcef52e246c674a8b3461d2f3e661d4bdd51c58d053c1d2d1d6c9c073ec57b72\",\n      \"configuration_fingerprint\": \"87c306fa17b59a39cc512d6e5d9a9116b1d26e1678570b1f0a64b606993747a8\",\n      \"focus\": [\n        \"arithmetic.refinement.sum\",\n        \"billing.refinement.issue\"\n      ],\n      \"require_loop\": false,\n      \"require_review\": true,\n      \"selections\": {\n        \"arithmetic.goal.exact\": \"arithmetic.refinement.sum\",\n        \"billing.goal.issue\": \"billing.refinement.issue\"\n      },\n      \"targets\": [\n        \"javascript\",\n        \"python\"\n      ]\n    },\n    \"requirements\": [\n      {\n        \"id\": \"need.work\",\n        \"revision\": \"bc3f3a1342deebe764a31b3c4b075d14cf950c8388642b769a4fd6516a7094ef\"\n      }\n    ],\n    \"schema\": \"intent-work-definition/1\",\n    \"targets\": [\n      \"javascript\",\n      \"python\"\n    ]\n  },\n  \"diagnostics\": [],\n  \"fence\": 0,\n  \"handoff\": null,\n  \"hold\": null,\n  \"resolutions\": [],\n  \"revision\": \"5a0e1701c631142f6a089d58976fecc3d226d466\",\n  \"schema\": \"intent-work-status/1\",\n  \"status\": \"pending\"\n}\n",
+        "stderr": "",
+        "stdout_sha256": "d77e8844ba832d1344a3ade7fd6bbfd1d6a2d4ec8940de4030c289be1d52acb9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "work-launch",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/repository",
+          "--work",
+          "work",
+          "--attempt",
+          "first",
+          "--host-executable",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/protocol host ; $(not-a-command).py",
+          "--expected-revision",
+          "5a0e1701c631142f6a089d58976fecc3d226d466",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/repository/project.json"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_input\",\n    \"message\": \"Output would overwrite an input or Git metadata\",\n    \"source\": null\n  }\n}\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "9c66009a31ebe992bb2ed4d77e506d81b097d314b76e795cc11e3c7a1e10defd"
+      },
+      {
+        "command": [
+          "work-show",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/repository",
+          "--work",
+          "work"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"attempts\": [],\n  \"completion\": null,\n  \"current_attempt\": null,\n  \"definition\": {\n    \"base_revision\": \"68f3c9ea57ce27e8083027809539c76d6df3b5b6\",\n    \"dependencies\": [],\n    \"focus\": [\n      \"arithmetic.refinement.sum\",\n      \"billing.refinement.issue\"\n    ],\n    \"id\": \"work\",\n    \"preparation_phase\": \"implementation\",\n    \"required_acceptance\": {\n      \"accepted_ref\": \"refs/heads/intent-accepted\",\n      \"authority_fingerprint\": \"fcef52e246c674a8b3461d2f3e661d4bdd51c58d053c1d2d1d6c9c073ec57b72\",\n      \"configuration_fingerprint\": \"87c306fa17b59a39cc512d6e5d9a9116b1d26e1678570b1f0a64b606993747a8\",\n      \"focus\": [\n        \"arithmetic.refinement.sum\",\n        \"billing.refinement.issue\"\n      ],\n      \"require_loop\": false,\n      \"require_review\": true,\n      \"selections\": {\n        \"arithmetic.goal.exact\": \"arithmetic.refinement.sum\",\n        \"billing.goal.issue\": \"billing.refinement.issue\"\n      },\n      \"targets\": [\n        \"javascript\",\n        \"python\"\n      ]\n    },\n    \"requirements\": [\n      {\n        \"id\": \"need.work\",\n        \"revision\": \"bc3f3a1342deebe764a31b3c4b075d14cf950c8388642b769a4fd6516a7094ef\"\n      }\n    ],\n    \"schema\": \"intent-work-definition/1\",\n    \"targets\": [\n      \"javascript\",\n      \"python\"\n    ]\n  },\n  \"diagnostics\": [],\n  \"fence\": 0,\n  \"handoff\": null,\n  \"hold\": null,\n  \"resolutions\": [],\n  \"revision\": \"5a0e1701c631142f6a089d58976fecc3d226d466\",\n  \"schema\": \"intent-work-status/1\",\n  \"status\": \"pending\"\n}\n",
+        "stderr": "",
+        "stdout_sha256": "d77e8844ba832d1344a3ade7fd6bbfd1d6a2d4ec8940de4030c289be1d52acb9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "work-launch",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/repository",
+          "--work",
+          "work",
+          "--attempt",
+          "first",
+          "--host-executable",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/protocol host ; $(not-a-command).py",
+          "--expected-revision",
+          "5a0e1701c631142f6a089d58976fecc3d226d466",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/protocol host ; $(not-a-command).py"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_input\",\n    \"message\": \"Output would overwrite an input or Git metadata\",\n    \"source\": null\n  }\n}\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "9c66009a31ebe992bb2ed4d77e506d81b097d314b76e795cc11e3c7a1e10defd"
+      },
+      {
+        "command": [
+          "work-show",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/repository",
+          "--work",
+          "work"
+        ],
+        "exit_code": 0,
+        "stdout": "{\n  \"attempts\": [],\n  \"completion\": null,\n  \"current_attempt\": null,\n  \"definition\": {\n    \"base_revision\": \"68f3c9ea57ce27e8083027809539c76d6df3b5b6\",\n    \"dependencies\": [],\n    \"focus\": [\n      \"arithmetic.refinement.sum\",\n      \"billing.refinement.issue\"\n    ],\n    \"id\": \"work\",\n    \"preparation_phase\": \"implementation\",\n    \"required_acceptance\": {\n      \"accepted_ref\": \"refs/heads/intent-accepted\",\n      \"authority_fingerprint\": \"fcef52e246c674a8b3461d2f3e661d4bdd51c58d053c1d2d1d6c9c073ec57b72\",\n      \"configuration_fingerprint\": \"87c306fa17b59a39cc512d6e5d9a9116b1d26e1678570b1f0a64b606993747a8\",\n      \"focus\": [\n        \"arithmetic.refinement.sum\",\n        \"billing.refinement.issue\"\n      ],\n      \"require_loop\": false,\n      \"require_review\": true,\n      \"selections\": {\n        \"arithmetic.goal.exact\": \"arithmetic.refinement.sum\",\n        \"billing.goal.issue\": \"billing.refinement.issue\"\n      },\n      \"targets\": [\n        \"javascript\",\n        \"python\"\n      ]\n    },\n    \"requirements\": [\n      {\n        \"id\": \"need.work\",\n        \"revision\": \"bc3f3a1342deebe764a31b3c4b075d14cf950c8388642b769a4fd6516a7094ef\"\n      }\n    ],\n    \"schema\": \"intent-work-definition/1\",\n    \"targets\": [\n      \"javascript\",\n      \"python\"\n    ]\n  },\n  \"diagnostics\": [],\n  \"fence\": 0,\n  \"handoff\": null,\n  \"hold\": null,\n  \"resolutions\": [],\n  \"revision\": \"5a0e1701c631142f6a089d58976fecc3d226d466\",\n  \"schema\": \"intent-work-status/1\",\n  \"status\": \"pending\"\n}\n",
+        "stderr": "",
+        "stdout_sha256": "d77e8844ba832d1344a3ade7fd6bbfd1d6a2d4ec8940de4030c289be1d52acb9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "work-launch",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/repository",
+          "--work",
+          "work",
+          "--attempt",
+          "first",
+          "--host-executable",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/protocol host ; $(not-a-command).py",
+          "--expected-revision",
+          "5a0e1701c631142f6a089d58976fecc3d226d466",
+          "--output",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/host-hardlink"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_input\",\n    \"message\": \"Output would overwrite an input or Git metadata\",\n    \"source\": null\n  }\n}\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "9c66009a31ebe992bb2ed4d77e506d81b097d314b76e795cc11e3c7a1e10defd"
+      },
+      {
+        "command": [
+          "work-show",
+          "--repository",
+          "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7ygbfc5l/repository",
+          "--work",
+          "work"
+        ],
+        "exit_code": 2,
+        "stdout": "",
+        "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_work_execution\",\n    \"message\": \"Managed work/control paths must not use symlinks\",\n    \"source\": null\n  }\n}\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "5c15b695dd4b6da5e01b110e4df1711c6b26a1f19ebbf47b51079e46f7de0e54"
+      }
+    ]
+  },
+  "legacy_rpc_operations": {},
+  "current_native_source_hashes": {
+    "native/src/allium.rs": "8183f4231d62eba0111237ecf5ff8024689cf85953ce5b8362ade10dea45f3e7",
+    "native/src/catalog.rs": "4f2fe9ca92452e01be3807fe60b3ad8284cf2b7502f4e77f9e191deb7731a4b1",
+    "native/src/cli.rs": "e5afb2a38e63cc6b33a4e11a5f2b75f751ec6428573c254a7c6c943432a502d4",
+    "native/src/codex_host.rs": "984d3b9b8d94da354e030baac141370062e24f20473df2504e8cd9ae10bf0931",
+    "native/src/context_graph.rs": "c3bf7ae3605f221d28fa6158ad5e7725adcfdfe5a4daeadcf3412060d2a1f19f",
+    "native/src/demo.rs": "1c4818fa4fb9740a1932e93d7d686946313da6e187eb2420cbdb313a2865c502",
+    "native/src/frontend.rs": "b7e9255d490b4386138ff3915bf94c17dd7e5f6d3183ba8c5243a89592883e90",
+    "native/src/git_registry.rs": "547115c4dbfee12d64d89e5003ef2aea6ec729c0d5061d23a7dc558d6118335f",
+    "native/src/lib.rs": "4692bfa99d8867e785c82b4738783a17ecb0779f29292b1db0fe1888500f75e8",
+    "native/src/linked.rs": "9fb1b06942e5f8d821c196a45d88591b7aa555d4838d83814e0a314ae6197b2b",
+    "native/src/main.rs": "ebce867a3f9d549d743c6de20241cd3267eb513f0ddf8c5de7255c37b6669f9f",
+    "native/src/query.rs": "65172d7bf44a4e02eccbc1ca681c7304c191ffc6b055502cf89dfc2afb2219fb",
+    "native/src/registry.rs": "967efa5de3a7bdda64760d9db4294c0016e6a554ef652a3bc8ed0f2ebc304210",
+    "native/src/retrieval.rs": "144864ee3ea3e57417c2ce0746fa95e6918a0b10e6735b764eb55505b898d191",
+    "native/src/review.rs": "df71bc392cdbb32a4c6142345b0d785dd1130dcc2ed9b58d57c80958bd6c7b7d",
+    "native/src/rpc.rs": "0f0fa91aa6b7273b7250dd15985bf4dc3aa14cc451cdc2ffd1b6360163239057",
+    "native/src/service.rs": "4ae48aa4772039159ed63e6871bf52af220621263ff64066f31f6d9869d9bb13",
+    "native/src/util.rs": "93f6638bff3efec211061980a4d2278f6d23c9247030e00c6c613c4b88dae03d",
+    "native/src/verification.rs": "66e80114c97333289a2a31f7b8cc3ac621a33a3b8309e2263872125d6a790c5e",
+    "native/src/work_execution.rs": "06dece5b17a21b7a5954c61c8477b1e2ac56cd1587ff17480824a4d3dbc73324",
+    "native/src/workflow.rs": "cf9806c0e533c9cab640c95cda626bca26f60547fc79f8cbe342a17108af1ec2",
+    "native/src/workspace.rs": "5de0379824592661c69f69985bf6b58e88a749c9c3d4b8cde07f210923cada71"
+  },
+  "limits": [
+    "Deterministic host executable runs as an actual subprocess; it is a protocol fixture, not a real model or an Allium convergence claim.",
+    "Synthetic contributor/reviewer/human records exercise enforcement only; they do not attest authenticity or judgment quality.",
+    "Hard-kill and gated crash windows exercise observed process uncertainty. The numeric-PID alias surrogate is not an actual OS PID-recycling experiment.",
+    "Existing actual checkpoint/ingestion/review/adoption regression cases remain in full scope unchanged; new fixture host success never fabricates native witness or receipt evidence.",
+    "Native source/build inputs are recorded dynamically per execution and verified separately; they are legitimate implementation artifacts, not frozen test inputs.",
+    "The tiny help dogfood runner freezes its declared source/build input inventory, not future implementation bytes; actual build/review/witness records must be supplied independently.",
+    "A selected run cannot claim full current-profile conformance. Full scope is original146 plus every reviewed new identity."
+  ]
+}

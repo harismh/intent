@@ -1,0 +1,16 @@
+{
+  "phase": "weed",
+  "mode": "check",
+  "verdict": "dirty",
+  "divergences": [
+    {
+      "subject": "ProfilePersistence when legacy registry metadata appears beside an authoritative Git registry",
+      "classification": "code-bug",
+      "spec": "Adopted review policy remains required at implementation entry; worktree metadata cannot remove the required guard (specs/harness/review-governance.allium:246, ProfilePersistence and ProtectedBoundaries).",
+      "code": "review::required uses git_registry::configured, whose backend-selection predicate returns false whenever root registry.json exists. After adopting the enabled profile and deleting review-governance.json, adding registry.json={} changes review-check from blocked to permitted without any baseline/review and loop-prepare emits a runnable request while the accepted ref remains unchanged (native/src/review.rs:397; native/src/git_registry.rs:136-139)."
+    }
+  ],
+  "open_questions": [],
+  "artefacts": [],
+  "summary": "1 remaining code divergence: legacy registry metadata bypasses adopted Git review policy at local boundaries."
+}

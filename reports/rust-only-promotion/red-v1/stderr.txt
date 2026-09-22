@@ -1,0 +1,124 @@
+test_active_python_harness_is_retired (test_rust_only_promotion.RustOnlyPromotion.test_active_python_harness_is_retired)
+RP-02: physical retirement cannot be hidden by the in-memory test facade. ... FAIL
+test_archive_preserves_exact_inventory_bytes_modes (test_rust_only_promotion.RustOnlyPromotion.test_archive_preserves_exact_inventory_bytes_modes)
+RP-02: the actual production archive restores every original byte and mode. ... FAIL
+test_bridge_has_no_unavailable_native_fallback (test_rust_only_promotion.RustOnlyPromotion.test_bridge_has_no_unavailable_native_fallback)
+RP-04: an unavailable selected native executable cannot use the old Python engine. ... FAIL
+test_bridge_projects_complete_native_context (test_rust_only_promotion.RustOnlyPromotion.test_bridge_projects_complete_native_context)
+RP-04: the actual bridge preserves a complete actual native selection. ... FAIL
+test_bridge_projects_limited_native_context (test_rust_only_promotion.RustOnlyPromotion.test_bridge_projects_limited_native_context)
+RP-04: limits preserve native omissions and frontier instead of inventing closure. ... FAIL
+test_bridge_propagates_native_failure (test_rust_only_promotion.RustOnlyPromotion.test_bridge_propagates_native_failure)
+RP-04: graph rejection stays a native failure with no successful output. ... FAIL
+test_launcher_preserves_arguments_streams_status_and_home (test_rust_only_promotion.RustOnlyPromotion.test_launcher_preserves_arguments_streams_status_and_home)
+RP-01: a transport-only executable probe observes exact argv, bytes, root and exit. ... ok
+test_missing_or_nonexecutable_native_fails_without_fallback (test_rust_only_promotion.RustOnlyPromotion.test_missing_or_nonexecutable_native_fails_without_fallback)
+RP-01: selected native absence is an explicit setup failure without fallback. ... ok
+test_native_entry_from_outside_without_python (test_rust_only_promotion.RustOnlyPromotion.test_native_entry_from_outside_without_python)
+RP-01: the actual native default and explicit selection work without Python. ... ok
+
+======================================================================
+FAIL: test_active_python_harness_is_retired (test_rust_only_promotion.RustOnlyPromotion.test_active_python_harness_is_retired)
+RP-02: physical retirement cannot be hidden by the in-memory test facade.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hareisu/Developer/intent-prototype/tests/test_rust_only_promotion.py", line 127, in test_active_python_harness_is_retired
+    self.assertEqual(present, [], "Authored Python runtime files remain active")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['intent/__init__.py', 'intent/__main__.py[405 chars].py'] != []
+
+First list contains 20 additional elements.
+First extra element 0:
+'intent/__init__.py'
+
++ []
+- ['intent/__init__.py',
+-  'intent/__main__.py',
+-  'intent/allium.py',
+-  'intent/catalog.py',
+-  'intent/context_graph.py',
+-  'intent/demo.py',
+-  'intent/errors.py',
+-  'intent/frontend.py',
+-  'intent/git_registry.py',
+-  'intent/graph.py',
+-  'intent/native_cli.py',
+-  'intent/query.py',
+-  'intent/reference_cli.py',
+-  'intent/registry.py',
+-  'intent/retrieval.py',
+-  'intent/service.py',
+-  'intent/verification.py',
+-  'intent/workflow.py',
+-  'intent/workspace.py',
+-  'tests/run_conformance.py'] : Authored Python runtime files remain active
+
+======================================================================
+FAIL: test_archive_preserves_exact_inventory_bytes_modes (test_rust_only_promotion.RustOnlyPromotion.test_archive_preserves_exact_inventory_bytes_modes)
+RP-02: the actual production archive restores every original byte and mode.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hareisu/Developer/intent-prototype/tests/test_rust_only_promotion.py", line 135, in test_archive_preserves_exact_inventory_bytes_modes
+    self.assertTrue(archive.is_file(), "Required production retirement archive is absent")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Required production retirement archive is absent
+
+======================================================================
+FAIL: test_bridge_has_no_unavailable_native_fallback (test_rust_only_promotion.RustOnlyPromotion.test_bridge_has_no_unavailable_native_fallback)
+RP-04: an unavailable selected native executable cannot use the old Python engine.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hareisu/Developer/intent-prototype/tests/test_rust_only_promotion.py", line 243, in test_bridge_has_no_unavailable_native_fallback
+    self.assertNotEqual(result.returncode, 0)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 == 0
+
+======================================================================
+FAIL: test_bridge_projects_complete_native_context (test_rust_only_promotion.RustOnlyPromotion.test_bridge_projects_complete_native_context)
+RP-04: the actual bridge preserves a complete actual native selection.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hareisu/Developer/intent-prototype/tests/test_rust_only_promotion.py", line 219, in test_bridge_projects_complete_native_context
+    self.projected_context(None)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/hareisu/Developer/intent-prototype/tests/test_rust_only_promotion.py", line 211, in projected_context
+    self.assert_native_routing(audit)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/hareisu/Developer/intent-prototype/tests/test_rust_only_promotion.py", line 191, in assert_native_routing
+    self.assertTrue(audit.is_file(), "Bridge did not invoke the configured native entry point")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Bridge did not invoke the configured native entry point
+
+======================================================================
+FAIL: test_bridge_projects_limited_native_context (test_rust_only_promotion.RustOnlyPromotion.test_bridge_projects_limited_native_context)
+RP-04: limits preserve native omissions and frontier instead of inventing closure.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hareisu/Developer/intent-prototype/tests/test_rust_only_promotion.py", line 223, in test_bridge_projects_limited_native_context
+    self.projected_context(1)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/Users/hareisu/Developer/intent-prototype/tests/test_rust_only_promotion.py", line 211, in projected_context
+    self.assert_native_routing(audit)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/hareisu/Developer/intent-prototype/tests/test_rust_only_promotion.py", line 191, in assert_native_routing
+    self.assertTrue(audit.is_file(), "Bridge did not invoke the configured native entry point")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Bridge did not invoke the configured native entry point
+
+======================================================================
+FAIL: test_bridge_propagates_native_failure (test_rust_only_promotion.RustOnlyPromotion.test_bridge_propagates_native_failure)
+RP-04: graph rejection stays a native failure with no successful output.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/hareisu/Developer/intent-prototype/tests/test_rust_only_promotion.py", line 236, in test_bridge_propagates_native_failure
+    self.assert_native_routing(audit)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/hareisu/Developer/intent-prototype/tests/test_rust_only_promotion.py", line 191, in assert_native_routing
+    self.assertTrue(audit.is_file(), "Bridge did not invoke the configured native entry point")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Bridge did not invoke the configured native entry point
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.839s
+
+FAILED (failures=6)

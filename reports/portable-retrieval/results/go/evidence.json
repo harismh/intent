@@ -1,0 +1,117 @@
+{
+  "schema": "intent-evidence/2",
+  "method": "target-tests",
+  "created_at": "2026-09-20T02:14:21.418539+00:00",
+  "graph_fingerprint": "cadc19f6185207053c175d47b9142e41e923dc4e4fe287f3d2be10c5b7c42126",
+  "verifier_fingerprint": "63efea6ebdbdc9202dca501cc5e81fb46dcab3b40658ac3ae32eb51f826d75f8",
+  "frontend_fingerprint": "41a02d4cc1474a4f2885beba9b65dc21a3942afe9a5064dc9c5af5b3517d4d2a",
+  "targets": {
+    "go": {
+      "fingerprint": "c82ee5910b28874317d605ce8b67b5122553bd303644d1c401c43fbf54c7195a",
+      "command": [
+        "python3",
+        "tests/target_runner.py",
+        "go"
+      ],
+      "assurance": "unsigned-local-target-tests"
+    }
+  },
+  "records": [
+    {
+      "target_id": "go",
+      "check_id": "retrieval.delivery",
+      "subject_id": "retrieval.delivery",
+      "obligation_hash": "cadc19f6185207053c175d47b9142e41e923dc4e4fe287f3d2be10c5b7c42126",
+      "check_fingerprint": "6acaca6b17472fea2bbbd3c086040c7416cc50dd61adc5e41e65b7061c13055f",
+      "requirements_fingerprint": "719222d2097881eb0ca292ee612230753536798f8b9e95a8df25063debf253a9",
+      "covers": [
+        "behavior",
+        "contract-signature.CompactDelivery.prepare",
+        "contract-signature.CompactDelivery.read",
+        "contract-signature.CompactDelivery.check"
+      ],
+      "outcome": "passing-tests",
+      "details": "{\"native\": \"go\", \"groups\": {\"test_encoding_vectors\": \"passed\", \"test_initial_packet_and_order\": \"passed\", \"test_label_fallback_and_scalar_truncation\": \"passed\", \"test_bounds_and_defaults\": \"passed\", \"test_large_index_maximal_prefix\": \"passed\", \"test_lossless_unicode_nodes_and_paths\": \"passed\", \"test_exact_lists_empty_and_frontier\": \"passed\", \"test_revision_ids_distinct\": \"passed\", \"test_cursor_rejections_and_replay\": \"passed\", \"test_freshness\": \"passed\", \"test_resealed_packet_tampering\": \"passed\", \"test_selected_scope_only\": \"passed\", \"test_selection_validation\": \"passed\", \"test_invalid_transport_and_recovery\": \"passed\", \"test_oversized_entries_and_envelope\": \"passed\", \"test_seeded_budget_matrix\": \"passed\", \"test_stale_packet_still_validated\": \"passed\", \"test_terminal_page_can_fit_when_prefix_does_not\": \"passed\", \"test_node_id_profile_boundaries\": \"passed\", \"test_nesting_profile_boundary\": \"passed\"}, \"suite_groups\": 20}"
+    },
+    {
+      "target_id": "go",
+      "check_id": "retrieval.freshness",
+      "subject_id": "retrieval.freshness",
+      "obligation_hash": "cadc19f6185207053c175d47b9142e41e923dc4e4fe287f3d2be10c5b7c42126",
+      "check_fingerprint": "f585530242850da5d673588bc5ee0e37f9bac7b1c47bf769958b8302dbcb877d",
+      "requirements_fingerprint": "b18702406550f17563c0f7d57ba94b49d7171cb6a90fbae13599ef4acdcc7fb5",
+      "covers": [
+        "behavior",
+        "value-equality.Freshness",
+        "entity-fields.Freshness"
+      ],
+      "outcome": "passing-tests",
+      "details": "{\"native\": \"go\", \"groups\": {\"test_freshness\": \"passed\", \"test_resealed_packet_tampering\": \"passed\", \"test_exact_lists_empty_and_frontier\": \"passed\", \"test_stale_packet_still_validated\": \"passed\"}, \"suite_groups\": 20}"
+    },
+    {
+      "target_id": "go",
+      "check_id": "retrieval.packet",
+      "subject_id": "retrieval.packet",
+      "obligation_hash": "cadc19f6185207053c175d47b9142e41e923dc4e4fe287f3d2be10c5b7c42126",
+      "check_fingerprint": "8781b9708f3ecedd24f194bd76c8efdfa299f549084f451ccbed028f8cb39640",
+      "requirements_fingerprint": "26eceb3de258ec2ed86494e06d0f3d15ca1f0cf8cea91ff648c0a4d701b61905",
+      "covers": [
+        "behavior",
+        "value-equality.Packet",
+        "entity-fields.Packet"
+      ],
+      "outcome": "passing-tests",
+      "details": "{\"native\": \"go\", \"groups\": {\"test_initial_packet_and_order\": \"passed\", \"test_bounds_and_defaults\": \"passed\", \"test_large_index_maximal_prefix\": \"passed\", \"test_resealed_packet_tampering\": \"passed\"}, \"suite_groups\": 20}"
+    },
+    {
+      "target_id": "go",
+      "check_id": "retrieval.page",
+      "subject_id": "retrieval.page",
+      "obligation_hash": "cadc19f6185207053c175d47b9142e41e923dc4e4fe287f3d2be10c5b7c42126",
+      "check_fingerprint": "1027ffc1b6d3c6ab1fb182ade39839d2d31387684a6c92c5498fd4f346c2cfe4",
+      "requirements_fingerprint": "d6f175e7269d69b92eb7fd07bc590574b2a541b5d60ea1dcc8d5cc2c5e2a1e2f",
+      "covers": [
+        "behavior",
+        "value-equality.Page",
+        "entity-fields.Page"
+      ],
+      "outcome": "passing-tests",
+      "details": "{\"native\": \"go\", \"groups\": {\"test_exact_lists_empty_and_frontier\": \"passed\", \"test_lossless_unicode_nodes_and_paths\": \"passed\", \"test_cursor_rejections_and_replay\": \"passed\", \"test_oversized_entries_and_envelope\": \"passed\", \"test_terminal_page_can_fit_when_prefix_does_not\": \"passed\"}, \"suite_groups\": 20}"
+    },
+    {
+      "target_id": "go",
+      "check_id": "retrieval.selection",
+      "subject_id": "retrieval.selection",
+      "obligation_hash": "cadc19f6185207053c175d47b9142e41e923dc4e4fe287f3d2be10c5b7c42126",
+      "check_fingerprint": "f7bce8e2b555f08e6511ab3edfd373ed0a954c74410a2433efb2dc7703a4e2fa",
+      "requirements_fingerprint": "2aa34076509e51dfdf05285f80f2c1fddaf1887adce5cf78ddd46575b14a641e",
+      "covers": [
+        "behavior",
+        "value-equality.Selection",
+        "entity-fields.Selection"
+      ],
+      "outcome": "passing-tests",
+      "details": "{\"native\": \"go\", \"groups\": {\"test_selection_validation\": \"passed\", \"test_freshness\": \"passed\", \"test_exact_lists_empty_and_frontier\": \"passed\", \"test_node_id_profile_boundaries\": \"passed\", \"test_nesting_profile_boundary\": \"passed\", \"test_encoding_vectors\": \"passed\"}, \"suite_groups\": 20}"
+    },
+    {
+      "target_id": "go",
+      "check_id": "retrieval.surface",
+      "subject_id": "retrieval.surface",
+      "obligation_hash": "cadc19f6185207053c175d47b9142e41e923dc4e4fe287f3d2be10c5b7c42126",
+      "check_fingerprint": "357893dcf825d076a22cc215be8d8555b8c1ecd696931d29b0dba6022b7da0e3",
+      "requirements_fingerprint": "459ff01b1fd75775fdad94dad1b4b8353ba7fbf367be2f8341c3ff78395ab018",
+      "covers": [
+        "behavior",
+        "surface-actor.Retrieval",
+        "surface-exposure.Retrieval"
+      ],
+      "outcome": "passing-tests",
+      "details": "{\"native\": \"go\", \"groups\": {\"test_invalid_transport_and_recovery\": \"passed\", \"test_selected_scope_only\": \"passed\", \"test_resealed_packet_tampering\": \"passed\", \"test_exact_lists_empty_and_frontier\": \"passed\", \"test_freshness\": \"passed\"}, \"suite_groups\": 20}"
+    }
+  ],
+  "summary": {
+    "blocked": 0,
+    "failing": 0,
+    "passing-tests": 6
+  }
+}

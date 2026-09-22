@@ -1,0 +1,53 @@
+{
+  "schema": "intent-work-execution-independent-preservation/1",
+  "created_at": "2026-09-20T22:58:42.088205+00:00",
+  "reviewer": "/root/allium_work_host_architecture",
+  "baseline": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/before.json",
+  "baseline_sha256": "199185414817a7c91573a57d9770e582f7a2b292204fed019630934afe2febb3",
+  "original_files_checked": 745,
+  "original_test_helper_runner_files_checked": 15,
+  "historical_report_files_checked": 541,
+  "preimplementation_native_files_checked": 54,
+  "changed_original_files": [
+    "README.md"
+  ],
+  "allowed_evolution": {
+    "README.md": {
+      "before": "a79477dabf4f653af01dbf8b5a8a101cdc7db571f014473e8c8d1c3cddfa0548",
+      "after": "459fe1553749fa5b81980c2d30656c283651f040364942be30cf1e37b562d2d8",
+      "reason": "Authorized additive work-execution documentation link only."
+    }
+  },
+  "snapshot_crosscheck": {
+    "frozen-before": {
+      "files": 121,
+      "baseline_disagreements": [],
+      "current_differences": [
+        "README.md"
+      ]
+    },
+    "tests-before": {
+      "files": 15,
+      "baseline_disagreements": [],
+      "current_differences": []
+    },
+    "native-before": {
+      "files": 23,
+      "baseline_disagreements": [],
+      "current_differences": []
+    }
+  },
+  "head": "16e415f1dcc7237909f19a41e1e0018ade7688c6",
+  "index_sha256": "26c38a9416d37162bf44958e68c199c1b827a6ceff0aee755bf34e09cb7a4058",
+  "refs": [
+    "16e415f1dcc7237909f19a41e1e0018ade7688c6 refs/heads/exercise/02-alternative-models",
+    "16e415f1dcc7237909f19a41e1e0018ade7688c6 refs/heads/exercise/05-changing-basis",
+    "16e415f1dcc7237909f19a41e1e0018ade7688c6 refs/heads/exercise/06-disputed-intent",
+    "16e415f1dcc7237909f19a41e1e0018ade7688c6 refs/heads/main"
+  ],
+  "head_index_refs_unchanged": true,
+  "original_tests_unchanged": true,
+  "historical_evidence_unchanged": true,
+  "native_unchanged_before_implementation": true,
+  "limits": "Independent byte/preservation comparison, not execution evidence. Parent retained a separate passing run of the original146 against the prior exact executable. New generated files are not misreported as historical baseline changes."
+}

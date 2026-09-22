@@ -1,0 +1,68 @@
+{
+  "schema": "intent-test-design-review/1",
+  "created_at": "2026-09-20T04:37:28.188735+00:00",
+  "baseline": {
+    "source_commit": null,
+    "base_review": "reports/rust-migration/reviews/test-design-review-1.json",
+    "base_review_sha256": "d6efe383afd36534f3649c3d88949243fa4376f2fbc5609cf10f74fac2710dbf",
+    "base_freeze": "reports/rust-migration/reviews/frozen-baseline-1.json",
+    "base_freeze_sha256": "af5f751c75caeb6b76aa79f642352f3b6c1bf19588467b8826ba8d61193fcf90",
+    "files": {
+      "reports/rust-migration/stage2-design.md": "175ad3ede88ffcebca53c41c907f2e2eff48b4484f16146c30b38fbb3ecbe72b",
+      "reports/rust-migration/stage2-selection.json": "f04bc79747ccf63db425debd82e7ac54e01bc2c040fa1ccef2619f086004a4c5",
+      "reports/demo-v0.7/05-graph.json": "bc221502146206f7a332feb574b0abb46fb8b734aa082ae86d8da4a8bda55079",
+      "reports/demo-v0.7/16-accepted-graph.json": "282e3e58b0139c3b56cac254e6ce056451f95dea6fa6780a62d33fc859508010",
+      "reports/workspace/graph.json": "81c35d2989335557e78ba2bf497b7901887950e1958a37aa9ba079c9523cbc28"
+    },
+    "scope": [
+      "stage2-selected-native-graph-and-retrieval"
+    ],
+    "targets": [
+      "native-rust-staged"
+    ],
+    "existing_cases_selected": 15,
+    "cumulative_cases": 31
+  },
+  "reviewer": {
+    "kind": "agent",
+    "id": "/root/allium_review_migration",
+    "test_author": "/root/allium_propagate_migration"
+  },
+  "verdict": "approved",
+  "checks": [
+    {
+      "name": "expectations",
+      "result": "pass",
+      "evidence": "The15 selected identities refer to already-reviewed frozen test methods. No assertion, test body, expected result, fixture execution or behavior-policy change is added by selection."
+    },
+    {
+      "name": "coverage",
+      "result": "pass",
+      "evidence": "Selection covers6 Allium graph/CLI cases,2 requirements/manifest cases and7 compact retrieval cases. It disjointly adds to16 stage1 cases for31 cumulative. Target execution, workflow receipts, workspace decorators and Git/adoption/history cases remain explicitly deferred to the full102-case gate."
+    },
+    {
+      "name": "observation",
+      "result": "pass",
+      "evidence": "All selected identities exist in the original frozen102-case inventory. The unchanged native runner --test path observes exact selected execution and cannot claim full_conformance_passes. Unsupported later-stage providers must fail explicitly. Optional retained graph bytes are hash-identified reference inputs only; no new test or passing result is claimed."
+    },
+    {
+      "name": "judgment",
+      "result": "pass",
+      "evidence": "No blocking domain judgment or new behavioral policy is introduced. Parser provenance remains material under ALLIUM_SPEC section8/EVID-01; source inspection and later evidence tests must enforce it. This selection does not prove final graph/history/freshness conformance."
+    }
+  ],
+  "findings": [],
+  "human_judgments": [],
+  "entry_conditions": [
+    "Current primary frozen baseline and this addendum remain unchanged.",
+    "All16 stage1 cases are actually observed passing before stage2 implementation begins.",
+    "Root explicitly releases stage2 implementation after that observation."
+  ],
+  "limits": [
+    "The stage1 before report contains0 executed cases and2 setUpClass not_implemented errors; it is infrastructure absence, not behavior-assertion discrimination evidence.",
+    "Retained Python-only supplement discrimination is separate finite observation, not native passing evidence.",
+    "The15 selected tests do not exercise parser-provenance mutation with existing evidence; that exact fingerprint input remains an implementation review/future supplemental-test obligation before evidence completion.",
+    "No clean weed or witness verdict is issued here; final102-case conformance and host acceptance gates remain required."
+  ],
+  "summary": "Approved selection-only stage2 addendum:15 already-frozen cases,31 cumulative. Release remains conditional on an observed16-case stage1 pass; no new assertions or fixture execution claimed."
+}

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "tests/run_review_governance.py",
+    "--binary",
+    "/Users/hareisu/Developer/intent-prototype/native/target/release/intent",
+    "--output",
+    "/Users/hareisu/Developer/intent-prototype/reports/review-governance/witness/tests.json"
+  ],
+  "cwd": "/Users/hareisu/Developer/intent-prototype",
+  "started_at": "2026-09-20T13:00:09.025840+00:00",
+  "finished_at": "2026-09-20T13:02:29.816842+00:00",
+  "exit_code": 0,
+  "candidate_sha256": "8b18a652d85e27dfc32de4bbc611ca5fe0376723ed37e43156ef11bbd7e4b31a",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "fb511774d4f3cbb4e226d2cf548da51d94c22f8f8786ada6f4b0721da16e5a7b"
+}

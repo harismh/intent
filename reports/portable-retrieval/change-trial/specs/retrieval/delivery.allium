@@ -1,0 +1,213 @@
+-- allium: 3
+-- Portable compact-delivery slice of the harness. The trusted host owns Allium
+-- lowering, full graph validation, traversal and reconstruction from live files.
+-- This module owns delivery of the selected closure supplied on EVERY call.
+
+value Selection {
+    schema: String
+    graph_fingerprint: String
+    basis_id: String?
+    purpose: String
+    focus: List<String>
+    max_definitions: Integer?
+    scope: List<String>
+    nodes: List<Any>
+    edges: List<Any>
+    complete: Boolean
+    frontier: List<Any>
+    id: String
+}
+value Packet {
+    schema: String
+    graph_fingerprint: String
+    basis_id: String?
+    purpose: String
+    focus: List<String>
+    max_definitions: Integer?
+    max_bytes: Integer
+    query_id: String
+    closure: Any
+    authority: Any
+    index: Any
+    id: String
+}
+value Page {
+    schema: String
+    packet_id: String
+    query_id: String
+    graph_fingerprint: String
+    resource: String
+    max_bytes: Integer
+    encoding: `json-items` | `json-text`
+    offset: Integer
+    total: Integer
+    items: List<Any> when encoding = `json-items`
+    text: String when encoding = `json-text`
+    next_cursor: String?
+    id: String
+}
+value Freshness {
+    schema: String
+    packet_id: String
+    status: current | stale
+    reasons: List<String>
+    authority: String
+}
+
+contract CompactDelivery {
+    prepare: (selection: Selection, max_bytes: Integer) -> Packet
+    read: (selection: Selection, packet: Packet, resource: String, cursor: String?, max_bytes: Integer) -> Page
+    check: (selection: Selection, packet: Packet) -> Freshness
+
+    @invariant InputDomain
+        -- The transport is one UTF-8 JSON request and one JSON response per line.
+        -- Request keys are op, selection, and operation parameters above; op is
+        -- prepare, read, or check. Cursor defaults to null and max_bytes to 16384.
+        -- Unknown operation/fields, malformed JSON, duplicate object keys at any
+        -- depth, invalid UTF-8, unpaired surrogates, floats/exponent number tokens,
+        -- and integers outside -9007199254740991..9007199254740991 are rejected.
+        -- Maximum container nesting is 64, counting the outer object as depth 1.
+        -- Booleans are never integers. A failure returns {error: {code: String,
+        -- message: String}} and keeps the process able to serve the next line.
+        -- Error codes are invalid_input, invalid_selection, invalid_packet,
+        -- invalid_cursor, stale_context, unknown_resource, budget_too_small.
+        -- Other responses are the packet/page/freshness object itself.
+        -- Native programs use no Python process, source files or external actions.
+
+    @invariant SelectedBoundary
+        -- Selection has exactly schema, graph_fingerprint, basis_id, purpose,
+        -- focus, max_definitions, scope, nodes, edges, complete, frontier, id.
+        -- schema is intent-selected-context/1; id seals all other fields.
+        -- graph_fingerprint is the original full graph's lowercase 64-hex hash.
+        -- basis_id is null or a lowercase 40/64-hex commit identity. Purpose is
+        -- design, implementation, policy, impact or history. Focus is a nonempty
+        -- sorted unique list of nonempty strings; scope is sorted unique strings.
+        -- max_definitions is null or a positive integer. complete is boolean and
+        -- equals frontier being empty. nodes have unique id strings of 1..128 Unicode scalars and
+        -- exactly id, kind, provenance, data; kind/provenance are nonempty strings,
+        -- data is an object. Definitions have data.intent_id and data.body.kind
+        -- as nonempty strings. All edges/frontier entries are objects. Every
+        -- frontier entry has a nonempty reason string. Ordered edges, scope and
+        -- frontier are supplied by the host and preserved exactly.
+        -- Native validation checks these shapes and the selection seal, but does
+        -- not certify graph traversal, graph node hashes, or host authenticity.
+        -- A checksum is identity/integrity, not permission or a signature.
+
+    @invariant Encodings
+        -- No Unicode normalization is performed. Object keys sort by Unicode
+        -- scalar value. JSON has lowercase null/true/false and decimal integers
+        -- with no leading zeros; negative zero normalizes to zero. Quote and
+        -- backslash are escaped; backspace/formfeed/newline/return/tab use their
+        -- short escapes. Other U+0000..001F controls use lowercase \u00xx.
+        -- Slash, DEL, <, > and & are literal. Literal JSON leaves all remaining
+        -- Unicode literal, including U+2028/U+2029 and non-BMP scalars. ASCII JSON
+        -- escapes every scalar >= U+007F using lowercase \uxxxx, with surrogate
+        -- pairs for non-BMP scalars. (Thus DEL is escaped in ASCII JSON.)
+        -- Canonical JSON sorts keys, separates by colon/comma without spaces,
+        -- and has no final newline. Node text uses literal canonical JSON.
+        -- Digest(value) is lowercase SHA256 of UTF-8 ASCII canonical JSON.
+        -- Seal(value) adds id = Digest(value), excluding only that top-level id.
+        -- Wire JSON uses ASCII escapes, sorted keys, two-space indentation,
+        -- colon-space, comma then newline between entries, multiline nonempty
+        -- objects/arrays and inline empty {} / []; append exactly one newline.
+        -- Byte budgets count this complete wire encoding, including id and cursor.
+        -- NDJSON framing may use compact ASCII JSON; its length is not the budget.
+
+    @invariant QueryIdentity
+        -- Query fields are graph_fingerprint, basis_id, purpose, focus and
+        -- max_definitions copied from selection. query_id is their Digest.
+        -- Delivery max_bytes is excluded; budgets may change between pages.
+        -- The host must change graph_fingerprint when selected content changes.
+        -- Every successful operation is deterministic and has no side effects.
+
+    @invariant DescriptorOrder
+        -- One descriptor per selected node: ref=id, kind, provenance, label,
+        -- label_truncated, bytes (UTF-8 size of full canonical literal node text).
+        -- Label is the first nonempty string of data.intent_id, data.goal_id,
+        -- data.target_id, data.path, data.record.subject_id, or node.kind.
+        -- For definitions prefix data.body.kind and one space. Keep the first
+        -- 96 Unicode scalars; label_truncated is true iff characters were lost.
+        -- Sort by (priority, kind, id), Unicode scalar lexicographic order, where
+        -- focus definitions have priority 0, other definitions 1, and others 2.
+        -- Multiple contextual edges may refer to the same indexed node. Distinct
+        -- revision node IDs remain separate even with identical logical labels.
+
+    @invariant InitialPacket
+        -- Prepare returns exactly schema=intent-agent-context/3, the five query
+        -- fields, max_bytes, query_id, closure, authority, index and sealed id.
+        -- closure has complete, scope_count, node_count, edge_count,
+        -- frontier_count, frontier_reasons (reason to positive occurrence count).
+        -- authority is exactly adopt=false, merge=false, deploy=false,
+        -- external_actions=false. index is items, offset=0, total=node_count,
+        -- next_cursor. No graph, AST, receipt, or work bodies are embedded here.
+        -- Completeness is semantic; index pagination cannot alter it.
+
+    @invariant BoundedProgress
+        -- Budgets must be integers in 2048..1048576 inclusive. For prepare/index
+        -- and read choose the LONGEST contiguous prefix fitting the wire budget,
+        -- counting the actual next cursor and seal. Always try the full remaining
+        -- resource too, since a terminal null cursor can make that response fit.
+        -- A successful nonterminal response advances by at least one item/scalar.
+        -- Empty resources produce an empty terminal page if the envelope fits.
+        -- If no progressing prefix or empty envelope fits, budget_too_small.
+        -- An oversized list entry is never split or dropped; preceding fitting
+        -- entries may be delivered, then continuing can fail until budget grows.
+
+    @invariant ReadResources
+        -- Before every read validate selection, packet and current pins, then
+        -- regenerate the initial packet from this selection at packet.max_bytes.
+        -- Reject any packet differing from that regenerated packet, even when an
+        -- attacker recomputes its id after removing descriptors or granting rights.
+        -- Resources index, scope, edges, frontier return json-items pages. A
+        -- node:<id> resource returns json-text chunks of the selected node only.
+        -- Unknown resources and node IDs outside selection are unknown_resource.
+        -- Concatenating chunks reconstructs canonical node JSON exactly; offsets
+        -- and total count Unicode scalars, never UTF-8 bytes or UTF-16 code units.
+        -- An incomplete but current selection remains readable, including frontier.
+        -- Page has exactly schema=intent-context-page/1, packet_id, query_id,
+        -- graph_fingerprint, resource, max_bytes, encoding, offset, total,
+        -- items OR text, next_cursor and sealed id. Lists retain their exact data.
+        -- No path found in a node is opened or executed.
+
+    @invariant CursorIntegrity
+        -- Cursor is unpadded URL-safe base64 of canonical literal JSON with
+        -- exactly query_id, resource, offset and id sealing the first three.
+        -- Accept only the canonical spelling (alphabet A-Z a-z 0-9 _ -, no =),
+        -- 1..16384 characters. Decode with the JSON domain above and verify seal.
+        -- Query and resource must match; offset is integer, 0 <= offset < total.
+        -- Foreign/tampered/negative/boolean/terminal/out-of-range positions fail
+        -- with invalid_cursor. Null cursor starts at zero. Replays are read-only.
+        -- Cursors are not credentials; a deliberately resealed valid in-range
+        -- offset may be used for random access within the selected resource.
+
+    @invariant Freshness
+        -- A packet has its exact schema/fields, valid seal, correct query_id,
+        -- sorted unique focus, valid pins/purpose/budgets, fixed authority,
+        -- complete and nonnegative closure counts consistent with frontier counts,
+        -- and index offset=0, total=node_count, items list and null/string cursor.
+        -- Its wire size fits its declared budget. Invalid packets return
+        -- invalid_packet, even if stale. Check returns schema=intent-context-check/1,
+        -- packet_id, status=current or stale, reasons, and authority exactly
+        -- 'read-only-preflight; adoption must recheck the live registry'.
+        -- Reasons in order: accepted_basis_changed if basis differs; graph_changed
+        -- if full graph fingerprint differs; incomplete_context if packet closure
+        -- is incomplete. If pins match, packet must equal regenerated packet.
+        -- Read rejects differing graph/basis pins with stale_context. Check never
+        -- refreshes evidence or grants adoption. Same pins but changed query
+        -- focus/purpose/max_definitions are invalid_packet at this host boundary.
+}
+
+surface Retrieval {
+    exposes:
+        Page
+        Freshness
+    contracts:
+        fulfils CompactDelivery
+    @guarantee HonestBoundary
+        -- The caller supplies a freshly validated selection on every call. The
+        -- native delivery engine alone cannot prove that a supplied snapshot is
+        -- still current on disk, that traversal is correct, or that an agent read
+        -- and understood all pages. Host selection and live refresh are tested
+        -- separately. Memory use is not bounded by the page budget. This trial
+        -- does not implement an Allium parser, registry, scheduler or target tests.
+}

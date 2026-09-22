@@ -1,0 +1,54 @@
+{
+  "schema": "intent-rust-test-changes/1",
+  "original_tests_modified": [],
+  "preserved_original_count": 93,
+  "new_tests": [
+    "rust_migration_contract.RustMigration.test_reconstructs_upstream_ast_without_native_normalizer",
+    "rust_migration_contract.RustMigration.test_semantic_hashes_match_frozen_python_reference",
+    "rust_migration_contract.RustMigration.test_native_parser_provenance_is_explicit_and_exact",
+    "rust_migration_contract.RustMigration.test_parser_never_invokes_cli_parse",
+    "rust_migration_contract.RustMigration.test_pinned_vendor_inventory_matches_every_captured_file",
+    "rust_migration_contract.RustMigration.test_runtime_lock_cannot_relabel_compiled_parser",
+    "rust_migration_contract.RustMigration.test_canonical_digest_matches_independent_vectors",
+    "rust_migration_contract.RustMigration.test_adapter_does_not_depend_on_python_commands",
+    "rust_migration_contract.RustMigration.test_partial_parse_remains_inspectable_before_graph_stage"
+  ],
+  "new_helpers": [
+    "tests/rust_facade.py",
+    "tests/rust_conformance.py"
+  ],
+  "in_memory_adaptations": [
+    {
+      "path": "tests/support.py",
+      "symbol": "Fixture.cli",
+      "change": "Native executable replaces Python module invocation; return-code assertion remains.",
+      "reason": "Observe the actual native CLI without changing original helper bytes."
+    },
+    {
+      "path": "tests/test_allium.py",
+      "symbol": "Allium.cli",
+      "change": "Same command-only native dispatch adaptation.",
+      "reason": "Observe the actual native CLI while preserving the original test source."
+    }
+  ],
+  "authorized_source_changes": [
+    {
+      "files": [
+        "SPEC.md",
+        "ALLIUM_SPEC.md"
+      ],
+      "reason": "User-authorized pinned upstream parser-crate migration; producer 0.8 and explicit native parser provenance. All existing service semantics and semantic hash profile are preserved."
+    }
+  ],
+  "review_findings_addressed": [
+    "Independent AST reconstruction avoids shared native normalizer oracle.",
+    "Fixed exact four-file module inventory prevents vacuous AST/provenance loops.",
+    "Independent canonical digest vectors preserve ensure_ascii=True and representative floats.",
+    "CLI parse-denial shim distinguishes in-process parsing from provenance-label substitution.",
+    "Pinned vendor bytes and alternate runtime-root lock mismatch are checked.",
+    "Eight patch seams include native child-process interception for read-only discovery.",
+    "Exact frozen identities and no skips prevent incomplete unittest execution from passing.",
+    "Final host gate explicitly requires clean weed, real witness PASS and no blocking questions."
+  ],
+  "review_status": "candidate-awaiting-independent-review"
+}

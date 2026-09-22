@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "cargo",
+    "test",
+    "--offline",
+    "--locked",
+    "--manifest-path",
+    "tools/bootstrap/Cargo.toml",
+    "--target-dir",
+    ".tools/bootstrap/target",
+    "--test",
+    "installation"
+  ],
+  "cwd": "/Users/hareisu/Developer/intent-prototype",
+  "exit_code": 101,
+  "elapsed_seconds": 0.656707957998151,
+  "created_at": "2026-09-21T22:24:59.468117+00:00",
+  "test_sha256": "058a70f04405a0dd41e6ee277c6ffd23302b9e9160abd908c032bd2ac1cc898f",
+  "implementation_sha256": "e3fa8776165fcbe111fc5d3f5ba0c7b4817eb11bba330c8e5a3145ef600efca9",
+  "implementation_state": "Explicit nonimplemented exit-2 stub; these are process-level assertion failures, not compiler failures."
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "intent-git-registry/2",
+  "scope": "billing",
+  "accepted_ref": "refs/heads/intent-accepted",
+  "project": "project.json",
+  "manifest": "targets.json",
+  "required_goals": [
+    "billing.goal.issue",
+    "arithmetic.goal.exact"
+  ],
+  "required_targets": [
+    "python",
+    "javascript"
+  ],
+  "authority": "local-repository-access"
+}

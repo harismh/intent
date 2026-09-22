@@ -1,0 +1,239 @@
+{
+  "schema": "intent-work-execution-completion/1",
+  "created_at": "2026-09-21T05:22:26.243226+00:00",
+  "status": "complete",
+  "scope": "Minimal trusted-local Git work items and Codex CLI reference host; broader distribution, remote scheduling and release CI remain outside this slice.",
+  "source_repository": "/Users/hareisu/Developer/intent-prototype",
+  "guide": {
+    "path": "/Users/hareisu/Developer/intent-prototype/WORK_EXECUTION.md",
+    "sha256": "3e9d04ac7c5fcfd580d2e9d3ad6513c466e1bad28ed60f447808160e3186bc94"
+  },
+  "behavioral_authority": {
+    "path": "/Users/hareisu/Developer/intent-prototype/specs/harness/work-execution.allium",
+    "sha256": "32d946651a3290e41912b7cc2ef155e1ced772bc24a76990c6553b8f18d05998"
+  },
+  "human_report": {
+    "path": "/Users/hareisu/Developer/intent-prototype/reports/work-execution/RESULT.md",
+    "sha256": "71fabfe43909348706d52cc7b3491d0d55f66a70e10afb5b0a4881905e89b77f"
+  },
+  "installed_artifact": {
+    "path": "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+    "sha256": "dfcaa8164e45923a6ff690ab4b8a7ddd2bf4db0827f4e2affe79286ab4f7addc"
+  },
+  "old_binary_backup": {
+    "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/installation-v1/intent-before",
+    "sha256": "8b18a652d85e27dfc32de4bbc611ca5fe0376723ed37e43156ef11bbd7e4b31a"
+  },
+  "controller_build_receipt": {
+    "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/runs/1789964310627048000-build-e78f1fb9dd5945c49a329850a1ab6d1f/build-provenance.json",
+    "sha256": "4941d7743d1d89620d957baf06e4cb2f8274dd8bb71d861ac5da7693dc7fffd7"
+  },
+  "source_integration": {
+    "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/installation-v1/source-integration.json",
+    "sha256": "2da2e37c88ecf4a4ec374d3a532bce8361d27ecbcb69fdba4e8746867affd378"
+  },
+  "installation": {
+    "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/installation-v1/installation.json",
+    "sha256": "ef7c85f02f55713aada71e50bebbe7d751c90fa2b41a5d5fee069d096b2b6b2f"
+  },
+  "installation_verification": {
+    "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/installation-v1/verification.json",
+    "sha256": "a34cac66c190552bc914a718659af3feafec5eb7550f9e4950763c427cac2001"
+  },
+  "tests": {
+    "passed": 196,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "profiles": 7,
+    "case_count_is_not_obligation_count": true,
+    "reports": [
+      {
+        "profile": "main189",
+        "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/final-conformance-v1/main189.json",
+        "sha256": "a661e4f797ce54adbf196c4c36cef84a63131f71a02e965ddd5499e07ba5fdd2",
+        "tests_run": 189,
+        "failures": 0,
+        "errors": 0,
+        "exit_code": 0
+      },
+      {
+        "profile": "help1",
+        "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/final-conformance-v1/help1.json",
+        "sha256": "e1672902d531e59253ca5bb5228b3404cee4d11daad81c5cc027f260c61fb4f5",
+        "tests_run": 1,
+        "failures": 0,
+        "errors": 0,
+        "exit_code": 0
+      },
+      {
+        "profile": "edge2",
+        "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/final-conformance-v1/edge2.json",
+        "sha256": "b2e6314b4578ed3c362af97d76e4ec8443c78c04749614e8b26ea56378a2b634",
+        "tests_run": 2,
+        "failures": 0,
+        "errors": 0,
+        "exit_code": 0
+      },
+      {
+        "profile": "lifecycle1",
+        "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/final-conformance-v1/lifecycle1.json",
+        "sha256": "5a4562f3ee0c0602e4ebfaf09ea2a170a4cdbfedddb3fe4e7e88bbf0ad54feb2",
+        "tests_run": 1,
+        "failures": 0,
+        "errors": 0,
+        "exit_code": 0
+      },
+      {
+        "profile": "descendant1",
+        "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/final-conformance-v1/descendant1.json",
+        "sha256": "6e5e227a9f430efacc58f861bfb56b748ffed280ffa886464e2d9f82cdabd81b",
+        "tests_run": 1,
+        "failures": 0,
+        "errors": 0,
+        "exit_code": 0
+      },
+      {
+        "profile": "recovery-shape1",
+        "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/final-conformance-v1/recovery-shape1.json",
+        "sha256": "74d415dabb1453473946db486d5885905e3edc0497b2799265c8d56d5a9ddf5f",
+        "tests_run": 1,
+        "failures": 0,
+        "errors": 0,
+        "exit_code": 0
+      },
+      {
+        "profile": "owner-identity1",
+        "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/final-conformance-v1/owner-identity1.json",
+        "sha256": "ad784cfb6f99abec4165694a9dbb39c804603f51dcb677fb32b28d3d4c3be825",
+        "tests_run": 1,
+        "failures": 0,
+        "errors": 0,
+        "exit_code": 0
+      }
+    ]
+  },
+  "reconciliation": "189 main work-execution obligations reconciled (170 planner suggestions + 19 named contracts), plus 3 narrow help mappings and 6 supplemental refinements of existing work obligations; 0 unexplained gaps within the reviewed profiles. 196 distinct test cases passed across 7 profiles (146 preserved + 43 work + 7 supplemental).",
+  "coverage_evidence": {
+    "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/reviews/final-reconciliation-v1/reconciliation.json",
+    "sha256": "a4baa848c985b4ca21970cb24c001a2e73f1a466a5c38ca57a69de6cef11365f"
+  },
+  "final_conformance": {
+    "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/final-conformance-v1/review.json",
+    "sha256": "db415031a8f3e6c634b86a128afd11032958b2bb8faca116e31231939bce6b06"
+  },
+  "weed": {
+    "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/reviews/final-harness-weed-v1/weed-result.json",
+    "sha256": "b06b4a56c3e4455a1772227bd7a3b88144d48cf72d1b2f7169706562d8513a83"
+  },
+  "open_questions": {
+    "blocking": 0,
+    "parked": 0
+  },
+  "work_completion": {
+    "status": "completed",
+    "revision": "c5a511b50d5eda69bfa6775335f7fa6e5aa23844",
+    "outcome": {
+      "accepted_basis": "9a3ee9ea5218473362a27a675662645b927b7def",
+      "attempt_id": "trial-resume-2",
+      "authority_fingerprint": "e3247a643fa9935739f6d4d7b0d4a5b7e59dfa69e30453e1bd3571d74628151e",
+      "configuration_fingerprint": "943085f5fcda18e4ea0194070e512258a420279e9dbb442737efa3f205fee794",
+      "decision_id": "dddd3d01db3755e33d7341db2b362583f9862f01bfd60abe9eb154bb0d83be48",
+      "evidence_fingerprint": "2fe7112bff1dd95cdded632da98287f44c61c1e5ecae21c03b650f9992f42dcd",
+      "fence": 3,
+      "focus": [
+        "help.refinement.commands"
+      ],
+      "selections": {
+        "help.goal.discovery": "help.refinement.commands"
+      },
+      "source_commit": "b17888eba311f3b4ecd1fa70e429148ba214c25f",
+      "targets": [
+        "native-dogfood"
+      ]
+    },
+    "evidence": {
+      "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/runs/1789966458064377000-direct-work-complete-d32a387e01d44a969cae17fa68a7b46c/work-show.json",
+      "sha256": "cd1f426c99cbc3caf858fe1ff2def796d4be7795461f3702286863f86cf83fc1"
+    },
+    "independent_review": {
+      "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/reviews/work-completion-v1/close-review.json",
+      "sha256": "a144f67c4e5082dc7e2e20ed3e0f24f1e340ee36b9a19799f5bc266e445c3c56"
+    }
+  },
+  "actual_trial": {
+    "platform": "macOS",
+    "host": "Codex CLI 0.155.1",
+    "saved_session": "01a0c211-3bcd-7d03-8585-a865ce6bf839",
+    "control_directory": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3",
+    "managed_workspace": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-repository-v3/.intent/worktrees/help-discovery/trial-start-1",
+    "result": "Actual supervisor interruption, honest uncertainty, independently observed cessation, recovery, exact-session continuation, native witness, explicit adoption and accepted-outcome completion.",
+    "native_witness": {
+      "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-repository-v3/.intent/worktrees/help-discovery/trial-start-1/.allium-loop/work-fa1d69af3f5c98bcfce92567.witness.json",
+      "sha256": "db7db8d174c3616dcc2836e49487bcf7af10bbae63b52d4faf5a0e750a5594d1"
+    },
+    "reviewed_interventions": [
+      "The earlier descendant-observation failure remains failed; the native correction and frozen regressions are retained.",
+      "One continuation stopped at the version probe before goal delivery; a separately reviewed bounded retry reused the exact session.",
+      "Original model ledger and trace retained around an approved schema/materialization projection.",
+      "Original completion-helper field-lookup failure retained; an independently reviewed public work-complete invocation succeeded."
+    ]
+  },
+  "root_loop": {
+    "ledger": {
+      "path": "/Users/hareisu/Developer/intent-prototype/.allium-loop/work-execution.json",
+      "sha256": "67ff896ac34b055cd7fb3963969ca18552c4e712213b0638f50df3cc33b66ddd"
+    },
+    "trace": {
+      "path": "/Users/hareisu/Developer/intent-prototype/.allium-loop/work-execution.trace.jsonl",
+      "sha256": "8af336e34478ee92096930dc569c8d88ac257fe6beaee37809714ce3395fd885"
+    },
+    "witness": {
+      "path": "/Users/hareisu/Developer/intent-prototype/.allium-loop/work-execution.witness.json",
+      "sha256": "e157f5c661ebe1bab91d6b3056085ba3428f6e45f2be73003eaaa0352e4cde27"
+    },
+    "witness_ground_truth": {
+      "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/reviews/root-witness-v1/ground-truth.json",
+      "sha256": "499075f0afa0722f760825d233417a7d99939f71c872fd8381f83399f5cfaf57"
+    },
+    "schema_validation": {
+      "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/reviews/root-witness-v1/schema-validation.json",
+      "sha256": "c07536ddd2b11af1e587ecd798179c7876d85d43bf2a6cc1f2c449b8edcc689e"
+    },
+    "finalization": {
+      "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/reviews/root-ledger-finalization-v1/application.json",
+      "sha256": "c09797e1cdd102b00165c708eae09f6d77663f2e12aad78d1e2fc813e809ca0b"
+    },
+    "finalization_review": {
+      "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/live-trial-control-v3/reviews/root-ledger-finalization-v1/review.json",
+      "sha256": "22072a387a8681f61e0c2d147a00d386aff60420b66c7d69c9a3bc4059c54407"
+    },
+    "historical_coordination": {
+      "ledger": {
+        "path": "/Users/hareisu/Developer/intent-prototype/reports/work-execution/root-ledger-coordination-v1.json",
+        "sha256": "96eb93b724bc417c4f1d4d41d64816fce371075ed0caf326ad5430679628b8cd"
+      },
+      "journal": {
+        "path": "/Users/hareisu/Developer/intent-prototype/reports/work-execution/root-coordination-journal-v1.jsonl",
+        "sha256": "1bb3197690c36753527e8ef3898ee5c4cb5eaf1fbc59ecd23fde4473afbb6785",
+        "entries": 25
+      },
+      "interpretation": "Exact historical coordination state, including then-pending findings and procedural failures. Former last_results remain here as history, not current typed phase verdicts."
+    }
+  },
+  "preservation": {
+    "original_head": "16e415f1dcc7237909f19a41e1e0018ade7688c6",
+    "head_refs_index_unchanged": true,
+    "original_test_helper_files_unchanged": 15,
+    "historical_reports_unchanged": 541,
+    "frozen_sets_unchanged": 9,
+    "source_build_inputs_matched": 54,
+    "build_repeated_after_final_tests": false
+  },
+  "limits": [
+    "196 counts distinct executed cases, not unique semantic obligations.",
+    "The live trial required the retained reviewed procedural interventions.",
+    "The billing lowering commands exercise installed runtime resources but do not report the selected runtime root; root-selection reasoning also uses unchanged resolver source.",
+    "Trusted local actor assertions do not authenticate users; actual host trial evidence is from macOS."
+  ]
+}

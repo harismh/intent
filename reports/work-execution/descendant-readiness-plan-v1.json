@@ -1,0 +1,53 @@
+{
+  "schema": "intent-work-execution-readiness-plan/1",
+  "created_at": "2026-09-21T02:25:14.714805+00:00",
+  "status": "planned-awaiting-independent-regression-approval-and-red",
+  "candidate_before": {
+    "path": "native/target/release/intent",
+    "sha256": "02156b6697e3f61e70fe9933f060c86ac1a11d2f0bf2e04d51098c44a2ba5ef8"
+  },
+  "native_scope": [
+    "native/src/codex_host.rs"
+  ],
+  "observations": {
+    "collection": "Bounded numeric PID/parent/group/state snapshots; strong native birth binding for transitive descendants observed from live ancestry. Preserve known identities across reparenting. Do not read arguments, environment or credentials.",
+    "timing": "Refresh while live, immediately before termination and during bounded cleanup. Publish newly observed identities and failures under the current attempt/fence, with bounded raw evidence artifacts and hashes. Census helpers are separately owned bounded commands, never goal descendants.",
+    "proposed_private_caps": {
+      "table_bytes": 1048576,
+      "table_rows": 16384,
+      "descendant_identities": 512,
+      "retained_changed_or_boundary_snapshots": 256,
+      "refresh_ms": 250,
+      "census_timeout_ms": 2000
+    },
+    "persistence": "Version the inventory inside the existing opaque process_identity field. Retain immutable evidence references and sticky incomplete/error/cap state. Missing or legacy inventory and unqualified empty/error output cannot certify an observed empty tree.",
+    "quiescence": "Require direct-child reaping, original-group quiescence and proven cessation of every known birth-bound descendant. Live or ambiguous identities and incomplete observations retain uncertain status. Keep signaling restricted to the exact Child handle and original owned group.",
+    "recovery": "Read retained identities and fresh bounded observations only; follow still-live known ancestry for further observations. After natural cessation is proven, record stopped with unknown outcome and preserved exact session. Never signal stored descendants or invent success.",
+    "limits": "Sampling provides observational assurance, not universal escaped-process containment. Keep old v5 terminal records and failed live-trial evidence immutable; use a fresh corrected snapshot/trial."
+  },
+  "validation": {
+    "gate": "Independent exact-byte review/freeze and retained red against build-v5 precede native edits.",
+    "pre_help": "Retain v6 source/binary receipt and run main189, edge2, lifecycle1 and descendant1: 193 cases. Coordinate supplemental execution with independent test author.",
+    "final": "Independent diff review/weed, fresh immutable driver/source snapshot, actual Codex interruption/recovery/explicit resume, genuine final witness/adoption, and exact final 194 cases including help regression."
+  },
+  "build_inventory": {
+    "record": {
+      "path": "reports/work-execution/dogfood-template/build-inputs.json",
+      "sha256": "561c6b9a483348099e70e313ad60549adfad9b3f63400fe710224508d4cc7629"
+    },
+    "paths": 54,
+    "new_modules": [],
+    "new_dependencies": [],
+    "binding": "Keep fixed declared paths; each controller build receipt binds fresh actual bytes."
+  },
+  "installation": {
+    "gate": "Install only after the exact final controller-built candidate passes all 194 cases and independent witness/explicit accepted adoption identifies that committed source and build receipt.",
+    "source": "Check expected original source pins, import only the authorized final cli.rs help delta, and compare all 54 original runtime source/build inputs to the final receipt. Preserve unrelated dirty files and real HEAD/index/refs.",
+    "binary": "Copy exact accepted artifacts/dogfood/intent to a same-directory temporary file under .tools/intent/bin, verify receipt/test SHA-256, set executable mode, sync and atomically replace intent. Keep original backup. Do not call setup_native.sh: it rebuilds a different installation candidate.",
+    "receipt": "Retain an immutable installation record with before/after binary hashes, controller build receipt/hash, all 54 source hashes, final test/witness/adoption references and original authority-preservation pins.",
+    "facades": "bin/intent and intent/native_cli.py set INTENT_HOME to their repository only when absent and permit INTENT_NATIVE_BINARY override. Verify both from outside the source directory with those inherited variables cleared, so the installed original-root runtime is selected rather than a trial root/driver.",
+    "native_root": "root_path honors INTENT_HOME, then executable ancestors containing allium-tools.lock.json, then the compile-time source path. Installed facade verification must resolve the original repository, avoiding the disposable compile-time fallback.",
+    "performed": false
+  },
+  "preservation": "Only this new plan report is written; native/tests/specs/helpers/installed binary/real Git authority are unchanged."
+}

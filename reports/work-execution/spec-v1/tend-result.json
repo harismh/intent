@@ -1,0 +1,12 @@
+{
+  "phase": "tend",
+  "spec_path": "specs/harness/work-execution.allium",
+  "changes": [
+    "Added canonical work/attempt lifecycle, fenced claims, durable local Git observation, holds, recovery, explicit candidate handoff and observed acceptance contracts.",
+    "Added WORK_EXECUTION.md CLI/wire/host profile and WE-01 through WE-14 bounded conformance catalog; linked it from README.md.",
+    "Added narrow dogfood-template Allium/project/catalog/target manifest for native help command discoverability; independent propagation owns tests.",
+    "Retained clean pinned check/analyse/model/plan outputs, hashes and elicitation decisions under reports/work-execution/spec-v1."
+  ],
+  "open_questions": [],
+  "summary": "Work-execution specification and interface are ready for independent propagation and test-design review; no implementation or existing test/report edits."
+}

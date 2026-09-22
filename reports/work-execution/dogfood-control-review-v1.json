@@ -1,0 +1,60 @@
+{
+  "schema": "intent-work-execution-dogfood-control-review/1",
+  "version": 1,
+  "verdict": "changes-requested",
+  "reviewer": {
+    "kind": "agent",
+    "id": "/root/allium_work_host_architecture",
+    "helper_author": "/root/allium_propagate_work_execution",
+    "authored_helper": false,
+    "authored_tests": false,
+    "authored_implementation": false
+  },
+  "scope": "Supplemental disposable-repository setup/control helper and actual interruption trial procedure. No modification or reopening of frozen main tests.",
+  "source": "reports/work-execution/dogfood_control.py",
+  "input_identity": "Draft read while the author was preparing supplemental changes; this report is not a freeze or exact-source approval.",
+  "findings": [
+    {
+      "id": "WE-CONTROL-01",
+      "severity": "blocking",
+      "issue": "The initial build/commit guard establishes disposable Git ownership but does not establish that the current host is stopped or that candidate mutation occurs in the current managed workspace.",
+      "required_resolution": "After work execution begins, require the current recorded managed workspace and proven quiescence before controller build/commit. Initial disposable setup before work creation remains permitted."
+    },
+    {
+      "id": "WE-CONTROL-02",
+      "severity": "blocking",
+      "issue": "Fixed stage outputs and len(command-*.json) numbering can replace retained evidence on retry, missing-number gaps, or concurrent controllers.",
+      "required_resolution": "Use collision-safe retained command/stage evidence, or reject occupied paths without overwriting them. Preserve failed attempts and actual command results."
+    },
+    {
+      "id": "WE-CONTROL-03",
+      "severity": "blocking",
+      "issue": "The command list suggests operational actions in impossible states and constructs a completion command with the accepted ref observed before future handoff/adoption.",
+      "required_resolution": "Gate operational commands by observed lifecycle, require regeneration after state mutations, and only emit completion with the newly observed real matching accepted basis. Keep Allium semantic routing separate."
+    },
+    {
+      "id": "WE-CONTROL-04",
+      "severity": "blocking",
+      "issue": "Materialization checks receipt HEAD and reported flags without checking that included working-tree bytes/modes still match the snapshot receipt at entry.",
+      "required_resolution": "Validate the current disposable snapshot inventory and included content/modes against the approved receipt before copying template files. Reject drift or partial setup visibly."
+    },
+    {
+      "id": "WE-CONTROL-05",
+      "severity": "blocking-trial-readiness",
+      "issue": "The initial helper does not deliver the proposed first-invocation readiness wait or retain actual supervisor interruption/session/quiescence observations.",
+      "required_resolution": "Retain independently reviewed procedural guidance only in disposable base, preserve existing instructions, instrument actual source progress plus bounded first-turn wait, and observe actual supported SIGTERM shutdown before exact saved-session resume. Do not synthesize semantic success, witness, durations or human decisions."
+    }
+  ],
+  "positive_assessment": [
+    "Source staging/committing is directed only at a marked disposable common Git authority.",
+    "Actual Cargo build commands and source/binary hashes are retained; the target does not compile inside its ten-second runner.",
+    "Governance uses actual public review commands and consumes an externally supplied real independent review bound to the actual baseline.",
+    "The helper does not fabricate a native ledger, witness PASS, loop receipt or adoption."
+  ],
+  "frozen_main_preservation": {
+    "path": "reports/work-execution/frozen-test-design-v1.json",
+    "files_checked": 693,
+    "changed": []
+  },
+  "next": "Author corrections and separate supplemental regression/procedure review, then an immutable exact-source approval. Main native implementation remains authorized under its existing freeze."
+}

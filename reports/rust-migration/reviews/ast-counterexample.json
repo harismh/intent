@@ -1,0 +1,18 @@
+{
+  "schema": "intent-test-review-counterexample/1",
+  "reviewer": "/root/allium_review_migration",
+  "test": "rust_migration_contract.RustMigration.test_reconstructs_upstream_ast_without_native_normalizer",
+  "boundary": "ephemeral mutation of preserved Python reference export; no source/test/implementation files changed",
+  "mutation": [
+    {
+      "definition": "arithmetic.sum",
+      "top_level_ast_key": "Block"
+    }
+  ],
+  "tests_run": 1,
+  "failures": 0,
+  "errors": 1,
+  "skipped": 0,
+  "detected": true,
+  "result_note": "Deletion prevents reconstruction and is surfaced as an error; this is discrimination evidence for this finite counterexample, not native red or completeness proof."
+}

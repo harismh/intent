@@ -1,0 +1,8 @@
+{
+  "schema": "vendor/allium/skills/allium/references/schemas/weed-result.schema.json",
+  "schema_sha256": "556f1feb11fb57d10f8808b0bf03b61d897d8912c60e4ca6c9757253c1ad161a",
+  "result": "reports/bootstrap-cleanup/weed-v2/weed-result.json",
+  "result_sha256": "cd93ff74a284ee14f74c9dac110cf1b8d1764a832201b749bd22676ce92daba4",
+  "passes": true,
+  "validator": "Strict recursion over all keywords used by the pinned weed-result schema, rejecting unsupported keywords."
+}

@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "cargo",
+    "test",
+    "--offline",
+    "--locked",
+    "--manifest-path",
+    "tools/bootstrap/Cargo.toml",
+    "--target-dir",
+    ".tools/bootstrap/target",
+    "--test",
+    "installation"
+  ],
+  "cwd": "/Users/hareisu/Developer/intent-prototype",
+  "exit_code": 0,
+  "elapsed_seconds": 0.8508015840052394,
+  "created_at": "2026-09-21T22:29:03.607534+00:00",
+  "test_sha256": "058a70f04405a0dd41e6ee277c6ffd23302b9e9160abd908c032bd2ac1cc898f",
+  "implementation_sha256": "577d277f16ceba544d395c89f303b21281c3b43b5129b22d55fdb42c913acc2d"
+}

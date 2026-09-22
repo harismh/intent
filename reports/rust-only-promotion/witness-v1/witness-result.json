@@ -1,0 +1,44 @@
+{
+  "phase": "witness",
+  "verdict": "PASS",
+  "checks": [
+    {
+      "name": "tests-pass",
+      "result": "pass",
+      "ground_truth": "Independent full command exited 0: exactly 205/205 distinct cases (196 preserved + 9 promotion), zero failures/errors/skips/missing/duplicates. reports/rust-only-promotion/witness-v1/results.json sha256:2c4ec84f23dbba1cb3c67785184f8daaa532bf8a56af8a5b30023aedad743f13; actual command receipt sha256:e2576024509649916b0050812c69719ffe018ee453628105058f59c9e97e548b."
+    },
+    {
+      "name": "no-test-weakened",
+      "result": "pass",
+      "ground_truth": "Both generated file hashes equal the typed propagate record and ledger; all 240 frozen files/modes and 7 external pins are unchanged. Prior 196 case identities/bodies and 790 historical reports remain preserved; archive/history exceptions are explicit, with no test exemption. reports/rust-only-promotion/witness-v1/final-checks.json sha256:dd31f483f558a2ef416df0e69355af4f4cc712de2c3d7b543b614d47ede3cfb1."
+    },
+    {
+      "name": "coverage",
+      "result": "pass",
+      "ground_truth": "The unchanged schema-valid propagate/reconciliation records map 14 obligations: 5 official planner suggestions and 9 prose clauses, 14 covered and 0 uncovered. Every mapped test ID appears in the actual passing set. Process/value/surface adaptations and independent-review limits remain explicit; 205 is a case count, not a unique-obligation count."
+    },
+    {
+      "name": "weed-verdict",
+      "result": "pass",
+      "ground_truth": "Ledger weed equals the genuine retained clean typed record (sha256:0091a4f79140b899b338f9270fcdc48bf6e48924e04e335bf4117d33df4d5844). Its reviewed source pins still match. Official Allium check and analyse were independently rerun, both exit 0 with no diagnostics/findings; no model-heavy weed rerun was used."
+    },
+    {
+      "name": "open-questions",
+      "result": "pass",
+      "ground_truth": "The exact current canonical spec has no open-question declarations; ledger and genuine phase records contain no open questions. Both trace ticks report 0 blocking and 0 parked, consistent with the independent structural outputs."
+    },
+    {
+      "name": "convergence",
+      "result": "pass",
+      "ground_truth": "Spec-first goal rust-only-promotion at tick 2: independent tests 205/205, clean genuine weed, 0 unexplained coverage gaps and 0 blocking questions. Code-first distill is not applicable. Ledger/trace schemas and immutable pre-witness copies validate; before/after subjects, 54 native inputs/dfcaa816 binary, 34-member archive, published guide and real Git authority are unchanged. reports/rust-only-promotion/witness-v1/final-checks.json sha256:dd31f483f558a2ef416df0e69355af4f4cc712de2c3d7b543b614d47ede3cfb1."
+    },
+    {
+      "name": "red-before-green",
+      "result": "pass",
+      "ground_truth": "Best-effort reconstruction from retained outputs: the frozen nine-case preimplementation run had six retirement/bridge assertion failures, three already-implemented launcher preservation passes and zero errors (results sha256:5a569ebc7982776c6613952816a7b0c52d64d8d3e93211abf1367f1aad2706da). The first full sandbox run remains failed; identical source/tests/binary passed with approved process access and in this independent rerun. No all-nine-red or model-execution claim is made."
+    }
+  ],
+  "violations": [],
+  "record_path": ".allium-loop/rust-only-promotion.witness.json",
+  "summary": "witness: PASS \u00b7 checks 7/7 \u00b7 tests 205/205 \u00b7 frozen inputs unchanged \u00b7 openQ 0 blocking \u00b7 tick 2"
+}

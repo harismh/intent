@@ -1,0 +1,2151 @@
+{
+  "schema": "intent-review/1",
+  "attempt_id": "771599cb6b378bb278d13b6cbd9b14e262f2e8a0dc38f2fca1e2476d2efa21b4",
+  "basis_id": "e3299fa1a704ac5f7f26f2fcf229c162c61dd36a",
+  "scope": "billing",
+  "adoption": "ready-for-decision",
+  "authorized": false,
+  "required_permission": "policy",
+  "policy_changed": true,
+  "blockers": [],
+  "selections": {
+    "billing.goal.issue": "billing.refinement.issue",
+    "arithmetic.goal.exact": "arithmetic.refinement.sum"
+  },
+  "projection": {
+    "arithmetic.goal.exact": "c897cf537fdb1a91b2c264e62c066e948e98f3bef15a713728b3789ced77e3db",
+    "arithmetic.module": "7fb3ce051d536ede0edc1736486d30edd7757cda24dbc49f9f863c72e567c348",
+    "arithmetic.refinement.sum": "09368cffa69f5fa2541e507012c850de1240f709c2cc97b62ce41d9e3c8be243",
+    "arithmetic.sum": "ea09331e180a8fcad311910d16f532afce1e0f6c74e834e93919059dbfa5b9f6",
+    "arithmetic.surface": "a0a5d20473eb2aa348c89d59168e3bd184e5eb1419070a6f355a51f798b7c5a1",
+    "arithmetic.total": "c193a829eeafb712fd75b1b167dc994fed8f6c88b1f11c98b5f2ebcc8f0a522b",
+    "billing.create": "8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77",
+    "billing.goal.issue": "fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808",
+    "billing.import.money": "c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a",
+    "billing.invoice": "a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4",
+    "billing.issue": "157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede",
+    "billing.module": "7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099",
+    "billing.refinement.issue": "cf360a743325efecfb0320a1b247566ef77f553c904a02600c0eb14e274872ed",
+    "billing.surface": "8913da1fb6ff86d45fb2990d38779f50d04e6fa9423599349e6a95134053d81c",
+    "money.module": "ab3fc62f8ca33eb24d6d78c4175249c45758cb340e6df9e7fc71c169bcca6016",
+    "money.value": "4246e6708a7a42fb3ee5950a41c1f7ffaab5910922e58369a72bc2293dc7a35b"
+  },
+  "rows": [
+    {
+      "intent_id": "arithmetic.sum",
+      "name": "TotalValues",
+      "kind": "rule",
+      "target_id": "javascript",
+      "source": {
+        "file": "specs/arithmetic/totals.allium",
+        "line": 8,
+        "column": 1,
+        "byte_start": 207,
+        "byte_end": 320,
+        "commit": "ac664470520d52168457dd274ba9929668cbb836",
+        "selector": "Rule:TotalValues",
+        "ast_spans": {
+          "/Block/span": {
+            "start": 207,
+            "end": 320
+          },
+          "/Block/name/span": {
+            "start": 212,
+            "end": 223
+          },
+          "/Block/items/0/span": {
+            "start": 230,
+            "end": 255
+          },
+          "/Block/items/0/kind/Clause/value/Call/span": {
+            "start": 236,
+            "end": 255
+          },
+          "/Block/items/0/kind/Clause/value/Call/function/Ident/span": {
+            "start": 236,
+            "end": 247
+          },
+          "/Block/items/0/kind/Clause/value/Call/args/0/Positional/Ident/span": {
+            "start": 248,
+            "end": 254
+          },
+          "/Block/items/1/span": {
+            "start": 260,
+            "end": 318
+          },
+          "/Block/items/1/kind/Clause/value/Call/span": {
+            "start": 269,
+            "end": 318
+          },
+          "/Block/items/1/kind/Clause/value/Call/function/MemberAccess/span": {
+            "start": 269,
+            "end": 282
+          },
+          "/Block/items/1/kind/Clause/value/Call/function/MemberAccess/object/Ident/span": {
+            "start": 269,
+            "end": 274
+          },
+          "/Block/items/1/kind/Clause/value/Call/function/MemberAccess/field/span": {
+            "start": 275,
+            "end": 282
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/0/Named/span": {
+            "start": 283,
+            "end": 297
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/0/Named/name/span": {
+            "start": 283,
+            "end": 289
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/0/Named/value/Ident/span": {
+            "start": 291,
+            "end": 297
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/1/Named/span": {
+            "start": 299,
+            "end": 317
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/1/Named/name/span": {
+            "start": 299,
+            "end": 305
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/1/Named/value/MemberAccess/span": {
+            "start": 307,
+            "end": 317
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/1/Named/value/MemberAccess/object/Ident/span": {
+            "start": 307,
+            "end": 313
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/1/Named/value/MemberAccess/field/span": {
+            "start": 314,
+            "end": 317
+          }
+        }
+      },
+      "meaning": "resolved",
+      "specified": "resolved",
+      "binding": "bound",
+      "evidence": "passing-tests",
+      "freshness": "current",
+      "fingerprint": "50c8dc682ff6e701a8558c9c3d7e024633348bcb3b2d1b1e549be18fb926c4df",
+      "check_ids": [
+        "arithmetic.sum"
+      ],
+      "required_coverage": [
+        "behavior",
+        "rule-success.TotalValues",
+        "rule-entity-creation.TotalValues.1"
+      ],
+      "uncovered": [],
+      "stale_checks": [],
+      "missing_evidence": [],
+      "missing_artifacts": [],
+      "reasons": [],
+      "implementation": {
+        "status": "bound",
+        "claim": "declared binding; not proof of conformance"
+      },
+      "verification": {
+        "status": "passing-tests",
+        "method": "target-tests",
+        "freshness": "current",
+        "scope": "declared tests and coverage against this Allium revision; not a proof of completeness"
+      },
+      "purpose": "exploration"
+    },
+    {
+      "intent_id": "arithmetic.surface",
+      "name": "Calculation",
+      "kind": "surface",
+      "target_id": "javascript",
+      "source": {
+        "file": "specs/arithmetic/totals.allium",
+        "line": 12,
+        "column": 1,
+        "byte_start": 321,
+        "byte_end": 393,
+        "commit": "ac664470520d52168457dd274ba9929668cbb836",
+        "selector": "Surface:Calculation",
+        "ast_spans": {
+          "/Block/span": {
+            "start": 321,
+            "end": 393
+          },
+          "/Block/name/span": {
+            "start": 329,
+            "end": 340
+          },
+          "/Block/items/0/span": {
+            "start": 347,
+            "end": 391
+          },
+          "/Block/items/0/kind/Clause/value/Call/span": {
+            "start": 357,
+            "end": 391
+          },
+          "/Block/items/0/kind/Clause/value/Call/function/Ident/span": {
+            "start": 357,
+            "end": 368
+          },
+          "/Block/items/0/kind/Clause/value/Call/args/0/Named/span": {
+            "start": 369,
+            "end": 390
+          },
+          "/Block/items/0/kind/Clause/value/Call/args/0/Named/name/span": {
+            "start": 369,
+            "end": 375
+          },
+          "/Block/items/0/kind/Clause/value/Call/args/0/Named/value/GenericType/span": {
+            "start": 377,
+            "end": 390
+          },
+          "/Block/items/0/kind/Clause/value/Call/args/0/Named/value/GenericType/name/Ident/span": {
+            "start": 377,
+            "end": 381
+          },
+          "/Block/items/0/kind/Clause/value/Call/args/0/Named/value/GenericType/args/0/Ident/span": {
+            "start": 382,
+            "end": 389
+          }
+        }
+      },
+      "meaning": "resolved",
+      "specified": "resolved",
+      "binding": "bound",
+      "evidence": "passing-tests",
+      "freshness": "current",
+      "fingerprint": "50c8dc682ff6e701a8558c9c3d7e024633348bcb3b2d1b1e549be18fb926c4df",
+      "check_ids": [
+        "arithmetic.surface"
+      ],
+      "required_coverage": [
+        "behavior",
+        "surface-actor.Calculation",
+        "surface-provides.Calculation"
+      ],
+      "uncovered": [],
+      "stale_checks": [],
+      "missing_evidence": [],
+      "missing_artifacts": [],
+      "reasons": [],
+      "implementation": {
+        "status": "bound",
+        "claim": "declared binding; not proof of conformance"
+      },
+      "verification": {
+        "status": "passing-tests",
+        "method": "target-tests",
+        "freshness": "current",
+        "scope": "declared tests and coverage against this Allium revision; not a proof of completeness"
+      },
+      "purpose": "exploration"
+    },
+    {
+      "intent_id": "arithmetic.total",
+      "name": "Total",
+      "kind": "entity",
+      "target_id": "javascript",
+      "source": {
+        "file": "specs/arithmetic/totals.allium",
+        "line": 2,
+        "column": 1,
+        "byte_start": 13,
+        "byte_end": 206,
+        "commit": "ac664470520d52168457dd274ba9929668cbb836",
+        "selector": "Entity:Total",
+        "ast_spans": {
+          "/Block/span": {
+            "start": 13,
+            "end": 206
+          },
+          "/Block/name/span": {
+            "start": 20,
+            "end": 25
+          },
+          "/Block/items/0/span": {
+            "start": 32,
+            "end": 53
+          },
+          "/Block/items/0/kind/Assignment/name/span": {
+            "start": 32,
+            "end": 38
+          },
+          "/Block/items/0/kind/Assignment/value/GenericType/span": {
+            "start": 40,
+            "end": 53
+          },
+          "/Block/items/0/kind/Assignment/value/GenericType/name/Ident/span": {
+            "start": 40,
+            "end": 44
+          },
+          "/Block/items/0/kind/Assignment/value/GenericType/args/0/Ident/span": {
+            "start": 45,
+            "end": 52
+          },
+          "/Block/items/1/span": {
+            "start": 58,
+            "end": 73
+          },
+          "/Block/items/1/kind/Assignment/name/span": {
+            "start": 58,
+            "end": 64
+          },
+          "/Block/items/1/kind/Assignment/value/Ident/span": {
+            "start": 66,
+            "end": 73
+          },
+          "/Block/items/2/span": {
+            "start": 78,
+            "end": 132
+          },
+          "/Block/items/2/kind/InvariantBlock/name/span": {
+            "start": 88,
+            "end": 98
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/span": {
+            "start": 101,
+            "end": 130
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/left/MemberAccess/span": {
+            "start": 101,
+            "end": 112
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/left/MemberAccess/object/This/span": {
+            "start": 101,
+            "end": 105
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/left/MemberAccess/field/span": {
+            "start": 106,
+            "end": 112
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/right/MemberAccess/span": {
+            "start": 115,
+            "end": 130
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/right/MemberAccess/object/MemberAccess/span": {
+            "start": 115,
+            "end": 126
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/right/MemberAccess/object/MemberAccess/object/This/span": {
+            "start": 115,
+            "end": 119
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/right/MemberAccess/object/MemberAccess/field/span": {
+            "start": 120,
+            "end": 126
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/right/MemberAccess/field/span": {
+            "start": 127,
+            "end": 130
+          },
+          "/Block/items/3/span": {
+            "start": 137,
+            "end": 204
+          },
+          "/Block/items/3/kind/InvariantBlock/name/span": {
+            "start": 147,
+            "end": 158
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/span": {
+            "start": 161,
+            "end": 202
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/left/Comparison/span": {
+            "start": 161,
+            "end": 183
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/left/Comparison/left/MemberAccess/span": {
+            "start": 161,
+            "end": 178
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/left/Comparison/left/MemberAccess/object/MemberAccess/span": {
+            "start": 161,
+            "end": 172
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/left/Comparison/left/MemberAccess/object/MemberAccess/object/This/span": {
+            "start": 161,
+            "end": 165
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/left/Comparison/left/MemberAccess/object/MemberAccess/field/span": {
+            "start": 166,
+            "end": 172
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/left/Comparison/left/MemberAccess/field/span": {
+            "start": 173,
+            "end": 178
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/left/Comparison/right/NumberLiteral/span": {
+            "start": 182,
+            "end": 183
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/right/Comparison/span": {
+            "start": 187,
+            "end": 202
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/right/Comparison/left/MemberAccess/span": {
+            "start": 187,
+            "end": 198
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/right/Comparison/left/MemberAccess/object/This/span": {
+            "start": 187,
+            "end": 191
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/right/Comparison/left/MemberAccess/field/span": {
+            "start": 192,
+            "end": 198
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/right/Comparison/right/NumberLiteral/span": {
+            "start": 201,
+            "end": 202
+          }
+        }
+      },
+      "meaning": "resolved",
+      "specified": "resolved",
+      "binding": "bound",
+      "evidence": "passing-tests",
+      "freshness": "current",
+      "fingerprint": "50c8dc682ff6e701a8558c9c3d7e024633348bcb3b2d1b1e549be18fb926c4df",
+      "check_ids": [
+        "arithmetic.total"
+      ],
+      "required_coverage": [
+        "behavior",
+        "invariant.Total.ExactTotal",
+        "invariant.Total.EmptyIsZero",
+        "entity-fields.Total"
+      ],
+      "uncovered": [],
+      "stale_checks": [],
+      "missing_evidence": [],
+      "missing_artifacts": [],
+      "reasons": [],
+      "implementation": {
+        "status": "bound",
+        "claim": "declared binding; not proof of conformance"
+      },
+      "verification": {
+        "status": "passing-tests",
+        "method": "target-tests",
+        "freshness": "current",
+        "scope": "declared tests and coverage against this Allium revision; not a proof of completeness"
+      },
+      "purpose": "exploration"
+    },
+    {
+      "intent_id": "billing.create",
+      "name": "CreateInvoice",
+      "kind": "rule",
+      "target_id": "javascript",
+      "source": {
+        "file": "specs/billing/invoices.allium",
+        "line": 15,
+        "column": 1,
+        "byte_start": 250,
+        "byte_end": 364,
+        "commit": "ac664470520d52168457dd274ba9929668cbb836",
+        "selector": "Rule:CreateInvoice",
+        "ast_spans": {
+          "/Block/span": {
+            "start": 250,
+            "end": 364
+          },
+          "/Block/name/span": {
+            "start": 255,
+            "end": 268
+          },
+          "/Block/items/0/span": {
+            "start": 275,
+            "end": 302
+          },
+          "/Block/items/0/kind/Clause/value/Call/span": {
+            "start": 281,
+            "end": 302
+          },
+          "/Block/items/0/kind/Clause/value/Call/function/Ident/span": {
+            "start": 281,
+            "end": 294
+          },
+          "/Block/items/0/kind/Clause/value/Call/args/0/Positional/Ident/span": {
+            "start": 295,
+            "end": 301
+          },
+          "/Block/items/1/span": {
+            "start": 307,
+            "end": 362
+          },
+          "/Block/items/1/kind/Clause/value/Call/span": {
+            "start": 316,
+            "end": 362
+          },
+          "/Block/items/1/kind/Clause/value/Call/function/MemberAccess/span": {
+            "start": 316,
+            "end": 331
+          },
+          "/Block/items/1/kind/Clause/value/Call/function/MemberAccess/object/Ident/span": {
+            "start": 316,
+            "end": 323
+          },
+          "/Block/items/1/kind/Clause/value/Call/function/MemberAccess/field/span": {
+            "start": 324,
+            "end": 331
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/0/Named/span": {
+            "start": 332,
+            "end": 346
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/0/Named/name/span": {
+            "start": 332,
+            "end": 338
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/0/Named/value/Ident/span": {
+            "start": 340,
+            "end": 346
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/1/Named/span": {
+            "start": 348,
+            "end": 361
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/1/Named/name/span": {
+            "start": 348,
+            "end": 354
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/1/Named/value/Ident/span": {
+            "start": 356,
+            "end": 361
+          }
+        }
+      },
+      "meaning": "resolved",
+      "specified": "resolved",
+      "binding": "bound",
+      "evidence": "passing-tests",
+      "freshness": "current",
+      "fingerprint": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+      "check_ids": [
+        "billing.create"
+      ],
+      "required_coverage": [
+        "behavior",
+        "rule-success.CreateInvoice",
+        "rule-entity-creation.CreateInvoice.1"
+      ],
+      "uncovered": [],
+      "stale_checks": [],
+      "missing_evidence": [],
+      "missing_artifacts": [],
+      "reasons": [],
+      "implementation": {
+        "status": "bound",
+        "claim": "declared binding; not proof of conformance"
+      },
+      "verification": {
+        "status": "passing-tests",
+        "method": "target-tests",
+        "freshness": "current",
+        "scope": "declared tests and coverage against this Allium revision; not a proof of completeness"
+      },
+      "purpose": "exploration"
+    },
+    {
+      "intent_id": "billing.invoice",
+      "name": "Invoice",
+      "kind": "entity",
+      "target_id": "javascript",
+      "source": {
+        "file": "specs/billing/invoices.allium",
+        "line": 4,
+        "column": 1,
+        "byte_start": 52,
+        "byte_end": 248,
+        "commit": "ac664470520d52168457dd274ba9929668cbb836",
+        "selector": "Entity:Invoice",
+        "ast_spans": {
+          "/Block/span": {
+            "start": 52,
+            "end": 248
+          },
+          "/Block/name/span": {
+            "start": 59,
+            "end": 66
+          },
+          "/Block/items/0/span": {
+            "start": 73,
+            "end": 92
+          },
+          "/Block/items/0/kind/Assignment/name/span": {
+            "start": 73,
+            "end": 79
+          },
+          "/Block/items/0/kind/Assignment/value/QualifiedName/span": {
+            "start": 81,
+            "end": 92
+          },
+          "/Block/items/1/span": {
+            "start": 97,
+            "end": 119
+          },
+          "/Block/items/1/kind/Assignment/name/span": {
+            "start": 97,
+            "end": 103
+          },
+          "/Block/items/1/kind/Assignment/value/Pipe/span": {
+            "start": 105,
+            "end": 119
+          },
+          "/Block/items/1/kind/Assignment/value/Pipe/left/Ident/span": {
+            "start": 105,
+            "end": 110
+          },
+          "/Block/items/1/kind/Assignment/value/Pipe/right/Ident/span": {
+            "start": 113,
+            "end": 119
+          },
+          "/Block/items/2/span": {
+            "start": 124,
+            "end": 165
+          },
+          "/Block/items/2/kind/FieldWithWhen/name/span": {
+            "start": 124,
+            "end": 133
+          },
+          "/Block/items/2/kind/FieldWithWhen/value/Ident/span": {
+            "start": 135,
+            "end": 144
+          },
+          "/Block/items/2/kind/FieldWithWhen/when_clause/span": {
+            "start": 135,
+            "end": 165
+          },
+          "/Block/items/2/kind/FieldWithWhen/when_clause/status_field/span": {
+            "start": 150,
+            "end": 156
+          },
+          "/Block/items/2/kind/FieldWithWhen/when_clause/qualifying_states/0/span": {
+            "start": 159,
+            "end": 165
+          },
+          "/Block/items/3/span": {
+            "start": 171,
+            "end": 246
+          },
+          "/Block/items/3/kind/TransitionsBlock/span": {
+            "start": 171,
+            "end": 246
+          },
+          "/Block/items/3/kind/TransitionsBlock/field/span": {
+            "start": 183,
+            "end": 189
+          },
+          "/Block/items/3/kind/TransitionsBlock/edges/0/span": {
+            "start": 200,
+            "end": 215
+          },
+          "/Block/items/3/kind/TransitionsBlock/edges/0/from/span": {
+            "start": 200,
+            "end": 205
+          },
+          "/Block/items/3/kind/TransitionsBlock/edges/0/to/span": {
+            "start": 209,
+            "end": 215
+          },
+          "/Block/items/3/kind/TransitionsBlock/terminal/0/span": {
+            "start": 234,
+            "end": 240
+          }
+        }
+      },
+      "meaning": "resolved",
+      "specified": "resolved",
+      "binding": "bound",
+      "evidence": "passing-tests",
+      "freshness": "current",
+      "fingerprint": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+      "check_ids": [
+        "billing.invoice"
+      ],
+      "required_coverage": [
+        "behavior",
+        "when-presence.Invoice.issued_at",
+        "transition-edge.Invoice.draft.issued",
+        "transition-rejected.Invoice.status",
+        "transition-terminal.Invoice.status",
+        "entity-fields.Invoice"
+      ],
+      "uncovered": [],
+      "stale_checks": [],
+      "missing_evidence": [],
+      "missing_artifacts": [],
+      "reasons": [],
+      "implementation": {
+        "status": "bound",
+        "claim": "declared binding; not proof of conformance"
+      },
+      "verification": {
+        "status": "passing-tests",
+        "method": "target-tests",
+        "freshness": "current",
+        "scope": "declared tests and coverage against this Allium revision; not a proof of completeness"
+      },
+      "purpose": "exploration"
+    },
+    {
+      "intent_id": "billing.issue",
+      "name": "IssueInvoice",
+      "kind": "rule",
+      "target_id": "javascript",
+      "source": {
+        "file": "specs/billing/invoices.allium",
+        "line": 20,
+        "column": 1,
+        "byte_start": 366,
+        "byte_end": 574,
+        "commit": "ac664470520d52168457dd274ba9929668cbb836",
+        "selector": "Rule:IssueInvoice",
+        "ast_spans": {
+          "/Block/span": {
+            "start": 366,
+            "end": 574
+          },
+          "/Block/name/span": {
+            "start": 371,
+            "end": 383
+          },
+          "/Block/items/0/span": {
+            "start": 390,
+            "end": 417
+          },
+          "/Block/items/0/kind/Clause/value/Call/span": {
+            "start": 396,
+            "end": 417
+          },
+          "/Block/items/0/kind/Clause/value/Call/function/Ident/span": {
+            "start": 396,
+            "end": 408
+          },
+          "/Block/items/0/kind/Clause/value/Call/args/0/Positional/Ident/span": {
+            "start": 409,
+            "end": 416
+          },
+          "/Block/items/1/span": {
+            "start": 422,
+            "end": 454
+          },
+          "/Block/items/1/kind/Clause/value/Comparison/span": {
+            "start": 432,
+            "end": 454
+          },
+          "/Block/items/1/kind/Clause/value/Comparison/left/MemberAccess/span": {
+            "start": 432,
+            "end": 446
+          },
+          "/Block/items/1/kind/Clause/value/Comparison/left/MemberAccess/object/Ident/span": {
+            "start": 432,
+            "end": 439
+          },
+          "/Block/items/1/kind/Clause/value/Comparison/left/MemberAccess/field/span": {
+            "start": 440,
+            "end": 446
+          },
+          "/Block/items/1/kind/Clause/value/Comparison/right/Ident/span": {
+            "start": 449,
+            "end": 454
+          },
+          "/Block/items/2/span": {
+            "start": 459,
+            "end": 495
+          },
+          "/Block/items/2/kind/Clause/value/Comparison/span": {
+            "start": 469,
+            "end": 495
+          },
+          "/Block/items/2/kind/Clause/value/Comparison/left/MemberAccess/span": {
+            "start": 469,
+            "end": 490
+          },
+          "/Block/items/2/kind/Clause/value/Comparison/left/MemberAccess/object/MemberAccess/span": {
+            "start": 469,
+            "end": 483
+          },
+          "/Block/items/2/kind/Clause/value/Comparison/left/MemberAccess/object/MemberAccess/object/Ident/span": {
+            "start": 469,
+            "end": 476
+          },
+          "/Block/items/2/kind/Clause/value/Comparison/left/MemberAccess/object/MemberAccess/field/span": {
+            "start": 477,
+            "end": 483
+          },
+          "/Block/items/2/kind/Clause/value/Comparison/left/MemberAccess/field/span": {
+            "start": 484,
+            "end": 490
+          },
+          "/Block/items/2/kind/Clause/value/Comparison/right/NumberLiteral/span": {
+            "start": 494,
+            "end": 495
+          },
+          "/Block/items/3/span": {
+            "start": 500,
+            "end": 572
+          },
+          "/Block/items/3/kind/Clause/value/Block/span": {
+            "start": 517,
+            "end": 572
+          },
+          "/Block/items/3/kind/Clause/value/Block/items/0/Comparison/span": {
+            "start": 517,
+            "end": 540
+          },
+          "/Block/items/3/kind/Clause/value/Block/items/0/Comparison/left/MemberAccess/span": {
+            "start": 517,
+            "end": 531
+          },
+          "/Block/items/3/kind/Clause/value/Block/items/0/Comparison/left/MemberAccess/object/Ident/span": {
+            "start": 517,
+            "end": 524
+          },
+          "/Block/items/3/kind/Clause/value/Block/items/0/Comparison/left/MemberAccess/field/span": {
+            "start": 525,
+            "end": 531
+          },
+          "/Block/items/3/kind/Clause/value/Block/items/0/Comparison/right/Ident/span": {
+            "start": 534,
+            "end": 540
+          },
+          "/Block/items/3/kind/Clause/value/Block/items/1/Comparison/span": {
+            "start": 549,
+            "end": 572
+          },
+          "/Block/items/3/kind/Clause/value/Block/items/1/Comparison/left/MemberAccess/span": {
+            "start": 549,
+            "end": 566
+          },
+          "/Block/items/3/kind/Clause/value/Block/items/1/Comparison/left/MemberAccess/object/Ident/span": {
+            "start": 549,
+            "end": 556
+          },
+          "/Block/items/3/kind/Clause/value/Block/items/1/Comparison/left/MemberAccess/field/span": {
+            "start": 557,
+            "end": 566
+          },
+          "/Block/items/3/kind/Clause/value/Block/items/1/Comparison/right/Now/span": {
+            "start": 569,
+            "end": 572
+          }
+        }
+      },
+      "meaning": "resolved",
+      "specified": "resolved",
+      "binding": "bound",
+      "evidence": "passing-tests",
+      "freshness": "current",
+      "fingerprint": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+      "check_ids": [
+        "billing.issue"
+      ],
+      "required_coverage": [
+        "behavior",
+        "rule-success.IssueInvoice",
+        "rule-failure.IssueInvoice.1",
+        "rule-failure.IssueInvoice.2",
+        "when-set.IssueInvoice.Invoice.issued_at"
+      ],
+      "uncovered": [],
+      "stale_checks": [],
+      "missing_evidence": [],
+      "missing_artifacts": [],
+      "reasons": [],
+      "implementation": {
+        "status": "bound",
+        "claim": "declared binding; not proof of conformance"
+      },
+      "verification": {
+        "status": "passing-tests",
+        "method": "target-tests",
+        "freshness": "current",
+        "scope": "declared tests and coverage against this Allium revision; not a proof of completeness"
+      },
+      "purpose": "exploration"
+    },
+    {
+      "intent_id": "billing.surface",
+      "name": "Billing",
+      "kind": "surface",
+      "target_id": "javascript",
+      "source": {
+        "file": "specs/billing/invoices.allium",
+        "line": 29,
+        "column": 1,
+        "byte_start": 576,
+        "byte_end": 689,
+        "commit": "ac664470520d52168457dd274ba9929668cbb836",
+        "selector": "Surface:Billing",
+        "ast_spans": {
+          "/Block/span": {
+            "start": 576,
+            "end": 689
+          },
+          "/Block/name/span": {
+            "start": 584,
+            "end": 591
+          },
+          "/Block/items/0/span": {
+            "start": 598,
+            "end": 642
+          },
+          "/Block/items/0/kind/Clause/value/Call/span": {
+            "start": 608,
+            "end": 642
+          },
+          "/Block/items/0/kind/Clause/value/Call/function/Ident/span": {
+            "start": 608,
+            "end": 621
+          },
+          "/Block/items/0/kind/Clause/value/Call/args/0/Named/span": {
+            "start": 622,
+            "end": 641
+          },
+          "/Block/items/0/kind/Clause/value/Call/args/0/Named/name/span": {
+            "start": 622,
+            "end": 628
+          },
+          "/Block/items/0/kind/Clause/value/Call/args/0/Named/value/QualifiedName/span": {
+            "start": 630,
+            "end": 641
+          },
+          "/Block/items/1/span": {
+            "start": 647,
+            "end": 687
+          },
+          "/Block/items/1/kind/Clause/value/Call/span": {
+            "start": 657,
+            "end": 687
+          },
+          "/Block/items/1/kind/Clause/value/Call/function/Ident/span": {
+            "start": 657,
+            "end": 669
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/0/Named/span": {
+            "start": 670,
+            "end": 686
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/0/Named/name/span": {
+            "start": 670,
+            "end": 677
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/0/Named/value/Ident/span": {
+            "start": 679,
+            "end": 686
+          }
+        }
+      },
+      "meaning": "resolved",
+      "specified": "resolved",
+      "binding": "bound",
+      "evidence": "passing-tests",
+      "freshness": "current",
+      "fingerprint": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+      "check_ids": [
+        "billing.surface"
+      ],
+      "required_coverage": [
+        "behavior",
+        "surface-actor.Billing",
+        "surface-provides.Billing@1",
+        "surface-provides.Billing@2"
+      ],
+      "uncovered": [],
+      "stale_checks": [],
+      "missing_evidence": [],
+      "missing_artifacts": [],
+      "reasons": [],
+      "implementation": {
+        "status": "bound",
+        "claim": "declared binding; not proof of conformance"
+      },
+      "verification": {
+        "status": "passing-tests",
+        "method": "target-tests",
+        "freshness": "current",
+        "scope": "declared tests and coverage against this Allium revision; not a proof of completeness"
+      },
+      "purpose": "exploration"
+    },
+    {
+      "intent_id": "money.value",
+      "name": "Money",
+      "kind": "value-type",
+      "target_id": "javascript",
+      "source": {
+        "file": "specs/shared/money.allium",
+        "line": 2,
+        "column": 1,
+        "byte_start": 13,
+        "byte_end": 116,
+        "commit": "ac664470520d52168457dd274ba9929668cbb836",
+        "selector": "Value:Money",
+        "ast_spans": {
+          "/Block/span": {
+            "start": 13,
+            "end": 116
+          },
+          "/Block/name/span": {
+            "start": 19,
+            "end": 24
+          },
+          "/Block/items/0/span": {
+            "start": 31,
+            "end": 46
+          },
+          "/Block/items/0/kind/Assignment/name/span": {
+            "start": 31,
+            "end": 37
+          },
+          "/Block/items/0/kind/Assignment/value/Ident/span": {
+            "start": 39,
+            "end": 46
+          },
+          "/Block/items/1/span": {
+            "start": 51,
+            "end": 67
+          },
+          "/Block/items/1/kind/Assignment/name/span": {
+            "start": 51,
+            "end": 59
+          },
+          "/Block/items/1/kind/Assignment/value/Ident/span": {
+            "start": 61,
+            "end": 67
+          },
+          "/Block/items/2/span": {
+            "start": 72,
+            "end": 114
+          },
+          "/Block/items/2/kind/InvariantBlock/name/span": {
+            "start": 82,
+            "end": 93
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/span": {
+            "start": 96,
+            "end": 112
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/left/MemberAccess/span": {
+            "start": 96,
+            "end": 107
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/left/MemberAccess/object/This/span": {
+            "start": 96,
+            "end": 100
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/left/MemberAccess/field/span": {
+            "start": 101,
+            "end": 107
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/right/NumberLiteral/span": {
+            "start": 111,
+            "end": 112
+          }
+        }
+      },
+      "meaning": "resolved",
+      "specified": "resolved",
+      "binding": "bound",
+      "evidence": "passing-tests",
+      "freshness": "current",
+      "fingerprint": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+      "check_ids": [
+        "money.value"
+      ],
+      "required_coverage": [
+        "behavior",
+        "value-equality.Money",
+        "entity-fields.Money"
+      ],
+      "uncovered": [],
+      "stale_checks": [],
+      "missing_evidence": [],
+      "missing_artifacts": [],
+      "reasons": [],
+      "implementation": {
+        "status": "bound",
+        "claim": "declared binding; not proof of conformance"
+      },
+      "verification": {
+        "status": "passing-tests",
+        "method": "target-tests",
+        "freshness": "current",
+        "scope": "declared tests and coverage against this Allium revision; not a proof of completeness"
+      },
+      "purpose": "exploration"
+    },
+    {
+      "intent_id": "arithmetic.sum",
+      "name": "TotalValues",
+      "kind": "rule",
+      "target_id": "python",
+      "source": {
+        "file": "specs/arithmetic/totals.allium",
+        "line": 8,
+        "column": 1,
+        "byte_start": 207,
+        "byte_end": 320,
+        "commit": "ac664470520d52168457dd274ba9929668cbb836",
+        "selector": "Rule:TotalValues",
+        "ast_spans": {
+          "/Block/span": {
+            "start": 207,
+            "end": 320
+          },
+          "/Block/name/span": {
+            "start": 212,
+            "end": 223
+          },
+          "/Block/items/0/span": {
+            "start": 230,
+            "end": 255
+          },
+          "/Block/items/0/kind/Clause/value/Call/span": {
+            "start": 236,
+            "end": 255
+          },
+          "/Block/items/0/kind/Clause/value/Call/function/Ident/span": {
+            "start": 236,
+            "end": 247
+          },
+          "/Block/items/0/kind/Clause/value/Call/args/0/Positional/Ident/span": {
+            "start": 248,
+            "end": 254
+          },
+          "/Block/items/1/span": {
+            "start": 260,
+            "end": 318
+          },
+          "/Block/items/1/kind/Clause/value/Call/span": {
+            "start": 269,
+            "end": 318
+          },
+          "/Block/items/1/kind/Clause/value/Call/function/MemberAccess/span": {
+            "start": 269,
+            "end": 282
+          },
+          "/Block/items/1/kind/Clause/value/Call/function/MemberAccess/object/Ident/span": {
+            "start": 269,
+            "end": 274
+          },
+          "/Block/items/1/kind/Clause/value/Call/function/MemberAccess/field/span": {
+            "start": 275,
+            "end": 282
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/0/Named/span": {
+            "start": 283,
+            "end": 297
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/0/Named/name/span": {
+            "start": 283,
+            "end": 289
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/0/Named/value/Ident/span": {
+            "start": 291,
+            "end": 297
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/1/Named/span": {
+            "start": 299,
+            "end": 317
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/1/Named/name/span": {
+            "start": 299,
+            "end": 305
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/1/Named/value/MemberAccess/span": {
+            "start": 307,
+            "end": 317
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/1/Named/value/MemberAccess/object/Ident/span": {
+            "start": 307,
+            "end": 313
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/1/Named/value/MemberAccess/field/span": {
+            "start": 314,
+            "end": 317
+          }
+        }
+      },
+      "meaning": "resolved",
+      "specified": "resolved",
+      "binding": "bound",
+      "evidence": "passing-tests",
+      "freshness": "current",
+      "fingerprint": "50c8dc682ff6e701a8558c9c3d7e024633348bcb3b2d1b1e549be18fb926c4df",
+      "check_ids": [
+        "arithmetic.sum"
+      ],
+      "required_coverage": [
+        "behavior",
+        "rule-success.TotalValues",
+        "rule-entity-creation.TotalValues.1"
+      ],
+      "uncovered": [],
+      "stale_checks": [],
+      "missing_evidence": [],
+      "missing_artifacts": [],
+      "reasons": [],
+      "implementation": {
+        "status": "bound",
+        "claim": "declared binding; not proof of conformance"
+      },
+      "verification": {
+        "status": "passing-tests",
+        "method": "target-tests",
+        "freshness": "current",
+        "scope": "declared tests and coverage against this Allium revision; not a proof of completeness"
+      },
+      "purpose": "exploration"
+    },
+    {
+      "intent_id": "arithmetic.surface",
+      "name": "Calculation",
+      "kind": "surface",
+      "target_id": "python",
+      "source": {
+        "file": "specs/arithmetic/totals.allium",
+        "line": 12,
+        "column": 1,
+        "byte_start": 321,
+        "byte_end": 393,
+        "commit": "ac664470520d52168457dd274ba9929668cbb836",
+        "selector": "Surface:Calculation",
+        "ast_spans": {
+          "/Block/span": {
+            "start": 321,
+            "end": 393
+          },
+          "/Block/name/span": {
+            "start": 329,
+            "end": 340
+          },
+          "/Block/items/0/span": {
+            "start": 347,
+            "end": 391
+          },
+          "/Block/items/0/kind/Clause/value/Call/span": {
+            "start": 357,
+            "end": 391
+          },
+          "/Block/items/0/kind/Clause/value/Call/function/Ident/span": {
+            "start": 357,
+            "end": 368
+          },
+          "/Block/items/0/kind/Clause/value/Call/args/0/Named/span": {
+            "start": 369,
+            "end": 390
+          },
+          "/Block/items/0/kind/Clause/value/Call/args/0/Named/name/span": {
+            "start": 369,
+            "end": 375
+          },
+          "/Block/items/0/kind/Clause/value/Call/args/0/Named/value/GenericType/span": {
+            "start": 377,
+            "end": 390
+          },
+          "/Block/items/0/kind/Clause/value/Call/args/0/Named/value/GenericType/name/Ident/span": {
+            "start": 377,
+            "end": 381
+          },
+          "/Block/items/0/kind/Clause/value/Call/args/0/Named/value/GenericType/args/0/Ident/span": {
+            "start": 382,
+            "end": 389
+          }
+        }
+      },
+      "meaning": "resolved",
+      "specified": "resolved",
+      "binding": "bound",
+      "evidence": "passing-tests",
+      "freshness": "current",
+      "fingerprint": "50c8dc682ff6e701a8558c9c3d7e024633348bcb3b2d1b1e549be18fb926c4df",
+      "check_ids": [
+        "arithmetic.surface"
+      ],
+      "required_coverage": [
+        "behavior",
+        "surface-actor.Calculation",
+        "surface-provides.Calculation"
+      ],
+      "uncovered": [],
+      "stale_checks": [],
+      "missing_evidence": [],
+      "missing_artifacts": [],
+      "reasons": [],
+      "implementation": {
+        "status": "bound",
+        "claim": "declared binding; not proof of conformance"
+      },
+      "verification": {
+        "status": "passing-tests",
+        "method": "target-tests",
+        "freshness": "current",
+        "scope": "declared tests and coverage against this Allium revision; not a proof of completeness"
+      },
+      "purpose": "exploration"
+    },
+    {
+      "intent_id": "arithmetic.total",
+      "name": "Total",
+      "kind": "entity",
+      "target_id": "python",
+      "source": {
+        "file": "specs/arithmetic/totals.allium",
+        "line": 2,
+        "column": 1,
+        "byte_start": 13,
+        "byte_end": 206,
+        "commit": "ac664470520d52168457dd274ba9929668cbb836",
+        "selector": "Entity:Total",
+        "ast_spans": {
+          "/Block/span": {
+            "start": 13,
+            "end": 206
+          },
+          "/Block/name/span": {
+            "start": 20,
+            "end": 25
+          },
+          "/Block/items/0/span": {
+            "start": 32,
+            "end": 53
+          },
+          "/Block/items/0/kind/Assignment/name/span": {
+            "start": 32,
+            "end": 38
+          },
+          "/Block/items/0/kind/Assignment/value/GenericType/span": {
+            "start": 40,
+            "end": 53
+          },
+          "/Block/items/0/kind/Assignment/value/GenericType/name/Ident/span": {
+            "start": 40,
+            "end": 44
+          },
+          "/Block/items/0/kind/Assignment/value/GenericType/args/0/Ident/span": {
+            "start": 45,
+            "end": 52
+          },
+          "/Block/items/1/span": {
+            "start": 58,
+            "end": 73
+          },
+          "/Block/items/1/kind/Assignment/name/span": {
+            "start": 58,
+            "end": 64
+          },
+          "/Block/items/1/kind/Assignment/value/Ident/span": {
+            "start": 66,
+            "end": 73
+          },
+          "/Block/items/2/span": {
+            "start": 78,
+            "end": 132
+          },
+          "/Block/items/2/kind/InvariantBlock/name/span": {
+            "start": 88,
+            "end": 98
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/span": {
+            "start": 101,
+            "end": 130
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/left/MemberAccess/span": {
+            "start": 101,
+            "end": 112
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/left/MemberAccess/object/This/span": {
+            "start": 101,
+            "end": 105
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/left/MemberAccess/field/span": {
+            "start": 106,
+            "end": 112
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/right/MemberAccess/span": {
+            "start": 115,
+            "end": 130
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/right/MemberAccess/object/MemberAccess/span": {
+            "start": 115,
+            "end": 126
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/right/MemberAccess/object/MemberAccess/object/This/span": {
+            "start": 115,
+            "end": 119
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/right/MemberAccess/object/MemberAccess/field/span": {
+            "start": 120,
+            "end": 126
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/right/MemberAccess/field/span": {
+            "start": 127,
+            "end": 130
+          },
+          "/Block/items/3/span": {
+            "start": 137,
+            "end": 204
+          },
+          "/Block/items/3/kind/InvariantBlock/name/span": {
+            "start": 147,
+            "end": 158
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/span": {
+            "start": 161,
+            "end": 202
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/left/Comparison/span": {
+            "start": 161,
+            "end": 183
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/left/Comparison/left/MemberAccess/span": {
+            "start": 161,
+            "end": 178
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/left/Comparison/left/MemberAccess/object/MemberAccess/span": {
+            "start": 161,
+            "end": 172
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/left/Comparison/left/MemberAccess/object/MemberAccess/object/This/span": {
+            "start": 161,
+            "end": 165
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/left/Comparison/left/MemberAccess/object/MemberAccess/field/span": {
+            "start": 166,
+            "end": 172
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/left/Comparison/left/MemberAccess/field/span": {
+            "start": 173,
+            "end": 178
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/left/Comparison/right/NumberLiteral/span": {
+            "start": 182,
+            "end": 183
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/right/Comparison/span": {
+            "start": 187,
+            "end": 202
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/right/Comparison/left/MemberAccess/span": {
+            "start": 187,
+            "end": 198
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/right/Comparison/left/MemberAccess/object/This/span": {
+            "start": 187,
+            "end": 191
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/right/Comparison/left/MemberAccess/field/span": {
+            "start": 192,
+            "end": 198
+          },
+          "/Block/items/3/kind/InvariantBlock/body/LogicalOp/right/Comparison/right/NumberLiteral/span": {
+            "start": 201,
+            "end": 202
+          }
+        }
+      },
+      "meaning": "resolved",
+      "specified": "resolved",
+      "binding": "bound",
+      "evidence": "passing-tests",
+      "freshness": "current",
+      "fingerprint": "50c8dc682ff6e701a8558c9c3d7e024633348bcb3b2d1b1e549be18fb926c4df",
+      "check_ids": [
+        "arithmetic.total"
+      ],
+      "required_coverage": [
+        "behavior",
+        "invariant.Total.ExactTotal",
+        "invariant.Total.EmptyIsZero",
+        "entity-fields.Total"
+      ],
+      "uncovered": [],
+      "stale_checks": [],
+      "missing_evidence": [],
+      "missing_artifacts": [],
+      "reasons": [],
+      "implementation": {
+        "status": "bound",
+        "claim": "declared binding; not proof of conformance"
+      },
+      "verification": {
+        "status": "passing-tests",
+        "method": "target-tests",
+        "freshness": "current",
+        "scope": "declared tests and coverage against this Allium revision; not a proof of completeness"
+      },
+      "purpose": "exploration"
+    },
+    {
+      "intent_id": "billing.create",
+      "name": "CreateInvoice",
+      "kind": "rule",
+      "target_id": "python",
+      "source": {
+        "file": "specs/billing/invoices.allium",
+        "line": 15,
+        "column": 1,
+        "byte_start": 250,
+        "byte_end": 364,
+        "commit": "ac664470520d52168457dd274ba9929668cbb836",
+        "selector": "Rule:CreateInvoice",
+        "ast_spans": {
+          "/Block/span": {
+            "start": 250,
+            "end": 364
+          },
+          "/Block/name/span": {
+            "start": 255,
+            "end": 268
+          },
+          "/Block/items/0/span": {
+            "start": 275,
+            "end": 302
+          },
+          "/Block/items/0/kind/Clause/value/Call/span": {
+            "start": 281,
+            "end": 302
+          },
+          "/Block/items/0/kind/Clause/value/Call/function/Ident/span": {
+            "start": 281,
+            "end": 294
+          },
+          "/Block/items/0/kind/Clause/value/Call/args/0/Positional/Ident/span": {
+            "start": 295,
+            "end": 301
+          },
+          "/Block/items/1/span": {
+            "start": 307,
+            "end": 362
+          },
+          "/Block/items/1/kind/Clause/value/Call/span": {
+            "start": 316,
+            "end": 362
+          },
+          "/Block/items/1/kind/Clause/value/Call/function/MemberAccess/span": {
+            "start": 316,
+            "end": 331
+          },
+          "/Block/items/1/kind/Clause/value/Call/function/MemberAccess/object/Ident/span": {
+            "start": 316,
+            "end": 323
+          },
+          "/Block/items/1/kind/Clause/value/Call/function/MemberAccess/field/span": {
+            "start": 324,
+            "end": 331
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/0/Named/span": {
+            "start": 332,
+            "end": 346
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/0/Named/name/span": {
+            "start": 332,
+            "end": 338
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/0/Named/value/Ident/span": {
+            "start": 340,
+            "end": 346
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/1/Named/span": {
+            "start": 348,
+            "end": 361
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/1/Named/name/span": {
+            "start": 348,
+            "end": 354
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/1/Named/value/Ident/span": {
+            "start": 356,
+            "end": 361
+          }
+        }
+      },
+      "meaning": "resolved",
+      "specified": "resolved",
+      "binding": "bound",
+      "evidence": "passing-tests",
+      "freshness": "current",
+      "fingerprint": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+      "check_ids": [
+        "billing.create"
+      ],
+      "required_coverage": [
+        "behavior",
+        "rule-success.CreateInvoice",
+        "rule-entity-creation.CreateInvoice.1"
+      ],
+      "uncovered": [],
+      "stale_checks": [],
+      "missing_evidence": [],
+      "missing_artifacts": [],
+      "reasons": [],
+      "implementation": {
+        "status": "bound",
+        "claim": "declared binding; not proof of conformance"
+      },
+      "verification": {
+        "status": "passing-tests",
+        "method": "target-tests",
+        "freshness": "current",
+        "scope": "declared tests and coverage against this Allium revision; not a proof of completeness"
+      },
+      "purpose": "exploration"
+    },
+    {
+      "intent_id": "billing.invoice",
+      "name": "Invoice",
+      "kind": "entity",
+      "target_id": "python",
+      "source": {
+        "file": "specs/billing/invoices.allium",
+        "line": 4,
+        "column": 1,
+        "byte_start": 52,
+        "byte_end": 248,
+        "commit": "ac664470520d52168457dd274ba9929668cbb836",
+        "selector": "Entity:Invoice",
+        "ast_spans": {
+          "/Block/span": {
+            "start": 52,
+            "end": 248
+          },
+          "/Block/name/span": {
+            "start": 59,
+            "end": 66
+          },
+          "/Block/items/0/span": {
+            "start": 73,
+            "end": 92
+          },
+          "/Block/items/0/kind/Assignment/name/span": {
+            "start": 73,
+            "end": 79
+          },
+          "/Block/items/0/kind/Assignment/value/QualifiedName/span": {
+            "start": 81,
+            "end": 92
+          },
+          "/Block/items/1/span": {
+            "start": 97,
+            "end": 119
+          },
+          "/Block/items/1/kind/Assignment/name/span": {
+            "start": 97,
+            "end": 103
+          },
+          "/Block/items/1/kind/Assignment/value/Pipe/span": {
+            "start": 105,
+            "end": 119
+          },
+          "/Block/items/1/kind/Assignment/value/Pipe/left/Ident/span": {
+            "start": 105,
+            "end": 110
+          },
+          "/Block/items/1/kind/Assignment/value/Pipe/right/Ident/span": {
+            "start": 113,
+            "end": 119
+          },
+          "/Block/items/2/span": {
+            "start": 124,
+            "end": 165
+          },
+          "/Block/items/2/kind/FieldWithWhen/name/span": {
+            "start": 124,
+            "end": 133
+          },
+          "/Block/items/2/kind/FieldWithWhen/value/Ident/span": {
+            "start": 135,
+            "end": 144
+          },
+          "/Block/items/2/kind/FieldWithWhen/when_clause/span": {
+            "start": 135,
+            "end": 165
+          },
+          "/Block/items/2/kind/FieldWithWhen/when_clause/status_field/span": {
+            "start": 150,
+            "end": 156
+          },
+          "/Block/items/2/kind/FieldWithWhen/when_clause/qualifying_states/0/span": {
+            "start": 159,
+            "end": 165
+          },
+          "/Block/items/3/span": {
+            "start": 171,
+            "end": 246
+          },
+          "/Block/items/3/kind/TransitionsBlock/span": {
+            "start": 171,
+            "end": 246
+          },
+          "/Block/items/3/kind/TransitionsBlock/field/span": {
+            "start": 183,
+            "end": 189
+          },
+          "/Block/items/3/kind/TransitionsBlock/edges/0/span": {
+            "start": 200,
+            "end": 215
+          },
+          "/Block/items/3/kind/TransitionsBlock/edges/0/from/span": {
+            "start": 200,
+            "end": 205
+          },
+          "/Block/items/3/kind/TransitionsBlock/edges/0/to/span": {
+            "start": 209,
+            "end": 215
+          },
+          "/Block/items/3/kind/TransitionsBlock/terminal/0/span": {
+            "start": 234,
+            "end": 240
+          }
+        }
+      },
+      "meaning": "resolved",
+      "specified": "resolved",
+      "binding": "bound",
+      "evidence": "passing-tests",
+      "freshness": "current",
+      "fingerprint": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+      "check_ids": [
+        "billing.invoice"
+      ],
+      "required_coverage": [
+        "behavior",
+        "when-presence.Invoice.issued_at",
+        "transition-edge.Invoice.draft.issued",
+        "transition-rejected.Invoice.status",
+        "transition-terminal.Invoice.status",
+        "entity-fields.Invoice"
+      ],
+      "uncovered": [],
+      "stale_checks": [],
+      "missing_evidence": [],
+      "missing_artifacts": [],
+      "reasons": [],
+      "implementation": {
+        "status": "bound",
+        "claim": "declared binding; not proof of conformance"
+      },
+      "verification": {
+        "status": "passing-tests",
+        "method": "target-tests",
+        "freshness": "current",
+        "scope": "declared tests and coverage against this Allium revision; not a proof of completeness"
+      },
+      "purpose": "exploration"
+    },
+    {
+      "intent_id": "billing.issue",
+      "name": "IssueInvoice",
+      "kind": "rule",
+      "target_id": "python",
+      "source": {
+        "file": "specs/billing/invoices.allium",
+        "line": 20,
+        "column": 1,
+        "byte_start": 366,
+        "byte_end": 574,
+        "commit": "ac664470520d52168457dd274ba9929668cbb836",
+        "selector": "Rule:IssueInvoice",
+        "ast_spans": {
+          "/Block/span": {
+            "start": 366,
+            "end": 574
+          },
+          "/Block/name/span": {
+            "start": 371,
+            "end": 383
+          },
+          "/Block/items/0/span": {
+            "start": 390,
+            "end": 417
+          },
+          "/Block/items/0/kind/Clause/value/Call/span": {
+            "start": 396,
+            "end": 417
+          },
+          "/Block/items/0/kind/Clause/value/Call/function/Ident/span": {
+            "start": 396,
+            "end": 408
+          },
+          "/Block/items/0/kind/Clause/value/Call/args/0/Positional/Ident/span": {
+            "start": 409,
+            "end": 416
+          },
+          "/Block/items/1/span": {
+            "start": 422,
+            "end": 454
+          },
+          "/Block/items/1/kind/Clause/value/Comparison/span": {
+            "start": 432,
+            "end": 454
+          },
+          "/Block/items/1/kind/Clause/value/Comparison/left/MemberAccess/span": {
+            "start": 432,
+            "end": 446
+          },
+          "/Block/items/1/kind/Clause/value/Comparison/left/MemberAccess/object/Ident/span": {
+            "start": 432,
+            "end": 439
+          },
+          "/Block/items/1/kind/Clause/value/Comparison/left/MemberAccess/field/span": {
+            "start": 440,
+            "end": 446
+          },
+          "/Block/items/1/kind/Clause/value/Comparison/right/Ident/span": {
+            "start": 449,
+            "end": 454
+          },
+          "/Block/items/2/span": {
+            "start": 459,
+            "end": 495
+          },
+          "/Block/items/2/kind/Clause/value/Comparison/span": {
+            "start": 469,
+            "end": 495
+          },
+          "/Block/items/2/kind/Clause/value/Comparison/left/MemberAccess/span": {
+            "start": 469,
+            "end": 490
+          },
+          "/Block/items/2/kind/Clause/value/Comparison/left/MemberAccess/object/MemberAccess/span": {
+            "start": 469,
+            "end": 483
+          },
+          "/Block/items/2/kind/Clause/value/Comparison/left/MemberAccess/object/MemberAccess/object/Ident/span": {
+            "start": 469,
+            "end": 476
+          },
+          "/Block/items/2/kind/Clause/value/Comparison/left/MemberAccess/object/MemberAccess/field/span": {
+            "start": 477,
+            "end": 483
+          },
+          "/Block/items/2/kind/Clause/value/Comparison/left/MemberAccess/field/span": {
+            "start": 484,
+            "end": 490
+          },
+          "/Block/items/2/kind/Clause/value/Comparison/right/NumberLiteral/span": {
+            "start": 494,
+            "end": 495
+          },
+          "/Block/items/3/span": {
+            "start": 500,
+            "end": 572
+          },
+          "/Block/items/3/kind/Clause/value/Block/span": {
+            "start": 517,
+            "end": 572
+          },
+          "/Block/items/3/kind/Clause/value/Block/items/0/Comparison/span": {
+            "start": 517,
+            "end": 540
+          },
+          "/Block/items/3/kind/Clause/value/Block/items/0/Comparison/left/MemberAccess/span": {
+            "start": 517,
+            "end": 531
+          },
+          "/Block/items/3/kind/Clause/value/Block/items/0/Comparison/left/MemberAccess/object/Ident/span": {
+            "start": 517,
+            "end": 524
+          },
+          "/Block/items/3/kind/Clause/value/Block/items/0/Comparison/left/MemberAccess/field/span": {
+            "start": 525,
+            "end": 531
+          },
+          "/Block/items/3/kind/Clause/value/Block/items/0/Comparison/right/Ident/span": {
+            "start": 534,
+            "end": 540
+          },
+          "/Block/items/3/kind/Clause/value/Block/items/1/Comparison/span": {
+            "start": 549,
+            "end": 572
+          },
+          "/Block/items/3/kind/Clause/value/Block/items/1/Comparison/left/MemberAccess/span": {
+            "start": 549,
+            "end": 566
+          },
+          "/Block/items/3/kind/Clause/value/Block/items/1/Comparison/left/MemberAccess/object/Ident/span": {
+            "start": 549,
+            "end": 556
+          },
+          "/Block/items/3/kind/Clause/value/Block/items/1/Comparison/left/MemberAccess/field/span": {
+            "start": 557,
+            "end": 566
+          },
+          "/Block/items/3/kind/Clause/value/Block/items/1/Comparison/right/Now/span": {
+            "start": 569,
+            "end": 572
+          }
+        }
+      },
+      "meaning": "resolved",
+      "specified": "resolved",
+      "binding": "bound",
+      "evidence": "passing-tests",
+      "freshness": "current",
+      "fingerprint": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+      "check_ids": [
+        "billing.issue"
+      ],
+      "required_coverage": [
+        "behavior",
+        "rule-success.IssueInvoice",
+        "rule-failure.IssueInvoice.1",
+        "rule-failure.IssueInvoice.2",
+        "when-set.IssueInvoice.Invoice.issued_at"
+      ],
+      "uncovered": [],
+      "stale_checks": [],
+      "missing_evidence": [],
+      "missing_artifacts": [],
+      "reasons": [],
+      "implementation": {
+        "status": "bound",
+        "claim": "declared binding; not proof of conformance"
+      },
+      "verification": {
+        "status": "passing-tests",
+        "method": "target-tests",
+        "freshness": "current",
+        "scope": "declared tests and coverage against this Allium revision; not a proof of completeness"
+      },
+      "purpose": "exploration"
+    },
+    {
+      "intent_id": "billing.surface",
+      "name": "Billing",
+      "kind": "surface",
+      "target_id": "python",
+      "source": {
+        "file": "specs/billing/invoices.allium",
+        "line": 29,
+        "column": 1,
+        "byte_start": 576,
+        "byte_end": 689,
+        "commit": "ac664470520d52168457dd274ba9929668cbb836",
+        "selector": "Surface:Billing",
+        "ast_spans": {
+          "/Block/span": {
+            "start": 576,
+            "end": 689
+          },
+          "/Block/name/span": {
+            "start": 584,
+            "end": 591
+          },
+          "/Block/items/0/span": {
+            "start": 598,
+            "end": 642
+          },
+          "/Block/items/0/kind/Clause/value/Call/span": {
+            "start": 608,
+            "end": 642
+          },
+          "/Block/items/0/kind/Clause/value/Call/function/Ident/span": {
+            "start": 608,
+            "end": 621
+          },
+          "/Block/items/0/kind/Clause/value/Call/args/0/Named/span": {
+            "start": 622,
+            "end": 641
+          },
+          "/Block/items/0/kind/Clause/value/Call/args/0/Named/name/span": {
+            "start": 622,
+            "end": 628
+          },
+          "/Block/items/0/kind/Clause/value/Call/args/0/Named/value/QualifiedName/span": {
+            "start": 630,
+            "end": 641
+          },
+          "/Block/items/1/span": {
+            "start": 647,
+            "end": 687
+          },
+          "/Block/items/1/kind/Clause/value/Call/span": {
+            "start": 657,
+            "end": 687
+          },
+          "/Block/items/1/kind/Clause/value/Call/function/Ident/span": {
+            "start": 657,
+            "end": 669
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/0/Named/span": {
+            "start": 670,
+            "end": 686
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/0/Named/name/span": {
+            "start": 670,
+            "end": 677
+          },
+          "/Block/items/1/kind/Clause/value/Call/args/0/Named/value/Ident/span": {
+            "start": 679,
+            "end": 686
+          }
+        }
+      },
+      "meaning": "resolved",
+      "specified": "resolved",
+      "binding": "bound",
+      "evidence": "passing-tests",
+      "freshness": "current",
+      "fingerprint": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+      "check_ids": [
+        "billing.surface"
+      ],
+      "required_coverage": [
+        "behavior",
+        "surface-actor.Billing",
+        "surface-provides.Billing@1",
+        "surface-provides.Billing@2"
+      ],
+      "uncovered": [],
+      "stale_checks": [],
+      "missing_evidence": [],
+      "missing_artifacts": [],
+      "reasons": [],
+      "implementation": {
+        "status": "bound",
+        "claim": "declared binding; not proof of conformance"
+      },
+      "verification": {
+        "status": "passing-tests",
+        "method": "target-tests",
+        "freshness": "current",
+        "scope": "declared tests and coverage against this Allium revision; not a proof of completeness"
+      },
+      "purpose": "exploration"
+    },
+    {
+      "intent_id": "money.value",
+      "name": "Money",
+      "kind": "value-type",
+      "target_id": "python",
+      "source": {
+        "file": "specs/shared/money.allium",
+        "line": 2,
+        "column": 1,
+        "byte_start": 13,
+        "byte_end": 116,
+        "commit": "ac664470520d52168457dd274ba9929668cbb836",
+        "selector": "Value:Money",
+        "ast_spans": {
+          "/Block/span": {
+            "start": 13,
+            "end": 116
+          },
+          "/Block/name/span": {
+            "start": 19,
+            "end": 24
+          },
+          "/Block/items/0/span": {
+            "start": 31,
+            "end": 46
+          },
+          "/Block/items/0/kind/Assignment/name/span": {
+            "start": 31,
+            "end": 37
+          },
+          "/Block/items/0/kind/Assignment/value/Ident/span": {
+            "start": 39,
+            "end": 46
+          },
+          "/Block/items/1/span": {
+            "start": 51,
+            "end": 67
+          },
+          "/Block/items/1/kind/Assignment/name/span": {
+            "start": 51,
+            "end": 59
+          },
+          "/Block/items/1/kind/Assignment/value/Ident/span": {
+            "start": 61,
+            "end": 67
+          },
+          "/Block/items/2/span": {
+            "start": 72,
+            "end": 114
+          },
+          "/Block/items/2/kind/InvariantBlock/name/span": {
+            "start": 82,
+            "end": 93
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/span": {
+            "start": 96,
+            "end": 112
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/left/MemberAccess/span": {
+            "start": 96,
+            "end": 107
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/left/MemberAccess/object/This/span": {
+            "start": 96,
+            "end": 100
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/left/MemberAccess/field/span": {
+            "start": 101,
+            "end": 107
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/right/NumberLiteral/span": {
+            "start": 111,
+            "end": 112
+          }
+        }
+      },
+      "meaning": "resolved",
+      "specified": "resolved",
+      "binding": "bound",
+      "evidence": "passing-tests",
+      "freshness": "current",
+      "fingerprint": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+      "check_ids": [
+        "money.value"
+      ],
+      "required_coverage": [
+        "behavior",
+        "value-equality.Money",
+        "entity-fields.Money"
+      ],
+      "uncovered": [],
+      "stale_checks": [],
+      "missing_evidence": [],
+      "missing_artifacts": [],
+      "reasons": [],
+      "implementation": {
+        "status": "bound",
+        "claim": "declared binding; not proof of conformance"
+      },
+      "verification": {
+        "status": "passing-tests",
+        "method": "target-tests",
+        "freshness": "current",
+        "scope": "declared tests and coverage against this Allium revision; not a proof of completeness"
+      },
+      "purpose": "exploration"
+    }
+  ],
+  "changes": {
+    "added": [
+      "arithmetic.goal.exact",
+      "arithmetic.module",
+      "arithmetic.refinement.sum",
+      "arithmetic.sum",
+      "arithmetic.surface",
+      "arithmetic.total",
+      "billing.create",
+      "billing.goal.issue",
+      "billing.import.money",
+      "billing.invoice",
+      "billing.issue",
+      "billing.module",
+      "billing.refinement.issue",
+      "billing.surface",
+      "money.module",
+      "money.value"
+    ],
+    "removed": [],
+    "changed": []
+  }
+}

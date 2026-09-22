@@ -1,0 +1,194 @@
+{
+  "diagnostics": [],
+  "obligations": [
+    {
+      "category": "value_equality",
+      "description": "Verify value type Selection has structural equality",
+      "id": "value-equality.Selection",
+      "source_construct": "Selection",
+      "source_span": {
+        "end": 544,
+        "start": 253
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on Selection are present with correct types",
+      "detail": {
+        "fields": [
+          "schema",
+          "graph_fingerprint",
+          "basis_id",
+          "purpose",
+          "focus",
+          "max_definitions",
+          "scope",
+          "nodes",
+          "edges",
+          "complete",
+          "frontier",
+          "id"
+        ]
+      },
+      "id": "entity-fields.Selection",
+      "source_construct": "Selection",
+      "source_span": {
+        "end": 544,
+        "start": 253
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type Packet has structural equality",
+      "id": "value-equality.Packet",
+      "source_construct": "Packet",
+      "source_span": {
+        "end": 816,
+        "start": 545
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on Packet are present with correct types",
+      "detail": {
+        "fields": [
+          "schema",
+          "graph_fingerprint",
+          "basis_id",
+          "purpose",
+          "focus",
+          "max_definitions",
+          "max_bytes",
+          "query_id",
+          "closure",
+          "authority",
+          "index",
+          "id"
+        ]
+      },
+      "id": "entity-fields.Packet",
+      "source_construct": "Packet",
+      "source_span": {
+        "end": 816,
+        "start": 545
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type Page has structural equality",
+      "id": "value-equality.Page",
+      "source_construct": "Page",
+      "source_span": {
+        "end": 1182,
+        "start": 817
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on Page are present with correct types",
+      "detail": {
+        "fields": [
+          "schema",
+          "packet_id",
+          "query_id",
+          "graph_fingerprint",
+          "resource",
+          "max_bytes",
+          "encoding",
+          "offset",
+          "total",
+          "items",
+          "text",
+          "next_cursor",
+          "id"
+        ]
+      },
+      "id": "entity-fields.Page",
+      "source_construct": "Page",
+      "source_span": {
+        "end": 1182,
+        "start": 817
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type Freshness has structural equality",
+      "id": "value-equality.Freshness",
+      "source_construct": "Freshness",
+      "source_span": {
+        "end": 1319,
+        "start": 1183
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on Freshness are present with correct types",
+      "detail": {
+        "fields": [
+          "schema",
+          "packet_id",
+          "status",
+          "reasons",
+          "authority"
+        ]
+      },
+      "id": "entity-fields.Freshness",
+      "source_construct": "Freshness",
+      "source_span": {
+        "end": 1319,
+        "start": 1183
+      }
+    },
+    {
+      "category": "contract_signature",
+      "description": "Verify implementation satisfies contract CompactDelivery.prepare",
+      "id": "contract-signature.CompactDelivery.prepare",
+      "source_construct": "CompactDelivery.prepare",
+      "source_span": {
+        "end": 1413,
+        "start": 1352
+      }
+    },
+    {
+      "category": "contract_signature",
+      "description": "Verify implementation satisfies contract CompactDelivery.read",
+      "id": "contract-signature.CompactDelivery.read",
+      "source_construct": "CompactDelivery.read",
+      "source_span": {
+        "end": 1525,
+        "start": 1418
+      }
+    },
+    {
+      "category": "contract_signature",
+      "description": "Verify implementation satisfies contract CompactDelivery.check",
+      "id": "contract-signature.CompactDelivery.check",
+      "source_construct": "CompactDelivery.check",
+      "source_span": {
+        "end": 1588,
+        "start": 1530
+      }
+    },
+    {
+      "category": "surface_actor",
+      "description": "Verify surface Retrieval is accessible only to the specified actor",
+      "id": "surface-actor.Retrieval",
+      "source_construct": "Retrieval",
+      "source_span": {
+        "end": 11894,
+        "start": 11263
+      }
+    },
+    {
+      "category": "surface_exposure",
+      "description": "Verify each exposed item on Retrieval is accessible",
+      "id": "surface-exposure.Retrieval",
+      "source_construct": "Retrieval",
+      "source_span": {
+        "end": 11326,
+        "start": 11287
+      }
+    }
+  ],
+  "version": 3
+}

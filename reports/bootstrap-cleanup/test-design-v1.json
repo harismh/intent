@@ -1,0 +1,269 @@
+{
+  "schema": "intent-independent-test-design-review/1",
+  "created_at": "2026-09-21T22:26:15.757894+00:00",
+  "verdict": "approved",
+  "reviewer": "/root/allium_work_host_architecture",
+  "author": "/root",
+  "canonical_spec": "specs/harness/bootstrap.allium",
+  "canonical_sha256": "9f47e19daae59e65cfc9d1b6b88a7cbee643cad4423e92ba4f7281034c0e85c6",
+  "test_file": "tools/bootstrap/tests/installation.rs",
+  "test_sha256": "058a70f04405a0dd41e6ee277c6ffd23302b9e9160abd908c032bd2ac1cc898f",
+  "test_count": 10,
+  "test_ids": [
+    "installs_pinned_vendored_cli_without_python_and_records_actual_bytes",
+    "rejects_modified_vendored_source_before_build_and_preserves_installation",
+    "rejects_undeclared_duplicate_escaping_and_symlink_source_paths",
+    "rejects_receipt_lock_mismatch_and_declared_upstream_modifications",
+    "failed_build_preserves_existing_binary_and_receipt",
+    "wrong_or_unsuccessful_version_cannot_replace_existing_installation",
+    "rejects_source_changes_during_build",
+    "accepts_clean_pinned_checkout_without_changing_its_git_state",
+    "rejects_wrong_revision_and_dirty_checkout",
+    "reports_invalid_arguments_and_installation_io_failures"
+  ],
+  "immutable_core_inputs": {
+    "specs/harness/bootstrap.allium": {
+      "sha256": "9f47e19daae59e65cfc9d1b6b88a7cbee643cad4423e92ba4f7281034c0e85c6",
+      "mode": 420
+    },
+    "tools/bootstrap/tests/installation.rs": {
+      "sha256": "058a70f04405a0dd41e6ee277c6ffd23302b9e9160abd908c032bd2ac1cc898f",
+      "mode": 420
+    },
+    "tools/bootstrap/Cargo.toml": {
+      "sha256": "68dd3f75eb301280bddc3f1e99133b4a1c8198665bf122986a2d638704a4fe99",
+      "mode": 420
+    },
+    "tools/bootstrap/Cargo.lock": {
+      "sha256": "cdcc6ddc722e721319dbe879e4960879ba333fd142c7b8445858de30bcea4520",
+      "mode": 420
+    }
+  },
+  "observed_preimplementation_subject": {
+    "path": "tools/bootstrap/src/main.rs",
+    "sha256": "e3fa8776165fcbe111fc5d3f5ba0c7b4817eb11bba330c8e5a3145ef600efca9",
+    "status": "exit-2 stub; observed only, intentionally not an immutable implementation baseline"
+  },
+  "findings": [],
+  "resolved_review_findings": [
+    {
+      "id": "post-build-validation",
+      "resolution": "The same case now mutates vendored source, external tracked source, provenance receipt and tool lock during the controlled build, requiring refusal and installed-state preservation."
+    },
+    {
+      "id": "version-token-boundary",
+      "resolution": "Near-match 3.6.10 is rejected in addition to unrelated version and unsuccessful version command."
+    },
+    {
+      "id": "external-git-state",
+      "resolution": "Success now compares symbolic HEAD and exact index bytes, with GIT_OPTIONAL_LOCKS=0 in independent Git observations."
+    }
+  ],
+  "assessment": [
+    "Ten actual compiled-installer process tests use controlled Cargo/rustc only to produce deterministic toolchain success/failure stimuli. They are not evidence that real Rust/Allium builds already succeeded.",
+    "Successful setup controls precede refusal scenarios. The exit-2 stub will fail the required success boundary; a retained preimplementation red must describe that observation and not mislabel unexecuted refusal branches as proven negative behavior.",
+    "The five generated structural suggestions plus six prose obligations map to the evidence modes below. Eleven mapped obligations are not eleven independently executed behaviors. No authentication, native harness policy, scheduler or acceptance rule is added.",
+    "The real two-wrapper, no-Python, argument-forwarding and installed-resource smoke is required in addition to these ten cases. Static guide/history checks remain explicit separate evidence.",
+    "No source, test, prior freeze or historical report was edited by the independent reviewer, and no generated test method was executed during this review."
+  ],
+  "coverage": [
+    {
+      "id": "value-equality.SetupCompletion",
+      "origin": "planner",
+      "coverage_mode": "structural-process-projection",
+      "cases": [
+        "installs_pinned_vendored_cli_without_python_and_records_actual_bytes"
+      ],
+      "explanation": "SetupCompletion is the captured process stdout/stderr/status tuple. Existing standard process values supply the structural representation; no new runtime DTO/equality API is invented."
+    },
+    {
+      "id": "entity-fields.SetupCompletion",
+      "origin": "planner",
+      "coverage_mode": "process-result-projection",
+      "cases": [
+        "installs_pinned_vendored_cli_without_python_and_records_actual_bytes",
+        "rejects_modified_vendored_source_before_build_and_preserves_installation",
+        "rejects_undeclared_duplicate_escaping_and_symlink_source_paths",
+        "rejects_receipt_lock_mismatch_and_declared_upstream_modifications",
+        "failed_build_preserves_existing_binary_and_receipt",
+        "wrong_or_unsuccessful_version_cannot_replace_existing_installation",
+        "rejects_source_changes_during_build",
+        "accepts_clean_pinned_checkout_without_changing_its_git_state",
+        "rejects_wrong_revision_and_dirty_checkout",
+        "reports_invalid_arguments_and_installation_io_failures"
+      ],
+      "explanation": "Tests observe typed process status and captured byte streams, decoding the documented textual values where asserted."
+    },
+    {
+      "id": "contract-signature.InstallToolchain.install",
+      "origin": "planner",
+      "coverage_mode": "direct-process-boundary",
+      "cases": [
+        "installs_pinned_vendored_cli_without_python_and_records_actual_bytes",
+        "rejects_modified_vendored_source_before_build_and_preserves_installation",
+        "rejects_undeclared_duplicate_escaping_and_symlink_source_paths",
+        "rejects_receipt_lock_mismatch_and_declared_upstream_modifications",
+        "failed_build_preserves_existing_binary_and_receipt",
+        "wrong_or_unsuccessful_version_cannot_replace_existing_installation",
+        "rejects_source_changes_during_build",
+        "accepts_clean_pinned_checkout_without_changing_its_git_state",
+        "rejects_wrong_revision_and_dirty_checkout",
+        "reports_invalid_arguments_and_installation_io_failures"
+      ],
+      "explanation": "The actual compiled installer receives argument vectors and returns captured process results; unknown arguments are explicitly exercised."
+    },
+    {
+      "id": "surface-actor.LocalSetup",
+      "origin": "planner",
+      "coverage_mode": "local-os-caller-adaptation",
+      "cases": [
+        "installs_pinned_vendored_cli_without_python_and_records_actual_bytes",
+        "accepts_clean_pinned_checkout_without_changing_its_git_state"
+      ],
+      "explanation": "The empty Installer actor maps to the invoking local OS user. The contract declares no application authentication or separate actor policy; tests do not claim one."
+    },
+    {
+      "id": "surface-exposure.LocalSetup",
+      "origin": "planner",
+      "coverage_mode": "direct-process-boundary",
+      "cases": [
+        "installs_pinned_vendored_cli_without_python_and_records_actual_bytes",
+        "reports_invalid_arguments_and_installation_io_failures"
+      ],
+      "explanation": "Successful and rejected invocations expose stdout, stderr and exit status to the caller."
+    },
+    {
+      "id": "NoPythonInstallation",
+      "origin": "prose",
+      "coverage_mode": "process-tests-plus-required-real-smoke",
+      "cases": [
+        "installs_pinned_vendored_cli_without_python_and_records_actual_bytes"
+      ],
+      "external_obligations": [
+        "real-two-wrapper-setup",
+        "real-build-arguments-and-python-denial"
+      ]
+    },
+    {
+      "id": "PinnedSources",
+      "origin": "prose",
+      "coverage_mode": "direct-process-tests-plus-source-review",
+      "cases": [
+        "rejects_modified_vendored_source_before_build_and_preserves_installation",
+        "rejects_undeclared_duplicate_escaping_and_symlink_source_paths",
+        "rejects_receipt_lock_mismatch_and_declared_upstream_modifications",
+        "rejects_source_changes_during_build",
+        "accepts_clean_pinned_checkout_without_changing_its_git_state",
+        "rejects_wrong_revision_and_dirty_checkout"
+      ],
+      "explanation": "Covers exact inventory/refusal, receipt-lock disagreement, four post-build mutation forms, external clean exact revision and retained symbolic HEAD/index. Real source-selection/build placement is also inspected at the external smoke."
+    },
+    {
+      "id": "ExplicitBuild",
+      "origin": "prose",
+      "coverage_mode": "process-tests-plus-required-real-smoke",
+      "cases": [
+        "installs_pinned_vendored_cli_without_python_and_records_actual_bytes",
+        "failed_build_preserves_existing_binary_and_receipt",
+        "accepts_clean_pinned_checkout_without_changing_its_git_state"
+      ],
+      "external_obligations": [
+        "real-build-arguments-and-python-denial"
+      ],
+      "explanation": "Controlled Cargo tests observe selected toolchain, host and locked/offline arguments. Real wrapper forwarding remains an explicit separate gate; Cargo offline behavior is delegated to actual Cargo, not reimplemented."
+    },
+    {
+      "id": "ValidatedInstallation",
+      "origin": "prose",
+      "coverage_mode": "direct-process-tests-plus-real-receipt",
+      "cases": [
+        "installs_pinned_vendored_cli_without_python_and_records_actual_bytes",
+        "rejects_modified_vendored_source_before_build_and_preserves_installation",
+        "rejects_undeclared_duplicate_escaping_and_symlink_source_paths",
+        "rejects_receipt_lock_mismatch_and_declared_upstream_modifications",
+        "failed_build_preserves_existing_binary_and_receipt",
+        "wrong_or_unsuccessful_version_cannot_replace_existing_installation",
+        "rejects_source_changes_during_build",
+        "accepts_clean_pinned_checkout_without_changing_its_git_state",
+        "rejects_wrong_revision_and_dirty_checkout",
+        "reports_invalid_arguments_and_installation_io_failures"
+      ],
+      "external_obligations": [
+        "real-installed-resources-and-receipt"
+      ],
+      "explanation": "Success checks actual file hash/version/output/mode/path; refused source/build/version paths preserve the sentinel installation, including near-match 3.6.10 rejection; installation I/O cannot yield a success or new matching receipt. This does not add a crash-atomic two-file installation contract."
+    },
+    {
+      "id": "SeparateRequirements",
+      "origin": "prose",
+      "coverage_mode": "independent-static-document-review-plus-real-inspection",
+      "cases": [],
+      "external_obligations": [
+        "guides-and-current-profile",
+        "real-installed-resources-and-receipt"
+      ]
+    },
+    {
+      "id": "EvidenceRemainsHistorical",
+      "origin": "prose",
+      "coverage_mode": "independent-preservation-and-profile-check",
+      "cases": [],
+      "external_obligations": [
+        "source-and-history-preservation",
+        "guides-and-current-profile"
+      ]
+    }
+  ],
+  "external_obligations": [
+    {
+      "id": "real-two-wrapper-setup",
+      "status": "required-before-convergence",
+      "procedure": "In a fresh disposable source copy with spaces in its path, invoke setup_native.sh --offline from outside that copy and also invoke the standalone setup_allium.sh --offline entry point. Build the actual native harness, bootstrap and official pinned Allium CLI; do not substitute fake tool outputs. Retain commands, stdout, stderr, actual exits and resulting tool identities."
+    },
+    {
+      "id": "real-build-arguments-and-python-denial",
+      "status": "required-before-convergence",
+      "procedure": "Use explicit CARGO/RUSTC selection and transparent recording of real Cargo invocations. Verify --locked, --offline and the selected rustc host target across the relevant bootstrap/native/Allium builds, despite an inherited conflicting CARGO_BUILD_TARGET. Put rejecting python/python3 sentinels on PATH, retain their no-invocation observation, and independently inspect both wrappers and bootstrap for interpreter calls; do not claim sentinels alone prove absence of every possible absolute interpreter invocation."
+    },
+    {
+      "id": "real-installed-resources-and-receipt",
+      "status": "required-before-convergence",
+      "procedure": "Observe the actual installed Allium version and binary digest against installation.json and the unchanged lock. Run native lower, module-check and requirements against a real example without executing its optional Python/JavaScript target tests. Retain actual outputs and source/tool identity pins. A rebuilt disposable native binary is a new observed artifact; do not assert cross-path bitwise reproducibility."
+    },
+    {
+      "id": "guides-and-current-profile",
+      "status": "required-before-convergence",
+      "procedure": "Review the six evolved guides for Python-free installation/runtime versus contributor and optional target requirements. Run the unchanged nine-case promotion scope with the exact additive current profile and preserved installed native binary. Keep all 205 contributor case identities available; the nine-case focused run is not a fresh full205 result."
+    },
+    {
+      "id": "source-and-history-preservation",
+      "status": "required-before-convergence",
+      "procedure": "Verify the separately archived former Python installer against the sealed original bytes/mode, remove only its authorized active path, and leave the existing 34-member runtime archive unchanged. Compare native54 inputs, installed native binary, all earlier tests/freezes/reports/witnesses and real HEAD/refs/index with the parent before-state. Preserve all failed attempts and original historical profiles."
+    }
+  ],
+  "invocation_template": [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "tools/bootstrap/Cargo.toml",
+    "--target-dir",
+    "<fresh external target directory>",
+    "--test",
+    "installation",
+    "--",
+    "--nocapture"
+  ],
+  "execution_gate": "Retain the exact reviewed tests against the unchanged exit-2 stub before implementation. Then implement the bounded installer/wrappers without changing these tests; run the exact ten cases, focused promotion9, required real setup smoke and independent final checks. Approval is test design, not implementation conformance.",
+  "source_plan_pin": {
+    "sha256": "b173b186290850ae4c1eec978cfbe78e95213f0124c775214be8d39c9e02bd3e",
+    "mode": 420
+  },
+  "review_limitations": [
+    "POSIX process/filesystem profile; no Windows claim.",
+    "No adversarial concurrent writer or crash-atomic installation guarantee added.",
+    "No broad205 conformance rerun occurred or is inferred here.",
+    "No real model execution, native rebuild in the user repository, adoption or Git mutation is authorized by this approval."
+  ]
+}

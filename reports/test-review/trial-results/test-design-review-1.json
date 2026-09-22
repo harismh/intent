@@ -1,0 +1,66 @@
+{
+  "schema": "intent-test-design-review/1",
+  "baseline": {
+    "source_commit": null,
+    "files": {
+      "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/test-review-v0.8/trial/specs/hold.allium": "8aaa88c2d98c630ed2f73b22a62a0483798e7f0646d964d291bac0a43f0a2b4c",
+      "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/test-review-v0.8/trial/implementations/python/tests.py": "9d6394bcbf358f93eaa5f028d3b30fb663c3ffb469cc80dbf2708d1979fce685",
+      "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/test-review-v0.8/trial/project.json": "682de0b7af285c16172d8d057b16eab4bf8b654e7240927ab483730fec074a1d",
+      "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/test-review-v0.8/trial/catalog.json": "81d1effcf05577722a85ad316ce744617b2c85e9fabff2db74cdbff27d830329",
+      "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/test-review-v0.8/trial/targets.json": "8645657a8b3c7c3d72efc84aad1273ac320602a10e62eaed261266e3b3e63ab5",
+      "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/test-review-v0.8/trial/reconciliation.json": "b9fada34a280f5187fb240b1b19299cafed04d582a6f4afddc5061e29ff3496f"
+    },
+    "scope": [
+      "hold.refinement",
+      "hold.entity",
+      "hold.create",
+      "hold.expire",
+      "hold.surface"
+    ],
+    "targets": [
+      "python"
+    ]
+  },
+  "reviewer": {
+    "kind": "agent",
+    "id": "/root/graph_changing_basis",
+    "test_author": "/root"
+  },
+  "verdict": "changes-requested",
+  "checks": [
+    {
+      "name": "expectations",
+      "result": "pass",
+      "evidence": "For the cases actually exercised, expected records and rejection outcomes follow specs/hold.allium:3-36. Negative/zero/positive integer deadlines and empty/Unicode IDs are valid. Full expected records enforce the authored fields and conservation on covered success cases. tests.py:72 uses > only on the sampled ticks -1 and 1; it gives correct answers there but omits the distinguishing equality case. No expected answer is computed by calling the subject under test."
+    },
+    {
+      "name": "coverage",
+      "result": "fail",
+      "evidence": "TD-01 omits the >= equality partition in both direct expiry and surface visibility. TD-02 omits nonzero deadlines from surface tests. Both deliberately wrong in-memory counterexamples passed all four groups. Reconciliation contains 13 planner instances, 4 generic declaration items and 3 manual source-review rows; these map to 4 executable groups, not 20 independent assertions. Native assertion count was not measured. Planner mappings and ordinary syntax success do not discharge the omitted source distinctions."
+    },
+    {
+      "name": "observation",
+      "result": "pass",
+      "evidence": "Inspection of tests.py:6 and targets.json confirms direct calls to the bound native app functions; there is no restoring adapter or mock in the authored test path. Rejection cases catch the specific Rejected exception and compare the same input with its pre-call snapshot. The broad outer exception handler records failure, not success. For supplementary test discrimination only, the reviewer executed the unchanged test definitions against two explicitly hypothetical in-memory app modules derived from Allium; these were not real target executions or implementation evidence. app.py was neither read nor imported."
+    },
+    {
+      "name": "judgment",
+      "result": "pass",
+      "evidence": "The main contract specifies an exact integer >= boundary, two lifecycle states, preservation and opaque identifiers. These draft defects are technically resolvable from Allium without a human decision. Finite examples remain finite evidence. Official read-only check and analyse both returned exit 0 with empty findings for the main source; they do not assess test adequacy."
+    }
+  ],
+  "findings": [
+    {
+      "source": "specs/hold.allium:22; specs/hold.allium:32 (hold.expire and hold.surface)",
+      "test": "implementations/python/tests.py:11-17,51-54,60-61,68-75",
+      "reason": "TD-01: Exact-deadline success is never exercised for an open hold. later_expiry uses only offsets 1 and 10; lifecycle expires at 1 after deadline 0; boundary uses ticks -1 and 1. The terminal record tested at tick 0 does not cover open-hold equality. Source requires current_tick >= expires_at, so equality must allow expire and expose it at HoldBoundary. An in-memory counterexample using strict > in expire and available passed all four existing groups while rejecting an open hold at deadline=100,current_tick=100. Add equality success and full preserved-field expectations for open holds across negative, zero and positive deadlines, plus matching surface availability; retain before-deadline and terminal rejection cases. No Allium or human-policy change is needed."
+    },
+    {
+      "source": "specs/hold.allium:31-32 (HoldBoundary expiry guard)",
+      "test": "implementations/python/tests.py:68-75",
+      "reason": "TD-02: Surface coverage uses expires_at=0 exclusively. It cannot distinguish comparison with the supplied deadline from a hardcoded zero threshold. An independent in-memory counterexample with correct native expiry but available exposing expiry whenever tick>0 passed all four groups; for an open hold with expires_at=100,current_tick=1 it wrongly exposed expire. Parameterize surface cases with negative, zero and positive deadlines and ticks deadline-1, deadline, deadline+1; include translated pairs such as deadline=-10,tick=-9 and deadline=100,tick=1. Expected sets must follow Allium directly. Reconcile these source-specific cases rather than treating planner surface-provides coverage as sufficient."
+    }
+  ],
+  "human_judgments": [],
+  "summary": "Changes requested before freezing the test baseline: cover equality and deadline-relative surface visibility. Two explicit wrong interpretations survived every draft group. Source/tests/mappings/reconciliation hashes were rechecked unchanged; implementation bodies and setup.json were not read. No Git repository was present, so source_commit is null. Review timing and token usage were not independently measured."
+}

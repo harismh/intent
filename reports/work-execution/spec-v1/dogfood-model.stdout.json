@@ -1,0 +1,11 @@
+{
+  "diagnostics": [],
+  "entities": [
+    {
+      "fields": [],
+      "kind": "internal",
+      "name": "LocalInvocation"
+    }
+  ],
+  "version": 3
+}

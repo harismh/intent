@@ -1,0 +1,139 @@
+{
+  "schema": "intent-independent-weed-review/1",
+  "created_at": "2026-09-21T00:36:25.792829+00:00",
+  "mode": "check",
+  "verdict": "changes-needed",
+  "reviewer": "/root/allium_propagate_work_execution",
+  "native_implementation_authorship": false,
+  "subject": "reports/work-execution/weed-v4/subject-before.json",
+  "binary_sha256": "9d6c0a1515206df06e465b0f38fbf7941e6e2dfc189f0bdf19f33bba62a029d0",
+  "findings": [
+    {
+      "id": "WEED-01",
+      "subject": "WorkAttempt terminal state and observation replay",
+      "classification": "code-bug",
+      "blocking": true,
+      "spec": "specs/harness/work-execution.allium:359-367 declares stopped terminal; ObserveRunningHost at 438-448 accepts starting/uncertain, and RetainUncertainHost at 478-488 accepts starting/running.",
+      "code": "native/src/work_execution.rs:531-560 validates observation identity but omits a status-transition check; validate_attempt at 424-479 only requires stopped observations to be quiescent.",
+      "observed": "Against build-v4, public work-show returned exit 0 and exposed running/nonquiescent and uncertain/nonquiescent attempts after a previously stopped/quiescent attempt. The synthetic appended records retain the exact original prefix, correct predecessor fingerprint, current attempt/fence/workspace/session and valid local hash.",
+      "consequence": "An invalid transition is accepted as durable work state, contradicting the terminal state contract.",
+      "correction_boundary": "Validate allowed state pairs; retain same-state observations. A stale owner non-stopped observation after an already-durable current same-fence stopped state must not revive it. A later stopped observation may seal actual exit evidence. Do not add unrelated terminal metadata or outcome immutability.",
+      "runtime_race_limit": "Code inspection also identifies a possible owner/recovery ordering; this probe does not claim to have reproduced that OS race.",
+      "evidence": "reports/work-execution/weed-v4/terminal-attempt-observation-v4.json"
+    }
+  ],
+  "hardening_suggestions": [],
+  "construct_and_boundary_review": [
+    {
+      "spec": "DurableWorkAuthority.CanonicalWorkDefinition; DependencyIdentity; CreateReferencedWork; UniqueWorkIds",
+      "code": [
+        "native/src/work_execution.rs:358",
+        "native/src/work_execution.rs:695",
+        "native/src/work_execution.rs:715",
+        "native/src/codex_host.rs:479"
+      ],
+      "assessment": "Exact shapes, canonical requirement fingerprints at explicit base, inherited acceptance policy, dependency identity/completion and unique authority IDs are checked."
+    },
+    {
+      "spec": "AtomicInspectableHistory; ExclusiveFencedInvocation; CurrentAttemptOwnsFence",
+      "code": [
+        "native/src/work_execution.rs:131",
+        "native/src/work_execution.rs:250",
+        "native/src/work_execution.rs:481",
+        "native/src/work_execution.rs:1197"
+      ],
+      "assessment": "Immutable global prefix and record chain, compare-and-swap publication, unique attempts/current fences and cancellation monotonicity are present. Observation lifecycle validation has WEED-01."
+    },
+    {
+      "spec": "IsolatedPinnedWorkspace; ClaimFirstInvocation; ClaimExplicitContinuation",
+      "code": [
+        "native/src/work_execution.rs:54",
+        "native/src/codex_host.rs:478",
+        "native/src/codex_host.rs:690"
+      ],
+      "assessment": "Fresh managed worktrees at base; resume exact current session/workspace, quiescence, fresh attempt/fence; archival before native artifact reuse; no model or last-session selection. Fresh pending launch after stopped predecessor is confirmed by edge2 green."
+    },
+    {
+      "spec": "RecoverWithoutInventingProgress; RecoverRecordedWork; ProtectedOutputsBeforeEffects",
+      "code": [
+        "native/src/codex_host.rs:855",
+        "native/src/work_execution.rs:1012",
+        "native/src/work_execution.rs:1071",
+        "native/src/cli.rs:614"
+      ],
+      "assessment": "Recovery observes durable birth identity and process group without signaling stored PIDs. Output checks precede claims/control actions; pure durable work-show remains inspectable when runtime paths are obstructed."
+    },
+    {
+      "spec": "PinnedLoopBoundary; ExplicitSessionAndPermissions",
+      "code": [
+        "native/src/work_execution.rs:762",
+        "native/src/workflow.rs:625",
+        "native/src/codex_host.rs:522",
+        "native/src/codex_host.rs:561",
+        "native/src/codex_host.rs:712"
+      ],
+      "assessment": "Registered selections and inherited review floor feed the pinned existing prepare request before and after claim. Host receives saved request and immutable derived goal through direct argv/stdin with workspace-write and explicit resume session; upstream Allium retains semantic routing."
+    },
+    {
+      "spec": "ProcessEvidenceIsObservation; ObserveRunningHost; RetainHostProgress; ObserveStoppedHost; RetainUncertainHost",
+      "code": [
+        "native/src/codex_host.rs:340",
+        "native/src/codex_host.rs:432",
+        "native/src/codex_host.rs:768",
+        "native/src/work_execution.rs:531"
+      ],
+      "assessment": "Raw logs, version, invocation, session, exit and content hashes retained; malformed/failure/missing events cannot certify success; unknown well-formed types do not substitute required evidence. Attempt state replay has WEED-01."
+    },
+    {
+      "spec": "BoundedOwnedCancellation; GracefulSupervisorInterruption; HoldDependentExecution; ReleaseHoldToPending; ReleaseHoldToAcceptance; CancelWorkDurably; HeldWorkRetainsHold; OnlyHumanSuppliesHoldResolution",
+      "code": [
+        "native/src/codex_host.rs:284",
+        "native/src/codex_host.rs:646",
+        "native/src/codex_host.rs:794",
+        "native/src/work_execution.rs:562",
+        "native/src/work_execution.rs:664"
+      ],
+      "assessment": "Durable cancel/hold intent precedes owned supervisor stop. SIGTERM path retains evidence and stopped/quiescent result or visible uncertainty; dispositions preserved. Holds require explicit human resolution. Hold cancellation flag is independently red/green confirmed."
+    },
+    {
+      "spec": "CandidateHandoffPreservesGates; ObserveExactRequiredAdoption; CompletionIsHistoricalEvidence; ReportCandidateForExistingAcceptance; CompleteObservedAcceptedWork; CompletedWorkNamesExactCandidate",
+      "code": [
+        "native/src/work_execution.rs:787",
+        "native/src/work_execution.rs:944",
+        "native/src/work_execution.rs:1163"
+      ],
+      "assessment": "Candidate equals managed HEAD after quiescence. Completion traverses accepted-record predecessor links, requires decision/exact source/authority/config/meaning/targets, validates retained review/evidence/witness historically, and does not advance accepted state."
+    },
+    {
+      "spec": "WorkManagement; HostObservationBoundary",
+      "code": [
+        "native/src/cli.rs:58",
+        "native/src/cli.rs:638",
+        "native/src/cli.rs:1220",
+        "native/src/work_execution.rs:1041",
+        "native/src/codex_host.rs:478"
+      ],
+      "assessment": "Eleven public commands and help entries exist; local authority is a trusted-access profile, not authenticated actor proof. Host-only observations have owner fence checks."
+    }
+  ],
+  "reconstructed_lifecycle": {
+    "work": "pending -> active -> pending; pending -> awaiting_acceptance; awaiting_acceptance -> active or completed; pending/active/awaiting -> held -> pending/awaiting; pending/active/held/awaiting -> cancelled; completed immutable, cancelled disposition retained.",
+    "attempt": "starting -> running/stopped/uncertain; running -> stopped/uncertain; uncertain -> running/stopped is possible through the existing owner/recovery paths. Missing replay guard also admits terminal/backward changes; WEED-01."
+  },
+  "verification": {
+    "allium_check": "reports/work-execution/weed-v4/allium-check.json",
+    "allium_analyse": "reports/work-execution/weed-v4/allium-analyse.json",
+    "main189": "reports/work-execution/implementation-full-v4.json",
+    "edge2": "reports/work-execution/edge-regressions/green-build-v4.json",
+    "main189_passed": true,
+    "edge2_passed": true,
+    "probe": "reports/work-execution/weed-v4/terminal-attempt-observation-v4.json"
+  },
+  "limits": [
+    "This is independent implementation/spec check mode; no native source or frozen behavioral inputs were edited.",
+    "Deterministic subprocess fixtures are not actual-model convergence or live Codex interruption proof.",
+    "A green reviewed suite does not override the observed additional canonical divergence.",
+    "Historical frozen main189/help1/edge2/controller inputs remain separately governed.",
+    "Help discovery of four review commands belongs to its separate intentionally unpatched dogfood scope and is not relabeled as a work-execution divergence."
+  ]
+}

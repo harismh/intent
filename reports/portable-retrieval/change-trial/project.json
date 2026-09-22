@@ -1,0 +1,17 @@
+{
+  "schema": "intent-allium-project/1",
+  "namespace": "harness",
+  "files": [
+    "specs/retrieval/delivery.allium"
+  ],
+  "identities": {
+    "specs/retrieval/delivery.allium#Module": "retrieval.module",
+    "specs/retrieval/delivery.allium#Contract:CompactDelivery": "retrieval.delivery",
+    "specs/retrieval/delivery.allium#Surface:Retrieval": "retrieval.surface",
+    "specs/retrieval/delivery.allium#Value:Selection": "retrieval.selection",
+    "specs/retrieval/delivery.allium#Value:Packet": "retrieval.packet",
+    "specs/retrieval/delivery.allium#Value:Page": "retrieval.page",
+    "specs/retrieval/delivery.allium#Value:Freshness": "retrieval.freshness"
+  },
+  "catalogs": []
+}

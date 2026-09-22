@@ -1,0 +1,1041 @@
+{
+  "diagnostics": [],
+  "obligations": [
+    {
+      "category": "value_equality",
+      "description": "Verify value type Contributor has structural equality",
+      "id": "value-equality.Contributor",
+      "source_construct": "Contributor",
+      "source_span": {
+        "end": 1005,
+        "start": 943
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on Contributor are present with correct types",
+      "detail": {
+        "fields": [
+          "id",
+          "kind"
+        ]
+      },
+      "id": "entity-fields.Contributor",
+      "source_construct": "Contributor",
+      "source_span": {
+        "end": 1005,
+        "start": 943
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type ScopeSelection has structural equality",
+      "id": "value-equality.ScopeSelection",
+      "source_construct": "ScopeSelection",
+      "source_span": {
+        "end": 1082,
+        "start": 1007
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on ScopeSelection are present with correct types",
+      "detail": {
+        "fields": [
+          "subjects",
+          "targets"
+        ]
+      },
+      "id": "entity-fields.ScopeSelection",
+      "source_construct": "ScopeSelection",
+      "source_span": {
+        "end": 1082,
+        "start": 1007
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type DefinitionPin has structural equality",
+      "id": "value-equality.DefinitionPin",
+      "source_construct": "DefinitionPin",
+      "source_span": {
+        "end": 1155,
+        "start": 1084
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on DefinitionPin are present with correct types",
+      "detail": {
+        "fields": [
+          "subject",
+          "definition_hash"
+        ]
+      },
+      "id": "entity-fields.DefinitionPin",
+      "source_construct": "DefinitionPin",
+      "source_span": {
+        "end": 1155,
+        "start": 1084
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type RevisionReference has structural equality",
+      "id": "value-equality.RevisionReference",
+      "source_construct": "RevisionReference",
+      "source_span": {
+        "end": 1220,
+        "start": 1157
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on RevisionReference are present with correct types",
+      "detail": {
+        "fields": [
+          "id",
+          "revision"
+        ]
+      },
+      "id": "entity-fields.RevisionReference",
+      "source_construct": "RevisionReference",
+      "source_span": {
+        "end": 1220,
+        "start": 1157
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type OriginatingNeed has structural equality",
+      "id": "value-equality.OriginatingNeed",
+      "source_construct": "OriginatingNeed",
+      "source_span": {
+        "end": 1322,
+        "start": 1222
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on OriginatingNeed are present with correct types",
+      "detail": {
+        "fields": [
+          "description",
+          "reference",
+          "intended_outcome"
+        ]
+      },
+      "id": "entity-fields.OriginatingNeed",
+      "source_construct": "OriginatingNeed",
+      "source_span": {
+        "end": 1322,
+        "start": 1222
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type RequirementRevision has structural equality",
+      "id": "value-equality.RequirementRevision",
+      "source_construct": "RequirementRevision",
+      "source_span": {
+        "end": 1560,
+        "start": 1324
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on RequirementRevision are present with correct types",
+      "detail": {
+        "fields": [
+          "id",
+          "revision",
+          "previous_revision",
+          "need",
+          "supplier",
+          "scope",
+          "definitions",
+          "assumptions"
+        ]
+      },
+      "id": "entity-fields.RequirementRevision",
+      "source_construct": "RequirementRevision",
+      "source_span": {
+        "end": 1560,
+        "start": 1324
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type DecisionOption has structural equality",
+      "id": "value-equality.DecisionOption",
+      "source_construct": "DecisionOption",
+      "source_span": {
+        "end": 1625,
+        "start": 1562
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on DecisionOption are present with correct types",
+      "detail": {
+        "fields": [
+          "id",
+          "description"
+        ]
+      },
+      "id": "entity-fields.DecisionOption",
+      "source_construct": "DecisionOption",
+      "source_span": {
+        "end": 1625,
+        "start": 1562
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type DecisionRevision has structural equality",
+      "id": "value-equality.DecisionRevision",
+      "source_construct": "DecisionRevision",
+      "source_span": {
+        "end": 1998,
+        "start": 1627
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on DecisionRevision are present with correct types",
+      "detail": {
+        "fields": [
+          "id",
+          "revision",
+          "previous_revision",
+          "scope",
+          "definitions",
+          "question",
+          "options",
+          "state",
+          "selected_option",
+          "rationale",
+          "supplier",
+          "human_required",
+          "blocks_dependent_work"
+        ]
+      },
+      "id": "entity-fields.DecisionRevision",
+      "source_construct": "DecisionRevision",
+      "source_span": {
+        "end": 1998,
+        "start": 1627
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type ArtifactPin has structural equality",
+      "id": "value-equality.ArtifactPin",
+      "source_construct": "ArtifactPin",
+      "source_span": {
+        "end": 2086,
+        "start": 2000
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on ArtifactPin are present with correct types",
+      "detail": {
+        "fields": [
+          "path",
+          "content_hash",
+          "role"
+        ]
+      },
+      "id": "entity-fields.ArtifactPin",
+      "source_construct": "ArtifactPin",
+      "source_span": {
+        "end": 2086,
+        "start": 2000
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type TargetReviewInput has structural equality",
+      "id": "value-equality.TargetReviewInput",
+      "source_construct": "TargetReviewInput",
+      "source_span": {
+        "end": 2198,
+        "start": 2088
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on TargetReviewInput are present with correct types",
+      "detail": {
+        "fields": [
+          "target",
+          "mappings_hash",
+          "runner_configuration_hash"
+        ]
+      },
+      "id": "entity-fields.TargetReviewInput",
+      "source_construct": "TargetReviewInput",
+      "source_span": {
+        "end": 2198,
+        "start": 2088
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type TestBaseline has structural equality",
+      "id": "value-equality.TestBaseline",
+      "source_construct": "TestBaseline",
+      "source_span": {
+        "end": 2564,
+        "start": 2200
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on TestBaseline are present with correct types",
+      "detail": {
+        "fields": [
+          "id",
+          "revision",
+          "selection",
+          "definitions",
+          "requirements",
+          "decisions",
+          "artifacts",
+          "target_inputs",
+          "test_author",
+          "source_commit",
+          "correction_reason"
+        ]
+      },
+      "id": "entity-fields.TestBaseline",
+      "source_construct": "TestBaseline",
+      "source_span": {
+        "end": 2564,
+        "start": 2200
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type ReviewCriterion has structural equality",
+      "id": "value-equality.ReviewCriterion",
+      "source_construct": "ReviewCriterion",
+      "source_span": {
+        "end": 2672,
+        "start": 2566
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on ReviewCriterion are present with correct types",
+      "detail": {
+        "fields": [
+          "name",
+          "outcome",
+          "evidence"
+        ]
+      },
+      "id": "entity-fields.ReviewCriterion",
+      "source_construct": "ReviewCriterion",
+      "source_span": {
+        "end": 2672,
+        "start": 2566
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type ReviewFinding has structural equality",
+      "id": "value-equality.ReviewFinding",
+      "source_construct": "ReviewFinding",
+      "source_span": {
+        "end": 2800,
+        "start": 2674
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on ReviewFinding are present with correct types",
+      "detail": {
+        "fields": [
+          "scope",
+          "source_reference",
+          "test_reference",
+          "explanation"
+        ]
+      },
+      "id": "entity-fields.ReviewFinding",
+      "source_construct": "ReviewFinding",
+      "source_span": {
+        "end": 2800,
+        "start": 2674
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type TestReview has structural equality",
+      "id": "value-equality.TestReview",
+      "source_construct": "TestReview",
+      "source_span": {
+        "end": 3069,
+        "start": 2802
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on TestReview are present with correct types",
+      "detail": {
+        "fields": [
+          "id",
+          "revision",
+          "baseline",
+          "reviewer",
+          "verdict",
+          "criteria",
+          "findings",
+          "decisions",
+          "summary"
+        ]
+      },
+      "id": "entity-fields.TestReview",
+      "source_construct": "TestReview",
+      "source_span": {
+        "end": 3069,
+        "start": 2802
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type GateDiagnostic has structural equality",
+      "id": "value-equality.GateDiagnostic",
+      "source_construct": "GateDiagnostic",
+      "source_span": {
+        "end": 3187,
+        "start": 3071
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on GateDiagnostic are present with correct types",
+      "detail": {
+        "fields": [
+          "code",
+          "subjects",
+          "targets",
+          "explanation"
+        ]
+      },
+      "id": "entity-fields.GateDiagnostic",
+      "source_construct": "GateDiagnostic",
+      "source_span": {
+        "end": 3187,
+        "start": 3071
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type BoundaryRequest has structural equality",
+      "id": "value-equality.BoundaryRequest",
+      "source_construct": "BoundaryRequest",
+      "source_span": {
+        "end": 3299,
+        "start": 3189
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on BoundaryRequest are present with correct types",
+      "detail": {
+        "fields": [
+          "phase",
+          "selection",
+          "candidate_commit"
+        ]
+      },
+      "id": "entity-fields.BoundaryRequest",
+      "source_construct": "BoundaryRequest",
+      "source_span": {
+        "end": 3299,
+        "start": 3189
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type BoundaryObservation has structural equality",
+      "id": "value-equality.BoundaryObservation",
+      "source_construct": "BoundaryObservation",
+      "source_span": {
+        "end": 3601,
+        "start": 3301
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on BoundaryObservation are present with correct types",
+      "detail": {
+        "fields": [
+          "request",
+          "governance_revision",
+          "definitions",
+          "baselines",
+          "reviews",
+          "decisions",
+          "outcome",
+          "diagnostics"
+        ]
+      },
+      "id": "entity-fields.BoundaryObservation",
+      "source_construct": "BoundaryObservation",
+      "source_span": {
+        "end": 3601,
+        "start": 3301
+      }
+    },
+    {
+      "category": "contract_signature",
+      "description": "Verify implementation satisfies contract ReviewGovernanceInputs.inspect",
+      "id": "contract-signature.ReviewGovernanceInputs.inspect",
+      "source_construct": "ReviewGovernanceInputs.inspect",
+      "source_span": {
+        "end": 3835,
+        "start": 3777
+      }
+    },
+    {
+      "category": "contract_signature",
+      "description": "Verify implementation satisfies contract DurableGovernanceRecords.persist",
+      "id": "contract-signature.DurableGovernanceRecords.persist",
+      "source_construct": "DurableGovernanceRecords.persist",
+      "source_span": {
+        "end": 11766,
+        "start": 11706
+      }
+    },
+    {
+      "category": "contract_signature",
+      "description": "Verify implementation satisfies contract DurableGovernanceRecords.recover",
+      "id": "contract-signature.DurableGovernanceRecords.recover",
+      "source_construct": "DurableGovernanceRecords.recover",
+      "source_span": {
+        "end": 11792,
+        "start": 11771
+      }
+    },
+    {
+      "category": "enum_comparable",
+      "description": "Verify fields typed with enum ContributorKind are comparable",
+      "id": "enum-comparable.ContributorKind",
+      "source_construct": "ContributorKind",
+      "source_span": {
+        "end": 13700,
+        "start": 13662
+      }
+    },
+    {
+      "category": "enum_comparable",
+      "description": "Verify fields typed with enum DecisionState are comparable",
+      "id": "enum-comparable.DecisionState",
+      "source_construct": "DecisionState",
+      "source_span": {
+        "end": 13750,
+        "start": 13701
+      }
+    },
+    {
+      "category": "enum_comparable",
+      "description": "Verify fields typed with enum ArtifactRole are comparable",
+      "id": "enum-comparable.ArtifactRole",
+      "source_construct": "ArtifactRole",
+      "source_span": {
+        "end": 13803,
+        "start": 13751
+      }
+    },
+    {
+      "category": "enum_comparable",
+      "description": "Verify fields typed with enum ReviewCriterionName are comparable",
+      "id": "enum-comparable.ReviewCriterionName",
+      "source_construct": "ReviewCriterionName",
+      "source_span": {
+        "end": 13881,
+        "start": 13804
+      }
+    },
+    {
+      "category": "enum_comparable",
+      "description": "Verify fields typed with enum CriterionOutcome are comparable",
+      "id": "enum-comparable.CriterionOutcome",
+      "source_construct": "CriterionOutcome",
+      "source_span": {
+        "end": 13919,
+        "start": 13882
+      }
+    },
+    {
+      "category": "enum_comparable",
+      "description": "Verify fields typed with enum ReviewVerdict are comparable",
+      "id": "enum-comparable.ReviewVerdict",
+      "source_construct": "ReviewVerdict",
+      "source_span": {
+        "end": 13997,
+        "start": 13920
+      }
+    },
+    {
+      "category": "enum_comparable",
+      "description": "Verify fields typed with enum BoundaryPhase are comparable",
+      "id": "enum-comparable.BoundaryPhase",
+      "source_construct": "BoundaryPhase",
+      "source_span": {
+        "end": 14076,
+        "start": 13998
+      }
+    },
+    {
+      "category": "enum_comparable",
+      "description": "Verify fields typed with enum GateOutcome are comparable",
+      "id": "enum-comparable.GateOutcome",
+      "source_construct": "GateOutcome",
+      "source_span": {
+        "end": 14117,
+        "start": 14077
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on GovernanceStore are present with correct types",
+      "detail": {
+        "fields": [
+          "revision",
+          "review_required",
+          "requirements",
+          "decisions",
+          "baselines",
+          "reviews",
+          "observations"
+        ]
+      },
+      "id": "entity-fields.GovernanceStore",
+      "source_construct": "GovernanceStore",
+      "source_span": {
+        "end": 14515,
+        "start": 14254
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on LocalContributor are present with correct types",
+      "detail": {
+        "fields": [
+          "identity"
+        ]
+      },
+      "id": "entity-fields.LocalContributor",
+      "source_construct": "LocalContributor",
+      "source_span": {
+        "end": 14570,
+        "start": 14517
+      }
+    },
+    {
+      "category": "rule_success",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainRequirementRevision succeeds when all preconditions are met",
+      "id": "rule-success.RetainRequirementRevision",
+      "source_construct": "RetainRequirementRevision",
+      "source_span": {
+        "end": 15089,
+        "start": 14704
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainRequirementRevision is rejected when requires clause fails",
+      "id": "rule-failure.RetainRequirementRevision.1",
+      "source_construct": "RetainRequirementRevision",
+      "source_span": {
+        "end": 14850,
+        "start": 14801
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainRequirementRevision is rejected when requires clause fails",
+      "id": "rule-failure.RetainRequirementRevision.2",
+      "source_construct": "RetainRequirementRevision",
+      "source_span": {
+        "end": 14929,
+        "start": 14855
+      }
+    },
+    {
+      "category": "rule_success",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainDecisionRevision succeeds when all preconditions are met",
+      "id": "rule-success.RetainDecisionRevision",
+      "source_construct": "RetainDecisionRevision",
+      "source_span": {
+        "end": 15629,
+        "start": 15091
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainDecisionRevision is rejected when requires clause fails",
+      "id": "rule-failure.RetainDecisionRevision.1",
+      "source_construct": "RetainDecisionRevision",
+      "source_span": {
+        "end": 15228,
+        "start": 15179
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainDecisionRevision is rejected when requires clause fails",
+      "id": "rule-failure.RetainDecisionRevision.2",
+      "source_construct": "RetainDecisionRevision",
+      "source_span": {
+        "end": 15298,
+        "start": 15233
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainDecisionRevision is rejected when requires clause fails",
+      "id": "rule-failure.RetainDecisionRevision.3",
+      "source_construct": "RetainDecisionRevision",
+      "source_span": {
+        "end": 15375,
+        "start": 15303
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainDecisionRevision is rejected when requires clause fails",
+      "id": "rule-failure.RetainDecisionRevision.4",
+      "source_construct": "RetainDecisionRevision",
+      "source_span": {
+        "end": 15481,
+        "start": 15380
+      }
+    },
+    {
+      "category": "rule_success",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainReviewedInputs succeeds when all preconditions are met",
+      "id": "rule-success.RetainReviewedInputs",
+      "source_construct": "RetainReviewedInputs",
+      "source_span": {
+        "end": 15973,
+        "start": 15631
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainReviewedInputs is rejected when requires clause fails",
+      "id": "rule-failure.RetainReviewedInputs.1",
+      "source_construct": "RetainReviewedInputs",
+      "source_span": {
+        "end": 15766,
+        "start": 15717
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainReviewedInputs is rejected when requires clause fails",
+      "id": "rule-failure.RetainReviewedInputs.2",
+      "source_construct": "RetainReviewedInputs",
+      "source_span": {
+        "end": 15825,
+        "start": 15771
+      }
+    },
+    {
+      "category": "rule_success",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainReviewVerdict succeeds when all preconditions are met",
+      "id": "rule-success.RetainReviewVerdict",
+      "source_construct": "RetainReviewVerdict",
+      "source_span": {
+        "end": 16299,
+        "start": 15975
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainReviewVerdict is rejected when requires clause fails",
+      "id": "rule-failure.RetainReviewVerdict.1",
+      "source_construct": "RetainReviewVerdict",
+      "source_span": {
+        "end": 16105,
+        "start": 16056
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainReviewVerdict is rejected when requires clause fails",
+      "id": "rule-failure.RetainReviewVerdict.2",
+      "source_construct": "RetainReviewVerdict",
+      "source_span": {
+        "end": 16159,
+        "start": 16110
+      }
+    },
+    {
+      "category": "rule_success",
+      "dependencies": {
+        "trigger_emissions": [
+          "BoundaryAssessed"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule PermitPreparatoryWork succeeds when all preconditions are met",
+      "id": "rule-success.PermitPreparatoryWork",
+      "source_construct": "PermitPreparatoryWork",
+      "source_span": {
+        "end": 16517,
+        "start": 16301
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_emissions": [
+          "BoundaryAssessed"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule PermitPreparatoryWork is rejected when requires clause fails",
+      "id": "rule-failure.PermitPreparatoryWork.1",
+      "source_construct": "PermitPreparatoryWork",
+      "source_span": {
+        "end": 16421,
+        "start": 16367
+      }
+    },
+    {
+      "category": "rule_success",
+      "dependencies": {
+        "trigger_emissions": [
+          "BoundaryAssessed"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule CheckImplementationEntry succeeds when all preconditions are met",
+      "id": "rule-success.CheckImplementationEntry",
+      "source_construct": "CheckImplementationEntry",
+      "source_span": {
+        "end": 16722,
+        "start": 16519
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_emissions": [
+          "BoundaryAssessed"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule CheckImplementationEntry is rejected when requires clause fails",
+      "id": "rule-failure.CheckImplementationEntry.1",
+      "source_construct": "CheckImplementationEntry",
+      "source_span": {
+        "end": 16628,
+        "start": 16588
+      }
+    },
+    {
+      "category": "rule_success",
+      "dependencies": {
+        "trigger_emissions": [
+          "BoundaryAssessed"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RecheckCandidateAtAdoption succeeds when all preconditions are met",
+      "id": "rule-success.RecheckCandidateAtAdoption",
+      "source_construct": "RecheckCandidateAtAdoption",
+      "source_span": {
+        "end": 16970,
+        "start": 16724
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_emissions": [
+          "BoundaryAssessed"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RecheckCandidateAtAdoption is rejected when requires clause fails",
+      "id": "rule-failure.RecheckCandidateAtAdoption.1",
+      "source_construct": "RecheckCandidateAtAdoption",
+      "source_span": {
+        "end": 16829,
+        "start": 16795
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_emissions": [
+          "BoundaryAssessed"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RecheckCandidateAtAdoption is rejected when requires clause fails",
+      "id": "rule-failure.RecheckCandidateAtAdoption.2",
+      "source_construct": "RecheckCandidateAtAdoption",
+      "source_span": {
+        "end": 16876,
+        "start": 16834
+      }
+    },
+    {
+      "category": "rule_success",
+      "dependencies": {
+        "trigger_source": "chained"
+      },
+      "description": "Verify rule RetainBoundaryObservation succeeds when all preconditions are met",
+      "id": "rule-success.RetainBoundaryObservation",
+      "source_construct": "RetainBoundaryObservation",
+      "source_span": {
+        "end": 17286,
+        "start": 16972
+      }
+    },
+    {
+      "category": "rule_success",
+      "dependencies": {
+        "trigger_emissions": [
+          "GovernanceRecovered"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RecoverDurableGovernance succeeds when all preconditions are met",
+      "id": "rule-success.RecoverDurableGovernance",
+      "source_construct": "RecoverDurableGovernance",
+      "source_span": {
+        "end": 17415,
+        "start": 17288
+      }
+    },
+    {
+      "category": "invariant",
+      "description": "Verify invariant HumanResolutionHasHumanSupplier holds after every state-changing rule that touches constrained entities",
+      "expression": "for decision in governance.decisions:\n        decision.state = resolved and decision.human_required implies decision.supplier.kind = human",
+      "id": "invariant.HumanResolutionHasHumanSupplier",
+      "source_construct": "HumanResolutionHasHumanSupplier",
+      "source_span": {
+        "end": 17742,
+        "start": 17554
+      }
+    },
+    {
+      "category": "invariant",
+      "description": "Verify invariant PermittedObservationHasNoDiagnostics holds after every state-changing rule that touches constrained entities",
+      "expression": "for observation in governance.observations:\n        observation.outcome = permitted implies observation.diagnostics.count = 0",
+      "id": "invariant.PermittedObservationHasNoDiagnostics",
+      "source_construct": "PermittedObservationHasNoDiagnostics",
+      "source_span": {
+        "end": 17924,
+        "start": 17744
+      }
+    },
+    {
+      "category": "invariant",
+      "description": "Verify invariant BlockedObservationExplainsWhy holds after every state-changing rule that touches constrained entities",
+      "expression": "for observation in governance.observations:\n        observation.outcome = blocked implies observation.diagnostics.count > 0",
+      "id": "invariant.BlockedObservationExplainsWhy",
+      "source_construct": "BlockedObservationExplainsWhy",
+      "source_span": {
+        "end": 18097,
+        "start": 17926
+      }
+    },
+    {
+      "category": "surface_actor",
+      "description": "Verify surface GovernanceManagement is accessible only to the specified actor",
+      "id": "surface-actor.GovernanceManagement",
+      "source_construct": "GovernanceManagement",
+      "source_span": {
+        "end": 19941,
+        "start": 18314
+      }
+    },
+    {
+      "category": "surface_exposure",
+      "description": "Verify each exposed item on GovernanceManagement is accessible",
+      "detail": {
+        "items": [
+          "identity",
+          "revision",
+          "review_required",
+          "requirements",
+          "decisions",
+          "baselines",
+          "reviews",
+          "observations"
+        ],
+        "surface": "GovernanceManagement"
+      },
+      "id": "surface-exposure.GovernanceManagement",
+      "source_construct": "GovernanceManagement",
+      "source_span": {
+        "end": 18644,
+        "start": 18395
+      }
+    },
+    {
+      "category": "surface_provides",
+      "description": "Verify provided operations on GovernanceManagement appear/hide based on when conditions",
+      "id": "surface-provides.GovernanceManagement",
+      "source_construct": "GovernanceManagement",
+      "source_span": {
+        "end": 19041,
+        "start": 18649
+      }
+    }
+  ],
+  "version": 3
+}

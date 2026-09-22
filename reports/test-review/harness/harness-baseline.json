@@ -1,0 +1,25 @@
+{
+  "source_commit": null,
+  "files": {
+    "TEST_REVIEW.md": "0373f4a3ef2389955baf872ec4ce11d11fda00e4a5ba8df8eca065194b006b57",
+    "SPEC.md": "a5617876fbf15b4923c586ac21a83bd21c6d2127f3f0f17e72a7504f8b37d1da",
+    "tests/test_readiness.py": "4851ea5dbee7caaaed76e7cc3eb9672653653d343f454f3d6046b5c04d0f1e3f",
+    "tests/support.py": "4a013f60378912ec4b9559e7978ecda7f7eaab9141fd8abd62cbd0cac102e3ee",
+    "tests/test_workflow.py": "2998dc1395e12143531207a77f400c7c805093ee6a346808bbf9d4767c54ef32",
+    "tests/test_allium.py": "10e131611f6396afb96e7e3d8535fc775bfef48f0a79f3ced590768407af2c44",
+    "examples/billing/project.json": "27758f55a2cffa709dd3827aa3fce29eab803d7c8a179cd770185693bca52e9d",
+    "examples/billing/catalog.json": "2527038f306108f1d80d877f1b6242b86ab0c632f7a788e1e489201e7bb6476e",
+    "examples/billing/targets.json": "bad3a2cf0507e25d2df6e9708bff4242291b9ee029a11e8a46e5e50845d42efe",
+    "examples/billing/specs/arithmetic/totals.allium": "200776f50a44f9baa462f0a8ec437b13f1118d46cbddb88a077af8ec305f3f39",
+    "examples/billing/specs/billing/invoices.allium": "1837fb0b2e27ff0c1e194d41463231ad8f0a3740ff1b7bd51c99b434b668cafd",
+    "examples/billing/specs/shared/money.allium": "79be84596ef70b7ca0acb436b222925490314dce8fb754fcf668f4a27a6537b6",
+    "examples/billing/specs/telemetry/metrics.allium": "fe97c90319f77a4e539e85b7c344bad9e1ee3f023ba8360070cfba37fcb3a686",
+    "examples/billing/implementations/python/python_app.py": "17b4536dbfb6c1090b765e09ebd32424570a764e5a92f6d7ddc65d8f9819407f",
+    "examples/billing/implementations/python/python_tests.py": "73ce5ef36707f2981ff24a5ebfad6fc856784eee0ff369f332f703756965da45",
+    "examples/billing/implementations/javascript/javascript_app.mjs": "b1bbb83ee946247adce81ee8cf3f75643550c1b65cf926a5e6cb3ac94c10a878",
+    "examples/billing/implementations/javascript/javascript_tests.mjs": "4bd5ad1a04b29dcdaf6f8e0a519c22e348b40aa0c016a21e453ee82e929c6577",
+    "tests/run_conformance.py": "7f884d02bf593e0c7bce0e26de1f9ab7d52a438ccf2b6c386ebf41131f867165"
+  },
+  "review_sha256": "b6883b6946cc75469a7aeabc0c20d5a6c7ff47bef80ba4eb54b0f8d85fe5c2e3",
+  "note": "All 18 reviewed source/test/helper/fixture files remain frozen. Changed harness implementation lives under intent/ and is outside this test-design baseline."
+}

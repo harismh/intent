@@ -1,0 +1,27 @@
+{
+  "source_authority": "specs/retrieval/delivery.allium",
+  "boundary": "Trusted Python host validates/selects/rebuilds; Go and Rust deliver supplied closures",
+  "observed_during_authoring": [
+    {
+      "finding": "Opaque external output types blocked loop-prepare as unresolved meaning, despite no checker errors.",
+      "resolution": "Explicit value shapes plus exposed Page and Freshness. Subsequent check/plan/model/analyse have no diagnostics; loop-prepare succeeded.",
+      "classification": "natural spec/tooling finding"
+    },
+    {
+      "finding": "Native planner omitted ten contract prose invariants and HonestBoundary.",
+      "resolution": "Manual source-to-test mapping added alongside13 nativeplan occurrences/19harness requirements.",
+      "classification": "natural propagation coverage gap"
+    },
+    {
+      "finding": "serde_json classifies integer spelling -0 as float and limits nesting by default.",
+      "resolution": "Specify lexical numeric domain/depth64; require -0 acceptance and float-token rejection; native implementation must preserve distinctions.",
+      "classification": "natural interoperability finding"
+    }
+  ],
+  "human_judgment": "No unresolved domain choice blocks this bounded technical trial. Technical profile choices are agent-authored, not human approvals.",
+  "proof_limits": [
+    "No full harness rewrite or independent Allium parser.",
+    "Implementers are instructed not to read Python retrieval bodies or each other; not a security isolation boundary.",
+    "Shared test author can share mistakes across languages; independent review and cross-engine agreement do not prove completeness."
+  ]
+}

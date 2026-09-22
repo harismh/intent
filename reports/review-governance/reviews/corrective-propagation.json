@@ -1,0 +1,116 @@
+{
+  "schema": "intent-review-governance-corrective-propagation/1",
+  "created_at": "2026-09-20T12:03:43.562528+00:00",
+  "phase": "propagate",
+  "review_status": "pending-independent-test-design-freeze",
+  "code_fixes_started": false,
+  "prior_implementation": "e352c53828340f0abd47c008f21dfa8cdc6f548e1076b61a8ed8415329335995",
+  "source_sha256": "6bf0f95fc5d122a60a7291d9790327bb0fceac1345e62f93b7153e04cb2cb949",
+  "runner_sha256": "9382ffcd6b04dabbcc2f85832a2227cb20c149ba5bf128c373e74c5b70c95390",
+  "coverage_sha256": "9894d36534b0f3d6dae6cac414602db4371717e14fa2c5147f841c3747e3034a",
+  "red_evidence_sha256": "2de1e23e8a351c5fae40af1c8f8c5c31164115cfdab7783ec4f25aac2fb7916c",
+  "prior_source_preservation": "reports/review-governance/baselines/v1/test-preservation.json",
+  "unchanged_old_methods_proof": "reports/review-governance/reviews/corrective-test-preservation.json",
+  "original_regression_test_count": 102,
+  "prior_governance_test_count": 35,
+  "new_governance_test_count": 43,
+  "full_expected_count": 145,
+  "red_observation": {
+    "executed_corrective_cases": 8,
+    "cases_failed": 8,
+    "assertion_and_subcase_failures": 23,
+    "errors": 0,
+    "skipped": 0,
+    "baseline_changes": [],
+    "missing_or_unexecuted": [],
+    "unexpected_or_duplicate": [],
+    "all_old35_still_passed_in_draft_run": true,
+    "draft_note": "A pre-freeze draft run caught a git-adopt fixture field typo, a negative-case cleanup issue, and a missing mandatory verify output argument. All were corrected before this retained final8-case red; draft is not used as proof of the four faults."
+  },
+  "findings": [
+    {
+      "id": "RG-WEED-01",
+      "tests": [
+        "test_review_governance.ReviewGovernance.test_broad_target_approval_allows_narrow_implementation_request",
+        "test_review_governance.ReviewGovernance.test_broad_target_approval_allows_independently_prepared_narrow_checkpoint"
+      ],
+      "expected_v1_red": "Broad approved baseline is current under review-check, but actual one-target loop-prepare and independently reached loop-checkpoint reject it.",
+      "all_cases_reached_and_failed": {
+        "test_review_governance.ReviewGovernance.test_broad_target_approval_allows_narrow_implementation_request": true,
+        "test_review_governance.ReviewGovernance.test_broad_target_approval_allows_independently_prepared_narrow_checkpoint": true
+      },
+      "retained_assertion_failures": 2,
+      "classification": "meaningful-semantic-red",
+      "evidence": "reports/review-governance/red-corrective-v1.json: failures_and_errors and governance_cli_observations; independent public probes retained in reviews/weed-probe-observations-v1.json."
+    },
+    {
+      "id": "RG-WEED-02",
+      "tests": [
+        "test_review_governance.ReviewGovernance.test_adopted_late_opt_in_remains_required_at_local_boundaries",
+        "test_review_governance.ReviewGovernance.test_adopted_late_opt_in_remains_required_at_both_git_boundaries"
+      ],
+      "expected_v1_red": "Successful post-initialization adoption fails to persist mandatory policy; after deletion fresh local and Git boundaries permit work/adoption.",
+      "all_cases_reached_and_failed": {
+        "test_review_governance.ReviewGovernance.test_adopted_late_opt_in_remains_required_at_local_boundaries": true,
+        "test_review_governance.ReviewGovernance.test_adopted_late_opt_in_remains_required_at_both_git_boundaries": true
+      },
+      "retained_assertion_failures": 6,
+      "classification": "meaningful-semantic-red",
+      "evidence": "reports/review-governance/red-corrective-v1.json: failures_and_errors and governance_cli_observations; independent public probes retained in reviews/weed-probe-observations-v1.json."
+    },
+    {
+      "id": "RG-WEED-03",
+      "tests": [
+        "test_review_governance.ReviewGovernance.test_readonly_outputs_cannot_overwrite_ignored_reviewed_dependency_or_alias",
+        "test_review_governance.ReviewGovernance.test_incoming_baseline_output_cannot_overwrite_newly_declared_dependency"
+      ],
+      "expected_v1_red": "Read-only/incoming-record output can replace actual ignored-directory reviewed input, including aliases; append must be protected before mutation.",
+      "all_cases_reached_and_failed": {
+        "test_review_governance.ReviewGovernance.test_readonly_outputs_cannot_overwrite_ignored_reviewed_dependency_or_alias": true,
+        "test_review_governance.ReviewGovernance.test_incoming_baseline_output_cannot_overwrite_newly_declared_dependency": true
+      },
+      "retained_assertion_failures": 12,
+      "classification": "meaningful-semantic-red",
+      "evidence": "reports/review-governance/red-corrective-v1.json: failures_and_errors and governance_cli_observations; independent public probes retained in reviews/weed-probe-observations-v1.json."
+    },
+    {
+      "id": "RG-WEED-04",
+      "tests": [
+        "test_review_governance.ReviewGovernance.test_manifest_relocation_changes_runner_baseline_and_requires_review",
+        "test_review_governance.ReviewGovernance.test_direct_baselines_require_canonical_runner_cwd"
+      ],
+      "expected_v1_red": "Runner relocation leaves baseline identity/currentness unchanged; a correctly hashed baseline omitting runner cwd is accepted.",
+      "all_cases_reached_and_failed": {
+        "test_review_governance.ReviewGovernance.test_manifest_relocation_changes_runner_baseline_and_requires_review": true,
+        "test_review_governance.ReviewGovernance.test_direct_baselines_require_canonical_runner_cwd": true
+      },
+      "retained_assertion_failures": 3,
+      "classification": "meaningful-semantic-red",
+      "evidence": "reports/review-governance/red-corrective-v1.json: failures_and_errors and governance_cli_observations; independent public probes retained in reviews/weed-probe-observations-v1.json."
+    }
+  ],
+  "reconciliation": {
+    "total": 94,
+    "covered": 94,
+    "uncovered": 0
+  },
+  "plan_sha256": "42930f26b69f31f8f94242cd317cabae6702bb6cfd3cb825b93d2b6b11bd882e",
+  "model_sha256": "0e7309c89acd814bc7453edce4f86f699f3aa422511bb40df2cfa0afa5a46dab",
+  "reviewed_native_hashes_unchanged_before_correction": {
+    "native/src/review.rs": "bc57132b3a328d64e0b07ef258f02ea9c992d9a8223d7e4ad2e4e44eb45d84d5",
+    "native/src/cli.rs": "48ffecba53f9a130676c4a01134ded480df386f211febf35b32767e53a4c9dd4",
+    "native/src/workflow.rs": "960ee6ea73224aa9a56e46dc502e250b74d5120fef21e27eecbd04b682f84f3c",
+    "native/src/git_registry.rs": "93cbe74b933a167be2ad93b13714d52798feb0d17a86e62af56c54919245c39b",
+    "native/src/lib.rs": "169c5fa400c53fdbd399426f6048b6168da7de208a343aa3c4de6628e2e26def"
+  },
+  "limits": [
+    "43 finite CLI cases with subcases; mapping is not formal proof or exhaustive coverage.",
+    "The original 102 cases are unchanged and use the existing native test facade; new cases invoke the actual selected Rust CLI directly.",
+    "Fixture requirements, reviewers and human resolutions are synthetic metadata, not evidence of real semantic review or approval.",
+    "Authentication and the truth/adequacy of a review are outside the trusted-local profile.",
+    "Declared dependency hashes cannot prove completeness of undeclared imports.",
+    "Three concurrent CAS trials and malformed/partial-store rejection exercise atomic publication. Arbitrary crash timing and power-loss durability require implementation review or further fault injection.",
+    "The workflow checkpoint case uses synthetic phase records and real target tests; it does not claim a live upstream weed/witness agent executed.",
+    "Each CLI invocation starts a fresh process, exercising recovery of records and holds from persisted state."
+  ]
+}

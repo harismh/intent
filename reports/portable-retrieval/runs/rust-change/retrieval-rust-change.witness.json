@@ -1,0 +1,44 @@
+{
+  "phase": "witness",
+  "verdict": "PASS",
+  "checks": [
+    {
+      "name": "tests-pass",
+      "result": "pass",
+      "ground_truth": "Independent native Rust revision rerun exited 0: all 20 frozen contract groups passed. A separate host verification.verify run produced six passing records, zero blocked/failing, identical to results/rust-change/evidence.json. Binary SHA256 0c51f1efc92a9576fd5e1528f19e665ebdae138ff1a7d2f03cae84be0693a71f; implementation SHA256 48922936713ed04d228728dc89ed4655ad4df7e66cd3e34987248a2383aedf09. Cross-engine v2 interoperability is separate and was not rerun here."
+    },
+    {
+      "name": "no-test-weakened",
+      "result": "pass",
+      "ground_truth": "All seven generated test/fixture hashes, 27 independently approved change-baseline hashes, 17 checkpoint inputs and both ledger/trace artifact hashes matched before/after runs. The change-review artifact hash matches the frozen approval. Historical generated inputs at 9914f50848510cc8a5fd2084cc382cfa03bf5fc2 match current files. Candidate b90c30f683adba644a819d8dd7abc98af8fd18d6 changes only the native implementation relative to that baseline. Suite SHA256 f571be8f23b52fd700918b425022c3b63a8b9a33794ca683f95de14acd07cd9d."
+    },
+    {
+      "name": "coverage",
+      "result": "pass",
+      "ground_truth": "Verified typed reconciliation: 24 covered/0 uncovered means 13 native planner occurrences plus ten manually mapped contract invariants and HonestBoundary. Separately checked 19 harness requirement units, six subject mappings and 20 executable groups; current covers lists and method names match actual requirements/tests. Allium check/analyse on the sole canonical delivery.allium both exited 0 with no diagnostics/findings. The reviewed 96-scalar over-limit, exact-limit and prefix-inclusive cases pass; full node reconstruction remains covered. Counts do not imply universal correctness."
+    },
+    {
+      "name": "weed-verdict",
+      "result": "pass",
+      "ground_truth": "Ledger weed equals results/rust-change/weed.json: check mode, clean, no divergences/questions; SHA256 2da2ff4e726cd92eb68831f465cac46c1c352872bdda101365aed259450da0e2. Read REPORT.md and retained implementation-delta.patch: the reviewed change is LABEL_LIMIT 160 to 96, affecting descriptor creation and label validation. The typed tend record describes this same isolated change. Model-heavy alignment work was not rerun."
+    },
+    {
+      "name": "open-questions",
+      "result": "pass",
+      "ground_truth": "The hash-pinned canonical source has no open questions; fresh lowering has no question nodes or Allium diagnostics. Ledger, propagate, tend and weed question lists are empty. Both native trace ticks report zero blocking and zero parked questions; no unexplained question downgrade was found."
+    },
+    {
+      "name": "convergence",
+      "result": "pass",
+      "ground_truth": "retrieval-rust-change is spec-first tick 2: observed tests pass, recorded weed clean, no blocking questions/uncovered items; distill is inapplicable. workflow.current returned true for all source/target/tool/workflow/verifier pins, and schema-validated ledger/trace match checkpoint 9da6961f9a28c0cfdfa336df052efce5350a745b712eac3eb4561af09609aef8 (file SHA256 598564c50c52e7de8ec861e5730756600c458a62445043d95d516d15e5f187ef). HEAD b90c30f683adba644a819d8dd7abc98af8fd18d6; checkpoint source_commit null; pre-witness working tree contains only untracked loop records. This is an unsigned local witness, with no signature or adoption claim."
+    },
+    {
+      "name": "red-before-green",
+      "result": "pass",
+      "ground_truth": "Best-effort historical chronology plus independent reproduction: saved red.json/red.stderr and tick 1 report 19 passing groups and only test_label_fallback_and_scalar_truncation failing because 97 emoji scalars were returned instead of 96. Reran the revised unchanged suite against preserved completed v1 binary SHA256 b8473b7c46da8e3ec9de22b279ae33b9bb00529583211d82512287ef087b56d5: exit 1, the same sole failure, 19 passes. The adapted binary now passes all 20 groups. Historical generated-input hashes match the approved change baseline. This specifically discriminates the label revision; it does not establish discrimination of every assertion."
+    }
+  ],
+  "violations": [],
+  "record_path": ".allium-loop/retrieval-rust-change.witness.json",
+  "summary": "witness: PASS · retrieval-rust-change tick 2 · 20 groups/6 records pass · v1 label mismatch independently reproduced · frozen hashes unchanged · unsigned"
+}

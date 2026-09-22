@@ -1,0 +1,2002 @@
+{
+  "schema": "intent-trace/1",
+  "intent_id": "billing.issue",
+  "graph_fingerprint": "3a560efe72114fdca3c1da981d2a4ef8e11486992e7d1e157c79df1cc4db8067",
+  "roots": {
+    "candidate": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11",
+    "accepted_head": null,
+    "attempts": []
+  },
+  "nodes": [
+    {
+      "id": "assessment:690837c8c1b761e9c023cb46dd55006d526ee22825ef69ce3022f655c47ffe02",
+      "kind": "assessment",
+      "provenance": "derived",
+      "data": {
+        "intent_id": "billing.issue",
+        "name": "IssueInvoice",
+        "kind": "rule",
+        "target_id": "python",
+        "source": {
+          "file": "specs/billing/invoices.allium",
+          "line": 20,
+          "column": 1,
+          "byte_start": 366,
+          "byte_end": 574,
+          "selector": "Rule:IssueInvoice",
+          "ast_spans": {
+            "/Block/span": {
+              "start": 366,
+              "end": 574
+            },
+            "/Block/name/span": {
+              "start": 371,
+              "end": 383
+            },
+            "/Block/items/0/span": {
+              "start": 390,
+              "end": 417
+            },
+            "/Block/items/0/kind/Clause/value/Call/span": {
+              "start": 396,
+              "end": 417
+            },
+            "/Block/items/0/kind/Clause/value/Call/function/Ident/span": {
+              "start": 396,
+              "end": 408
+            },
+            "/Block/items/0/kind/Clause/value/Call/args/0/Positional/Ident/span": {
+              "start": 409,
+              "end": 416
+            },
+            "/Block/items/1/span": {
+              "start": 422,
+              "end": 454
+            },
+            "/Block/items/1/kind/Clause/value/Comparison/span": {
+              "start": 432,
+              "end": 454
+            },
+            "/Block/items/1/kind/Clause/value/Comparison/left/MemberAccess/span": {
+              "start": 432,
+              "end": 446
+            },
+            "/Block/items/1/kind/Clause/value/Comparison/left/MemberAccess/object/Ident/span": {
+              "start": 432,
+              "end": 439
+            },
+            "/Block/items/1/kind/Clause/value/Comparison/left/MemberAccess/field/span": {
+              "start": 440,
+              "end": 446
+            },
+            "/Block/items/1/kind/Clause/value/Comparison/right/Ident/span": {
+              "start": 449,
+              "end": 454
+            },
+            "/Block/items/2/span": {
+              "start": 459,
+              "end": 495
+            },
+            "/Block/items/2/kind/Clause/value/Comparison/span": {
+              "start": 469,
+              "end": 495
+            },
+            "/Block/items/2/kind/Clause/value/Comparison/left/MemberAccess/span": {
+              "start": 469,
+              "end": 490
+            },
+            "/Block/items/2/kind/Clause/value/Comparison/left/MemberAccess/object/MemberAccess/span": {
+              "start": 469,
+              "end": 483
+            },
+            "/Block/items/2/kind/Clause/value/Comparison/left/MemberAccess/object/MemberAccess/object/Ident/span": {
+              "start": 469,
+              "end": 476
+            },
+            "/Block/items/2/kind/Clause/value/Comparison/left/MemberAccess/object/MemberAccess/field/span": {
+              "start": 477,
+              "end": 483
+            },
+            "/Block/items/2/kind/Clause/value/Comparison/left/MemberAccess/field/span": {
+              "start": 484,
+              "end": 490
+            },
+            "/Block/items/2/kind/Clause/value/Comparison/right/NumberLiteral/span": {
+              "start": 494,
+              "end": 495
+            },
+            "/Block/items/3/span": {
+              "start": 500,
+              "end": 572
+            },
+            "/Block/items/3/kind/Clause/value/Block/span": {
+              "start": 517,
+              "end": 572
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/0/Comparison/span": {
+              "start": 517,
+              "end": 540
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/0/Comparison/left/MemberAccess/span": {
+              "start": 517,
+              "end": 531
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/0/Comparison/left/MemberAccess/object/Ident/span": {
+              "start": 517,
+              "end": 524
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/0/Comparison/left/MemberAccess/field/span": {
+              "start": 525,
+              "end": 531
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/0/Comparison/right/Ident/span": {
+              "start": 534,
+              "end": 540
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/1/Comparison/span": {
+              "start": 549,
+              "end": 572
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/1/Comparison/left/MemberAccess/span": {
+              "start": 549,
+              "end": 566
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/1/Comparison/left/MemberAccess/object/Ident/span": {
+              "start": 549,
+              "end": 556
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/1/Comparison/left/MemberAccess/field/span": {
+              "start": 557,
+              "end": 566
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/1/Comparison/right/Now/span": {
+              "start": 569,
+              "end": 572
+            }
+          }
+        },
+        "meaning": "resolved",
+        "specified": "resolved",
+        "binding": "bound",
+        "evidence": "passing-tests",
+        "freshness": "current",
+        "fingerprint": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+        "check_ids": [
+          "billing.issue"
+        ],
+        "required_coverage": [
+          "behavior",
+          "rule-success.IssueInvoice",
+          "rule-failure.IssueInvoice.1",
+          "rule-failure.IssueInvoice.2",
+          "when-set.IssueInvoice.Invoice.issued_at"
+        ],
+        "uncovered": [],
+        "stale_checks": [],
+        "missing_evidence": [],
+        "missing_artifacts": [],
+        "reasons": [],
+        "implementation": {
+          "status": "bound",
+          "claim": "declared binding; not proof of conformance"
+        },
+        "verification": {
+          "status": "passing-tests",
+          "method": "target-tests",
+          "freshness": "current",
+          "scope": "declared tests and coverage against this Allium revision; not a proof of completeness"
+        },
+        "purpose": "exploration"
+      }
+    },
+    {
+      "id": "assessment:9c18ffc13164bf4f36be18d6a4c937c967acfdac395e2198459a7e00cf3bcf39",
+      "kind": "assessment",
+      "provenance": "derived",
+      "data": {
+        "intent_id": "billing.issue",
+        "name": "IssueInvoice",
+        "kind": "rule",
+        "target_id": "javascript",
+        "source": {
+          "file": "specs/billing/invoices.allium",
+          "line": 20,
+          "column": 1,
+          "byte_start": 366,
+          "byte_end": 574,
+          "selector": "Rule:IssueInvoice",
+          "ast_spans": {
+            "/Block/span": {
+              "start": 366,
+              "end": 574
+            },
+            "/Block/name/span": {
+              "start": 371,
+              "end": 383
+            },
+            "/Block/items/0/span": {
+              "start": 390,
+              "end": 417
+            },
+            "/Block/items/0/kind/Clause/value/Call/span": {
+              "start": 396,
+              "end": 417
+            },
+            "/Block/items/0/kind/Clause/value/Call/function/Ident/span": {
+              "start": 396,
+              "end": 408
+            },
+            "/Block/items/0/kind/Clause/value/Call/args/0/Positional/Ident/span": {
+              "start": 409,
+              "end": 416
+            },
+            "/Block/items/1/span": {
+              "start": 422,
+              "end": 454
+            },
+            "/Block/items/1/kind/Clause/value/Comparison/span": {
+              "start": 432,
+              "end": 454
+            },
+            "/Block/items/1/kind/Clause/value/Comparison/left/MemberAccess/span": {
+              "start": 432,
+              "end": 446
+            },
+            "/Block/items/1/kind/Clause/value/Comparison/left/MemberAccess/object/Ident/span": {
+              "start": 432,
+              "end": 439
+            },
+            "/Block/items/1/kind/Clause/value/Comparison/left/MemberAccess/field/span": {
+              "start": 440,
+              "end": 446
+            },
+            "/Block/items/1/kind/Clause/value/Comparison/right/Ident/span": {
+              "start": 449,
+              "end": 454
+            },
+            "/Block/items/2/span": {
+              "start": 459,
+              "end": 495
+            },
+            "/Block/items/2/kind/Clause/value/Comparison/span": {
+              "start": 469,
+              "end": 495
+            },
+            "/Block/items/2/kind/Clause/value/Comparison/left/MemberAccess/span": {
+              "start": 469,
+              "end": 490
+            },
+            "/Block/items/2/kind/Clause/value/Comparison/left/MemberAccess/object/MemberAccess/span": {
+              "start": 469,
+              "end": 483
+            },
+            "/Block/items/2/kind/Clause/value/Comparison/left/MemberAccess/object/MemberAccess/object/Ident/span": {
+              "start": 469,
+              "end": 476
+            },
+            "/Block/items/2/kind/Clause/value/Comparison/left/MemberAccess/object/MemberAccess/field/span": {
+              "start": 477,
+              "end": 483
+            },
+            "/Block/items/2/kind/Clause/value/Comparison/left/MemberAccess/field/span": {
+              "start": 484,
+              "end": 490
+            },
+            "/Block/items/2/kind/Clause/value/Comparison/right/NumberLiteral/span": {
+              "start": 494,
+              "end": 495
+            },
+            "/Block/items/3/span": {
+              "start": 500,
+              "end": 572
+            },
+            "/Block/items/3/kind/Clause/value/Block/span": {
+              "start": 517,
+              "end": 572
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/0/Comparison/span": {
+              "start": 517,
+              "end": 540
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/0/Comparison/left/MemberAccess/span": {
+              "start": 517,
+              "end": 531
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/0/Comparison/left/MemberAccess/object/Ident/span": {
+              "start": 517,
+              "end": 524
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/0/Comparison/left/MemberAccess/field/span": {
+              "start": 525,
+              "end": 531
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/0/Comparison/right/Ident/span": {
+              "start": 534,
+              "end": 540
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/1/Comparison/span": {
+              "start": 549,
+              "end": 572
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/1/Comparison/left/MemberAccess/span": {
+              "start": 549,
+              "end": 566
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/1/Comparison/left/MemberAccess/object/Ident/span": {
+              "start": 549,
+              "end": 556
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/1/Comparison/left/MemberAccess/field/span": {
+              "start": 557,
+              "end": 566
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/1/Comparison/right/Now/span": {
+              "start": 569,
+              "end": 572
+            }
+          }
+        },
+        "meaning": "resolved",
+        "specified": "resolved",
+        "binding": "bound",
+        "evidence": "passing-tests",
+        "freshness": "current",
+        "fingerprint": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+        "check_ids": [
+          "billing.issue"
+        ],
+        "required_coverage": [
+          "behavior",
+          "rule-success.IssueInvoice",
+          "rule-failure.IssueInvoice.1",
+          "rule-failure.IssueInvoice.2",
+          "when-set.IssueInvoice.Invoice.issued_at"
+        ],
+        "uncovered": [],
+        "stale_checks": [],
+        "missing_evidence": [],
+        "missing_artifacts": [],
+        "reasons": [],
+        "implementation": {
+          "status": "bound",
+          "claim": "declared binding; not proof of conformance"
+        },
+        "verification": {
+          "status": "passing-tests",
+          "method": "target-tests",
+          "freshness": "current",
+          "scope": "declared tests and coverage against this Allium revision; not a proof of completeness"
+        },
+        "purpose": "exploration"
+      }
+    },
+    {
+      "id": "binding:6ba011f4427ed7e05245b0d6c1f64e10d6a76c5b561266cbbf3adbba1cb72d0a",
+      "kind": "binding",
+      "provenance": "authored",
+      "data": {
+        "intent_id": "billing.issue",
+        "target_id": "javascript",
+        "fingerprint": "9f0608699a5fe7ab9e37e42d35005714df17027efc3fec45b46775cbcb0d28d1",
+        "symbol": "javascript_app.issueInvoice",
+        "command": [
+          "node",
+          "implementations/javascript/javascript_tests.mjs"
+        ],
+        "artifacts": [
+          "implementations/javascript/javascript_app.mjs",
+          "implementations/javascript/javascript_tests.mjs"
+        ]
+      }
+    },
+    {
+      "id": "binding:ce27d55e1411ef94e12c02091316b2b0dff041de3ff9c1dc0efa7e5e36ad9184",
+      "kind": "binding",
+      "provenance": "authored",
+      "data": {
+        "intent_id": "billing.issue",
+        "target_id": "python",
+        "fingerprint": "f8f88da3bcb30f5838c830f57603830f8e2634c8d456be24a1740a44951ed8f6",
+        "symbol": "python_app.issue_invoice",
+        "command": [
+          "python3",
+          "implementations/python/python_tests.py"
+        ],
+        "artifacts": [
+          "implementations/python/python_app.py",
+          "implementations/python/python_tests.py"
+        ]
+      }
+    },
+    {
+      "id": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11",
+      "kind": "candidate",
+      "provenance": "derived",
+      "data": {
+        "graph_fingerprint": "5817ac4fb059932d3a702048d3d4cf9addaca1e418f97aa4880fa51711048794",
+        "diagnostics": [],
+        "frontend": {
+          "producer": {
+            "name": "intent-allium-adapter",
+            "version": "0.6"
+          },
+          "snapshot": {
+            "files": [
+              {
+                "path": "catalog.json",
+                "sha256": "2527038f306108f1d80d877f1b6242b86ab0c632f7a788e1e489201e7bb6476e"
+              },
+              {
+                "path": "project.json",
+                "sha256": "27758f55a2cffa709dd3827aa3fce29eab803d7c8a179cd770185693bca52e9d"
+              },
+              {
+                "path": "specs/arithmetic/totals.allium",
+                "sha256": "200776f50a44f9baa462f0a8ec437b13f1118d46cbddb88a077af8ec305f3f39"
+              },
+              {
+                "path": "specs/billing/invoices.allium",
+                "sha256": "1837fb0b2e27ff0c1e194d41463231ad8f0a3740ff1b7bd51c99b434b668cafd"
+              },
+              {
+                "path": "specs/shared/money.allium",
+                "sha256": "79be84596ef70b7ca0acb436b222925490314dce8fb754fcf668f4a27a6537b6"
+              },
+              {
+                "path": "specs/telemetry/metrics.allium",
+                "sha256": "fe97c90319f77a4e539e85b7c344bad9e1ee3f023ba8360070cfba37fcb3a686"
+              }
+            ],
+            "fingerprint": "f113a435f0f44aa45a564f29850649dfb81f1726573a3d87e34f403f43315b94"
+          },
+          "execution": "external-target-tests"
+        }
+      }
+    },
+    {
+      "id": "concept:5bb3dfda4945911d8f7c151e149f1f6a2bb041a818278ea6eb16ee618a10d9bd",
+      "kind": "concept",
+      "provenance": "derived",
+      "data": {
+        "intent_id": "billing.issue"
+      }
+    },
+    {
+      "id": "definition:3c3c160b5ca2c1034890498fe17ae302dde4b1cf63eae560a213349b9f44ea46",
+      "kind": "definition",
+      "provenance": "authored",
+      "data": {
+        "intent_id": "billing.invoice",
+        "own_hash": "a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4",
+        "profile": "allium-ast-3.6.1/1",
+        "body": {
+          "id": "billing.invoice",
+          "kind": "entity",
+          "revision": 1,
+          "meaning": null,
+          "questions": [],
+          "language_version": 3,
+          "allium_ast": {
+            "Block": {
+              "kind": "Entity",
+              "name": {
+                "name": "Invoice"
+              },
+              "items": [
+                {
+                  "kind": {
+                    "Assignment": {
+                      "name": {
+                        "name": "amount"
+                      },
+                      "value": {
+                        "QualifiedName": {
+                          "qualifier": "money",
+                          "name": "Money"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": {
+                    "Assignment": {
+                      "name": {
+                        "name": "status"
+                      },
+                      "value": {
+                        "Pipe": {
+                          "left": {
+                            "Ident": {
+                              "name": "draft"
+                            }
+                          },
+                          "right": {
+                            "Ident": {
+                              "name": "issued"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": {
+                    "FieldWithWhen": {
+                      "name": {
+                        "name": "issued_at"
+                      },
+                      "value": {
+                        "Ident": {
+                          "name": "Timestamp"
+                        }
+                      },
+                      "when_clause": {
+                        "status_field": {
+                          "name": "status"
+                        },
+                        "qualifying_states": [
+                          {
+                            "name": "issued"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": {
+                    "TransitionsBlock": {
+                      "field": {
+                        "name": "status"
+                      },
+                      "edges": [
+                        {
+                          "from": {
+                            "name": "draft"
+                          },
+                          "to": {
+                            "name": "issued"
+                          }
+                        }
+                      ],
+                      "terminal": [
+                        {
+                          "name": "issued"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "$obligation": true,
+          "$relationships": [
+            {
+              "from": "billing.invoice",
+              "to": "billing.module",
+              "relation": "depends-on",
+              "dependency": true
+            },
+            {
+              "from": "billing.invoice",
+              "to": "billing.goal.issue",
+              "relation": "motivated-by",
+              "dependency": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "definition:41ac28df4bed899fe270b5cc974da7920b4e6ef67bcfdd15a4ad2c1ece74adb0",
+      "kind": "definition",
+      "provenance": "authored",
+      "data": {
+        "intent_id": "billing.module",
+        "own_hash": "7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099",
+        "profile": "allium-ast-3.6.1/1",
+        "body": {
+          "id": "billing.module",
+          "kind": "module",
+          "revision": 1,
+          "meaning": null,
+          "questions": [],
+          "language_version": 3,
+          "allium_ast": {
+            "version": 3
+          },
+          "dependency_strategy": "conservative-import-component/1",
+          "$obligation": false,
+          "$relationships": [
+            {
+              "from": "billing.module",
+              "to": "billing.create",
+              "relation": "depends-on",
+              "dependency": true
+            },
+            {
+              "from": "billing.module",
+              "to": "billing.import.money",
+              "relation": "depends-on",
+              "dependency": true
+            },
+            {
+              "from": "billing.module",
+              "to": "billing.invoice",
+              "relation": "depends-on",
+              "dependency": true
+            },
+            {
+              "from": "billing.module",
+              "to": "billing.issue",
+              "relation": "depends-on",
+              "dependency": true
+            },
+            {
+              "from": "billing.module",
+              "to": "billing.surface",
+              "relation": "depends-on",
+              "dependency": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "definition:5d80cc33b4cc974dfb315a28937e88a3174844c48d904beaa025b1c7a2081844",
+      "kind": "definition",
+      "provenance": "authored",
+      "data": {
+        "intent_id": "billing.surface",
+        "own_hash": "8913da1fb6ff86d45fb2990d38779f50d04e6fa9423599349e6a95134053d81c",
+        "profile": "allium-ast-3.6.1/1",
+        "body": {
+          "id": "billing.surface",
+          "kind": "surface",
+          "revision": 1,
+          "meaning": null,
+          "questions": [],
+          "language_version": 3,
+          "allium_ast": {
+            "Block": {
+              "kind": "Surface",
+              "name": {
+                "name": "Billing"
+              },
+              "items": [
+                {
+                  "kind": {
+                    "Clause": {
+                      "keyword": "provides",
+                      "value": {
+                        "Call": {
+                          "function": {
+                            "Ident": {
+                              "name": "CreateInvoice"
+                            }
+                          },
+                          "args": [
+                            {
+                              "Named": {
+                                "name": {
+                                  "name": "amount"
+                                },
+                                "value": {
+                                  "QualifiedName": {
+                                    "qualifier": "money",
+                                    "name": "Money"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": {
+                    "Clause": {
+                      "keyword": "provides",
+                      "value": {
+                        "Call": {
+                          "function": {
+                            "Ident": {
+                              "name": "IssueInvoice"
+                            }
+                          },
+                          "args": [
+                            {
+                              "Named": {
+                                "name": {
+                                  "name": "invoice"
+                                },
+                                "value": {
+                                  "Ident": {
+                                    "name": "Invoice"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "$obligation": true,
+          "$relationships": [
+            {
+              "from": "billing.surface",
+              "to": "billing.module",
+              "relation": "depends-on",
+              "dependency": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "definition:774cbc4dd96d6354e4f71e16a4c3a351abefb42f5e5cbd3c5a2353ab21d739e7",
+      "kind": "definition",
+      "provenance": "authored",
+      "data": {
+        "intent_id": "money.module",
+        "own_hash": "ab3fc62f8ca33eb24d6d78c4175249c45758cb340e6df9e7fc71c169bcca6016",
+        "profile": "allium-ast-3.6.1/1",
+        "body": {
+          "id": "money.module",
+          "kind": "module",
+          "revision": 1,
+          "meaning": null,
+          "questions": [],
+          "language_version": 3,
+          "allium_ast": {
+            "version": 3
+          },
+          "dependency_strategy": "conservative-import-component/1",
+          "$obligation": false,
+          "$relationships": [
+            {
+              "from": "money.module",
+              "to": "billing.module",
+              "relation": "depends-on",
+              "dependency": true
+            },
+            {
+              "from": "money.module",
+              "to": "money.value",
+              "relation": "depends-on",
+              "dependency": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "definition:85e12a6b3060d83f5be6f15ce38981b08cbd7230619b3321b551b4903e447356",
+      "kind": "definition",
+      "provenance": "authored",
+      "data": {
+        "intent_id": "billing.refinement.issue",
+        "own_hash": "cf360a743325efecfb0320a1b247566ef77f553c904a02600c0eb14e274872ed",
+        "profile": "intent-catalog/1",
+        "body": {
+          "id": "billing.refinement.issue",
+          "kind": "refinement",
+          "revision": 1,
+          "meaning": "Use the declared Invoice lifecycle and IssueInvoice rule.",
+          "questions": [],
+          "goal": "billing.goal.issue",
+          "obligations": [
+            "billing.invoice",
+            "billing.issue"
+          ],
+          "$obligation": false,
+          "$relationships": [
+            {
+              "from": "billing.refinement.issue",
+              "to": "billing.goal.issue",
+              "relation": "refines",
+              "dependency": true
+            },
+            {
+              "from": "billing.refinement.issue",
+              "to": "billing.invoice",
+              "relation": "specifies",
+              "dependency": true
+            },
+            {
+              "from": "billing.refinement.issue",
+              "to": "billing.issue",
+              "relation": "specifies",
+              "dependency": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "definition:8c7ee8112e4f6397a2df89ba1142921df6b054baa0179b82a22f4e6a8c249794",
+      "kind": "definition",
+      "provenance": "authored",
+      "data": {
+        "intent_id": "billing.create",
+        "own_hash": "8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77",
+        "profile": "allium-ast-3.6.1/1",
+        "body": {
+          "id": "billing.create",
+          "kind": "rule",
+          "revision": 1,
+          "meaning": null,
+          "questions": [],
+          "language_version": 3,
+          "allium_ast": {
+            "Block": {
+              "kind": "Rule",
+              "name": {
+                "name": "CreateInvoice"
+              },
+              "items": [
+                {
+                  "kind": {
+                    "Clause": {
+                      "keyword": "when",
+                      "value": {
+                        "Call": {
+                          "function": {
+                            "Ident": {
+                              "name": "CreateInvoice"
+                            }
+                          },
+                          "args": [
+                            {
+                              "Positional": {
+                                "Ident": {
+                                  "name": "amount"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": {
+                    "Clause": {
+                      "keyword": "ensures",
+                      "value": {
+                        "Call": {
+                          "function": {
+                            "MemberAccess": {
+                              "object": {
+                                "Ident": {
+                                  "name": "Invoice"
+                                }
+                              },
+                              "field": {
+                                "name": "created"
+                              }
+                            }
+                          },
+                          "args": [
+                            {
+                              "Named": {
+                                "name": {
+                                  "name": "amount"
+                                },
+                                "value": {
+                                  "Ident": {
+                                    "name": "amount"
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "Named": {
+                                "name": {
+                                  "name": "status"
+                                },
+                                "value": {
+                                  "Ident": {
+                                    "name": "draft"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "$obligation": true,
+          "$relationships": [
+            {
+              "from": "billing.create",
+              "to": "billing.module",
+              "relation": "depends-on",
+              "dependency": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "definition:9bb70658651979bd76985649104c61d0c9ccfa579168a6b4690dbee297a64a0c",
+      "kind": "definition",
+      "provenance": "authored",
+      "data": {
+        "intent_id": "billing.goal.issue",
+        "own_hash": "fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808",
+        "profile": "intent-catalog/1",
+        "body": {
+          "id": "billing.goal.issue",
+          "kind": "goal",
+          "revision": 1,
+          "meaning": "Provide a reliable issued record for customer billing and dispute review.",
+          "questions": [],
+          "$obligation": false,
+          "$relationships": [
+            {
+              "from": "billing.goal.issue",
+              "to": "billing.refinement.issue",
+              "relation": "alternative",
+              "dependency": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "definition:b6f132dfe73f11d7aabdb8aa6473b8a73f39a9b74f6a7c468949b7a191398531",
+      "kind": "definition",
+      "provenance": "authored",
+      "data": {
+        "intent_id": "billing.import.money",
+        "own_hash": "c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a",
+        "profile": "allium-ast-3.6.1/1",
+        "body": {
+          "id": "billing.import.money",
+          "kind": "import",
+          "revision": 1,
+          "meaning": null,
+          "questions": [],
+          "language_version": 3,
+          "allium_ast": {
+            "Use": {
+              "path": {
+                "parts": [
+                  {
+                    "Text": "../shared/money.allium"
+                  }
+                ]
+              },
+              "alias": {
+                "name": "money"
+              }
+            }
+          },
+          "$obligation": false,
+          "$relationships": [
+            {
+              "from": "billing.import.money",
+              "to": "billing.module",
+              "relation": "depends-on",
+              "dependency": true
+            },
+            {
+              "from": "billing.import.money",
+              "to": "money.module",
+              "relation": "depends-on",
+              "dependency": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "definition:d5dd8fa350735f4ba5b25b6d31981d63f9d3dc4747eea956d13365b1da789ad5",
+      "kind": "definition",
+      "provenance": "authored",
+      "data": {
+        "intent_id": "billing.issue",
+        "own_hash": "157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede",
+        "profile": "allium-ast-3.6.1/1",
+        "body": {
+          "id": "billing.issue",
+          "kind": "rule",
+          "revision": 1,
+          "meaning": null,
+          "questions": [],
+          "language_version": 3,
+          "allium_ast": {
+            "Block": {
+              "kind": "Rule",
+              "name": {
+                "name": "IssueInvoice"
+              },
+              "items": [
+                {
+                  "kind": {
+                    "Clause": {
+                      "keyword": "when",
+                      "value": {
+                        "Call": {
+                          "function": {
+                            "Ident": {
+                              "name": "IssueInvoice"
+                            }
+                          },
+                          "args": [
+                            {
+                              "Positional": {
+                                "Ident": {
+                                  "name": "invoice"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": {
+                    "Clause": {
+                      "keyword": "requires",
+                      "value": {
+                        "Comparison": {
+                          "left": {
+                            "MemberAccess": {
+                              "object": {
+                                "Ident": {
+                                  "name": "invoice"
+                                }
+                              },
+                              "field": {
+                                "name": "status"
+                              }
+                            }
+                          },
+                          "op": "Eq",
+                          "right": {
+                            "Ident": {
+                              "name": "draft"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": {
+                    "Clause": {
+                      "keyword": "requires",
+                      "value": {
+                        "Comparison": {
+                          "left": {
+                            "MemberAccess": {
+                              "object": {
+                                "MemberAccess": {
+                                  "object": {
+                                    "Ident": {
+                                      "name": "invoice"
+                                    }
+                                  },
+                                  "field": {
+                                    "name": "amount"
+                                  }
+                                }
+                              },
+                              "field": {
+                                "name": "amount"
+                              }
+                            }
+                          },
+                          "op": "GtEq",
+                          "right": {
+                            "NumberLiteral": {
+                              "value": "0"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": {
+                    "Clause": {
+                      "keyword": "ensures",
+                      "value": {
+                        "Block": {
+                          "items": [
+                            {
+                              "Comparison": {
+                                "left": {
+                                  "MemberAccess": {
+                                    "object": {
+                                      "Ident": {
+                                        "name": "invoice"
+                                      }
+                                    },
+                                    "field": {
+                                      "name": "status"
+                                    }
+                                  }
+                                },
+                                "op": "Eq",
+                                "right": {
+                                  "Ident": {
+                                    "name": "issued"
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "Comparison": {
+                                "left": {
+                                  "MemberAccess": {
+                                    "object": {
+                                      "Ident": {
+                                        "name": "invoice"
+                                      }
+                                    },
+                                    "field": {
+                                      "name": "issued_at"
+                                    }
+                                  }
+                                },
+                                "op": "Eq",
+                                "right": {
+                                  "Now": {}
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "$obligation": true,
+          "$relationships": [
+            {
+              "from": "billing.issue",
+              "to": "billing.module",
+              "relation": "depends-on",
+              "dependency": true
+            },
+            {
+              "from": "billing.issue",
+              "to": "billing.goal.issue",
+              "relation": "motivated-by",
+              "dependency": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "definition:f7f7c2ec6429643e665e5e4c6714d517b3c247e7be263f8b8a2345bab36411cf",
+      "kind": "definition",
+      "provenance": "authored",
+      "data": {
+        "intent_id": "money.value",
+        "own_hash": "4246e6708a7a42fb3ee5950a41c1f7ffaab5910922e58369a72bc2293dc7a35b",
+        "profile": "allium-ast-3.6.1/1",
+        "body": {
+          "id": "money.value",
+          "kind": "value-type",
+          "revision": 1,
+          "meaning": null,
+          "questions": [],
+          "language_version": 3,
+          "allium_ast": {
+            "Block": {
+              "kind": "Value",
+              "name": {
+                "name": "Money"
+              },
+              "items": [
+                {
+                  "kind": {
+                    "Assignment": {
+                      "name": {
+                        "name": "amount"
+                      },
+                      "value": {
+                        "Ident": {
+                          "name": "Decimal"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": {
+                    "Assignment": {
+                      "name": {
+                        "name": "currency"
+                      },
+                      "value": {
+                        "Ident": {
+                          "name": "String"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": {
+                    "InvariantBlock": {
+                      "name": {
+                        "name": "NonNegative"
+                      },
+                      "body": {
+                        "Comparison": {
+                          "left": {
+                            "MemberAccess": {
+                              "object": {
+                                "This": {}
+                              },
+                              "field": {
+                                "name": "amount"
+                              }
+                            }
+                          },
+                          "op": "GtEq",
+                          "right": {
+                            "NumberLiteral": {
+                              "value": "0"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "$obligation": true,
+          "$relationships": [
+            {
+              "from": "money.value",
+              "to": "money.module",
+              "relation": "depends-on",
+              "dependency": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "evidence_run:2bbe7d9c352133a5e46818bfbdc701287610bb27f05ce8ac0d83c43d72880701",
+      "kind": "evidence_run",
+      "provenance": "observed",
+      "data": {
+        "fingerprint": "26800b876edcd8131876e2e4bad450657bb1df2ae0256d4fd2aa0e98bd18a519",
+        "created_at": "2026-09-19T15:40:12.972845+00:00",
+        "graph_fingerprint": "5817ac4fb059932d3a702048d3d4cf9addaca1e418f97aa4880fa51711048794",
+        "verifier_fingerprint": "6a793c920176afb7208e5b0608646e3c4141640c28ec34d684b71bfa3930178e",
+        "targets": {
+          "javascript": {
+            "fingerprint": "9f0608699a5fe7ab9e37e42d35005714df17027efc3fec45b46775cbcb0d28d1",
+            "command": [
+              "node",
+              "implementations/javascript/javascript_tests.mjs"
+            ],
+            "assurance": "unsigned-local-target-tests"
+          },
+          "python": {
+            "fingerprint": "f8f88da3bcb30f5838c830f57603830f8e2634c8d456be24a1740a44951ed8f6",
+            "command": [
+              "python3",
+              "implementations/python/python_tests.py"
+            ],
+            "assurance": "unsigned-local-target-tests"
+          }
+        },
+        "assurance": "unsigned-local-target-tests"
+      }
+    },
+    {
+      "id": "observation:44e66df0962cdbc2519337c7446238bcb84dd361e137b19d6dec39a82b1f7512",
+      "kind": "observation",
+      "provenance": "observed",
+      "data": {
+        "run": "evidence_run:2bbe7d9c352133a5e46818bfbdc701287610bb27f05ce8ac0d83c43d72880701",
+        "record": {
+          "target_id": "javascript",
+          "check_id": "billing.issue",
+          "subject_id": "billing.issue",
+          "obligation_hash": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+          "check_fingerprint": "01954488e090261b1e66e8efe05e6ad2a009ecf2b858211af131c513ba6b0aa2",
+          "requirements_fingerprint": "a62521362d2688a3c37e9004b196f01d478659a7eed5fcf4c3084bbd8e4f988b",
+          "covers": [
+            "behavior",
+            "rule-success.IssueInvoice",
+            "rule-failure.IssueInvoice.1",
+            "rule-failure.IssueInvoice.2",
+            "when-set.IssueInvoice.Invoice.issued_at"
+          ],
+          "outcome": "passing-tests",
+          "details": "Reviewed assertions passed"
+        }
+      }
+    },
+    {
+      "id": "observation:d6a58447b8bea4b11e8d64e1c27b338f9497002bc8f6a5ce50a517a6f6317fb3",
+      "kind": "observation",
+      "provenance": "observed",
+      "data": {
+        "run": "evidence_run:2bbe7d9c352133a5e46818bfbdc701287610bb27f05ce8ac0d83c43d72880701",
+        "record": {
+          "target_id": "python",
+          "check_id": "billing.issue",
+          "subject_id": "billing.issue",
+          "obligation_hash": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+          "check_fingerprint": "01954488e090261b1e66e8efe05e6ad2a009ecf2b858211af131c513ba6b0aa2",
+          "requirements_fingerprint": "a62521362d2688a3c37e9004b196f01d478659a7eed5fcf4c3084bbd8e4f988b",
+          "covers": [
+            "behavior",
+            "rule-success.IssueInvoice",
+            "rule-failure.IssueInvoice.1",
+            "rule-failure.IssueInvoice.2",
+            "when-set.IssueInvoice.Invoice.issued_at"
+          ],
+          "outcome": "passing-tests",
+          "details": "Reviewed assertions passed"
+        }
+      }
+    },
+    {
+      "id": "resolution:0a9dad0f292797c5c556d463e7b1b84736eb1d3d87c781d801b117b8de2c885f",
+      "kind": "resolution",
+      "provenance": "derived",
+      "data": {
+        "intent_id": "billing.issue",
+        "definition": "definition:d5dd8fa350735f4ba5b25b6d31981d63f9d3dc4747eea956d13365b1da789ad5",
+        "closure_hash": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+        "meaning": "resolved",
+        "diagnostics": [],
+        "closure": [
+          "billing.create",
+          "billing.goal.issue",
+          "billing.import.money",
+          "billing.invoice",
+          "billing.issue",
+          "billing.module",
+          "billing.surface",
+          "money.module",
+          "money.value"
+        ]
+      }
+    },
+    {
+      "id": "resolution:2339202d3e268a4fd7428fe81a2d215da4bf87ebb03469027fab15341abb01d0",
+      "kind": "resolution",
+      "provenance": "derived",
+      "data": {
+        "intent_id": "billing.import.money",
+        "definition": "definition:b6f132dfe73f11d7aabdb8aa6473b8a73f39a9b74f6a7c468949b7a191398531",
+        "closure_hash": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+        "meaning": "resolved",
+        "diagnostics": [],
+        "closure": [
+          "billing.create",
+          "billing.goal.issue",
+          "billing.import.money",
+          "billing.invoice",
+          "billing.issue",
+          "billing.module",
+          "billing.surface",
+          "money.module",
+          "money.value"
+        ]
+      }
+    },
+    {
+      "id": "resolution:242b2ea74ba0c3dd9183b5588fcddc44dde59e7547a784efbd552324959d3ee8",
+      "kind": "resolution",
+      "provenance": "derived",
+      "data": {
+        "intent_id": "billing.invoice",
+        "definition": "definition:3c3c160b5ca2c1034890498fe17ae302dde4b1cf63eae560a213349b9f44ea46",
+        "closure_hash": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+        "meaning": "resolved",
+        "diagnostics": [],
+        "closure": [
+          "billing.create",
+          "billing.goal.issue",
+          "billing.import.money",
+          "billing.invoice",
+          "billing.issue",
+          "billing.module",
+          "billing.surface",
+          "money.module",
+          "money.value"
+        ]
+      }
+    },
+    {
+      "id": "resolution:2f9d95adbab432759fdc5a5eb096cf3aef04e6e027b4d70b15dcfbfe7d58f712",
+      "kind": "resolution",
+      "provenance": "derived",
+      "data": {
+        "intent_id": "billing.refinement.issue",
+        "definition": "definition:85e12a6b3060d83f5be6f15ce38981b08cbd7230619b3321b551b4903e447356",
+        "closure_hash": "38a294c149ecb953bb5a2fa01a2ec2bbe2418f8eb9d86e8af8ebdaff69796d5d",
+        "meaning": "resolved",
+        "diagnostics": [],
+        "closure": [
+          "billing.create",
+          "billing.goal.issue",
+          "billing.import.money",
+          "billing.invoice",
+          "billing.issue",
+          "billing.module",
+          "billing.refinement.issue",
+          "billing.surface",
+          "money.module",
+          "money.value"
+        ]
+      }
+    },
+    {
+      "id": "resolution:4af2a9cf1e5eb0dc7b114cec0a6f2eeaaf39dadbc52a59ac4fad3edfbb541e44",
+      "kind": "resolution",
+      "provenance": "derived",
+      "data": {
+        "intent_id": "money.module",
+        "definition": "definition:774cbc4dd96d6354e4f71e16a4c3a351abefb42f5e5cbd3c5a2353ab21d739e7",
+        "closure_hash": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+        "meaning": "resolved",
+        "diagnostics": [],
+        "closure": [
+          "billing.create",
+          "billing.goal.issue",
+          "billing.import.money",
+          "billing.invoice",
+          "billing.issue",
+          "billing.module",
+          "billing.surface",
+          "money.module",
+          "money.value"
+        ]
+      }
+    },
+    {
+      "id": "resolution:577847ef3b0d4c9e82e64c2c4f1284ed749a3eab9bf6fe183af1bbe23e46d3e8",
+      "kind": "resolution",
+      "provenance": "derived",
+      "data": {
+        "intent_id": "money.value",
+        "definition": "definition:f7f7c2ec6429643e665e5e4c6714d517b3c247e7be263f8b8a2345bab36411cf",
+        "closure_hash": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+        "meaning": "resolved",
+        "diagnostics": [],
+        "closure": [
+          "billing.create",
+          "billing.goal.issue",
+          "billing.import.money",
+          "billing.invoice",
+          "billing.issue",
+          "billing.module",
+          "billing.surface",
+          "money.module",
+          "money.value"
+        ]
+      }
+    },
+    {
+      "id": "resolution:91f2b7e6408bda11f248b5d80456a5f0074fb9ffb16f1e3b12de1f7a4cf1c557",
+      "kind": "resolution",
+      "provenance": "derived",
+      "data": {
+        "intent_id": "billing.surface",
+        "definition": "definition:5d80cc33b4cc974dfb315a28937e88a3174844c48d904beaa025b1c7a2081844",
+        "closure_hash": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+        "meaning": "resolved",
+        "diagnostics": [],
+        "closure": [
+          "billing.create",
+          "billing.goal.issue",
+          "billing.import.money",
+          "billing.invoice",
+          "billing.issue",
+          "billing.module",
+          "billing.surface",
+          "money.module",
+          "money.value"
+        ]
+      }
+    },
+    {
+      "id": "resolution:cac5c9caedf7e51064ff1c812c7877482599475d26d40a13a3e40da3bdebba0b",
+      "kind": "resolution",
+      "provenance": "derived",
+      "data": {
+        "intent_id": "billing.module",
+        "definition": "definition:41ac28df4bed899fe270b5cc974da7920b4e6ef67bcfdd15a4ad2c1ece74adb0",
+        "closure_hash": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+        "meaning": "resolved",
+        "diagnostics": [],
+        "closure": [
+          "billing.create",
+          "billing.goal.issue",
+          "billing.import.money",
+          "billing.invoice",
+          "billing.issue",
+          "billing.module",
+          "billing.surface",
+          "money.module",
+          "money.value"
+        ]
+      }
+    },
+    {
+      "id": "resolution:d1f799928872252cdfb763c4c1f9b207034baad50ad706a61609ec939f448e84",
+      "kind": "resolution",
+      "provenance": "derived",
+      "data": {
+        "intent_id": "billing.create",
+        "definition": "definition:8c7ee8112e4f6397a2df89ba1142921df6b054baa0179b82a22f4e6a8c249794",
+        "closure_hash": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+        "meaning": "resolved",
+        "diagnostics": [],
+        "closure": [
+          "billing.create",
+          "billing.goal.issue",
+          "billing.import.money",
+          "billing.invoice",
+          "billing.issue",
+          "billing.module",
+          "billing.surface",
+          "money.module",
+          "money.value"
+        ]
+      }
+    },
+    {
+      "id": "source:8c47d74ba9f1459446d81b55af13940cee5d6e99d778490c2b83e4c65d2fe7bc",
+      "kind": "source",
+      "provenance": "authored",
+      "data": {
+        "intent_id": "billing.issue",
+        "name": "IssueInvoice",
+        "location": {
+          "file": "specs/billing/invoices.allium",
+          "line": 20,
+          "column": 1,
+          "byte_start": 366,
+          "byte_end": 574,
+          "selector": "Rule:IssueInvoice",
+          "ast_spans": {
+            "/Block/span": {
+              "start": 366,
+              "end": 574
+            },
+            "/Block/name/span": {
+              "start": 371,
+              "end": 383
+            },
+            "/Block/items/0/span": {
+              "start": 390,
+              "end": 417
+            },
+            "/Block/items/0/kind/Clause/value/Call/span": {
+              "start": 396,
+              "end": 417
+            },
+            "/Block/items/0/kind/Clause/value/Call/function/Ident/span": {
+              "start": 396,
+              "end": 408
+            },
+            "/Block/items/0/kind/Clause/value/Call/args/0/Positional/Ident/span": {
+              "start": 409,
+              "end": 416
+            },
+            "/Block/items/1/span": {
+              "start": 422,
+              "end": 454
+            },
+            "/Block/items/1/kind/Clause/value/Comparison/span": {
+              "start": 432,
+              "end": 454
+            },
+            "/Block/items/1/kind/Clause/value/Comparison/left/MemberAccess/span": {
+              "start": 432,
+              "end": 446
+            },
+            "/Block/items/1/kind/Clause/value/Comparison/left/MemberAccess/object/Ident/span": {
+              "start": 432,
+              "end": 439
+            },
+            "/Block/items/1/kind/Clause/value/Comparison/left/MemberAccess/field/span": {
+              "start": 440,
+              "end": 446
+            },
+            "/Block/items/1/kind/Clause/value/Comparison/right/Ident/span": {
+              "start": 449,
+              "end": 454
+            },
+            "/Block/items/2/span": {
+              "start": 459,
+              "end": 495
+            },
+            "/Block/items/2/kind/Clause/value/Comparison/span": {
+              "start": 469,
+              "end": 495
+            },
+            "/Block/items/2/kind/Clause/value/Comparison/left/MemberAccess/span": {
+              "start": 469,
+              "end": 490
+            },
+            "/Block/items/2/kind/Clause/value/Comparison/left/MemberAccess/object/MemberAccess/span": {
+              "start": 469,
+              "end": 483
+            },
+            "/Block/items/2/kind/Clause/value/Comparison/left/MemberAccess/object/MemberAccess/object/Ident/span": {
+              "start": 469,
+              "end": 476
+            },
+            "/Block/items/2/kind/Clause/value/Comparison/left/MemberAccess/object/MemberAccess/field/span": {
+              "start": 477,
+              "end": 483
+            },
+            "/Block/items/2/kind/Clause/value/Comparison/left/MemberAccess/field/span": {
+              "start": 484,
+              "end": 490
+            },
+            "/Block/items/2/kind/Clause/value/Comparison/right/NumberLiteral/span": {
+              "start": 494,
+              "end": 495
+            },
+            "/Block/items/3/span": {
+              "start": 500,
+              "end": 572
+            },
+            "/Block/items/3/kind/Clause/value/Block/span": {
+              "start": 517,
+              "end": 572
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/0/Comparison/span": {
+              "start": 517,
+              "end": 540
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/0/Comparison/left/MemberAccess/span": {
+              "start": 517,
+              "end": 531
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/0/Comparison/left/MemberAccess/object/Ident/span": {
+              "start": 517,
+              "end": 524
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/0/Comparison/left/MemberAccess/field/span": {
+              "start": 525,
+              "end": 531
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/0/Comparison/right/Ident/span": {
+              "start": 534,
+              "end": 540
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/1/Comparison/span": {
+              "start": 549,
+              "end": 572
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/1/Comparison/left/MemberAccess/span": {
+              "start": 549,
+              "end": 566
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/1/Comparison/left/MemberAccess/object/Ident/span": {
+              "start": 549,
+              "end": 556
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/1/Comparison/left/MemberAccess/field/span": {
+              "start": 557,
+              "end": 566
+            },
+            "/Block/items/3/kind/Clause/value/Block/items/1/Comparison/right/Now/span": {
+              "start": 569,
+              "end": 572
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "target:a6e26c43be4c30de2069d2bf75dde571e011966ebf94799ba9b6c090cbec24b3",
+      "kind": "target",
+      "provenance": "derived",
+      "data": {
+        "target_id": "python",
+        "fingerprint": "f8f88da3bcb30f5838c830f57603830f8e2634c8d456be24a1740a44951ed8f6"
+      }
+    },
+    {
+      "id": "target:bc549de292517807e0623930c440cfe709c9f0979f86510afefbef6d965cf1e6",
+      "kind": "target",
+      "provenance": "derived",
+      "data": {
+        "target_id": "javascript",
+        "fingerprint": "9f0608699a5fe7ab9e37e42d35005714df17027efc3fec45b46775cbcb0d28d1"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "assessment:690837c8c1b761e9c023cb46dd55006d526ee22825ef69ce3022f655c47ffe02",
+      "to": "definition:d5dd8fa350735f4ba5b25b6d31981d63f9d3dc4747eea956d13365b1da789ad5",
+      "relation": "assesses",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "assessment:690837c8c1b761e9c023cb46dd55006d526ee22825ef69ce3022f655c47ffe02",
+      "to": "target:a6e26c43be4c30de2069d2bf75dde571e011966ebf94799ba9b6c090cbec24b3",
+      "relation": "on-target",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "assessment:9c18ffc13164bf4f36be18d6a4c937c967acfdac395e2198459a7e00cf3bcf39",
+      "to": "definition:d5dd8fa350735f4ba5b25b6d31981d63f9d3dc4747eea956d13365b1da789ad5",
+      "relation": "assesses",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "assessment:9c18ffc13164bf4f36be18d6a4c937c967acfdac395e2198459a7e00cf3bcf39",
+      "to": "target:bc549de292517807e0623930c440cfe709c9f0979f86510afefbef6d965cf1e6",
+      "relation": "on-target",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "binding:6ba011f4427ed7e05245b0d6c1f64e10d6a76c5b561266cbbf3adbba1cb72d0a",
+      "to": "definition:d5dd8fa350735f4ba5b25b6d31981d63f9d3dc4747eea956d13365b1da789ad5",
+      "relation": "implements",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "binding:ce27d55e1411ef94e12c02091316b2b0dff041de3ff9c1dc0efa7e5e36ad9184",
+      "to": "definition:d5dd8fa350735f4ba5b25b6d31981d63f9d3dc4747eea956d13365b1da789ad5",
+      "relation": "implements",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11",
+      "to": "definition:d5dd8fa350735f4ba5b25b6d31981d63f9d3dc4747eea956d13365b1da789ad5",
+      "relation": "contains",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11",
+      "to": "resolution:0a9dad0f292797c5c556d463e7b1b84736eb1d3d87c781d801b117b8de2c885f",
+      "relation": "resolves",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "definition:41ac28df4bed899fe270b5cc974da7920b4e6ef67bcfdd15a4ad2c1ece74adb0",
+      "to": "definition:d5dd8fa350735f4ba5b25b6d31981d63f9d3dc4747eea956d13365b1da789ad5",
+      "relation": "depends-on",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "definition:85e12a6b3060d83f5be6f15ce38981b08cbd7230619b3321b551b4903e447356",
+      "to": "definition:d5dd8fa350735f4ba5b25b6d31981d63f9d3dc4747eea956d13365b1da789ad5",
+      "relation": "depends-on",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "definition:85e12a6b3060d83f5be6f15ce38981b08cbd7230619b3321b551b4903e447356",
+      "to": "definition:d5dd8fa350735f4ba5b25b6d31981d63f9d3dc4747eea956d13365b1da789ad5",
+      "relation": "specifies",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "definition:d5dd8fa350735f4ba5b25b6d31981d63f9d3dc4747eea956d13365b1da789ad5",
+      "to": "concept:5bb3dfda4945911d8f7c151e149f1f6a2bb041a818278ea6eb16ee618a10d9bd",
+      "relation": "version-of",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "definition:d5dd8fa350735f4ba5b25b6d31981d63f9d3dc4747eea956d13365b1da789ad5",
+      "to": "definition:41ac28df4bed899fe270b5cc974da7920b4e6ef67bcfdd15a4ad2c1ece74adb0",
+      "relation": "depends-on",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "definition:d5dd8fa350735f4ba5b25b6d31981d63f9d3dc4747eea956d13365b1da789ad5",
+      "to": "definition:9bb70658651979bd76985649104c61d0c9ccfa579168a6b4690dbee297a64a0c",
+      "relation": "depends-on",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "definition:d5dd8fa350735f4ba5b25b6d31981d63f9d3dc4747eea956d13365b1da789ad5",
+      "to": "definition:9bb70658651979bd76985649104c61d0c9ccfa579168a6b4690dbee297a64a0c",
+      "relation": "motivated-by",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "definition:d5dd8fa350735f4ba5b25b6d31981d63f9d3dc4747eea956d13365b1da789ad5",
+      "to": "source:8c47d74ba9f1459446d81b55af13940cee5d6e99d778490c2b83e4c65d2fe7bc",
+      "relation": "authored-at",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "evidence_run:2bbe7d9c352133a5e46818bfbdc701287610bb27f05ce8ac0d83c43d72880701",
+      "to": "observation:44e66df0962cdbc2519337c7446238bcb84dd361e137b19d6dec39a82b1f7512",
+      "relation": "has-observation",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "evidence_run:2bbe7d9c352133a5e46818bfbdc701287610bb27f05ce8ac0d83c43d72880701",
+      "to": "observation:d6a58447b8bea4b11e8d64e1c27b338f9497002bc8f6a5ce50a517a6f6317fb3",
+      "relation": "has-observation",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "observation:44e66df0962cdbc2519337c7446238bcb84dd361e137b19d6dec39a82b1f7512",
+      "to": "concept:5bb3dfda4945911d8f7c151e149f1f6a2bb041a818278ea6eb16ee618a10d9bd",
+      "relation": "about-intent",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "observation:44e66df0962cdbc2519337c7446238bcb84dd361e137b19d6dec39a82b1f7512",
+      "to": "resolution:0a9dad0f292797c5c556d463e7b1b84736eb1d3d87c781d801b117b8de2c885f",
+      "relation": "matches-resolution",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "observation:44e66df0962cdbc2519337c7446238bcb84dd361e137b19d6dec39a82b1f7512",
+      "to": "target:bc549de292517807e0623930c440cfe709c9f0979f86510afefbef6d965cf1e6",
+      "relation": "on-target",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "observation:d6a58447b8bea4b11e8d64e1c27b338f9497002bc8f6a5ce50a517a6f6317fb3",
+      "to": "concept:5bb3dfda4945911d8f7c151e149f1f6a2bb041a818278ea6eb16ee618a10d9bd",
+      "relation": "about-intent",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "observation:d6a58447b8bea4b11e8d64e1c27b338f9497002bc8f6a5ce50a517a6f6317fb3",
+      "to": "resolution:0a9dad0f292797c5c556d463e7b1b84736eb1d3d87c781d801b117b8de2c885f",
+      "relation": "matches-resolution",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "observation:d6a58447b8bea4b11e8d64e1c27b338f9497002bc8f6a5ce50a517a6f6317fb3",
+      "to": "target:a6e26c43be4c30de2069d2bf75dde571e011966ebf94799ba9b6c090cbec24b3",
+      "relation": "on-target",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "resolution:0a9dad0f292797c5c556d463e7b1b84736eb1d3d87c781d801b117b8de2c885f",
+      "to": "definition:3c3c160b5ca2c1034890498fe17ae302dde4b1cf63eae560a213349b9f44ea46",
+      "relation": "closure-member",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "resolution:0a9dad0f292797c5c556d463e7b1b84736eb1d3d87c781d801b117b8de2c885f",
+      "to": "definition:41ac28df4bed899fe270b5cc974da7920b4e6ef67bcfdd15a4ad2c1ece74adb0",
+      "relation": "closure-member",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "resolution:0a9dad0f292797c5c556d463e7b1b84736eb1d3d87c781d801b117b8de2c885f",
+      "to": "definition:5d80cc33b4cc974dfb315a28937e88a3174844c48d904beaa025b1c7a2081844",
+      "relation": "closure-member",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "resolution:0a9dad0f292797c5c556d463e7b1b84736eb1d3d87c781d801b117b8de2c885f",
+      "to": "definition:774cbc4dd96d6354e4f71e16a4c3a351abefb42f5e5cbd3c5a2353ab21d739e7",
+      "relation": "closure-member",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "resolution:0a9dad0f292797c5c556d463e7b1b84736eb1d3d87c781d801b117b8de2c885f",
+      "to": "definition:8c7ee8112e4f6397a2df89ba1142921df6b054baa0179b82a22f4e6a8c249794",
+      "relation": "closure-member",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "resolution:0a9dad0f292797c5c556d463e7b1b84736eb1d3d87c781d801b117b8de2c885f",
+      "to": "definition:9bb70658651979bd76985649104c61d0c9ccfa579168a6b4690dbee297a64a0c",
+      "relation": "closure-member",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "resolution:0a9dad0f292797c5c556d463e7b1b84736eb1d3d87c781d801b117b8de2c885f",
+      "to": "definition:b6f132dfe73f11d7aabdb8aa6473b8a73f39a9b74f6a7c468949b7a191398531",
+      "relation": "closure-member",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "resolution:0a9dad0f292797c5c556d463e7b1b84736eb1d3d87c781d801b117b8de2c885f",
+      "to": "definition:d5dd8fa350735f4ba5b25b6d31981d63f9d3dc4747eea956d13365b1da789ad5",
+      "relation": "closure-member",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "resolution:0a9dad0f292797c5c556d463e7b1b84736eb1d3d87c781d801b117b8de2c885f",
+      "to": "definition:d5dd8fa350735f4ba5b25b6d31981d63f9d3dc4747eea956d13365b1da789ad5",
+      "relation": "of-definition",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "resolution:0a9dad0f292797c5c556d463e7b1b84736eb1d3d87c781d801b117b8de2c885f",
+      "to": "definition:f7f7c2ec6429643e665e5e4c6714d517b3c247e7be263f8b8a2345bab36411cf",
+      "relation": "closure-member",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "resolution:2339202d3e268a4fd7428fe81a2d215da4bf87ebb03469027fab15341abb01d0",
+      "to": "definition:d5dd8fa350735f4ba5b25b6d31981d63f9d3dc4747eea956d13365b1da789ad5",
+      "relation": "closure-member",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "resolution:242b2ea74ba0c3dd9183b5588fcddc44dde59e7547a784efbd552324959d3ee8",
+      "to": "definition:d5dd8fa350735f4ba5b25b6d31981d63f9d3dc4747eea956d13365b1da789ad5",
+      "relation": "closure-member",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "resolution:2f9d95adbab432759fdc5a5eb096cf3aef04e6e027b4d70b15dcfbfe7d58f712",
+      "to": "definition:d5dd8fa350735f4ba5b25b6d31981d63f9d3dc4747eea956d13365b1da789ad5",
+      "relation": "closure-member",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "resolution:4af2a9cf1e5eb0dc7b114cec0a6f2eeaaf39dadbc52a59ac4fad3edfbb541e44",
+      "to": "definition:d5dd8fa350735f4ba5b25b6d31981d63f9d3dc4747eea956d13365b1da789ad5",
+      "relation": "closure-member",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "resolution:577847ef3b0d4c9e82e64c2c4f1284ed749a3eab9bf6fe183af1bbe23e46d3e8",
+      "to": "definition:d5dd8fa350735f4ba5b25b6d31981d63f9d3dc4747eea956d13365b1da789ad5",
+      "relation": "closure-member",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "resolution:91f2b7e6408bda11f248b5d80456a5f0074fb9ffb16f1e3b12de1f7a4cf1c557",
+      "to": "definition:d5dd8fa350735f4ba5b25b6d31981d63f9d3dc4747eea956d13365b1da789ad5",
+      "relation": "closure-member",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "resolution:cac5c9caedf7e51064ff1c812c7877482599475d26d40a13a3e40da3bdebba0b",
+      "to": "definition:d5dd8fa350735f4ba5b25b6d31981d63f9d3dc4747eea956d13365b1da789ad5",
+      "relation": "closure-member",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    },
+    {
+      "from": "resolution:d1f799928872252cdfb763c4c1f9b207034baad50ad706a61609ec939f448e84",
+      "to": "definition:d5dd8fa350735f4ba5b25b6d31981d63f9d3dc4747eea956d13365b1da789ad5",
+      "relation": "closure-member",
+      "context": "candidate:461ac1745904a6d07b51d8e5ed2866fa498b0036a910a5319c7917309a6a1e11"
+    }
+  ],
+  "coverage": "intent neighborhood with observation and decision provenance; not a complete graph",
+  "authority": "read-only-context; no adoption capability"
+}

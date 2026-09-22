@@ -1,0 +1,474 @@
+{
+  "schema": "intent-agent-context/3",
+  "graph_fingerprint": "862d482b97d77fc5991ca2d1f39ef9c6c60cafb5d9c21a956f443cdb21099fdc",
+  "basis_id": null,
+  "purpose": "implementation",
+  "focus": [
+    "subscriptions.refinement.cancellation"
+  ],
+  "max_definitions": null,
+  "max_bytes": 16384,
+  "query_id": "3214da97ca875df72fccbe664c17e7267f9da0e4c8b0a822d79d0d5a980b0e52",
+  "closure": {
+    "complete": true,
+    "scope_count": 16,
+    "node_count": 105,
+    "edge_count": 522,
+    "frontier_count": 0,
+    "frontier_reasons": {}
+  },
+  "authority": {
+    "adopt": false,
+    "merge": false,
+    "deploy": false,
+    "external_actions": false
+  },
+  "index": {
+    "items": [
+      {
+        "ref": "definition:1fe87749e1dfe07e9b6450dc7a454b7c7dd3b528f554019099f8ec4c590978ed",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "refinement subscriptions.refinement.cancellation",
+        "label_truncated": false,
+        "bytes": 2226
+      },
+      {
+        "ref": "definition:088ff2fb83eb8044e54680fb33a3eb1ff1087744f3764340a0f075cecb3e9bd4",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "rule subscriptions.cancel_now",
+        "label_truncated": false,
+        "bytes": 2566
+      },
+      {
+        "ref": "definition:0bedcf34ce2ad86680cfc24d24fa20361f465f815f2462c6293442e2441822d0",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "rule subscriptions.create",
+        "label_truncated": false,
+        "bytes": 2118
+      },
+      {
+        "ref": "definition:0ca3c6dd91fcd97b715622975eb407fe2b0da55b4f141e13f13d803796866826",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "rule subscriptions.finalize",
+        "label_truncated": false,
+        "bytes": 2736
+      },
+      {
+        "ref": "definition:14397de64bfc8d96888661addccb90482431d7fdf266e070e724785bbc237c79",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "rule subscriptions.resume",
+        "label_truncated": false,
+        "bytes": 2815
+      },
+      {
+        "ref": "definition:46a6a28596deac3c9ee9230f8810c2b296d9a3067e35d1a166f3d4f9dd0cba4c",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "surface subscriptions.support_surface",
+        "label_truncated": false,
+        "bytes": 1600
+      },
+      {
+        "ref": "definition:50512c5ab39296acbf325352dfb3020f5e2f67f447670bd7dbb6f50fd4249a0c",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "actor subscriptions.support",
+        "label_truncated": false,
+        "bytes": 854
+      },
+      {
+        "ref": "definition:811244043b360300654ca8b5f554fc99f7cbc1a9158a997253c127ad14ac52d4",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "entity subscriptions.subscription",
+        "label_truncated": false,
+        "bytes": 1758
+      },
+      {
+        "ref": "definition:918c61587be2659f2956aaa7025d7cc789ca9aab76732c3a5962cb5a14bd01c3",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "actor subscriptions.system",
+        "label_truncated": false,
+        "bytes": 849
+      },
+      {
+        "ref": "definition:aba1e3020a48f17c72041223c4a45535f59a95115b0fb0df146b3848f9c5d666",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "value-type subscriptions.principal",
+        "label_truncated": false,
+        "bytes": 915
+      },
+      {
+        "ref": "definition:d0849719c09b97e6edf4ad7f87272bead14c86e8ef5eecf23619ff4c56ad068a",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "actor subscriptions.customer",
+        "label_truncated": false,
+        "bytes": 859
+      },
+      {
+        "ref": "definition:d5a1a5ce84803ca47f15b47d84e8a637478e6a55d21cfaa855dc422a8f8e0857",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "rule subscriptions.schedule",
+        "label_truncated": false,
+        "bytes": 2827
+      },
+      {
+        "ref": "definition:d8f0ccc066445d5682554b45f1c4ac4fd33898f090dcfbdd30fffbb480de7b53",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "surface subscriptions.customer_surface",
+        "label_truncated": false,
+        "bytes": 2951
+      },
+      {
+        "ref": "definition:e3cb08d1fc3fc34ad844e3cf26f928718dc0c10ddd2985335a62e969d26b9c0f",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "goal subscriptions.goal.cancellation",
+        "label_truncated": false,
+        "bytes": 672
+      },
+      {
+        "ref": "definition:ec87e6615381889ade1b96dd8e8bdb268e9e9a780c7fcb4987d42086bf2e0f11",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "module subscriptions.module",
+        "label_truncated": false,
+        "bytes": 1893
+      },
+      {
+        "ref": "definition:fbbf5a802aadf4b0fc52bd862a8f1e6f4e8b8cbba22f16f72d8c462dc9439008",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "surface subscriptions.system_surface",
+        "label_truncated": false,
+        "bytes": 1706
+      },
+      {
+        "ref": "assessment:23a884df84aa1dcc258ca2c5c05888b7f15ae0a65aef012d8823e20d295d6a3c",
+        "kind": "assessment",
+        "provenance": "derived",
+        "label": "subscriptions.create",
+        "label_truncated": false,
+        "bytes": 4767
+      },
+      {
+        "ref": "assessment:2875f317c2b9a9525bca9b2ce7621b606ccd35f63d543a42745ac2f42bfa57f9",
+        "kind": "assessment",
+        "provenance": "derived",
+        "label": "subscriptions.principal",
+        "label_truncated": false,
+        "bytes": 1550
+      },
+      {
+        "ref": "assessment:329689c71a9fdd66b186ee7ae20dda23d838d1ef5eae19f8922cd2e15126855a",
+        "kind": "assessment",
+        "provenance": "derived",
+        "label": "subscriptions.finalize",
+        "label_truncated": false,
+        "bytes": 6963
+      },
+      {
+        "ref": "assessment:39c6b5066f1e29692650f4dffbc6a07608bacb8c07e9884342faf200ab8c0ced",
+        "kind": "assessment",
+        "provenance": "derived",
+        "label": "subscriptions.resume",
+        "label_truncated": false,
+        "bytes": 7121
+      },
+      {
+        "ref": "assessment:53e40fec626b257121a0a83a20a0402bba1cd214e98a58551a6c7fd7f475e393",
+        "kind": "assessment",
+        "provenance": "derived",
+        "label": "subscriptions.support_surface",
+        "label_truncated": false,
+        "bytes": 2728
+      },
+      {
+        "ref": "assessment:69306708ef3afa111b3047ca368dab903e86ac2123738fbd8ac87e48d036065f",
+        "kind": "assessment",
+        "provenance": "derived",
+        "label": "subscriptions.system_surface",
+        "label_truncated": false,
+        "bytes": 2722
+      },
+      {
+        "ref": "assessment:6b7872c40718b4f6ef32d2f676cf57b1c167434e36312126e2966cd246171e54",
+        "kind": "assessment",
+        "provenance": "derived",
+        "label": "subscriptions.customer_surface",
+        "label_truncated": false,
+        "bytes": 5519
+      },
+      {
+        "ref": "assessment:7b808f586aeff8236d87872be10aa1a43332d9b0115de7d522427538ef4a878f",
+        "kind": "assessment",
+        "provenance": "derived",
+        "label": "subscriptions.cancel_now",
+        "label_truncated": false,
+        "bytes": 6586
+      },
+      {
+        "ref": "assessment:d5a3276dd37648fd5feabcee382bd7f790fcdae94f6df9374f1ac4c6756283c7",
+        "kind": "assessment",
+        "provenance": "derived",
+        "label": "subscriptions.subscription",
+        "label_truncated": false,
+        "bytes": 4276
+      },
+      {
+        "ref": "assessment:da0da3fa31606fc93c3b93b0e432654f244c733c7a790bff3d5113ea23efe7a8",
+        "kind": "assessment",
+        "provenance": "derived",
+        "label": "subscriptions.schedule",
+        "label_truncated": false,
+        "bytes": 7132
+      },
+      {
+        "ref": "binding:2d56290cc32740dcb828a5a66f20ec6cb0213dc03d8d21b7befe5bcb8ce27d15",
+        "kind": "binding",
+        "provenance": "authored",
+        "label": "subscriptions.create",
+        "label_truncated": false,
+        "bytes": 460
+      },
+      {
+        "ref": "binding:32784b7e8d7d7a29d9200451216f5f6816ea4f8cca7993a2a94180c70ac01672",
+        "kind": "binding",
+        "provenance": "authored",
+        "label": "subscriptions.principal",
+        "label_truncated": false,
+        "bytes": 469
+      },
+      {
+        "ref": "binding:34344ef6930de015a08326956c91e3ab0a871a55a91fde5b393dbc22f50289f1",
+        "kind": "binding",
+        "provenance": "authored",
+        "label": "subscriptions.finalize",
+        "label_truncated": false,
+        "bytes": 464
+      },
+      {
+        "ref": "binding:6aeb6f97b237dfb0aa09a6c32a7ed419b61597c522d62ed0ba11f8626bd6557a",
+        "kind": "binding",
+        "provenance": "authored",
+        "label": "subscriptions.cancel_now",
+        "label_truncated": false,
+        "bytes": 468
+      },
+      {
+        "ref": "binding:6c66983bceee6fa019f9b768e16476edbdaed00efb26548f8584b615422e1969",
+        "kind": "binding",
+        "provenance": "authored",
+        "label": "subscriptions.resume",
+        "label_truncated": false,
+        "bytes": 460
+      },
+      {
+        "ref": "binding:7f569baced90d5cbd9e62fc642194c6f0ff20b89aa3b1e71123af3ffece37f91",
+        "kind": "binding",
+        "provenance": "authored",
+        "label": "subscriptions.system_surface",
+        "label_truncated": false,
+        "bytes": 476
+      },
+      {
+        "ref": "binding:a0a3e834da88efc53e0f3d6aaa608b766d23f3db1388c22783b289f1e0220022",
+        "kind": "binding",
+        "provenance": "authored",
+        "label": "subscriptions.schedule",
+        "label_truncated": false,
+        "bytes": 464
+      },
+      {
+        "ref": "binding:cccc4808be56721072b426f77b2f13723c304771f8af2b8c91631f29f41d7bd8",
+        "kind": "binding",
+        "provenance": "authored",
+        "label": "subscriptions.subscription",
+        "label_truncated": false,
+        "bytes": 473
+      },
+      {
+        "ref": "binding:d418ed306b135e896f3dc6a248b56d7491baf0bcfba147850878ca8b335633aa",
+        "kind": "binding",
+        "provenance": "authored",
+        "label": "subscriptions.support_surface",
+        "label_truncated": false,
+        "bytes": 478
+      },
+      {
+        "ref": "binding:f8697726652b53bafdec6d32c7b5e65b493aa9f509e20c5d88413c406f0b1835",
+        "kind": "binding",
+        "provenance": "authored",
+        "label": "subscriptions.customer_surface",
+        "label_truncated": false,
+        "bytes": 480
+      },
+      {
+        "ref": "candidate:f8a3a1eee09ad55ba8e128b1217fad78b770404c18e423f6612cb1720d7a7102",
+        "kind": "candidate",
+        "provenance": "derived",
+        "label": "candidate",
+        "label_truncated": false,
+        "bytes": 778
+      },
+      {
+        "ref": "choice:34dac0206cd2304e776c4083ce9ed77b8353a41bd2cc506e65da4cb1ce1bfc93",
+        "kind": "choice",
+        "provenance": "derived",
+        "label": "subscriptions.goal.cancellation",
+        "label_truncated": false,
+        "bytes": 364
+      },
+      {
+        "ref": "concept:0c27ecc369585db869ba4b0de7e46fe3016a9b3d625c20763fe06e765a4fd24a",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "subscriptions.system_surface",
+        "label_truncated": false,
+        "bytes": 173
+      },
+      {
+        "ref": "concept:15d58685965e2dea721a59f0bd13d88b382c441062738b6050c9a7bbcfe8cd90",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "subscriptions.create",
+        "label_truncated": false,
+        "bytes": 165
+      },
+      {
+        "ref": "concept:2a908937ac4197ba0ddfa8eaceffdb0ec8457245fa0417b1c637048c1c68c6b0",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "subscriptions.customer",
+        "label_truncated": false,
+        "bytes": 167
+      },
+      {
+        "ref": "concept:2d7d438a74c3c30257e96f98b3e0c4d48bff7ac6a483b3da32440ba6db1f4247",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "subscriptions.refinement.cancellation",
+        "label_truncated": false,
+        "bytes": 182
+      },
+      {
+        "ref": "concept:67d9e8ca3f6758a59e37d320748455dfd66aa6861bcf6c0c73461f0ec009650a",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "subscriptions.finalize",
+        "label_truncated": false,
+        "bytes": 167
+      },
+      {
+        "ref": "concept:68b15a3ab2ca2866ad0d6ac70d89d31134b90d7ea01b3856d7c667978e203f53",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "subscriptions.principal",
+        "label_truncated": false,
+        "bytes": 168
+      },
+      {
+        "ref": "concept:6af716509913f5a95dc60e4fd3f70c307d7c04e2964a85c947672e1cdcbbcbcc",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "subscriptions.support",
+        "label_truncated": false,
+        "bytes": 166
+      },
+      {
+        "ref": "concept:7ca21576bca6da1e42a0ff85f3b04ace42c562c290bcb253171027fa1e695193",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "subscriptions.module",
+        "label_truncated": false,
+        "bytes": 165
+      },
+      {
+        "ref": "concept:89c86f052d436a9f7116092b251cd20dfbdf9976e96accdda6ace212c3a35d84",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "subscriptions.cancel_now",
+        "label_truncated": false,
+        "bytes": 169
+      },
+      {
+        "ref": "concept:966fd22d851220668207a689360c72d2266682b55656420db59e5638b00e70c8",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "subscriptions.schedule",
+        "label_truncated": false,
+        "bytes": 167
+      },
+      {
+        "ref": "concept:b21273f5c4ce3ec4a8ce51dc05632a9a89d067d4e4d0e7abc88a95f83dd1a0a2",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "subscriptions.goal.cancellation",
+        "label_truncated": false,
+        "bytes": 176
+      },
+      {
+        "ref": "concept:bb369cac284edc7bc5b4b486f520e32bc007489ee6f372850ecdee4c15e437c0",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "subscriptions.customer_surface",
+        "label_truncated": false,
+        "bytes": 175
+      },
+      {
+        "ref": "concept:c0ef5ef758e3616125eb0e8d72f4b0f379d4cd96ea328accc627124e58299b3d",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "subscriptions.support_surface",
+        "label_truncated": false,
+        "bytes": 174
+      },
+      {
+        "ref": "concept:c92bb7ce49e48aca7e9fc5c3c112736d1824bc30123e250220761d03d5722856",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "subscriptions.system",
+        "label_truncated": false,
+        "bytes": 165
+      },
+      {
+        "ref": "concept:c9f74db10e35c7665883931c24f353f186a584232e28394e9c10efafa0216736",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "subscriptions.subscription",
+        "label_truncated": false,
+        "bytes": 171
+      },
+      {
+        "ref": "concept:f31a5330b3a68b99c9963a3767ae2e5a7e1727c556d61a4be093dc9a44395cc8",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "subscriptions.resume",
+        "label_truncated": false,
+        "bytes": 165
+      },
+      {
+        "ref": "evidence_run:ba9c3e985d5b2530aea242205eda64fa26440b3a41fb99fb113c715a562fa2b6",
+        "kind": "evidence_run",
+        "provenance": "observed",
+        "label": "evidence_run",
+        "label_truncated": false,
+        "bytes": 691
+      }
+    ],
+    "offset": 0,
+    "total": 105,
+    "next_cursor": "eyJpZCI6ImIxM2IwNmY0NzU0MGY3OTAwOGMwYzM0ZGVjYTdlOWU5NmE0YjExMTdiMThjYTM1YWRiZTEzYTU4MzYyMGJhZTUiLCJvZmZzZXQiOjU1LCJxdWVyeV9pZCI6IjMyMTRkYTk3Y2E4NzVkZjcyZmNjYmU2NjRjMTdlNzI2N2Y5ZGEwZTRjOGIwYTgyMmQ3OWQwZDVhOTgwYjBlNTIiLCJyZXNvdXJjZSI6ImluZGV4In0"
+  },
+  "id": "d21f2d1a5f2f3cfd744e267b23aca75c0b0472e0946887a11032be542f81c7c4"
+}

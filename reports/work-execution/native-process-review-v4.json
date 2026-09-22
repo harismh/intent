@@ -1,0 +1,258 @@
+{
+  "schema": "intent-independent-native-process-review/1",
+  "created_at": "2026-09-21T03:34:28.874892+00:00",
+  "reviewer": "/root/allium_work_host_architecture",
+  "verdict": "approved-for-disposable-trial",
+  "subject_binary_sha256": "a7ec38b03f98452e00620aafedd9a149a96680676404ede2374a343be8c7ac7f",
+  "subject_source": {
+    "native/src/allium.rs": "8183f4231d62eba0111237ecf5ff8024689cf85953ce5b8362ade10dea45f3e7",
+    "native/src/catalog.rs": "4f2fe9ca92452e01be3807fe60b3ad8284cf2b7502f4e77f9e191deb7731a4b1",
+    "native/src/cli.rs": "e5afb2a38e63cc6b33a4e11a5f2b75f751ec6428573c254a7c6c943432a502d4",
+    "native/src/codex_host.rs": "ba3e7a4b4b894c536e17079fd239f31c5b43f0d7025df67bf9a428afe37d8034",
+    "native/src/context_graph.rs": "c3bf7ae3605f221d28fa6158ad5e7725adcfdfe5a4daeadcf3412060d2a1f19f",
+    "native/src/demo.rs": "1c4818fa4fb9740a1932e93d7d686946313da6e187eb2420cbdb313a2865c502",
+    "native/src/frontend.rs": "b7e9255d490b4386138ff3915bf94c17dd7e5f6d3183ba8c5243a89592883e90",
+    "native/src/git_registry.rs": "547115c4dbfee12d64d89e5003ef2aea6ec729c0d5061d23a7dc558d6118335f",
+    "native/src/lib.rs": "4692bfa99d8867e785c82b4738783a17ecb0779f29292b1db0fe1888500f75e8",
+    "native/src/linked.rs": "9fb1b06942e5f8d821c196a45d88591b7aa555d4838d83814e0a314ae6197b2b",
+    "native/src/main.rs": "ebce867a3f9d549d743c6de20241cd3267eb513f0ddf8c5de7255c37b6669f9f",
+    "native/src/query.rs": "65172d7bf44a4e02eccbc1ca681c7304c191ffc6b055502cf89dfc2afb2219fb",
+    "native/src/registry.rs": "967efa5de3a7bdda64760d9db4294c0016e6a554ef652a3bc8ed0f2ebc304210",
+    "native/src/retrieval.rs": "144864ee3ea3e57417c2ce0746fa95e6918a0b10e6735b764eb55505b898d191",
+    "native/src/review.rs": "df71bc392cdbb32a4c6142345b0d785dd1130dcc2ed9b58d57c80958bd6c7b7d",
+    "native/src/rpc.rs": "0f0fa91aa6b7273b7250dd15985bf4dc3aa14cc451cdc2ffd1b6360163239057",
+    "native/src/service.rs": "4ae48aa4772039159ed63e6871bf52af220621263ff64066f31f6d9869d9bb13",
+    "native/src/util.rs": "93f6638bff3efec211061980a4d2278f6d23c9247030e00c6c613c4b88dae03d",
+    "native/src/verification.rs": "66e80114c97333289a2a31f7b8cc3ac621a33a3b8309e2263872125d6a790c5e",
+    "native/src/work_execution.rs": "cd6e2c6190667b4bc02bc1df9a8728f67810e0ce36bb8f9c2bf6dc89cdec1eae",
+    "native/src/workflow.rs": "cf9806c0e533c9cab640c95cda626bca26f60547fc79f8cbe342a17108af1ec2",
+    "native/src/workspace.rs": "5de0379824592661c69f69985bf6b58e88a749c9c3d4b8cde07f210923cada71"
+  },
+  "build_input_count": 54,
+  "build_input_hashes_matched": true,
+  "inputs": [
+    {
+      "path": "reports/work-execution/implementation-build-v8.json",
+      "sha256": "270b2547c651818bd86a05dde09002d2b2bb1ddccaf4b4b68c6513f0a727bf25"
+    },
+    {
+      "path": "reports/work-execution/native-process-review-v3.json",
+      "sha256": "86fdb879c3a15a391cd29ce3a4b99e0bbade7fbf43201261c27175072f417abf"
+    },
+    {
+      "path": "reports/work-execution/pretrial-verification-amendment-v1.json",
+      "sha256": "ad2462eb1f59dab74eafe0f5c2f44babb843362a68649dfabab933d8bb298bf4"
+    },
+    {
+      "path": "reports/work-execution/owner-identity-regression/red-build-v7.json",
+      "sha256": "1b45c622dfe00dc00132960680182636872c285304f4c214e1d94d5a706eb67a"
+    },
+    {
+      "path": "reports/work-execution/recovery-shape-regression/red-build-v6.json",
+      "sha256": "dc3866254f13c2a13fae31654e730f2223ca8ead0673640691ea697017240ecb"
+    },
+    {
+      "path": "reports/work-execution/descendant-regression/red-build-v5.json",
+      "sha256": "1d65261467d097bb783fea143e2584fe4057750a5a4fdffbf629a29125d38ecd"
+    },
+    {
+      "path": "reports/work-execution/weed-v8/review.json",
+      "sha256": "e479f67a10ad1d62cf4970996c75e1422f22068fb45fb33f6f5a0aeaca4e66ca"
+    },
+    {
+      "path": "reports/work-execution/weed-v8/weed-result.json",
+      "sha256": "cd74c1ddb7062865081333c37043589960a48d3860b36e0da68d99a8c73e2f79"
+    },
+    {
+      "path": "reports/work-execution/weed-v8/schema-validation.json",
+      "sha256": "202d1fce1a8cc12d4ddc6c8e520b932c11908e1806740c29e8262db186b6449e"
+    },
+    {
+      "path": "reports/work-execution/weed-v8/allium-check.json",
+      "sha256": "a6feaac971530545cf21c4d33c0c8794bfb3f7e214a250af44e171b5bd9545d1"
+    },
+    {
+      "path": "reports/work-execution/weed-v8/allium-analyse.json",
+      "sha256": "7ebc601d311a28710d7a6024ac052706c5ca7baef437b6a02df0b6566c604f8b"
+    },
+    {
+      "path": "reports/work-execution/implementation-full-v7.json",
+      "sha256": "e78373598c53d395c21002ade568ede5d88a67ef5f94592659873effb700713f"
+    },
+    {
+      "path": "specs/harness/work-execution.allium",
+      "sha256": "32d946651a3290e41912b7cc2ef155e1ced772bc24a76990c6553b8f18d05998"
+    },
+    {
+      "path": "WORK_EXECUTION.md",
+      "sha256": "3e9d04ac7c5fcfd580d2e9d3ad6513c466e1bad28ed60f447808160e3186bc94"
+    }
+  ],
+  "findings": [],
+  "open_questions": [],
+  "resolved_findings": [
+    {
+      "id": "WE-PROCESS-03",
+      "resolution": "The exact v7-to-v8 diff is confined to SupervisorState/supervisor_state and the early recovery match. Positive pid_t-range PID and native saved birth shape are required. Exact readable birth returns Live and attaches the current nonterminal state. Different readable birth or failed birth plus independently observed ESRCH permits reconciliation. Missing/invalid saved identity or failed current birth without proved absence returns Unknown, which takes the existing uncertain/nonquiescent/unknown result without replacing the serialized process identity or descendant inventory.",
+      "dynamic_evidence": "The identical frozen one-case/two-subcase owner regression is an actual meaningful red on retained v7 and green on v8. Missing and array births now preserve inventory, record prefix, prior artifacts, authority and exact identities, with no fixture effects. Real fixture/supervisor exit is proved before synthetic projection.",
+      "source_only_boundary": "Unreadable current birth, PID reuse and OS permission-failure distinction are independently source-reviewed, not fault-injected or represented as a live race reproduction."
+    },
+    {
+      "id": "WE-PROCESS-02",
+      "resolution": "The outer parsed-identity object guard remains unchanged. The frozen scalar/array case passes on v8 with structured uncertainty and preservation."
+    },
+    {
+      "id": "WE-PROCESS-01",
+      "resolution": "Bounded birth-bound observed-descendant inventory and retained raw evidence remain unchanged. The actual POSIX fixture stays uncertain while its known separate-session child survives, then permits stopped/unknown recovery after natural cessation and explicit same-session continuation.",
+      "assurance_limit": "Known observed descendants under the documented bounded sampling profile, not universal discovery or containment of unseen descendants."
+    }
+  ],
+  "retained_invariants": [
+    "Stopped attempt precedence and the current-fence stale-owner publication guard are unchanged.",
+    "Unknown or live owner recovery cannot reconcile or replace an older descendant inventory while its owner can still publish.",
+    "Normal version-probe, goal exit, cancellation and interrupted supervision still share conservative observed-tree settlement.",
+    "Identity/evidence limits and observation failures remain sticky incomplete; irrelevant process churn and poll count do not consume changed-evidence retention.",
+    "Recovery sends no terminating signal. Actual termination remains restricted to the live owned Child and its verified original group; signal-zero is existence observation only.",
+    "Allium phase routing, Git CAS/history, durable holds, acceptance policy and exact committed handoff/adoption requirements are unchanged.",
+    "The actual help omission remains reserved for the genuine Codex dogfood edit. No earlier failed trial stage is relabelled."
+  ],
+  "actual_validation": {
+    "candidate": "a7ec38b03f98452e00620aafedd9a149a96680676404ede2374a343be8c7ac7f",
+    "profile_count": 6,
+    "pretrial_case_total": 49,
+    "profiles": {
+      "reports/work-execution/implementation-work-v8.json": {
+        "sha256": "70a7c8d6a9b744efa1122ef0efdf9de4928fd5e073b488e1907651641ca2b2c9",
+        "cases": 43,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "baseline_changes": []
+      },
+      "reports/work-execution/edge-regressions/green-build-v8.json": {
+        "sha256": "dc3e54583fc2f8c645e1fb2aa78c6db1322984edc441ead482fe64c88ba26473",
+        "cases": 2,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "baseline_changes": []
+      },
+      "reports/work-execution/lifecycle-regression/green-build-v8.json": {
+        "sha256": "1e237d30b80b67b199d987b34ea49144d0727e4dae0bad38dbc0aae6e829f822",
+        "cases": 1,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "baseline_changes": []
+      },
+      "reports/work-execution/descendant-regression/green-build-v8.json": {
+        "sha256": "809b9400ec350f81cf7c536300e9239f9a43fd3088bce244009b58376b5b38cd",
+        "cases": 1,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "baseline_changes": []
+      },
+      "reports/work-execution/recovery-shape-regression/green-build-v8.json": {
+        "sha256": "572c1b0fa4f844ac7697105e11e511b4684458417faf636dce859014bf1e1c3c",
+        "cases": 1,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "baseline_changes": []
+      },
+      "reports/work-execution/owner-identity-regression/green-build-v8.json": {
+        "sha256": "75e56a9717444d2ad6eb2c977ab933809b25b29c4804fc61d296d683add21ed9",
+        "cases": 1,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "baseline_changes": []
+      }
+    },
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "missing_or_duplicate": [],
+    "baseline_changes": [],
+    "weed": "Read exact clean independent weed-v8 review and typed result; allium check/analyse are clean. Its pending-work43 statement records its earlier finalization, and this later review independently binds the now-complete43 result.",
+    "full_conformance_claim": false,
+    "historical_v7": "The retained full189 plus supplemental5 passed on v7. Those are historical results, not counted as v8 passes.",
+    "sequencing": "This49-case current pretrial gate is explicitly authorized by pretrial-verification-amendment-v1.json; final196 is still required on one actual help candidate."
+  },
+  "frozen_baselines": {
+    "reports/work-execution/frozen-test-design-v2.json": {
+      "sha256": "f554b46b208e6c505b81f2e4ac54daed24ec0babed15a1297d41b47170221a02",
+      "file_count": 704,
+      "changes": []
+    },
+    "reports/work-execution/frozen-dogfood-control-v1.json": {
+      "sha256": "0e0116ba715615e154b42582cefeea32252b7dcd3e1a4f130c04eea9380d7e91",
+      "file_count": 23,
+      "changes": []
+    },
+    "reports/work-execution/frozen-dogfood-deferred-control-v1.json": {
+      "sha256": "467a297c51d6305911b3416109c11c40cd13e9fc2957e9a60958cc13a250ef34",
+      "file_count": 30,
+      "changes": []
+    },
+    "reports/work-execution/help-regression/frozen-test-design-v1.json": {
+      "sha256": "6203345ffb52ed0c32edf15e6f9aebbabaf574a01f59cd98a4a148f4c556f335",
+      "file_count": 16,
+      "changes": []
+    },
+    "reports/work-execution/edge-regressions/frozen-test-design-v1.json": {
+      "sha256": "9b3f190a90349ea396fc168ff1e311450bc5dbac8e6593cb3bb91608c89a2ec2",
+      "file_count": 187,
+      "changes": []
+    },
+    "reports/work-execution/lifecycle-regression/frozen-test-design-v1.json": {
+      "sha256": "6a907569bfdea3d70204b7f3d25cf0b24e2e7b074c91401df7e648431270acb8",
+      "file_count": 187,
+      "changes": []
+    },
+    "reports/work-execution/descendant-regression/frozen-test-design-v1.json": {
+      "sha256": "c8f083d7d623cac718ba47027395d21736a400159abab9fbb532f9e0837e4eda",
+      "file_count": 188,
+      "changes": []
+    },
+    "reports/work-execution/recovery-shape-regression/frozen-test-design-v1.json": {
+      "sha256": "34ad948e618206389f3948a54e577cdf103eb08f856755f9130235c3e1293ade",
+      "file_count": 187,
+      "changes": []
+    },
+    "reports/work-execution/owner-identity-regression/frozen-test-design-v1.json": {
+      "sha256": "e506476488b373b6faa79df63f2fd835e5181bc9ace3d2ecd7d4eea3912acdbf",
+      "file_count": 187,
+      "changes": []
+    }
+  },
+  "repository_preservation": {
+    "original_test_sources": {
+      "count": 15,
+      "changes": []
+    },
+    "historical_report_files": {
+      "count": 541,
+      "changes": []
+    },
+    "baseline_path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/before.json",
+    "baseline_sha256": "199185414817a7c91573a57d9770e582f7a2b292204fed019630934afe2febb3",
+    "head": "16e415f1dcc7237909f19a41e1e0018ade7688c6",
+    "head_unchanged": true,
+    "all_refs_unchanged": true,
+    "index_sha256": "26c38a9416d37162bf44958e68c199c1b827a6ceff0aee755bf34e09cb7a4058",
+    "index_unchanged": true,
+    "installed_binary": "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+    "installed_binary_sha256": "8b18a652d85e27dfc32de4bbc611ca5fe0376723ed37e43156ef11bbd7e4b31a",
+    "installed_binary_unchanged": true
+  },
+  "next_gate": [
+    "Root may take the fresh full authored-source snapshot after all writers acknowledge pause. Preserve v1/v2 snapshots and failed actual v2 evidence.",
+    "Materialize the approved deferred-cessation controller profile, build with truthful54-input receipt, and obtain a new independent review of the actual materialized baseline before registering/launching work.",
+    "Retain genuine actual Codex source change, owned supervisor interruption, uncertainty if applicable, independent deferred cessation, conservative recovery and explicit exact saved-session resume.",
+    "Run final196 across all seven profiles against the actual controller-built help candidate with exact source/binary bindings; do not aggregate historical builds into that count.",
+    "Complete genuine phase records, independent clean weed, six-check witness, checkpoint/ingestion, explicit review/adoption and exact work-completion observation before claiming convergence or installing."
+  ],
+  "independence": "Reviewer authored no native code, canonical contract, tests, fixtures, runners, controller or guidance. This is an immutable independent source/evidence review, not a native witness or convergence artifact."
+}

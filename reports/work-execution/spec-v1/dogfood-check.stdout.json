@@ -1,0 +1,6 @@
+{
+  "command": "check",
+  "diagnostics": [],
+  "findings": [],
+  "spec_file": "reports/work-execution/dogfood-template/specs/command-discovery.allium"
+}

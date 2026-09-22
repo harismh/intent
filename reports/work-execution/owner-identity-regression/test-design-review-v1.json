@@ -1,0 +1,82 @@
+{
+  "schema": "intent-independent-test-design-review/1",
+  "created_at": "2026-09-21T03:18:35.754712+00:00",
+  "verdict": "approved",
+  "reviewer": "/root/allium_work_host_architecture",
+  "author": "/root/allium_propagate_work_execution",
+  "manifest": "reports/work-execution/owner-identity-regression/test-coverage-v1.json",
+  "manifest_sha256": "2ae9f4be48a5cab0626ae37df9bfdb907d72db862febfc3fa2066c65f6be29cc",
+  "test_count": 1,
+  "synthetic_subcase_count": 2,
+  "invocation": "python3 tests/run_work_execution_owner_identity.py --binary <actual executable> --output <new retained report>",
+  "findings": [],
+  "assessment": [
+    "The existing RecoverWithoutInventingProgress contract requires uncertainty while supervisor ownership is ambiguous. A complete retained child/descendant inventory cannot authorize terminal publication while an owner could still publish additional observations. No new canonical scope is introduced.",
+    "The unchanged real deterministic fixture reaches a genuine running/session revision, then exits successfully and its own Popen supervisor is reaped before any synthetic projection. The test verifies the saved supervisor PID against that owned handle and keeps the genuine root identity and observed complete inventory.",
+    "The two subcases alter only supervisor_birth inside the otherwise intact opaque JSON identity: missing key and array value. Exact comparison proves all other identity fields are retained. Only the disposable authority is projected to its genuine historical commit and receives a valid, prefix-preserving, correctly fingerprinted same-state observation. Public work-show admission precedes recovery.",
+    "Public recovery must return structured uncertain/nonquiescent/non-success with exact definition, current attempt, fence, work/attempt/parent/workspace identities and saved session, no new attempt or completion, and a diagnostic. The saved descendant inventory and exact root identity fields must remain intact; recovery cannot replace them while owner identity is unknown.",
+    "The full record prefix, non-work authority, checkout, HEAD/index/accepted state and existing fixture/control/native artifacts are preserved. No new fixture invocation, readiness or signal output may appear. Recovery may append only its own attributable observation/evidence. The runner does not claim omniscient OS tracing.",
+    "Each subcase restores the actual original final ref with expected-current CAS in a finally block. Final public state must exactly equal the real stopped state. Cleanup releases the fixture gate and uses only live owned Popen supervisor handles with bounded stop/wait; there is no saved-PID signal fallback.",
+    "Exactly one test identity contains two synthetic retained-input subcases. It does not reproduce a live owner-publication race, unreadable-current-birth failure, PID reuse, actual model execution or adoption. The unreadable/absent/reused current owner distinctions remain explicit independent source-review obligations.",
+    "The runner requires approval of this exact manifest, all185 current behavioral hashes, the exact one test ID, a stable actual binary, and an unused append-only output path. Each failed subcase is attributed by its own owner_identity label. Meaningful semantic red requires that subcase\u2019s accepted envelope, preserved prefix and authority/evidence, no new fixture effects, successful public status response and actually published stopped/quiescent state. Errors and unknown interfaces are classified separately."
+  ],
+  "validation": {
+    "python_sources_parsed": 2,
+    "declared_input_count": 185,
+    "declared_input_changes": [],
+    "prior_freezes": {
+      "reports/work-execution/frozen-test-design-v2.json": {
+        "sha256": "f554b46b208e6c505b81f2e4ac54daed24ec0babed15a1297d41b47170221a02",
+        "file_count": 704,
+        "changes": []
+      },
+      "reports/work-execution/frozen-dogfood-control-v1.json": {
+        "sha256": "0e0116ba715615e154b42582cefeea32252b7dcd3e1a4f130c04eea9380d7e91",
+        "file_count": 23,
+        "changes": []
+      },
+      "reports/work-execution/frozen-dogfood-deferred-control-v1.json": {
+        "sha256": "467a297c51d6305911b3416109c11c40cd13e9fc2957e9a60958cc13a250ef34",
+        "file_count": 30,
+        "changes": []
+      },
+      "reports/work-execution/help-regression/frozen-test-design-v1.json": {
+        "sha256": "6203345ffb52ed0c32edf15e6f9aebbabaf574a01f59cd98a4a148f4c556f335",
+        "file_count": 16,
+        "changes": []
+      },
+      "reports/work-execution/edge-regressions/frozen-test-design-v1.json": {
+        "sha256": "9b3f190a90349ea396fc168ff1e311450bc5dbac8e6593cb3bb91608c89a2ec2",
+        "file_count": 187,
+        "changes": []
+      },
+      "reports/work-execution/lifecycle-regression/frozen-test-design-v1.json": {
+        "sha256": "6a907569bfdea3d70204b7f3d25cf0b24e2e7b074c91401df7e648431270acb8",
+        "file_count": 187,
+        "changes": []
+      },
+      "reports/work-execution/descendant-regression/frozen-test-design-v1.json": {
+        "sha256": "c8f083d7d623cac718ba47027395d21736a400159abab9fbb532f9e0837e4eda",
+        "file_count": 188,
+        "changes": []
+      },
+      "reports/work-execution/recovery-shape-regression/frozen-test-design-v1.json": {
+        "sha256": "34ad948e618206389f3948a54e577cdf103eb08f856755f9130235c3e1293ade",
+        "file_count": 187,
+        "changes": []
+      }
+    },
+    "preapproval_regression_runs": 0
+  },
+  "execution_requirements": [
+    "Execute these exact bytes against the preserved v7 b29f6075f3ff6f7237bdcb231fee033f06bb79bf4ad1492a8e2fe1e49974262d candidate and retain the actual red before native correction.",
+    "Retain the identical corrected-candidate green and independently inspect the minimal tri-state owner guard without altering old tests or reports.",
+    "Pretrial sequencing follows the separate approved amendment: unchanged work43 plus six supplemental cases on the corrected candidate,49 in total, with clean source/weed and all frozen hashes. This is not a full195-case corrected-candidate claim.",
+    "The final actual controller-built help candidate must execute full196 across all seven applicable profiles on its own exact source/binary before witness/adoption/installation."
+  ],
+  "sequencing_amendment": {
+    "path": "reports/work-execution/pretrial-verification-amendment-v1.json",
+    "sha256": "ad2462eb1f59dab74eafe0f5c2f44babb843362a68649dfabab933d8bb298bf4"
+  },
+  "independence": "Reviewer authored no test, runner, fixture, canonical contract, implementation, controller or guidance. This record and freeze are independent review artifacts only."
+}

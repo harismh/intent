@@ -1,0 +1,16 @@
+{
+  "phase": "weed",
+  "mode": "check",
+  "verdict": "dirty",
+  "divergences": [
+    {
+      "subject": "RecoverWithoutInventingProgress with non-object retained process identity",
+      "classification": "code-bug",
+      "spec": "specs/harness/work-execution.allium:167-176 requires conservative uncertainty when process ownership cannot be established; WORK_EXECUTION.md:150-162 declares an opaque string process_identity and structured status results.",
+      "code": "native/src/work_execution.rs:449-477 accepts process_identity as nullable nonempty string. native/src/codex_host.rs:1355-1369 parses any JSON value then observe_tree assigns owned[\"descendants\"] at line473. serde_json1.0.149 panics for string-key mutable indexing of scalar/array values."
+    }
+  ],
+  "open_questions": [],
+  "artefacts": [],
+  "summary": "Known-descendant quiescence is corrected and supplemental4 pass; nonobject retained process identity can still panic during recovery."
+}

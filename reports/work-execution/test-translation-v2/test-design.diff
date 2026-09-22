@@ -1,0 +1,196 @@
+--- v1/tests/work_execution_support.py
++++ v2/tests/work_execution_support.py
+@@ -6,6 +6,7 @@
+ """
+ 
+ import copy
++from contextlib import contextmanager
+ import hashlib
+ import json
+ import os
+@@ -319,12 +320,89 @@
+ 
+     def work_args(self, command, identity="work", *extra, expected=None, fence=None):
+         args = [command, "--repository", self.repo, "--work", identity, *extra]
++        fenced = command in ("work-cancel", "work-hold", "work-release", "work-recover",
++                             "work-candidate", "work-complete")
++        state = self.show(identity) if (command not in ("work-show", "work-status") and
++                                       (expected is None or (fenced and fence is None))) else None
+         if command not in ("work-show", "work-status"):
+-            args += ["--expected-revision", expected or self.revision()]
+-        if command in ("work-cancel", "work-hold", "work-release", "work-recover",
+-                       "work-candidate", "work-complete"):
+-            args += ["--fence", self.show(identity)["fence"] if fence is None else fence]
++            args += ["--expected-revision", state["revision"] if expected is None else expected]
++        if fenced:
++            args += ["--fence", state["fence"] if fence is None else fence]
+         return args
++
++    def await_host_observation(self, identity="work", attempt="first", status="running", session="fixture-session-0001"):
++        def observed():
++            state = self.show(identity)
++            if state["current_attempt"] != attempt:
++                return False
++            current = self.current(state)
++            observation = current["observation"]
++            return (state if current["status"] == status and observation["process_identity"]
++                    and observation["session_id"] == session and not observation["quiescent"] else False)
++        return self.wait_for(observed, "durable public " + status + " process/session observation")
++
++    def live_control(self, command, identity="work", *extra):
++        """Retry only explicit CAS conflicts caused by the same live supervisor.
++
++        Each public call remains retained. This is never used for a rejection
++        assertion, launch, resume, explicit stale input, or a different fence.
++        """
++        self.assertIn(command, ("work-cancel", "work-hold", "work-recover"))
++        state = self.show(identity)
++        anchor = (state["current_attempt"], state["fence"], state["status"])
++        self.assertIsNotNone(anchor[0])
++        self.assertEqual(anchor[2], "active")
++        for index in range(4):
++            self.assertEqual((state["current_attempt"], state["fence"], state["status"]), anchor,
++                             "Never retry a changed attempt, fence, or disposition")
++            result = self.raw(*self.work_args(command, identity, *extra,
++                expected=state["revision"], fence=state["fence"]))
++            if result.returncode == 0:
++                self.assertTrue(result.stdout.strip())
++                return json.loads(result.stdout)
++            payload = json.loads(result.stderr if result.returncode == 2 else result.stdout)
++            error = payload.get("error", {})
++            stale = any(item.get("code") == "stale_work_revision" for item in payload.get("diagnostics", []))
++            stale = stale or (error.get("code") == "stale_work_revision") or (
++                error.get("code") == "invalid_work_execution" and
++                error.get("message") == "Work revision changed; inspect and retry explicitly")
++            self.assertTrue(result.returncode in (1, 2) and stale, result.stdout + result.stderr)
++            fresh = self.show(identity)
++            self.assertNotEqual(fresh["revision"], state["revision"], "Retry needs a genuinely changed public revision")
++            self.assertEqual((fresh["current_attempt"], fresh["fence"], fresh["status"]), anchor,
++                             "Never retry a changed attempt, fence, or disposition")
++            state = fresh
++        self.fail("Same-attempt live control exceeded four explicit CAS attempts")
++
++    @contextmanager
++    def paused_publication(self, invocation):
++        """Attribute reads/rejections without an independent publisher racing.
++
++        Only our live Popen-owned supervisor is signalled. The gated fixture
++        stays live. Full authority/artifact comparisons remain unchanged.
++        """
++        child, args = invocation
++        self.assertIsNone(child.poll())
++        attempt = args[args.index("--attempt") + 1]
++        fixture_pid = json.loads((self.path / (str(attempt) + "-ready.json")).read_text())["pid"]
++        child.send_signal(signal.SIGSTOP)
++        self.commands.append({"command": ["test-controller", "SIGSTOP", "owned-supervisor"],
++                              "exit_code": 0, "stdout": json.dumps({"pid": child.pid}), "stderr": ""})
++        try:
++            self.wait_for(lambda: subprocess.run(["ps", "-p", str(child.pid), "-o", "stat="],
++                capture_output=True, text=True, check=True).stdout.strip().startswith("T"), "owned supervisor stopped")
++            def auxiliary_children_stopped():
++                result = subprocess.run(["ps", "-A", "-o", "pid=,ppid=,stat="],
++                                        capture_output=True, text=True, check=True)
++                return not any(int(row[1]) == child.pid and int(row[0]) != fixture_pid and not row[2].startswith("Z")
++                               for line in result.stdout.splitlines() if len(row := line.split()) == 3)
++            self.wait_for(auxiliary_children_stopped, "any already-started publication subprocess ended")
++            yield
++        finally:
++            if child.poll() is None:
++                child.send_signal(signal.SIGCONT)
++                self.commands.append({"command": ["test-controller", "SIGCONT", "owned-supervisor"],
++                                      "exit_code": 0, "stdout": json.dumps({"pid": child.pid}), "stderr": ""})
+ 
+     def launch_args(self, identity="work", attempt="first", previous=None, expected=None, host=None):
+         extra = ["--attempt", attempt, "--host-executable", host or self.host]
+--- v1/tests/test_work_execution.py
++++ v2/tests/test_work_execution.py
+@@ -39,6 +39,7 @@
+         self.configure_host(mode, attempt, gate=str(gate), authority_repo=str(self.repo))
+         invocation = self.background(*self.launch_args(identity, attempt, previous))
+         self.wait_for(lambda: (self.path / (attempt + "-ready.json")).exists(), "fixture child ready")
++        self.await_host_observation(identity, attempt)
+         return invocation, gate
+ 
+     def test_help_advertises_work_commands(self):
+@@ -256,13 +257,15 @@
+         """WE-07: reads observe; explicit reconciliation does not schedule."""
+         self.setup_work()
+         invocation, gate = self.gate_launch()
+-        before = self.revision()
+-        state = self.show(command="work-status")
+-        self.assertEqual(self.revision(), before)
+-        self.assertFalse(self.current(state)["observation"]["quiescent"])
+-        self.cli(*self.work_args("work-recover"))
++        with self.paused_publication(invocation):
++            before = self.revision()
++            state = self.show(command="work-status")
++            self.assertEqual(self.revision(), before)
++            self.assertFalse(self.current(state)["observation"]["quiescent"])
++        self.live_control("work-recover")
+         self.assertEqual(len(self.show()["attempts"]), 1)
+-        self.reject(self.launch_args(attempt="competing"))
++        with self.paused_publication(invocation):
++            self.reject(self.launch_args(attempt="competing"))
+         gate.write_text("continue\n")
+         self.finish(invocation)
+         self.stopped()
+@@ -274,6 +277,7 @@
+         self.configure_host(version_gate=str(gate))
+         invocation = self.background(*self.launch_args())
+         self.wait_for(lambda: (self.path / "first-version.json").exists(), "claimed version probe")
++        self.await_host_observation(status="starting", session=None)
+         state = self.show()
+         self.assertEqual(self.current(state)["status"], "starting")
+         invocation[0].kill()
+@@ -332,7 +336,8 @@
+         self.configure_host(version_gate=str(gate))
+         invocation = self.background(*self.launch_args())
+         self.wait_for(lambda: (self.path / "first-version.json").exists(), "version barrier")
+-        self.cli(*self.work_args("work-cancel"))
++        self.await_host_observation(status="starting", session=None)
++        self.live_control("work-cancel")
+         self.assertEqual(self.show()["status"], "cancelled")
+         gate.write_text("release version probe\n")
+         self.finish(invocation, (1,))
+@@ -344,7 +349,7 @@
+         self.setup_work()
+         invocation, _gate = self.gate_launch()
+         workspace = Path(self.current(self.show())["workspace"])
+-        self.cli(*self.work_args("work-cancel"))
++        self.live_control("work-cancel")
+         self.finish(invocation, (1,))
+         state, attempt = self.stopped(outcome="cancelled")
+         self.assertEqual(state["status"], "cancelled")
+@@ -365,7 +370,7 @@
+                 "supplier": {"kind": "agent", "id": "synthetic-agent"}, "decision_references": []}
+         hold_path = self.path / "hold.json"
+         write_json(hold_path, hold)
+-        self.cli(*self.work_args("work-hold", "work", "--hold", hold_path))
++        self.live_control("work-hold", "work", "--hold", hold_path)
+         self.finish(invocation, (1,))
+         self.cli(*self.work_args("work-recover"))
+         state = self.show()
+@@ -425,9 +430,10 @@
+         self.reject(self.work_args("work-candidate", "other", "--attempt", "first", "--candidate", self.base))
+         self.reject(self.work_args("work-complete", "other", "--attempt", "first", "--accepted-basis", self.accepted_basis()))
+         invocation, gate = self.gate_launch(attempt="second", previous="first")
+-        self.reject(self.launch_args(attempt="third", previous="second"))
+-        self.reject(self.work_args("work-cancel", fence=1))
+-        self.assertFalse((self.path / "second-signals.json").exists())
++        with self.paused_publication(invocation):
++            self.reject(self.launch_args(attempt="third", previous="second"))
++            self.reject(self.work_args("work-cancel", fence=1))
++            self.assertFalse((self.path / "second-signals.json").exists())
+         gate.write_text("continue\n")
+         self.finish(invocation)
+ 
+@@ -458,7 +464,8 @@
+         """WE-12: candidate metadata cannot substitute for a commit or live fence."""
+         self.setup_work()
+         invocation, gate = self.gate_launch()
+-        self.reject(self.work_args("work-candidate", "work", "--attempt", "first", "--candidate", self.base))
++        with self.paused_publication(invocation):
++            self.reject(self.work_args("work-candidate", "work", "--attempt", "first", "--candidate", self.base))
+         gate.write_text("continue\n")
+         self.finish(invocation)
+         for candidate in ("HEAD", "0" * 40, str(self.repo / "project.json")):

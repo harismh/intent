@@ -1,0 +1,172 @@
+{
+  "goal": "Remove Python from normal installation using a Rust bootstrap; distinguish contributor and optional example requirements.",
+  "mode": "spec-first",
+  "tick": 2,
+  "active_inner_loop": "witness",
+  "completed_sub_goals": [
+    "Python-free two-tool setup",
+    "Exact pinned Allium source and receipt checks",
+    "Separate user/contributor/example requirements",
+    "Archived former Python installer",
+    "Ten Rust tests, nine preserved runtime cases and actual Python-denied setup passed"
+  ],
+  "open_questions": [],
+  "last_results": {
+    "tend": {
+      "phase": "tend",
+      "spec_path": "specs/harness/bootstrap.allium",
+      "changes": [
+        "Added the installation supplement requiring a Python-free public setup path.",
+        "Required exact pinned-source validation, locked host builds and optional offline mode.",
+        "Preserved existing Allium installation on source/build/version refusal, with an honest receipt on success.",
+        "Separated normal installation/use from contributor and optional target requirements while preserving historical evidence."
+      ],
+      "open_questions": [],
+      "summary": "Specified Python-free setup with pinned Rust tooling and bounded installation failure behavior."
+    },
+    "propagate": {
+      "phase": "propagate",
+      "obligations": {
+        "total": 11,
+        "covered": 11,
+        "uncovered": 0
+      },
+      "uncovered_obligations": [],
+      "generated_tests": [
+        {
+          "path": "tools/bootstrap/tests/installation.rs",
+          "hash": "sha256:058a70f04405a0dd41e6ee277c6ffd23302b9e9160abd908c032bd2ac1cc898f"
+        }
+      ],
+      "test_paths": [
+        "tools/bootstrap/tests/installation.rs"
+      ],
+      "open_questions": [],
+      "summary": "11 mapped obligations, 11 covered by process tests, real setup smoke and explicit static/preservation checks, 0 uncovered."
+    },
+    "weed": {
+      "phase": "weed",
+      "mode": "check",
+      "verdict": "clean",
+      "divergences": [],
+      "open_questions": [],
+      "artefacts": [],
+      "summary": "Python-free installer and guides align with the contract; the Cargo-selection divergence is resolved and confirmed by the recorded real two-wrapper smoke, with frozen tests and history preserved."
+    }
+  },
+  "generated_test_hashes": {
+    "tools/bootstrap/tests/installation.rs": "sha256:058a70f04405a0dd41e6ee277c6ffd23302b9e9160abd908c032bd2ac1cc898f"
+  },
+  "reconciliation": "11 obligations, 11 covered, 0 uncovered",
+  "witness_records": [],
+  "tests": {
+    "passed": 19,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "scope": {
+    "rust_bootstrap_tests": 10,
+    "existing_native_promotion_tests": 9,
+    "contributor_full_suite_available": 205,
+    "fresh_full205_claim": false,
+    "native_service_source_changed": false,
+    "live_agent_or_adoption_claim": false
+  },
+  "red_before_green": {
+    "path": "reports/bootstrap-cleanup/red-v1/command.json",
+    "sha256": "314b60111f9928c1d77cc5ec9d9f4a9105348e0b3ada7753dd2569744c5b259a",
+    "failed": 10,
+    "passed": 0,
+    "meaning": "All ten compiled process tests fail their valid-install controls against the nonimplemented exit-2 stub; no preexisting refusal behavior is claimed."
+  },
+  "development_attempt": {
+    "path": "reports/bootstrap-cleanup/implementation-attempt-v1.json",
+    "sha256": "035a14a37ca65aefda81003e4ac89374dd4e084e61d7cd7005d00065a30a0d8c",
+    "meaning": "First implementation reached 9/10; caller path output corrected without changing tests."
+  },
+  "test_commands": [
+    [
+      "cargo",
+      "test",
+      "--offline",
+      "--locked",
+      "--manifest-path",
+      "tools/bootstrap/Cargo.toml",
+      "--target-dir",
+      ".tools/bootstrap/target",
+      "--test",
+      "installation"
+    ],
+    [
+      "python3",
+      "tests/run_rust_only_promotion.py",
+      "--manifest",
+      "reports/bootstrap-cleanup/profile-v1/conformance.json",
+      "--binary",
+      ".tools/intent/bin/intent",
+      "--scope",
+      "promotion",
+      "--output",
+      "FRESH_EXTERNAL_PATH"
+    ]
+  ],
+  "evidence": {
+    "spec-v1/tend-result.json": {
+      "path": "reports/bootstrap-cleanup/spec-v1/tend-result.json",
+      "sha256": "8809b119cd6256bceecc06c27a12f53e7b05f1a8d6392c61e3d2f76b335d8970"
+    },
+    "spec-v1/propagate-result.json": {
+      "path": "reports/bootstrap-cleanup/spec-v1/propagate-result.json",
+      "sha256": "7f862ae7554ab27da79f0bb7898da45576f6a9c60d5b842348e60e038586ad58"
+    },
+    "spec-v1/reconciliation.json": {
+      "path": "reports/bootstrap-cleanup/spec-v1/reconciliation.json",
+      "sha256": "89783997ca7d6797431ebfa77d9de9d33c64d86dceef9f5ea648432c11622e8c"
+    },
+    "test-design-v1.json": {
+      "path": "reports/bootstrap-cleanup/test-design-v1.json",
+      "sha256": "30ec8e448de9f499cbb68b8c8dc8068e0eb6375daa941642818bedc3659b780e"
+    },
+    "freeze-v1.json": {
+      "path": "reports/bootstrap-cleanup/freeze-v1.json",
+      "sha256": "112af63867663358edd2edb1d31e990324f2e452fc3d587903c9214b6816841e"
+    },
+    "profile-v1/conformance.json": {
+      "path": "reports/bootstrap-cleanup/profile-v1/conformance.json",
+      "sha256": "7735abf0b641772fd704297727fdee662dfcdce42411fbfb8122b2913c6a34d3"
+    },
+    "profile-v1/review.json": {
+      "path": "reports/bootstrap-cleanup/profile-v1/review.json",
+      "sha256": "0cf44809a2f03dc24b2f28452162e5d298680f66ee998177b7f24c0ed0198774"
+    },
+    "green-v1/command.json": {
+      "path": "reports/bootstrap-cleanup/green-v1/command.json",
+      "sha256": "c7be75ab683796d5a3c8142285ddc5d9bcdb18d6a9e60e662fe31ec426d71a2a"
+    },
+    "runtime-v2/results.json": {
+      "path": "reports/bootstrap-cleanup/runtime-v2/results.json",
+      "sha256": "735cfb8b23ff2767c9cc89195fe0008672dc9c066166547f8b02c7e02401e644"
+    },
+    "smoke-v1/result.json": {
+      "path": "reports/bootstrap-cleanup/smoke-v1/result.json",
+      "sha256": "974f9566ff9a8498e01d7c4d1a7ebac105ca106b8e34e267ae699a073cb7dc07"
+    },
+    "smoke-v3/result.json": {
+      "path": "reports/bootstrap-cleanup/smoke-v3/result.json",
+      "sha256": "9166f81ef2b13bb23c15b7668f850de71768a4b2b493effe8d4b44bd2bd2a473"
+    },
+    "weed-v1/weed-result.json": {
+      "path": "reports/bootstrap-cleanup/weed-v1/weed-result.json",
+      "sha256": "94a31fdc6fa3040871bd029f79f25bee4db001a790811031ab6323e5e30b70fe"
+    },
+    "weed-v2/weed-result.json": {
+      "path": "reports/bootstrap-cleanup/weed-v2/weed-result.json",
+      "sha256": "cd93ff74a284ee14f74c9dac110cf1b8d1764a832201b749bd22676ce92daba4"
+    },
+    "preservation-v1.json": {
+      "path": "reports/bootstrap-cleanup/preservation-v1.json",
+      "sha256": "e157c4323b2c417648d8f7c1c7a1817e1a599482c1ffd698f850c35d6d41a639"
+    }
+  }
+}

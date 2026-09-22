@@ -1,0 +1,101 @@
+{
+  "version": "codex-cli 0.155.1",
+  "executable": "/opt/homebrew/bin/codex",
+  "sha256": "8eaf1ad12fe6bf89b1710330f58900014322c7c5af677e43be116d8ac5fc0a9e",
+  "official_source": "https://learn.chatgpt.com/docs/non-interactive-mode",
+  "observed_local_help": true,
+  "start_argv": [
+    "/opt/homebrew/bin/codex",
+    "exec",
+    "--json",
+    "--sandbox",
+    "workspace-write",
+    "-C",
+    "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/codex-interface-smoke",
+    "-"
+  ],
+  "resume_argv_proposed": [
+    "/opt/homebrew/bin/codex",
+    "exec",
+    "--sandbox",
+    "workspace-write",
+    "-C",
+    "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/codex-interface-smoke",
+    "resume",
+    "--json",
+    "<explicit_session_id>",
+    "-"
+  ],
+  "constraints": [
+    "Inherit configured model and saved authentication without credential inspection",
+    "Retain sessions; no ephemeral or last-session selection",
+    "No sandbox, approval, rule or hook bypass",
+    "Resolve explicit session from thread.started event",
+    "Host completion is observation only; adoption remains required"
+  ],
+  "smoke_repository": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/codex-interface-smoke",
+  "real_session_smoke": {
+    "start_exit": 0,
+    "resume_exit": 0,
+    "session_id": "01a0c0eb-2fa1-7a72-a127-ea44e2fed64f",
+    "resume_same_session": true,
+    "start_final": [
+      "HOST_INTERFACE_READY"
+    ],
+    "resume_final": [
+      "HOST_INTERFACE_RESUMED"
+    ],
+    "resume_argv": [
+      "/opt/homebrew/bin/codex",
+      "exec",
+      "--sandbox",
+      "workspace-write",
+      "-C",
+      "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/codex-interface-smoke",
+      "resume",
+      "--json",
+      "01a0c0eb-2fa1-7a72-a127-ea44e2fed64f",
+      "-"
+    ],
+    "elapsed_seconds": 4.774,
+    "artifacts": {
+      "codex-smoke-start-approved.stderr": {
+        "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/codex-smoke-start-approved.stderr",
+        "sha256": "a4e2fef3a13caf389874473d908c635f945b5cca489450f0a1e5ed636080a5dc"
+      },
+      "codex-smoke-resume.status.json": {
+        "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/codex-smoke-resume.status.json",
+        "sha256": "858305ee075cec027ce09c2dd05f1f16d504c5376f76ddb461b9d965037afd81"
+      },
+      "codex-smoke-start.stderr": {
+        "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/codex-smoke-start.stderr",
+        "sha256": "b2e135351276597f44067d54417c75b687fc3baf7db946e1a610fa8c28eb9cd3"
+      },
+      "codex-smoke-resume.stderr": {
+        "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/codex-smoke-resume.stderr",
+        "sha256": "196af14f27dfc6cbdaabb569887cd0229a9c8f3acdb12b16d11dc70bf5d49e8c"
+      },
+      "codex-smoke-start-approved.jsonl": {
+        "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/codex-smoke-start-approved.jsonl",
+        "sha256": "2fb3f925db7d707f008c2e6db6803cb412723328fee006d9c384a3e72ffaf7b1"
+      },
+      "codex-smoke-start.jsonl": {
+        "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/codex-smoke-start.jsonl",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "codex-smoke-resume.jsonl": {
+        "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/codex-smoke-resume.jsonl",
+        "sha256": "14fbc2f65bf75ccb9ffe09dfa594507fb580ae1436e4f6c325c56878dcbf0083"
+      },
+      "codex-smoke-start.status.json": {
+        "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/codex-smoke-start.status.json",
+        "sha256": "e313b6e157ab2d02a60d5e9c04504a70ebce1fca4c9c352f8b4c991ceccfb582"
+      },
+      "codex-smoke-start-approved.status.json": {
+        "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/codex-smoke-start-approved.status.json",
+        "sha256": "1e58095750ab615b19b283e24cf937e33fd70e2f9fe888dd821ad2278f4150a3"
+      }
+    },
+    "scope": "Connectivity and explicit session continuation only; this is not interrupted-work or adoption evidence"
+  }
+}

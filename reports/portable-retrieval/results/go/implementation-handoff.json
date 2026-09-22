@@ -1,0 +1,20 @@
+{
+  "candidate_commit": "0820e9727c145d0fdfb1b24dc6cccdf87f5f18ec",
+  "branch": "trial-go",
+  "worktree": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/worktrees/go",
+  "implementation": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/worktrees/go/implementations/go/main.go",
+  "implementation_sha256": "1326cdde6a54864d1b272ece4fdf94a195ce58390f45b57734f1e867f189e846",
+  "binary": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/worktrees/go/.build/go/retrieval",
+  "binary_sha256": "221675dd3daa397f3b90d0efd1400cecd517d6b565c724db07639e5d2bfa4fd7",
+  "frozen_file_count": 27,
+  "frozen_files_unchanged": true,
+  "test_groups": 20,
+  "passed_groups": 20,
+  "failed_groups": 0,
+  "weed_record": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/results/go/weed-result.json",
+  "source_review": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/results/go/source-review.md",
+  "report": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/results/go/implementation-report.md",
+  "witness_written": false,
+  "convergence_claimed": false,
+  "candidate_inputs_frozen_at": "2026-09-20T02:12:43.158683+00:00"
+}

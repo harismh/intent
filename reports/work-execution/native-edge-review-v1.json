@@ -1,0 +1,57 @@
+{
+  "schema": "intent-independent-native-edge-review/1",
+  "reviewer": "/root/allium_work_host_architecture",
+  "verdict": "changes-requested",
+  "scope": "Independent inspection of concrete work/host edge contracts; not a weed result or final deterministic witness.",
+  "reviewed_build": {
+    "report": "reports/work-execution/implementation-build-v3.json",
+    "report_sha256": "851ca65858f269f39b0d6c849098021ccce6aa95cc685712fd5e4dfc4c595ec2",
+    "binary_sha256": "6ec6b40ece89f69ac7df72f012d6f138ab4fa45ed81a2568ae2f954bd59d56a0",
+    "source_hashes": {
+      "native/src/work_execution.rs": "06dece5b17a21b7a5954c61c8477b1e2ac56cd1587ff17480824a4d3dbc73324",
+      "native/src/codex_host.rs": "984d3b9b8d94da354e030baac141370062e24f20473df2504e8cd9ae10bf0931"
+    }
+  },
+  "canonical": {
+    "specs/harness/work-execution.allium": "32d946651a3290e41912b7cc2ef155e1ced772bc24a76990c6553b8f18d05998",
+    "WORK_EXECUTION.md": "3e9d04ac7c5fcfd580d2e9d3ad6513c466e1bad28ed60f447808160e3186bc94"
+  },
+  "findings": [
+    {
+      "id": "WE-EDGE-01",
+      "priority": "must-fix",
+      "source": "native/src/work_execution.rs: replay hold transition",
+      "contract": "specs/harness/work-execution.allium: HoldDependentExecution",
+      "finding": "Holding work with a current attempt sets held disposition but omits the explicitly required durable cancellation_requested=true flag. Disposition stops the host, but is not the full required observation.",
+      "resolution_required": "Retain the flag in the same hold publication. Preserve it through subsequent observations; verify through the public CLI on an actual disposable fixture."
+    },
+    {
+      "id": "WE-EDGE-02",
+      "priority": "must-fix",
+      "source": "native/src/codex_host.rs: fresh launch and work_execution.rs: replay attempt",
+      "contract": "specs/harness/work-execution.allium: ClaimFirstInvocation and ClaimExplicitContinuation",
+      "finding": "Fresh launch adds an uncontracted current_attempt=null restriction. The frozen first-invocation rule permits pending work with all prior invocations quiescent, including a prior stopped invocation without a saved session.",
+      "resolution_required": "Permit a new explicit fresh claim only from pending with all prior invocations quiescent, new fence/unique ID, parent_attempt=null and a new managed base worktree. Keep explicit continuation separate: current predecessor/exact session/same workspace, pending or awaiting_acceptance."
+    },
+    {
+      "id": "WE-EDGE-03",
+      "priority": "must-fix",
+      "source": "native/src/work_execution.rs: execute_inner managed_paths before work-show",
+      "contract": "WORK_EXECUTION.md: inspectable Git authority and read-only work-show",
+      "finding": "A pure metadata work-show unnecessarily walks a corrupted managed-worktree path and becomes unavailable before the caller can inspect the durable Git record or construct a rejected launch.",
+      "resolution_required": "Permit no-output work-show to read validated Git authority/history independently of runtime path obstruction. Continue validating managed paths before mutation, spawn, process/artifact observation, signal, or output-writing effects."
+    }
+  ],
+  "earlier_resolved_notes": [
+    "Supervisor interruption at startup/pre-spawn/stdin guards must retain supervisor_interrupted instead of generic launch_revoked; build-v3 source implements the distinction.",
+    "Bounded group-drain observation after direct child reaping improves supported cleanup without declaring residual live groups quiescent."
+  ],
+  "sound_seams_observed": [
+    "Dedicated append-only record authority uses CAS and exact parent-prefix retention; launch retries are not inferred from observation conflicts.",
+    "Control intent precedes owned process stop; recovery never signals stored numeric process IDs, and unproven startup ownership remains uncertain.",
+    "Native goal argv uses workspace-write, exact explicit saved-session resume, no model override or bypass flag.",
+    "Completion walks the accepted-record parent chain, checks exact source/decision/authority/configuration/projection/targets and required historical review/witness identities; it does not require replaying old acceptance under the current binary."
+  ],
+  "required_followup": "Inspect corrected exact source and actual edge-regression results, retain final full189 conformance plus separate supplements, then perform independent native/trial witness only at the actual frozen checkpoint.",
+  "independence": "No canonical source, tests, controller or native implementation was edited by this reviewer."
+}

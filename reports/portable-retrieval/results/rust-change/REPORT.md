@@ -1,0 +1,17 @@
+# Rust 96-scalar label change
+
+Candidate `b90c30f683adba644a819d8dd7abc98af8fd18d6` is frozen on `trial-rust-change`, based on independently reviewed baseline `9914f50848510cc8a5fd2084cc382cfa03bf5fc2`. The adapted native engine passes all **20 contract groups**. The parent retained the meaningful pre-adaptation red run against the completed v1 executable: 19 groups passed and only `test_label_fallback_and_scalar_truncation` failed. Counts refer to unittest methods, not individual assertions.
+
+The sole source delta from the frozen v1 implementation is `LABEL_LIMIT: 160 -> 96` at `implementations/rust/src/main.rs:11`. The shared constant controls both `descriptors` at line 458 and `valid_descriptor` at line 601. The former takes Unicode scalars after fallback selection and the definition prefix, and computes `label_truncated` from the complete prefixed label. The latter rejects labels longer than the changed cap when validating packet envelopes, including stale packets. Full node text and descriptor byte counts continue to use the full canonical node. `implementation-delta.patch` retains the exact one-line delta from v1; this branch's commit includes the parent-seeded engine because the reviewed change baseline still contained the stub.
+
+I applied the pinned weed skill in check mode to the affected source and its downstream packet-size/seal behavior. `specs/retrieval/delivery.allium:123` requires the first 96 Unicode scalars and an accurate truncation flag. The reviewed boundary cases verify 97 non-BMP scalars becoming 96, exactly 96 retaining a false flag, and `rule ` plus a 95-scalar identifier retaining only 91 identifier scalars. Label ordering, exact node reconstruction, budgets, cursors, freshness, negative inputs and the rest of the 20-group suite remain green. Generated packets/pages are sealed and measured from their actual content, so the shorter labels feed through those paths without a second cap or fixed-size assumption. Source inspection found no unresolved mismatch or question. `weed.json` is the typed clean handoff; it is not an independent witness.
+
+The pinned Allium `check` and `analyse` each exited 0 with no diagnostics or findings. `build.*`, `green.*`, and `weed-allium-{check,analyse}.*` retain actual commands, outputs, statuses and hashes. The build used the frozen dependency manifest/lock, direct installed Rust/cargo 1.98.0, isolated Cargo home, offline resolution and `python3 build.py rust`. No dependency changes were needed. All **27 frozen hashes** match before and after adaptation; `freeze.json` contains individual comparisons.
+
+Source SHA256: `48922936713ed04d228728dc89ed4655ad4df7e66cd3e34987248a2383aedf09`.
+
+Binary SHA256: `0c51f1efc92a9576fd5e1528f19e665ebdae138ff1a7d2f03cae84be0693a71f`. The standalone byte-identical executable is retained as `retrieval-v2` alongside this report; the worktree binary is `.build/rust/retrieval`.
+
+Cargo.lock SHA256: `d7ac28b7e00e34fb349c80978cc814f7ea8709e746bf3b38da72377de2077de7`.
+
+Only the adapted source was staged and committed. The parent-owned `.allium-loop/` was left untouched. The original Rust v1 source and native binary hashes were rechecked and are unchanged. No tests, specs, mappings, helpers, manifests or lock files were edited. No witness was written, no ledger/checkpoint was changed, and no convergence or adoption claim is made. The parent owns host verification and independent witnessing. No further implementation work is pending for this bounded change.

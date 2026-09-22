@@ -1,0 +1,200 @@
+{
+  "schema": "intent-python-free-setup-smoke/1",
+  "created_at": "2026-09-21T22:34:19.039163+00:00",
+  "passed": true,
+  "disposable_checkout": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces",
+  "cwd_outside_checkout": true,
+  "paths_with_spaces": true,
+  "python_denial_controls": [
+    "python",
+    "python3"
+  ],
+  "python_invoked": false,
+  "cargo_calls": [
+    [
+      "build",
+      "--locked",
+      "--release",
+      "--manifest-path",
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/native/Cargo.toml",
+      "--target-dir",
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/native/target",
+      "--target",
+      "aarch64-apple-darwin",
+      "--offline"
+    ],
+    [
+      "build",
+      "--quiet",
+      "--locked",
+      "--manifest-path",
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/tools/bootstrap/Cargo.toml",
+      "--target-dir",
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/.tools/bootstrap/target",
+      "--target",
+      "aarch64-apple-darwin",
+      "--offline"
+    ],
+    [
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "allium-cli",
+      "--manifest-path",
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/native/vendor/allium-tools/Cargo.toml",
+      "--target-dir",
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/.tools/allium/target",
+      "--target",
+      "aarch64-apple-darwin",
+      "--offline"
+    ],
+    [
+      "build",
+      "--quiet",
+      "--locked",
+      "--manifest-path",
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/tools/bootstrap/Cargo.toml",
+      "--target-dir",
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/.tools/bootstrap/target",
+      "--target",
+      "aarch64-apple-darwin",
+      "--offline"
+    ],
+    [
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "allium-cli",
+      "--manifest-path",
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/native/vendor/allium-tools/Cargo.toml",
+      "--target-dir",
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/.tools/allium/target",
+      "--target",
+      "aarch64-apple-darwin",
+      "--offline"
+    ]
+  ],
+  "cargo_net_offline": true,
+  "selected_rustc": "/Users/hareisu/.cargo/bin/rustc",
+  "observed_rust_host": "aarch64-apple-darwin",
+  "selected_cargo": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/command controls/cargo",
+  "real_cargo": "/Users/hareisu/.cargo/bin/cargo",
+  "host_target_overrides_cross_target": true,
+  "commands": [
+    {
+      "label": "selected-rustc",
+      "argv": [
+        "/Users/hareisu/.cargo/bin/rustc",
+        "-vV"
+      ],
+      "cwd": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334",
+      "exit_code": 0,
+      "elapsed_seconds": 0.0257536249991972
+    },
+    {
+      "label": "setup",
+      "argv": [
+        "sh",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/scripts/setup_native.sh",
+        "--offline"
+      ],
+      "cwd": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334",
+      "exit_code": 0,
+      "elapsed_seconds": 15.939185625000391
+    },
+    {
+      "label": "setup-allium",
+      "argv": [
+        "sh",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/scripts/setup_allium.sh",
+        "--offline"
+      ],
+      "cwd": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334",
+      "exit_code": 0,
+      "elapsed_seconds": 0.24798454099800438
+    },
+    {
+      "label": "intent-version",
+      "argv": [
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/bin/intent",
+        "--version"
+      ],
+      "cwd": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334",
+      "exit_code": 0,
+      "elapsed_seconds": 0.26850179200118873
+    },
+    {
+      "label": "allium-version",
+      "argv": [
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/.tools/allium/bin/allium",
+        "--version"
+      ],
+      "cwd": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334",
+      "exit_code": 0,
+      "elapsed_seconds": 0.038132583009428345
+    },
+    {
+      "label": "source-check",
+      "argv": [
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/.tools/allium/bin/allium",
+        "check",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/specs/harness/bootstrap.allium"
+      ],
+      "cwd": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334",
+      "exit_code": 0,
+      "elapsed_seconds": 0.006107540990342386
+    },
+    {
+      "label": "lower",
+      "argv": [
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/bin/intent",
+        "lower",
+        "--project",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/examples/billing/project.json",
+        "--output",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/module.json"
+      ],
+      "cwd": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334",
+      "exit_code": 0,
+      "elapsed_seconds": 0.057384957995964214
+    },
+    {
+      "label": "module-check",
+      "argv": [
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/bin/intent",
+        "module-check",
+        "--module",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/module.json"
+      ],
+      "cwd": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334",
+      "exit_code": 0,
+      "elapsed_seconds": 0.01125779200810939
+    },
+    {
+      "label": "requirements",
+      "argv": [
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/bin/intent",
+        "requirements",
+        "--project",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/examples/billing/project.json",
+        "--output",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/requirements.json"
+      ],
+      "cwd": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334",
+      "exit_code": 0,
+      "elapsed_seconds": 0.04755099999601953
+    }
+  ],
+  "receipt": {
+    "repository": "https://github.com/juxt/allium-tools.git",
+    "revision": "190ea5ce960785ba9a7caff58b673ce234ed41ca",
+    "schema": "intent-allium-toolchain/1",
+    "sha256": "9a6c702264266c62796502beff14c1440ba1b88b8110ab0db45482232f5ca8ba",
+    "version": "3.6.1",
+    "version_output": "allium 3.6.1 (language versions: 1, 2, 3)"
+  },
+  "native_sha256": "1cfbe33025a1d41a62f8a66e535042e619dfaad7f325005951282866ff19f082",
+  "limits": "Real vendored setup and native inspection; no optional target runtimes or contributor Python suite executed inside the setup environment."
+}

@@ -1,28 +1,33 @@
 {
+  "schema": "intent-allium-workflow-demo/1",
+  "fictional": true,
+  "success": true,
   "checks": {
-    "shared_capability": true,
-    "distinct_properties": true,
-    "three_legacy_failures": true,
-    "fixed_targets_pass": true,
-    "dependent_evidence_stale": true,
-    "unrelated_action_current": true,
-    "changed_contract_rejects_old_implementations": true,
-    "unresolved_and_unbound_are_distinct": true
+    "javascript_defect_detected": true,
+    "two_targets_pass_allium_tests": true,
+    "all_required_coverage_observed": true,
+    "scoped_context_excludes_independent_modules": true,
+    "passing_tests_do_not_select_policy": true,
+    "old_tests_cannot_certify_changed_spec": true,
+    "changed_spec_stales_context": true,
+    "review_does_not_advance_accepted_ref": true,
+    "allium_policy_adopted": true,
+    "checkout_and_index_preserved": true,
+    "replayed_attempt_blocked": true,
+    "accepted_graph_retains_test_evidence": true,
+    "green_policy_change_needs_policy_decision": true,
+    "explicit_policy_revision_adopted": true,
+    "no_active_custom_behavioral_language": true
   },
-  "baseline": {
-    "passing-examples": 15,
-    "failing": 3,
-    "blocked": 0
+  "tool": {
+    "name": "allium",
+    "version": "3.6.1",
+    "version_output": "allium 3.6.1 (language versions: 1, 2, 3)",
+    "binary_sha256": "94b007f70cd9a5ccb8b9a37b35ab228955c69ae996df5c13d579863bcb0910ba",
+    "expected_revision": "190ea5ce960785ba9a7caff58b673ce234ed41ca",
+    "source_revision": "190ea5ce960785ba9a7caff58b673ce234ed41ca"
   },
-  "fixed": {
-    "passing-examples": 18,
-    "failing": 0,
-    "blocked": 0
-  },
-  "revised": {
-    "passing-examples": 12,
-    "failing": 6,
-    "blocked": 0
-  },
-  "output": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/outputs/intent-prototype/reports/demo"
+  "passing_target_checks": 22,
+  "graph_nodes": 154,
+  "implementation_context_nodes": 72
 }

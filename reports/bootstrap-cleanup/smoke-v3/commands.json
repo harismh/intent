@@ -1,0 +1,105 @@
+[
+  {
+    "label": "selected-rustc",
+    "argv": [
+      "/Users/hareisu/.cargo/bin/rustc",
+      "-vV"
+    ],
+    "cwd": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334",
+    "exit_code": 0,
+    "elapsed_seconds": 0.0257536249991972
+  },
+  {
+    "label": "setup",
+    "argv": [
+      "sh",
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/scripts/setup_native.sh",
+      "--offline"
+    ],
+    "cwd": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334",
+    "exit_code": 0,
+    "elapsed_seconds": 15.939185625000391
+  },
+  {
+    "label": "setup-allium",
+    "argv": [
+      "sh",
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/scripts/setup_allium.sh",
+      "--offline"
+    ],
+    "cwd": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334",
+    "exit_code": 0,
+    "elapsed_seconds": 0.24798454099800438
+  },
+  {
+    "label": "intent-version",
+    "argv": [
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/bin/intent",
+      "--version"
+    ],
+    "cwd": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334",
+    "exit_code": 0,
+    "elapsed_seconds": 0.26850179200118873
+  },
+  {
+    "label": "allium-version",
+    "argv": [
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/.tools/allium/bin/allium",
+      "--version"
+    ],
+    "cwd": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334",
+    "exit_code": 0,
+    "elapsed_seconds": 0.038132583009428345
+  },
+  {
+    "label": "source-check",
+    "argv": [
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/.tools/allium/bin/allium",
+      "check",
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/specs/harness/bootstrap.allium"
+    ],
+    "cwd": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334",
+    "exit_code": 0,
+    "elapsed_seconds": 0.006107540990342386
+  },
+  {
+    "label": "lower",
+    "argv": [
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/bin/intent",
+      "lower",
+      "--project",
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/examples/billing/project.json",
+      "--output",
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/module.json"
+    ],
+    "cwd": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334",
+    "exit_code": 0,
+    "elapsed_seconds": 0.057384957995964214
+  },
+  {
+    "label": "module-check",
+    "argv": [
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/bin/intent",
+      "module-check",
+      "--module",
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/module.json"
+    ],
+    "cwd": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334",
+    "exit_code": 0,
+    "elapsed_seconds": 0.01125779200810939
+  },
+  {
+    "label": "requirements",
+    "argv": [
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/bin/intent",
+      "requirements",
+      "--project",
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/checkout with spaces/examples/billing/project.json",
+      "--output",
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334/requirements.json"
+    ],
+    "cwd": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent bootstrap smoke szobj334",
+    "exit_code": 0,
+    "elapsed_seconds": 0.04755099999601953
+  }
+]

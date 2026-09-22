@@ -1,0 +1,104 @@
+-- allium: 3
+-- Current runtime and distribution contract for the authorized Rust-only promotion.
+-- rust-migration.allium remains the immutable historical native-default migration
+-- contract. This module supersedes its compatibility-entry-point scope only;
+-- SPEC.md and its appendices, review-governance.allium and work-execution.allium
+-- continue to govern service behavior. It introduces no migration controller,
+-- new service operation, behavioral evaluator or Allium phase router.
+
+-- These values describe process streams/status, not a new JSON envelope.
+value CommandCompletion {
+    stdout: List<Integer>
+    stderr: List<Integer>
+    exit_code: Integer
+}
+
+contract NativeCommand {
+    invoke: (arguments: List<String>, stdin: List<Integer>) -> CommandCompletion
+
+    @invariant NativeRuntimeOnly
+        -- The supported harness entry points are bin/intent and its Rust native
+        -- executable. Parsing, graph validation and selection, retrieval,
+        -- verification, workflow, review, work execution and Git authority are
+        -- performed by the native harness and its documented official Allium
+        -- tools. They are never delegated to a Python harness engine.
+
+    @invariant LauncherPreservesInvocation
+        -- bin/intent invokes the executable selected by INTENT_NATIVE_BINARY,
+        -- defaulting to .tools/intent/bin/intent under the launcher repository.
+        -- It preserves argument boundaries, stdin, stdout, stderr and exit status.
+        -- It works from an unrelated current directory. An absent INTENT_HOME
+        -- defaults to that repository; an explicit INTENT_HOME is preserved.
+
+    @invariant MissingNativeIsExplicit
+        -- A missing or non-executable selected native binary makes bin/intent
+        -- exit 2 with a setup diagnostic. It does not invoke Python, select an
+        -- alternate engine, download a binary or build one automatically.
+
+    @invariant ExistingServiceMeaning
+        -- All existing native commands, output schemas, error and exit behavior,
+        -- semantic hashes, parser provenance, review gates and explicit adoption
+        -- semantics remain governed by their existing contracts. This promotion
+        -- does not grant acceptance or make old evidence fresh. The test-only
+        -- __rpc transport remains a route to actual native service computation.
+}
+
+entity CallingProcess {}
+
+actor NativeConsumer {
+    identified_by: CallingProcess
+}
+
+surface HarnessRuntime {
+    facing caller: NativeConsumer
+    exposes:
+        CommandCompletion
+    contracts:
+        fulfils NativeCommand
+
+    @guarantee PythonRuntimeRetired
+        -- The active distribution contains no importable intent Python package,
+        -- supported python -m intent launcher, native_cli compatibility launcher,
+        -- or Python reference engine. Retired authored Python harness sources
+        -- and the old direct Python-engine conformance runner are recoverable
+        -- only as historical archive contents, outside the active import path.
+
+    @guarantee ExactHistoricalRecovery
+        -- Retirement preserves each authored Python harness file and the old
+        -- direct conformance runner byte-for-byte with its original file mode.
+        -- A retained manifest maps each original repository path to its archive
+        -- member, content digest and mode; every mapped member must match.
+        -- Generated caches and tool installations are not authored source.
+        -- Recovery extracts into a separate directory and never silently restores
+        -- the old engine into the active distribution.
+
+    @guarantee PythonToolingIsNotAnEngine
+        -- Python may remain in bootstrap scripts, test runners, process fixtures,
+        -- serialization bridges and independent target implementations. Current
+        -- harness conformance runners execute Rust, including when unchanged
+        -- test bodies use synthetic intent module names supplied by the test
+        -- facade. Tooling must not compute harness answers, replace native
+        -- validation or selection, substitute successful results, or fall back
+        -- to the archived reference engine.
+
+    @guarantee TrialSelectionUsesNativeContext
+        -- The portable-retrieval host bridge obtains the existing native context
+        -- --format full result, then projects the trial's selected-context
+        -- transport and its transport digest. For complete and limited context,
+        -- it preserves the native graph/basis pins, purpose, focus, limit, scope,
+        -- nodes, edges, completeness and frontier without filling omitted context.
+        -- Native failures remain failures and produce no successful selection.
+        -- It performs no Python Allium parsing, graph validation or semantic
+        -- context selection, and does not change the independent Go/Rust delivery
+        -- targets or treat supplied graph snapshots as current Git authority.
+
+    @guarantee CurrentGuidanceAndHistoricalEvidence
+        -- Current usage guidance names the native entry points. Earlier Python
+        -- invocation instructions may remain only with explicit historical scope.
+        -- The historical migration spec, prior reports, frozen baselines and raw
+        -- results are not rewritten to match retirement. A current reviewed
+        -- conformance profile explicitly accounts for archived or evolved paths
+        -- while preserving all 196 existing case bodies and identities.
+        -- This promotion does not mutate the user's Git HEAD, index, refs or
+        -- accepted state. Disposable repositories retain test authority changes.
+}

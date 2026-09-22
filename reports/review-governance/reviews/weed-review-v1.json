@@ -1,0 +1,114 @@
+{
+  "schema": "intent-review-governance-weed-review/1",
+  "created_at": "2026-09-20T11:51:30.358634+00:00",
+  "reviewer": {
+    "role": "independent implementation reviewer",
+    "agent": "allium_propagate_review_contract",
+    "disclosure": "Authored the conformance tests and this review evidence; did not author native implementation. Synthetic probe reviewer identities establish enforcement only."
+  },
+  "mode": "check",
+  "verdict": "dirty",
+  "native_sources_unchanged": true,
+  "reviewed_start_hashes": {
+    "native/src/review.rs": "bc57132b3a328d64e0b07ef258f02ea9c992d9a8223d7e4ad2e4e44eb45d84d5",
+    "native/src/cli.rs": "48ffecba53f9a130676c4a01134ded480df386f211febf35b32767e53a4c9dd4",
+    "native/src/workflow.rs": "960ee6ea73224aa9a56e46dc502e250b74d5120fef21e27eecbd04b682f84f3c",
+    "native/src/git_registry.rs": "93cbe74b933a167be2ad93b13714d52798feb0d17a86e62af56c54919245c39b",
+    "native/src/lib.rs": "169c5fa400c53fdbd399426f6048b6168da7de208a343aa3c4de6628e2e26def",
+    "specs/harness/review-governance.allium": "76924b20e4416331ffe1560dfe2ae38a41d29f916c5728d7d43ff1494169d0d1",
+    "REVIEW_GOVERNANCE.md": "3faaf41892cb028c8c632972e347e16b4b96fde6bc074eabbfc739b749be2cfe"
+  },
+  "reviewed_native_end_hashes": {
+    "native/src/review.rs": "bc57132b3a328d64e0b07ef258f02ea9c992d9a8223d7e4ad2e4e44eb45d84d5",
+    "native/src/cli.rs": "48ffecba53f9a130676c4a01134ded480df386f211febf35b32767e53a4c9dd4",
+    "native/src/workflow.rs": "960ee6ea73224aa9a56e46dc502e250b74d5120fef21e27eecbd04b682f84f3c",
+    "native/src/git_registry.rs": "93cbe74b933a167be2ad93b13714d52798feb0d17a86e62af56c54919245c39b",
+    "native/src/lib.rs": "169c5fa400c53fdbd399426f6048b6168da7de208a343aa3c4de6628e2e26def"
+  },
+  "reviewed_spec_preservation": "reports/review-governance/baselines/v1/spec-guide-preservation.json",
+  "chronology": "Four faults were observed against the frozen v1 implementation/spec. Parent subsequently authorized a bounded cwd wire clarification; v1 spec/guide remain preserved and no native fix had begun when hashes were rechecked.",
+  "comparison_basis": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/review-governance-2026-09-20/native-before/native/src",
+  "binary": {
+    "path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/review-governance-2026-09-20/intent-release-v1",
+    "sha256": "e352c53828340f0abd47c008f21dfa8cdc6f548e1076b61a8ed8415329335995"
+  },
+  "public_probes": {
+    "script": "reports/review-governance/reviews/weed-probes-v1.py",
+    "script_sha256": "469c733bb9d3a63ea6c5c1970e0809f10ab465be1a19e1dc6f48c214d5d09318",
+    "observations": "reports/review-governance/reviews/weed-probe-observations-v1.json",
+    "observations_sha256": "a8deccb51ae8e3c33b3197fd6f725aea6f2c587b1242976f637771e08710145e",
+    "invocation": "PYTHONDONTWRITEBYTECODE=1 python3 reports/review-governance/reviews/weed-probes-v1.py --root /Users/hareisu/Developer/intent-prototype --binary /Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/review-governance-2026-09-20/intent-release-v1 --output /tmp/weed-probe-observations-v1.json",
+    "boundaries": "Every probe uses the compiled public CLI in a fresh temporary Git repository. No private implementation or __rpc calls. Temporary refs/index are isolated from the user repository."
+  },
+  "findings": [
+    {
+      "subject": "ComposableApprovalCoverage at workflow entry/checkpoint",
+      "classification": "code-bug",
+      "spec": "A current approved broader baseline may serve a narrower request (specs/harness/review-governance.allium:223, reviewed v1).",
+      "code": "prepare_for_phase and checkpoint pass selected targets to review::assess, so revalidating a broader baseline cannot find its other targets and incorrectly reports review_stale (native/src/workflow.rs:644 and :738; native/src/review.rs:503)."
+    },
+    {
+      "subject": "ProfilePersistence after a legacy registry adopts an enabled profile",
+      "classification": "code-bug",
+      "spec": "An enabled committed profile pins review policy; missing later metadata cannot downgrade it, and accepted history is retained (specs/harness/review-governance.allium:243 and :251, reviewed v1).",
+      "code": "require_review is set only at initialization; evaluate skips governance if both original config and current candidate omit it, while local required reads only current file/config. Adopting a profile after legacy init then deleting it yields ready-for-decision and an unguarded implementation request (native/src/git_registry.rs:495-502 and :627-628; native/src/review.rs:357-365)."
+    },
+    {
+      "subject": "Protected output paths for declared reviewed dependencies",
+      "classification": "code-bug",
+      "spec": "Output paths may not overwrite protected source, target or governance inputs (REVIEW_GOVERNANCE.md:309, reviewed v1).",
+      "code": "Review command output protection relies on advisory workspace inventory and immediate CLI test/helper arguments; it omits retained baseline dependencies under ignored directories. review-check --output reports/reconciliation.json returns permitted and replaces that reviewed file (native/src/cli.rs:591-597)."
+    },
+    {
+      "subject": "BaselineCompleteness of target runner configuration",
+      "classification": "code-bug",
+      "spec": "Baseline includes runner configuration and changes to its inputs invalidate approval (specs/harness/review-governance.allium:182 and :195, reviewed v1). The wire profile also needs the authorized normalized workspace-relative cwd clarification.",
+      "code": "Baseline target inputs omit cwd although verification uses the manifest directory as cwd. Selecting an identical manifest copied under alternate changes execution cwd while the baseline ID remains identical and the gate remains permitted (native/src/review.rs:447; native/src/verification.rs:239)."
+    }
+  ],
+  "review_evidence": [
+    {
+      "area": "Durable requirements, decisions and review revisions",
+      "assessment": "Read Store::parse/accept: typed immutable append history, canonical envelope/record fingerprints, sequential per-identity revisions/predecessors, exact latest heads, reviewer independence and four required criteria. Approval cannot cherry-pick an older head."
+    },
+    {
+      "area": "Scope, holds and selective freshness",
+      "assessment": "Read projection/relevant/selected_records: complete requested closure, definition-basis plus currently resolvable root closure, scoped current requirement/decision heads and blocking/stale decision guards. Baseline recomputation includes exact declared test/helper/reconciliation bytes and scope-filtered mappings. Findings 1 and 4 identify integration/configuration gaps."
+    },
+    {
+      "area": "Composable coverage and adoption",
+      "assessment": "Read pair construction and union: only individually current fully approved baselines contribute behavioral-subject-by-target pairs; adoption includes all candidate targets and configured projection. Exact candidate snapshot/history-prefix validation is present when governance gate is entered. Finding 2 identifies gate-selection persistence gap."
+    },
+    {
+      "area": "Atomic publication and input protection",
+      "assessment": "Read compare-and-swap under advisory file lock, O_NOFOLLOW lock on Unix, create_new temporary store, fsync, rename, directory fsync, and validation-before-publication. Output protection finding 3 remains; no claim that ordinary tests prove every crash/power-loss boundary."
+    },
+    {
+      "area": "Workflow evidence and compatibility",
+      "assessment": "Read preparatory vs implementation phase handling, exact governance witness input pin, checkpoint recheck, receipt/adoption evidence retention and optional legacy behavior. Existing 102 original cases remained unchanged and ran with 35 governance cases; narrower workflow coverage was missing."
+    }
+  ],
+  "allium_static_validation": {
+    "commands": [
+      ".tools/allium/bin/allium check specs/harness/review-governance.allium",
+      ".tools/allium/bin/allium analyse specs/harness/review-governance.allium"
+    ],
+    "diagnostics": [],
+    "findings": [],
+    "basis": "Reviewed v1 canonical source before authorized cwd clarification."
+  },
+  "conformance_observed": {
+    "path": "reports/review-governance/green-implementation.json",
+    "sha256": "f099c4ea2d6d969ad60129c7066c401012a1b5710a07da3fd705abb9b647fb8a",
+    "tests_run": 137,
+    "failures": 0,
+    "full_conformance_passes": true,
+    "meaning": "137 existing finite cases pass; public weed probes demonstrate uncovered contract failures, so this is not convergence."
+  },
+  "limits": [
+    "No native code or frozen test was edited during weed.",
+    "Trusted local roles and Git provenance are not authenticated actor identity.",
+    "No proof of undeclared dependency completeness, semantic test-review quality, all prose goals, arbitrary crashes/power loss, or production authorization.",
+    "No claim that this check-mode audit executes the final deterministic witness or establishes loop convergence."
+  ]
+}

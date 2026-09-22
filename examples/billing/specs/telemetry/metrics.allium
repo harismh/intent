@@ -1,0 +1,12 @@
+-- allium: 3
+entity Metric {
+    name: String
+    value: Decimal
+}
+rule RecordMetric {
+    when: RecordMetric(name, value)
+    ensures: Metric.created(name: name, value: value)
+}
+surface Metrics {
+    provides: RecordMetric(name: String, value: Decimal)
+}

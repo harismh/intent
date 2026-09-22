@@ -1,0 +1,12 @@
+{
+  "command": "analyse",
+  "diagnostics": [],
+  "findings": [],
+  "spec_file": "specs/harness/work-execution.allium"
+}
+{
+  "command": "analyse",
+  "diagnostics": [],
+  "findings": [],
+  "spec_file": "specs/harness/review-governance.allium"
+}

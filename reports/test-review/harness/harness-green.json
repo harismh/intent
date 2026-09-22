@@ -1,0 +1,36 @@
+{
+  "recorded_at": "2026-09-20T00:44:15.289954+00:00",
+  "command": [
+    "python3",
+    "tests/run_conformance.py",
+    "--output",
+    "reports/conformance.json"
+  ],
+  "cwd": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/test-review-v0.8/prototype",
+  "environment": {
+    "INTENT_ALLIUM": "/Users/hareisu/Developer/intent-prototype/.tools/allium/bin/allium",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "exit_code": 0,
+  "tests_run": 80,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "unmapped_requirements": [],
+  "report_path": "reports/conformance.json",
+  "report_sha256": "139e0ec1ca84bc5b6f31dcbc9f316bceb2d6672599c542cd512af6e033e597a7",
+  "reviewed_baseline_unchanged": true,
+  "reviewed_file_count": 18,
+  "targeted_new_checks": {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "-v",
+      "test_readiness.Readiness",
+      "test_readiness.CheckpointReadiness"
+    ],
+    "tests_run": 9,
+    "exit_code": 0
+  }
+}

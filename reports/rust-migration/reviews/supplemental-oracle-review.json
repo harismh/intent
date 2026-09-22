@@ -1,0 +1,11 @@
+{
+  "schema": "intent-supplemental-regression-oracle-review/1",
+  "reviewer": "/root",
+  "reviewed_at": "2026-09-20T05:40:39.088948+00:00",
+  "probe": "posix_backslash_path",
+  "verdict": "approved-correction",
+  "problem": "The comparison invoked the Python lowering library inside a print helper, whose process exit0 does not represent the documented lowering CLI exit. The preserved valid source has upstream diagnostics.",
+  "expected_oracle": "Expected native exit is int(bool(reference_module.diagnostics) or not reference_module.references_complete); compare exact snapshots and normalized diagnostics.",
+  "discrimination": "The original native exit2/missing-path failure must remain rejected under the corrected predicate. Retained pre-fix-result reevaluation is explicitly predicate replay, not a new binary execution.",
+  "preservation": "Retain original script and original before/after results, exact change and new hash. Do not change frozen102 test files or manifest."
+}

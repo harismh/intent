@@ -1,0 +1,28 @@
+{
+  "schema": "intent-rust-only-propagate-validation/1",
+  "profile_sha256": "d5c64cead5c4d2f7bab1fdce79fe1c5d207c44166309315dce0dd50cc252a908",
+  "syntax_valid": [
+    "tests/run_rust_only_promotion.py",
+    "tests/test_rust_only_promotion.py"
+  ],
+  "baseline_changes": [],
+  "actual_discovered_count": 205,
+  "prior_count": 196,
+  "new_count": 9,
+  "case_identity_set_exact": true,
+  "native_rpc_operations": [],
+  "native_cli_events": [],
+  "generated_tests_executed": false,
+  "validation_scope": "Compile, actual unittest discovery and static hash/lineage guards only. No test methods or harness operations executed.",
+  "list_argv": [
+    "python3",
+    "-B",
+    "tests/run_rust_only_promotion.py",
+    "--scope",
+    "full",
+    "--list"
+  ],
+  "list_exit_code": 0,
+  "list_stdout_sha256": "9541dfad49c9ff285b0096bbb6d22e28bda3f2676ef37863b16aea8fa9b3959a",
+  "pending": "Independent source/assertion/profile review, exact freeze, then genuine semantic red before implementation."
+}

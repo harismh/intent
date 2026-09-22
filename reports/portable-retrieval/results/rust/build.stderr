@@ -1,0 +1,19 @@
+   Compiling typenum v1.20.1
+   Compiling libc v0.2.189
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.151
+   Compiling const-oid v0.10.2
+   Compiling serde v1.0.229
+   Compiling cfg-if v1.0.4
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.18
+   Compiling base64 v0.23.1
+   Compiling hybrid-array v0.4.14
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling digest v0.11.3
+   Compiling cpufeatures v0.3.0
+   Compiling sha2 v0.11.0
+   Compiling retrieval v0.1.0 (/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/worktrees/rust/implementations/rust)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.75s

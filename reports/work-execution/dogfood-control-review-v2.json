@@ -1,0 +1,65 @@
+{
+  "schema": "intent-independent-dogfood-controller-review/1",
+  "verdict": "approved",
+  "reviewer": "/root/allium_work_host_architecture",
+  "author": "/root/allium_propagate_work_execution",
+  "scope": "Bounded procedural controller for the separately reviewed actual help-discovery trial; approval to execute stages, not evidence of convergence or model success.",
+  "files": {
+    "reports/work-execution/dogfood_control.py": "75c1865b404cb1836309f6ec716f700901d2d389c00a46084cfa79e931144566",
+    "reports/work-execution/dogfood-trial-guidance.md": "6b582804b1a57a45bd2acff878c14ebb6b16bb239fbd94a615df5a4b94fdac3b",
+    "reports/work-execution/DOGFOOD_CONTROL.md": "a5b36ce10bc3e4f82b08df987dd3e4874f2b79ec2e647f23adae14d5847f9607",
+    "reports/work-execution/dogfood-template/BUILD_PROVENANCE.md": "9b02a65b6779e8f96699d552380db67296c7989d2da95ab61d35e4bdfcd1e082",
+    "reports/work-execution/dogfood-template/build-inputs.json": "561c6b9a483348099e70e313ad60549adfad9b3f63400fe710224508d4cc7629",
+    "reports/work-execution/dogfood-template/catalog.json": "e7ce71bd5f5342d18d59d7c0c694661c8573dfae6bdad1055bf8d99fa89ee541",
+    "reports/work-execution/dogfood-template/project.json": "b107e594098eaebf82b821130e42000cb031fee15e5ab54f262040993e23dc4b",
+    "reports/work-execution/dogfood-template/specs/command-discovery.allium": "628996c525837c650cdec68aa6fb94a497e60b74a7e490552e83232214f9b590",
+    "reports/work-execution/dogfood-template/targets.json": "3e635b77e3085595b79cc7cdab6a786336a62993a487c2c8ad56beb5d0d935c6",
+    "reports/work-execution/dogfood-template/tests/check_help.py": "2a8fc2220404851309d301ee999cc5dd11c7847741848c41ccd4ab512f61f15c",
+    "WORK_EXECUTION.md": "3e9d04ac7c5fcfd580d2e9d3ad6513c466e1bad28ed60f447808160e3186bc94",
+    "specs/harness/work-execution.allium": "32d946651a3290e41912b7cc2ef155e1ced772bc24a76990c6553b8f18d05998",
+    "intent/native_cli.py": "e5ce7085ed3ef2b5029ed58aa070ad1751c6a353ec719df5ca7536cd26d7fe14",
+    "allium-tools.lock.json": "7bbdbb15470c86bc90d127378a1b44df3ce5dcbf541b0897dd2de882d61c5b7e",
+    "allium-workflow.lock.json": "9c5483ce4fc6775f294cf19833d8f1d31fcc0534e13a837469f5a1f57b666557",
+    "reports/work-execution/test-coverage-v2.json": "6deee563b6fc3c88e58c38e6d207b36fa0a8c83022c9e9f79834509fc6aac2c3",
+    "reports/work-execution/test-design-review-v3.json": "63dc44a2124788c47ac4a8bad088423a45f6334faceeb8d5abf682acf7afb210",
+    "reports/work-execution/frozen-test-design-v2.json": "f554b46b208e6c505b81f2e4ac54daed24ec0babed15a1297d41b47170221a02",
+    "reports/work-execution/host-interface.json": "75f0709cd111f30dbe1d65635eedeecb3a655be83e14a2bb5a2897cc12db7cd0",
+    "reports/work-execution/dogfood-snapshot-helper-review-v1.json": "285602cb129c8456baeb839ce0d29aab36b95d2bf417e07dee3d4fa895e3ccd9",
+    "reports/work-execution/dogfood-control-review-v1.json": "c36e20f6900cd0f92054d951447c7797ed636a36c86a6a56a75a13e94f2b7b37",
+    "reports/work-execution/dogfood-controller-checks-v1.json": "f3042174290121c3a5b40b464bc4e521a121c4e159cabe489ad52ee84f393915"
+  },
+  "external_files": {
+    "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/create_snapshot.py": "037d9138fb0ce68db41a3899b49f9544d16871a7e8b12612d19e52098284a3e7"
+  },
+  "findings": [],
+  "resolved_findings": [
+    "Controller stages retain unique append-only invocation/output/result/failure records, and refuse evidence overwrites.",
+    "Materialization validates the approved full snapshot receipt against actual clean inventory, bytes, modes and HEAD, preserving existing AGENTS content and appending exact reviewed procedural guidance only in the disposable repository.",
+    "Candidate build/commit/checkpoint require the current managed workspace and stopped/quiescent pending attempt, with fresh state checks and a cooperative controller lock. Source/template/guidance guards keep the one-file behavior scope.",
+    "Build evidence records actual offline cargo execution, toolchain and54 source hashes with source stability. The fixed six-field frozen receipt remains unchanged; AGENTS binding is separate actual metadata.",
+    "After supported SIGTERM interruption and recovery, the controller rebuilds changed source while quiescent before explicit same-session resume, allowing the resumed native loop to test the current artifact. Final build/commit/checkpoint remain separately gated.",
+    "Actual interruption signals only the live Popen-owned supervisor. It independently observes changed source, synchronization marker, matching raw thread.started, the goal-bearing Codex argv and visible descendant identities, exit and absence of observed processes, plus durable stopped/quiescent state. Resumption excludes the version probe and requires exact exec/resume/session argv and raw session continuity.",
+    "Scoped ps identity reads request untruncated argv. PID reuse, ambiguous identity or residual observed processes reject the trial. Retained PID values never authorize a signal.",
+    "Host stages bind explicit INTENT_NATIVE_BINARY and INTENT_ALLIUM, validate the selected Allium hash/version/installation receipt against the snapshot lock, and retain identities. The locked vendored entrypoint survives the snapshot without copying ignored .tools.",
+    "Requirements and test-author/reviewer metadata identify actual agents; no human resolution is generated. The helper consumes a real independently supplied review record.",
+    "Checkpoint/ingest consume the actual saved request and native phase artifacts. The helper creates no phase success, duration, convergence claim or witness PASS. Existing Git review/adopt and independently checked exact work completion stay explicit stages."
+  ],
+  "verification": {
+    "syntax": "Current helper parsed independently with Python ast.",
+    "main_freeze": "All704 current main v2 frozen inputs matched during this review.",
+    "setup_checks_report": "reports/work-execution/dogfood-controller-checks-v1.json",
+    "setup_checks_scope": "Author-retained disposable setup guards ran on earlier helper9e3aa83b...; subsequent process discrimination/tool binding/-ww changes were independently inspected. This report does not relabel those checks as current real-host execution.",
+    "actual_trial": "Not executed by this review. Root must retain actual stage artifacts before any success claim."
+  },
+  "execution_requirements": [
+    "Use the quiescent full source snapshot after the corrected native full-profile gate; retain exact source/build provenance.",
+    "Retain actual readiness/SIGTERM/goal-child termination/recover/resume/session observations; fail rather than infer a successful interruption if any boundary is missing.",
+    "Import only genuine dispatched phase/weed/convergence artifacts. Independently witness the six required checks against frozen candidate inputs, then use real ingestion/review/adoption/completion outputs."
+  ],
+  "limits": [
+    "Controller lock coordinates this helper only; it is not an edit lease against unrelated direct CLI users.",
+    "Process snapshots have seconds-resolution lstart and cover observed identities, not every conceivable unobserved process. Native quiescence evidence is also required.",
+    "This procedural helper has fixed trial attempt IDs and fails closed on unexpected state; it is not a scheduler or general recovery service.",
+    "The final witness remains independent. Reviewer authored no helper, guidance, tests or native implementation."
+  ]
+}

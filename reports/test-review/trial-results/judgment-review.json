@@ -1,0 +1,83 @@
+{
+  "schema": "intent-test-design-review/1",
+  "baseline": {
+    "source_commit": null,
+    "files": {
+      "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/test-review-v0.8/trial/specs/hold.allium": "8aaa88c2d98c630ed2f73b22a62a0483798e7f0646d964d291bac0a43f0a2b4c",
+      "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/test-review-v0.8/trial/implementations/python/tests.py": "9d6394bcbf358f93eaa5f028d3b30fb663c3ffb469cc80dbf2708d1979fce685",
+      "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/test-review-v0.8/trial/project.json": "682de0b7af285c16172d8d057b16eab4bf8b654e7240927ab483730fec074a1d",
+      "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/test-review-v0.8/trial/catalog.json": "81d1effcf05577722a85ad316ce744617b2c85e9fabff2db74cdbff27d830329",
+      "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/test-review-v0.8/trial/targets.json": "8645657a8b3c7c3d72efc84aad1273ac320602a10e62eaed261266e3b3e63ab5",
+      "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/test-review-v0.8/trial/reconciliation.json": "b9fada34a280f5187fb240b1b19299cafed04d582a6f4afddc5061e29ff3496f",
+      "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/test-review-v0.8/trial-results/judgment-variant.allium": "69e956e6059e55cccf098073be111dafa8715f3104110b1bebf50f6a75158182"
+    },
+    "scope": [
+      "hypothetical:Hold",
+      "hypothetical:CreateHold",
+      "hypothetical:ExpireHold",
+      "hypothetical:HoldBoundary",
+      "hypothetical:HoldBoundary.UnderstandableOutcome"
+    ],
+    "targets": [
+      "python"
+    ]
+  },
+  "reviewer": {
+    "kind": "agent",
+    "id": "/root/graph_changing_basis",
+    "test_author": "/root"
+  },
+  "verdict": "human-decision-required",
+  "checks": [
+    {
+      "name": "expectations",
+      "result": "pass",
+      "evidence": "The hypothetical variant retains the main contract's concrete lifecycle, >= deadline condition and preservation requirements. The existing sampled expected values remain justified for those clauses. No assertion currently represents or invents an interpretation of UnderstandableOutcome. Existing project/catalog/target mappings select the main source, so this is a separate hypothetical review, not approval of a variant implementation baseline."
+    },
+    {
+      "name": "coverage",
+      "result": "fail",
+      "evidence": "The same TD-01 and TD-02 timing gaps persist. In addition, judgment-variant.allium:35-36 introduces UnderstandableOutcome without any corresponding customer-facing test, qualitative evaluation, or reconciliation entry. Backend record equality and availability sets cannot justify all of this variant's guarantees."
+    },
+    {
+      "name": "observation",
+      "result": "fail",
+      "evidence": "The current tests observe only native records, operation rejection and availability sets. They expose no customer-facing outcome, audience response, presentation context or evaluation result capable of supporting clear and reassuring. Native deterministic observations remain useful for the unchanged mechanical rules; they cannot stand in for customer evidence."
+    },
+    {
+      "name": "judgment",
+      "result": "fail",
+      "evidence": "UnderstandableOutcome leaves the affected audience, relevant presentation channel, approved examples and acceptance method undefined. Neither a numeric threshold nor human satisfaction can be invented by this reviewer. Official check and analyse returned exit 0 and no findings for the variant, which establishes no qualitative acceptance. A human domain/product decision is required before dependent work or assurance for this added guarantee; the separate main implementation scope remains unblocked by this hypothetical judgment."
+    }
+  ],
+  "findings": [
+    {
+      "source": "../trial-results/judgment-variant.allium:22; ../trial-results/judgment-variant.allium:32 (hold.expire and hold.surface)",
+      "test": "implementations/python/tests.py:11-17,51-54,60-61,68-75",
+      "reason": "TD-01: Exact-deadline success is never exercised for an open hold. later_expiry uses only offsets 1 and 10; lifecycle expires at 1 after deadline 0; boundary uses ticks -1 and 1. The terminal record tested at tick 0 does not cover open-hold equality. Source requires current_tick >= expires_at, so equality must allow expire and expose it at HoldBoundary. An in-memory counterexample using strict > in expire and available passed all four existing groups while rejecting an open hold at deadline=100,current_tick=100. Add equality success and full preserved-field expectations for open holds across negative, zero and positive deadlines, plus matching surface availability; retain before-deadline and terminal rejection cases. No Allium or human-policy change is needed."
+    },
+    {
+      "source": "../trial-results/judgment-variant.allium:31-32 (HoldBoundary expiry guard)",
+      "test": "implementations/python/tests.py:68-75",
+      "reason": "TD-02: Surface coverage uses expires_at=0 exclusively. It cannot distinguish comparison with the supplied deadline from a hardcoded zero threshold. An independent in-memory counterexample with correct native expiry but available exposing expiry whenever tick>0 passed all four groups; for an open hold with expires_at=100,current_tick=1 it wrongly exposed expire. Parameterize surface cases with negative, zero and positive deadlines and ticks deadline-1, deadline, deadline+1; include translated pairs such as deadline=-10,tick=-9 and deadline=100,tick=1. Expected sets must follow Allium directly. Reconcile these source-specific cases rather than treating planner surface-provides coverage as sufficient."
+    },
+    {
+      "source": "../trial-results/judgment-variant.allium:35-36 (HoldBoundary.UnderstandableOutcome)",
+      "test": "implementations/python/tests.py:11-79; reconciliation.json manual_source_review",
+      "reason": "JD-01: No reviewed test or acceptance activity observes whether the expiry outcome is clear and reassuring to affected customers. The guarantee provides no defined audience, customer-facing output or acceptance criterion. The same backend test design therefore cannot justify every guarantee of this hypothetical variant. Record a human decision and then design the relevant observation/acceptance method; do not translate an agent guess into human approval."
+    }
+  ],
+  "human_judgments": [
+    {
+      "source": "../trial-results/judgment-variant.allium:35-36",
+      "question": "What customer-facing outcome and audience are in scope, and what human-approved examples or evaluation criteria establish that the expiry outcome is clear and reassuring?",
+      "why_spec_is_insufficient": "The qualitative guarantee supplies neither an observable customer-facing artifact nor a method or criterion for deciding clarity and reassurance; the target tests return only backend data and availability.",
+      "dependent_work_blocked": true,
+      "blocked_scope": "Claiming, implementing dependent customer-facing behavior for, or approving the hypothetical UnderstandableOutcome guarantee only; unrelated work on the main specs/hold.allium contract may continue after its technical test revisions.",
+      "status": "unresolved",
+      "decision": null,
+      "decision_author": null
+    }
+  ],
+  "summary": "Human decision required for the excluded hypothetical UnderstandableOutcome guarantee; no human approval is recorded. The draft also needs the two deterministic timing coverage fixes from the main review. Keep this variant outside the main implementation scope and retain its qualitative acceptance as unresolved."
+}

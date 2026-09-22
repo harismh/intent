@@ -1,559 +1,454 @@
-# Intent Language and Conformance Service Specification
+# Allium-driven Intent Service Specification
 
-Status: Draft 0.1, reference prototype profile
+Status: draft 0.7 service semantics with the Rust native runtime.
+Current entry-point contract: [Rust-only promotion](specs/harness/rust-only-promotion.allium).
+The earlier Python implementation is a historical reference, outside the active runtime.
 
-Purpose: Describe software intent as persistent behavioral obligations, reconcile
-references across documents, and connect those obligations to implementation evidence.
+## 1. Purpose and scope
 
-This is an original specification. Its organization follows the service-contract
-approach of [OpenAI Symphony's specification](https://github.com/openai/symphony/blob/main/SPEC.md).
-The behavioral language is informed by the discussion accompanying this project
-and [Allium](https://github.com/juxt/allium/blob/main/skills/allium/references/language-reference.md).
-Neither project defines this format or endorses this implementation.
+This service connects authored Allium behavior to organizational goals, independent
+implementations, observed tests, and explicit accepted revisions. It answers what is
+specified, what is bound to code, what has been tested against which revision, and what
+has been adopted. A candidate may remain useful while incomplete.
 
-## Normative Language
+Allium is the sole behavioral authoring language. The service does not define another
+expression language or compile Allium into an executable runtime. Target implementations
+and their ordinary tests may use any language that implements the runner protocol below.
 
-MUST and MUST NOT identify conformance requirements. SHOULD identifies a recommended
-default for which an implementation may document a reason to depart. MAY identifies
-an optional facility. `Implementation-defined` requires an explicit documented choice.
+MUST, MUST NOT, and SHOULD state normative requirements. Bracketed identifiers connect
+requirements to the executable conformance matrix. The detailed Allium and graph documents
+are implementation appendices to this specification.
 
-Requirement identifiers in square brackets are stable acceptance-test references.
-The numbered sections define the supported 0.1 profile. Section 17 describes future
-extensions and imposes no requirements on this prototype.
+## 2. System model
 
-## 1. Problem Statement
-
-A program's source mixes deliberate behavior with accidental implementation choices.
-Natural-language requirements preserve purpose but make identities, dependencies,
-incompleteness, and implementation coverage difficult to inspect mechanically.
-
-Intent provides a small document language and a conformance service. Documents define
-entities, abstract capabilities, derived properties, actions, and concrete scenarios.
-The service produces a semantic graph, resolves accepted aliases, evaluates scenarios
-through target bindings, and emits evidence and work items.
-
-An unresolved capability is useful information. A syntactically invalid document is
-still invalid. Neither an implementation binding nor a passing example is a proof
-that all intended behavior is satisfied.
-
-## 2. Goals and Non-Goals
-
-### 2.1 Goals
-
-- Keep intent readable without exposing storage layouts or implementation algorithms.
-- Preserve stable identities across files, local names, target languages, and revisions.
-- Make explicit semantic equivalence reproducible.
-- Describe both return values and preconditions/postconditions of actions.
-- Admit incomplete specifications and plan clarification independently of implementation.
-- Exercise multiple implementations against shared examples and contracts.
-- Invalidate evidence when any recorded semantic or implementation dependency changes.
-- Produce bounded, traceable work items suitable for an agent or engineer.
-
-### 2.2 Non-Goals
-
-- A general-purpose execution language, optimizing compiler, or universal ontology.
-- Automatic proof of equivalence from similar words or embeddings.
-- Proving completeness, arbitrary satisfiability, or the absence of code in a repository.
-- Automatic agent dispatch, installation, network access, or deployment.
-- Full application generation, temporal verification, or Lean integration in 0.1.
-- Inferring approved requirements from existing code without a separate review decision.
-
-## 3. System Overview
-
-### 3.1 Components
-
-1. Loader: reads requested roots and recursively follows explicit local imports.
-2. Lexer/parser: emits syntax objects with source locations.
-3. Linker: resolves names, types, aliases, calls, scenarios, and graph dependencies.
-4. Fingerprinter: records semantic dependency closures independently of source spelling.
-5. Target runner: invokes explicitly configured local adapters using a JSON protocol.
-6. Verifier: evaluates examples, preconditions, and postconditions; records evidence.
-7. Analyzer: reports independent meaning, binding, evidence, and freshness states.
-8. Planner: derives clarification, binding, verification, and repair work items.
-
-### 3.2 Data Flow
+The pipeline is:
 
 ```text
-documents -> syntax -> linked graph -> obligations -> target adapters
-                            |                            |
-                            +------- evidence <----------+
-                            |
-                            +-> status / impact / work items
+Allium source + organizational catalog
+    -> official Allium Tools -> versioned AST and dependency graph
+    -> reviewed target bindings/tests -> observed evidence and coverage
+    -> proposal + current Git basis -> review -> explicit adoption commit
 ```
 
-### 3.3 Runtime Boundary
+The graph combines four distinct provenance categories:
 
-The service MAY interpret the bounded assertion language and derived expressions.
-It MUST NOT synthesize or execute an undeclared capability's implementation. Calls
-cross into explicitly bound adapters. Formal meaning may exceed what the verifier
-can check; the report MUST identify its verification method as example-based.
+- Authored: Allium definitions, organizational goals, bindings, and proposals.
+- Derived: dependency closures, generated obligations, assessments, and work.
+- Observed: target test results against pinned inputs.
+- Decided: adopted selections and their Git history.
 
-## 4. Core Domain Model
+None of these categories can stand in for another. A clean specification is not a passing
+implementation, and passing tests do not select an organizational policy.
 
-### 4.1 Declarations
+**[ONLY-01]** Active behavioral input MUST be Allium. The service MUST reject legacy native
+semantic profiles, expression-bearing target manifests, and old evidence/registry schemas.
+Historical source may be kept in an archive, outside the active authoring and execution path.
 
-- `Entity`: named domain record with declared field types.
-- `Capability`: abstract operation with named inputs, a return type, optional prose
-  meaning, preconditions, and postconditions.
-- `Derivation`: a property of a declared entity, with a return type and expression.
-- `Action`: operation contract over input snapshots and a returned result.
-- `Scenario`: concrete input values and expected predicates for one obligation.
-- `Question`: unresolved prose attached to a declaration; blocks that declaration
-  and its dependents from verification and implementation planning.
+## 3. Allium frontend
 
-Every declaration MUST have an explicit globally unique `ID` [ID-01]. `REVISION`
-defaults to 1 and MUST be a positive integer. IDs are opaque strings; a display-name
-change MUST NOT change identity. A reused ID is a conflict, even if bodies match.
+### 3.1 Tool ownership and payload
 
-### 4.2 Relationships
+**[ALLIUM-01]** The adapter MUST use the pinned official Allium parser, through its CLI or
+the unchanged official Rust parser crates at the same locked revision, and preserve
+each complete upstream declaration AST. The Rust adapter MUST identify in-process parsing
+and the exact pinned crate-source fingerprint separately from retained CLI provenance.
+Parser byte spans MUST remain recoverable as source
+provenance. Nested conditions, invariants, questions, and expressions MUST NOT be flattened
+into a second behavioral language.
 
-The graph MUST distinguish aliases, operation calls, property derivations, scenario
-coverage, ownership, and type dependencies [GRAPH-01]. Two documents using different
-aliases for one capability share its ID. A property and the operation it calls remain
-distinct nodes. Alias occurrences retain their spelling and source locations.
+**[ALLIUM-06]** The adapter MUST validate project fields, identity mappings, CLI version, and
+upstream JSON. Unsupported versions and invalid configuration MUST fail explicitly. Output
+paths MUST NOT overwrite captured sources, project/catalog inputs, or the tool binary.
 
-Bindings and evidence reference IDs. They do not replace declarations in the graph.
+The project schema is `intent-allium-project/1` with exactly `schema`, `namespace`, `files`,
+`identities`, and `catalogs`. Paths are relative to its directory. The pinned semantic profile
+is `allium-ast-3.6.1/1`; the historical Python producer is `intent-allium-adapter/0.6`
+and the native Rust producer is `intent-allium-adapter/0.8`. Official CLI commands remain
+the boundary for checks, analysis and plans whose stable crate APIs are unavailable.
+The producer change MUST NOT relabel old evidence or change semantic AST hashes.
+See [ALLIUM_SPEC.md](ALLIUM_SPEC.md) for selectors and tool provenance.
 
-### 4.3 Status Dimensions
+### 3.2 Identity, sources, dependencies
 
-| Dimension | States |
-| --- | --- |
-| Meaning | resolved, unresolved, conflicting |
-| Binding | bound, unbound, derived, not-applicable |
-| Evidence | none, passing-examples, failing, blocked |
-| Freshness | current, stale, not-applicable |
+**[ALLIUM-03]** Explicit selector mappings MUST preserve logical IDs across declaration or
+file renames. Unmapped declarations receive namespace/path/selector IDs. Catalog goals and
+refinements MUST refer to these identities without redeclaring behavior. Similar names MUST
+NOT be treated as proof of semantic equivalence.
 
-No binding means `unbound`, not a claim that the code does not exist. Missing evidence
-means `none`, not a passing result. Empty scenario sets MUST NOT pass vacuously [EVID-01].
+**[ALLIUM-04]** Semantic hashes MUST exclude parser spans and source formatting. Source
+fingerprints MUST retain captured bytes. Behavior changes MUST affect the relevant dependency
+closure; independent modules MUST retain their semantic hashes. Identity continuity does not
+imply that two changed ASTs have the same meaning.
 
-## 5. Document Format
+**[ALLIUM-02]** Local imports MUST be discovered within the project root. The prototype MUST
+retain the complete connected module/import component as conservative dependency context.
+Cycles MUST terminate. Unavailable, remote, or outside-root imports MUST remain explicit
+unresolved references; the adapter MUST NOT fetch them implicitly.
 
-### 5.1 File and Lexical Rules
+**[ALLIUM-05]** Parse/check/analysis failures, open questions, deferred behavior, and incomplete
+translation MUST remain inspectable and MUST prevent affected meaning from appearing resolved.
+A partial parse MUST NOT become an empty successful specification. The current frontend
+conservatively marks all definitions unresolved when reference extraction is incomplete.
 
-Files use UTF-8 and the extension `.intent`. The first statements MUST be:
+**[ALLIUM-07]** Structural checks, analysis findings, and generated test plans MUST remain
+derived information. They MUST NOT create passing implementation evidence.
 
-```text
-INTENT 0.1
-DOMAIN Billing
-```
+**[ALLIUM-08]** Committed imports MUST read exact Git blobs, pin full commit identities, and
+preserve the user's working tree and index.
 
-[PARSE-01] Keywords are uppercase and case-sensitive. Names are case-sensitive ASCII
-identifiers beginning with a letter or underscore, followed by letters, digits, or
-underscores. Dot-separated names identify qualified references. Whitespace and blank
-lines have no meaning outside strings. `#` starts a line comment outside a string.
-Strings use JSON double-quote escaping. Numeric literals are finite base-10 decimals
-without exponent notation. Negative literals and unary minus are supported.
+## 4. Organizational catalog and graph meaning
 
-Newlines separate statements. Declaration blocks end with `END`. Each clause occupies
-one logical line; collection/object literals may not span lines in 0.1. Unknown clauses,
-duplicate single-valued clauses, unexpected END, and unsupported versions are errors.
-Diagnostics MUST carry a file, one-based line and column, code, and message [PARSE-02].
+`intent-catalog/1` contains `goals` and `refinements`. A goal has `id`, positive `revision`,
+and prose `meaning`. A refinement adds `goal` and a nonempty `obligations` array referencing
+Allium behavioral declarations. `name` and `questions` are optional. Catalogs express purpose
+and alternatives; they MUST NOT define executable conditions or expected return values.
 
-### 5.2 Imports and Aliases
+A refinement `refines` its goal and `specifies` its obligations. Obligations are `motivated-by`
+the goal. These relationships participate in closure hashes, so changing governing purpose
+can invalidate a reviewed test interpretation. The reverse `alternative` edge is navigational.
 
-```text
-IMPORT "core.intent" AS Core
-ALIAS SUM = Core.Sum
-ALIAS TOTAL_OF = SUM
-```
+A stable logical concept can have multiple content-addressed definitions. A definition's own
+hash covers its versioned semantic body and canonical relationships. A resolution's closure
+hash covers its dependency closure in one candidate or accepted context. A graph fingerprint
+identifies a specific export, including its provenance. These hashes serve different purposes.
 
-Imports are resolved relative to the containing document. They MUST be local paths.
-The same physical file is loaded once. Import cycles and alias cycles are errors.
-An import namespace exposes declaration names; imports do not introduce unqualified
-names. Local names, import namespaces, and alias names MUST NOT collide [LINK-01].
+## 5. Target implementation and verification
 
-Aliases are explicit accepted name mappings, not statistical guesses. An alias MUST
-resolve to a capability or action. Alias chains are allowed. Unknown callable references
-are unresolved semantic diagnostics, not lexical errors. The linker MUST NOT silently
-choose a similarly named declaration [LINK-02].
+### 5.1 Target manifest
 
-### 5.3 Entities
+**[TEST-01]** Implementations MUST declare their bindings and ordinary test commands in
+`intent-targets/2`. Test mappings MUST reference Allium obligation identities and generated
+coverage IDs. They MUST contain no executable assertions or behavioral expressions.
 
-```text
-ENTITY Line ID "billing.line"
-    FIELD amount: Decimal
-END
-
-ENTITY Invoice ID "billing.invoice"
-    FIELD lines: List<Line>
-    FIELD status: String
-END
-```
-
-Record fields are required unless their type has a `?` suffix. Unexpected fields are
-rejected by input/result validation. Optional fields may be absent or NULL.
-0.1 types are `Decimal`, `String`, `Boolean`, entity references, `List<T>`, and optional
-types `T?`. NULL is not a number. Boolean values MUST NOT be accepted as decimals.
-List order and multiplicity are preserved. Recursive types are permitted; finite
-example values terminate validation. A field MUST NOT duplicate a derived property.
-
-### 5.4 Capabilities
-
-```text
-CAPABILITY Sum ID "arithmetic.sum" REVISION 1
-    INPUT values: List<Decimal>
-    RETURNS Decimal?
-    MEANING "Return the exact arithmetic sum of the values."
-    ENSURES values != [] OR result = 0
-END
-```
-
-INPUT names are unique. `result` is reserved for the returned value. RETURNS is required
-exactly once. MEANING is optional normative prose and affects the semantic fingerprint,
-but is not automatically proved by the verifier. REQUIRES and ENSURES may repeat;
-each is conjunctive with other clauses of its kind.
-
-### 5.5 Derived Properties
-
-```text
-DERIVE Invoice.total ID "billing.invoice.total"
-    RETURNS Decimal?
-    AS SUM(Invoice.lines.amount)
-END
-```
-
-The owner MUST be a declared entity. A derivation receives one context value named for
-its owner's unqualified name, here `Invoice`, including when the owner is imported.
-Dot navigation over a list projects that field for each
-element, preserving order and duplicates. A derived property can refer to other derived
-properties; recursive derivation dependencies are conflicting [LINK-03].
-
-Executable cycles through capability contract expressions are also rejected; this
-profile does not define recursive operations.
-
-Derivations are evaluated by the service through the selected target's capability
-bindings. This verifies the target operations under the declared composition. It does
-not claim that a target application exposes an independently implemented invoice API.
-
-### 5.6 Actions
-
-```text
-ACTION Finalize ID "billing.invoice.finalize"
-    INPUT invoice: Invoice
-    REQUIRES invoice.status = "draft"
-    RETURNS Invoice
-    ENSURES result.status = "finalized"
-    ENSURES result.lines = invoice.lines
-END
-```
-
-Action inputs are immutable pre-state snapshots. `result` is the adapter's returned
-post-state or value [ACT-01]. ENSURES observes the returned value; it does not perform
-mutation. There are no implicit frame conditions: unchanged fields must be asserted.
-External effects, persistent state, and event delivery are outside this profile.
-
-A false precondition blocks the invocation and yields `precondition_not_met`, not a
-successful scenario or an implementation failure [ACT-02]. Rejection behavior must be
-modeled as a separate action/scenario with an explicit return contract in 0.1.
-
-### 5.7 Scenarios and Questions
-
-```text
-SCENARIO "Three lines" ID "billing.total.three"
-    FOR Invoice.total
-    GIVEN Invoice = {lines: [{amount: 100}, {amount: 200}, {amount: 50}], status: "draft"}
-    EXPECT result = 350
-END
-
-CAPABILITY Tax ID "billing.tax"
-    INPUT invoice: Invoice
-    RETURNS Decimal
-    QUESTION "Which tax jurisdiction and rounding policy apply?"
-END
-```
-
-FOR references a capability, action, or derivation. GIVEN assigns every required input
-exactly once, using literal values only. EXPECT is required at least once; each expression
-must evaluate to Boolean. QUESTION may appear on any non-scenario declaration.
-Question text is a blocking obligation, not an instruction to the service or an agent.
-
-## 6. Expression Language
-
-Supported atoms: decimal/string/Boolean/NULL literals, list literals, object literals,
-names, navigation, function calls, and parentheses. Objects use `{field: value}`.
-Boolean literals are TRUE and FALSE. Empty collections are `[]` and `{}`.
-
-Precedence, highest first: navigation/calls; unary minus; addition/subtraction;
-one comparison (`=`, `!=`, `<`, `<=`, `>`, `>=`); NOT; AND; OR.
-AND/OR short-circuit. Comparisons cannot be chained. Arithmetic accepts decimals only.
-Ordering accepts two decimals or two strings. Equality compares structured values
-recursively and treats numbers as exact decimals; NULL equals only NULL [EXPR-01].
-
-`list.count` returns its length as a Decimal. Other list navigation projects fields.
-Navigation through NULL is an evaluation error; 0.1 has no optional chaining.
-Call arguments are positional and match INPUT declaration order. Capabilities are pure
-for the purposes of expression evaluation; actions MUST NOT appear inside expressions.
-
-Decimal arithmetic MUST preserve exact finite decimal addition/subtraction and MUST NOT
-route through binary floating point [NUM-01]. The prototype implements exact comparison
-and summation through Python Decimal with sufficient dynamic precision and JavaScript
-scaled BigInt. This does not define multiplication, division, rounding, or currency.
-
-## 7. Linking and Partial Knowledge
-
-The linker builds the complete reachable document set before resolving references.
-It MUST record source occurrences, declaration IDs, dependencies, and alias targets.
-Unknown types, unknown field paths, unknown names, illegal calls, duplicate identities,
-import cycles, and recursive derivations produce structured diagnostics.
-
-[PARTIAL-01] Unknown names and explicit questions remain represented in the graph. They
-block the affected declaration and its dependents; unaffected scenarios remain runnable.
-An erroneous expectation blocks its scenario, not other scenarios for the same subject.
-
-Static checks cover names, field navigation, call arity, and type references. Input and
-return types and assertion Boolean values are checked at verification time. General
-static expression type inference and arbitrary contract satisfiability are not claimed.
-
-## 8. Semantic Identity and Fingerprints
-
-The source of authority is the explicit document plus its accepted declarations and
-aliases. The graph is a reproducible projection, not an additional editable source.
-
-[HASH-01] A declaration's own semantic fingerprint is SHA-256 of canonical JSON holding
-its ID, kind, revision, semantic body, and references resolved to IDs. Canonical JSON
-uses sorted object keys and compact separators. Decimal literals are canonical tagged
-decimal strings. Display labels, paths, comments, clause indentation, and alias spelling
-are excluded. Input and field names remain semantic because they name contract data.
-
-MEANING, QUESTION, types, conditions, expected values, and derivation expressions are
-semantic. Own fingerprints describe local content. Evidence fingerprints additionally
-include the transitive dependency closure and all scenarios attached to reachable
-obligations [HASH-02]. Scenario-only failures do not taint the semantic status of their
-subjects; scenario revisions still conservatively invalidate dependent evidence.
-
-Cycles among entity types terminate through a visited-ID set. Derived recursion is
-invalid. Every dependency fingerprint is computed from the sorted set of reachable
-IDs and own fingerprints, never from recursively hashed cyclic values.
-
-An unchanged ID with changed content is detected even if REVISION was not incremented.
-Authors SHOULD increment REVISION for behavioral changes. Deletions, additions, own
-changes, and transitively affected nodes appear in impact output [HASH-03].
-
-## 9. Target Manifest and Adapter Protocol
-
-### 9.1 Manifest
+The top-level object contains exactly `schema` and a nonempty `targets` array. Each target
+contains exactly `id`, `command`, `artifacts`, `bindings`, and `checks`:
 
 ```json
 {
-  "protocol": "intent-json/1",
+  "schema": "intent-targets/2",
   "targets": [{
     "id": "python",
-    "command": ["python3", "../adapters/python_target.py"],
-    "artifacts": ["../adapters/python_target.py"],
-    "bindings": {"arithmetic.sum": "sum", "billing.invoice.finalize": "finalize"}
+    "command": ["python3", "implementations/python/python_tests.py"],
+    "artifacts": ["implementations/python/python_app.py", "implementations/python/python_tests.py"],
+    "bindings": {"billing.issue": "python_app.issue_invoice"},
+    "checks": [{
+      "id": "billing.issue",
+      "intent_id": "billing.issue",
+      "covers": ["behavior"],
+      "against": "<reviewed 64-character Allium closure hash>"
+    }]
   }]
 }
 ```
 
-Paths are relative to the manifest directory. The command executes with that directory
-as cwd, without a shell. Targets require a nonempty unique ID, command string array,
-artifact path array, and string-to-string binding map. Bindings MUST refer to known
-capabilities/actions. Unbound targets remain analyzable without execution [BIND-01].
-Artifacts MUST include adapter source and every local dependency needed to detect
-changes. The prototype's adapters have one source file each.
+This is a shape example; actual mappings must include the current generated coverage IDs.
+`command` is an argument array, executed without a shell in the manifest directory.
+`artifacts` MUST name the implementation and test inputs needed to reproduce results, all
+within that directory. Bindings are declared code references, not inspected conformance.
+Target fingerprints cover manifest configuration and the bytes of declared artifacts.
+The service cannot discover undeclared runtime dependencies; authors must include them or
+accept that limitation when reviewing evidence.
 
-### 9.2 Request and Response
+**[TEST-03]** Each check MUST pin the Allium closure reviewed by its author in `against`.
+Verification MUST block mismatched pins and MUST NOT refresh them automatically. A generated
+review template is not reviewed tests or evidence. A behavior change requires review of test
+adequacy and explicit mapping updates; comment-only edits do not change this semantic pin.
 
-One subprocess is invoked per operation; stdin contains one JSON object:
+**[TEST-06]** Requirements output MUST distinguish declarations eligible for target bindings
+and catalog obligations from declarations retained only as context. Unsupported target
+bindings MUST identify the target, offending ID and declaration kind. Actor predicates remain
+in Allium and MUST be reviewed through their governing rules/surfaces; discovery is not
+permission to bind every graph node.
+
+### 5.2 Coverage
+
+The service derives a `behavior` obligation for each behavioral declaration, plus upstream
+`allium plan` obligations attached by source span to their smallest enclosing behavioral
+declaration. Duplicate upstream IDs in a module receive occurrence suffixes so none is lost.
+
+**[TEST-04]** A declaration MUST receive `passing-tests` only when it is bound, has nonempty
+mapped tests, every mapped test has current passing evidence, and their union covers every
+required coverage ID. Empty suites and partial coverage MUST NOT pass vacuously.
+
+Coverage is an author's claim that a test addresses an obligation. The service validates the
+mapping and observed result, not whether the test is logically sufficient. Assertions live
+in target tests and derive their expected behavior from Allium. The service reports this
+limited scope explicitly.
+
+### 5.3 Runner protocol
+
+**[TEST-02]** Verification MUST execute independent target test programs and record their
+actual outcomes. A target defect MUST produce failing evidence for that target. The reference
+fixture MUST exercise Python and JavaScript implementations, including exact decimal totals.
+
+The service sends one JSON request on stdin:
 
 ```json
-{"protocol":"intent-json/1","operation":"sum","inputs":{"values":[{"$decimal":"0.1"},{"$decimal":"0.2"}]}}
+{
+  "schema": "intent-test-request/1",
+  "request_id": "<fresh nonce>",
+  "checks": ["<manifest check objects>"],
+  "definitions": {
+    "billing.issue": {
+      "body": "<canonical Allium semantic body>",
+      "closure_hash": "<hash>",
+      "requirements": ["<derived obligation objects>"]
+    }
+  }
+}
 ```
 
-Success writes `{"ok":true,"value":{"$decimal":"0.3"}}` to stdout.
-Failure writes `{"ok":false,"error":"description"}`. JSON values use tagged decimals
-recursively. Raw JSON numbers in adapter payloads are prohibited. `$decimal` is reserved
-and cannot be a user field. Decimal strings must match the source numeric grammar.
+The runner writes exactly one JSON result on stdout:
 
-[RUN-01] Exit failure, invalid JSON, protocol violation, missing artifact, and timeout
-must be reported. Timeout is implementation-defined; the prototype uses 5 seconds.
-The runner does not sandbox adapters. Only trusted, explicitly selected local manifests
-should be executed. Link, parse, impact, and plan do not invoke target commands.
-
-### 9.3 Implementation Fingerprint
-
-[HASH-04] Fingerprint the command arguments, binding map, artifact paths and bytes, and
-protocol version. Missing artifacts block execution. Evidence also records runtime
-identity: the resolved executable and `--version` output. Check compares the configured
-fingerprint; it does not execute runtime version probes. Runtime/environment attestation
-beyond the recorded observation is outside this prototype's freshness guarantee.
-
-## 10. Verification and Evidence
-
-For each resolved scenario and target [VERIFY-01]:
-
-1. Resolve the subject and recursively required bindings.
-2. Validate input keys and types.
-3. Evaluate preconditions. Do not invoke the target when a precondition is false.
-4. Evaluate the derivation or invoke the action/capability adapter.
-5. Validate return type and all applicable ENSURES clauses.
-6. Evaluate all scenario EXPECT clauses against inputs and result.
-7. Record success, failure, or blocked state, including actual values and diagnostics.
-
-Postcondition failures are evidence against an implementation. Invalid scenario inputs,
-missing bindings, unresolved meaning, and unmet preconditions are blocked verification.
-An adapter exception/protocol failure is a failed run. Failures MUST NOT abort unrelated
-scenarios or targets [VERIFY-02].
-
-Evidence files contain schema/method, graph fingerprint, creation timestamp, verifier
-fingerprint, target fingerprints/runtime observations, and per-scenario records. Each
-record has target ID, subject ID, scenario ID, obligation fingerprint, outcome, expected
-predicates, actual value when available, and diagnostic details [EVID-02].
-
-Passing means `passing-examples`. It MUST NOT be displayed as universally verified or
-proved. An evidence file is an unsigned local observation, not an attestation against
-tampering. A different verifier fingerprint makes its evidence stale [EVID-03].
-
-## 11. Conformance Analysis and Planning
-
-Analysis evaluates each obligation per target. Current evidence is evidence whose
-scenario/closure, target, and verifier fingerprints match. Deleted scenarios do not
-count; new scenarios have no evidence. Aggregation priority is failing, blocked, then
-passing-examples only if every current scenario has a current passing record; otherwise
-none. Any matched historical record with a changed dependency marks freshness stale.
-
-[PLAN-01] Work items contain stable ID, intent ID, target ID when applicable, kind,
-blocking reasons, source, current fingerprint, scenario IDs, and acceptance text.
-Kinds and selection priority:
-
-1. `clarify`: unresolved/conflicting meaning; no implementation dispatch.
-2. `bind`: unbound capability/action; inspect reusable code or implement it.
-3. `repair`: current failing evidence; satisfy the failed examples and contract.
-4. `verify`: stale, absent, or blocked evidence; resolve blockers and run scenarios.
-5. `specify-examples`: no scenarios for an obligation.
-
-The planner MUST emit one bind task per canonical capability per target, even if many
-derivations call it [PLAN-02]. Derived obligations may separately need verification;
-their missing capabilities are listed as blockers. Planning writes work items only.
-This profile does not launch agents or claim task completion from generated code.
-
-## 12. CLI Contract
-
-```text
-python3 -m intent parse FILE...
-python3 -m intent link FILE... [--output graph.json]
-python3 -m intent verify FILE... --manifest targets.json --output evidence.json
-python3 -m intent check FILE... --manifest targets.json [--evidence evidence.json]
-python3 -m intent plan FILE... --manifest targets.json [--evidence evidence.json]
-python3 -m intent impact --before graph-before.json --after graph-after.json
-python3 -m intent demo --output reports/demo
+```json
+{
+  "schema": "intent-test-results/1",
+  "request_id": "<the supplied nonce>",
+  "results": [{"check_id": "billing.issue", "outcome": "passed", "details": "Assertions passed"}]
+}
 ```
 
-Commands emit machine-readable JSON. `--output` is also available on check, plan, and
-impact. parse returns declarations, expressions, and lexical tokens with locations.
-link returns declarations, occurrences, edges, diagnostics, and fingerprints.
+Runner outcomes are `passed`, `failed`, and `skipped`. The service maps them to
+`passing-tests`, `failing`, and `blocked`. Diagnostic output can use stderr. The request's
+AST is context for a target harness; the fixture dispatches ordinary assertions and does
+not evaluate Allium expressions.
 
-[CLI-01] Exit 0: requested analysis completed, even with reported partial knowledge.
-Exit 1: verify contains a failing or blocked scenario. Exit 2: invalid source syntax,
-manifest, arguments, or unreadable files. Demo exits 0 only if its expected assertions
-hold; its intentionally failing baseline is part of the demonstration.
+**[TEST-05]** Invalid manifests, missing artifacts/bindings, unresolved mapped subjects,
+malformed output, mismatched nonces, missing/extra/duplicate results, timeouts, unexpected
+exit status, or artifact mutation during execution MUST NOT produce passing evidence.
+Skipped tests MUST be blocked. The prototype timeout is 10 seconds per target. Exit 0 or 1
+is accepted only with valid results; a nonzero exit with all passing results is blocked.
+A suite-level preflight failure blocks all mapped checks in that target.
 
-Reports MUST be written atomically where supported. Commands MUST NOT modify source
-documents, manifests, target code, or supplied evidence [CLI-02]. Demo writes copies of
-its inputs beneath its requested output directory before changing the copied contract.
+## 6. Evidence, assessments, and work
 
-## 13. Reference Algorithms
+Evidence uses `intent-evidence/2`, method `target-tests`. Each record identifies a target,
+check, Allium subject, reviewed closure, check mapping, required coverage set, reported
+coverage, outcome, and details. The envelope records target, frontend, and verifier
+fingerprints and a summary consistent with its records. Git evidence additionally pins its
+source commit and registry configuration.
 
-### 13.1 Link
+**[EVID-01]** Evidence MUST be current only when the subject closure, reviewed check mapping,
+required coverage set, target configuration/artifact bytes, upstream tooling, and verifier
+source all match the current inputs. Implementation/test/tool edits MUST stale prior evidence.
 
-```text
-documents = load_unique_reachable_files(roots)
-declarations = parse_all(documents)
-index = index_names_and_ids(declarations)
-for declaration in declarations:
-    resolve_types_references_aliases_and_scenarios(declaration, index)
-detect_derived_cycles()
-propagate_semantic_blockers_to_dependents()
-fingerprint_canonical_bodies()
-fingerprint_dependency_and_scenario_closures()
-return graph_with_diagnostics
+**[EVID-02]** Evidence validation MUST reject duplicate observations and inconsistent records.
+An observation for one subject, check, or closure MUST NOT certify another. Stale observations
+may remain in history but MUST NOT establish current satisfaction.
+
+`intent-status/2` separates specified meaning, declared binding, evidence, freshness, and
+adoption. It lists missing coverage and stale checks. `intent-work/2` derives clarification,
+binding, repair, coverage, verification, refinement-selection, and policy-review work.
+A binding is an implementation claim. A passing result is a scoped observation. Neither
+proves a prose goal, completeness, production persistence, or target-app authorization.
+
+## 7. Generated graph and agent retrieval
+
+**[GRAPH-01]** `intent-context-graph/2` MUST preserve typed identities, contextual edges,
+source provenance, authored/derived/observed/decided distinctions, and deterministic content
+identities for unchanged inputs.
+
+**[GRAPH-02]** Alternative refinements MUST remain open until explicitly selected. Accepted
+and candidate definitions MUST coexist with their own contexts. Removing an accepted goal
+from the candidate MUST leave policy-review work rather than erase the accepted obligation.
+
+**[GRAPH-03]** Graph validation MUST check content identities, endpoint types, closure
+consistency, and observation-to-subject/closure links. Altered or misattached observations
+MUST fail validation or remain unmatched. Integrity validation MUST NOT claim authenticity
+or adoption authority.
+
+**[QUERY-01]** Context retrieval MUST traverse context/definition pairs until its semantic
+closure terminates, with purposes `design`, `implementation`, `policy`, `impact`, or `history`.
+Relevant conservative import context MUST be retained, and independent modules excluded.
+Candidate and accepted histories MUST remain distinguishable.
+
+**[QUERY-02]** A bounded or unresolved traversal MUST expose its frontier and coverage state.
+An agent packet MUST pin the graph fingerprint and accepted basis, have no adoption/merge/
+deployment/external-action authority, and become stale when those pins change.
+The full wire details are in [GRAPH_SPEC.md](GRAPH_SPEC.md).
+
+**[QUERY-03]** Compact retrieval MUST preserve the selected purpose, graph/basis pins,
+read-only authority and semantic completeness while delivering an index and references
+instead of embedded bodies and provenance payloads. Every selected node, contextual edge,
+scope ID and frontier item MUST remain retrievable exactly from that graph. Index labels
+are navigation hints, not behavioral summaries or a replacement for canonical Allium.
+
+**[QUERY-04]** Compact packets and retrieval pages MUST respect their declared UTF-8 JSON
+byte budget, including the envelope and trailing newline. Pagination MUST make progress
+without omissions or duplicates, bind cursors to their graph/query/resource, and reject
+stale pins, altered packets and invalid budgets/cursors. Large individual nodes MUST be
+retrievable as lossless JSON-text chunks. A budget too small for an envelope or indivisible
+list entry MUST fail explicitly. Delivery pagination MUST NOT imply an incomplete semantic
+closure, and finishing delivery MUST NOT hide an unresolved or truncated closure.
+
+## 8. Git review and adoption
+
+Git is the sole accepted-state backend. `intent-git-registry/2` configures `scope`,
+`accepted_ref`, `project`, `manifest`, `required_goals`, `required_targets`, and
+`authority: local-repository-access`. Configuration lives in the repository's Git metadata.
+Accepted commits include `.intent/accepted.json` with `intent-basis/2`; this is service
+metadata, not a behavioral language. The dedicated ref defaults to `refs/heads/intent-accepted`.
+Initialization records an empty selection at revision zero; it does not adopt behavior.
+
+**[GIT-01]** Candidate evaluation MUST use exact committed tree/blob bytes, including Allium
+imports, catalogs, manifests, and artifacts. Git export-subst/export-ignore attributes MUST
+NOT alter inputs. Both SHA-1 and SHA-256 repositories MUST be supported. Snapshot materialization
+rejects symlinks and submodules in this prototype.
+
+**[GIT-02]** Review/adoption MUST preserve the user's checkout, current branch, and index.
+Adoption MUST advance the accepted ref using compare-and-swap against the reviewed basis.
+Concurrent accepted updates and replayed attempts MUST be rejected. Initialization MUST NOT
+replace existing accepted state.
+
+**[GIT-03]** `intent-attempt/3` MUST pin the current basis, exact source commit, graph,
+configuration, target fingerprints, and proposed selections. Evidence MUST match the same
+source/configuration snapshot. Review MUST rebuild the candidate from committed Allium.
+
+**[ADOPT-01]** Passing tests and reviews MUST NOT advance accepted state. Only explicit
+`git-adopt`, after repeated review, may write the adoption decision and accepted revision.
+Adoption records the reason and local Git identity; it does not deploy or merge application code.
+
+**[ADOPT-02]** A change to selected behavioral or organizational meaning, or selected
+refinements, MUST require a `policy` attempt. An `implementation` attempt may update target
+artifacts while retaining the selected policy. Green tests MUST NOT bypass this distinction.
+
+**[ADOPT-03]** Review MUST require one refinement per current catalog goal, retained required
+goals and targets, resolved selected meaning, and current passing evidence with full declared
+coverage for every selected Allium obligation on every candidate target. A candidate MUST NOT
+shrink configured review scope to obtain adoption.
+
+Run the workflow in a repository with the project and target files committed:
+
+```sh
+bin/intent git-init --repository . --project examples/billing/project.json --manifest examples/billing/targets.json --scope billing --required-goal billing.goal.issue --required-goal arithmetic.goal.exact --required-target python --required-target javascript
+bin/intent git-propose --repository . --candidate HEAD --kind policy --select billing.goal.issue=billing.refinement.issue --select arithmetic.goal.exact=arithmetic.refinement.sum --output /tmp/attempt.json
+bin/intent git-verify --repository . --candidate HEAD --output /tmp/evidence.json
+bin/intent git-review --repository . --attempt /tmp/attempt.json --evidence /tmp/evidence.json
+bin/intent git-adopt --repository . --attempt /tmp/attempt.json --evidence /tmp/evidence.json --reason "Accept reviewed Allium behavior"
+bin/intent git-graph --repository . --candidate HEAD --evidence /tmp/evidence.json --output /tmp/accepted-graph.json
+bin/intent git-show --repository .
 ```
 
-### 13.2 Verify
+Git provides immutable object identity and version history. Repository access provides local
+authority. This service does not verify signatures, authenticate author strings, configure
+remote protection, or trust exported JSON as an authorization capability.
 
-```text
-for target in manifest.targets:
-    for scenario in graph.scenarios:
-        try:
-            require_resolved(scenario)
-            actual = evaluate_subject(scenario, target)
-            assert_expectations(scenario, actual)
-            record_passing_example()
-        catch blocked_reason:
-            record_blocked(blocked_reason)
-        catch failure:
-            record_failure(failure)
-```
+## 9. CLI and failure handling
 
-### 13.3 Freshness
+**[CLI-01]** Active behavioral commands MUST accept Allium projects. Source, catalog,
+manifest, declared artifact, and tool inputs MUST be protected from output overwrites.
+Verification MUST return failure for uncovered or untested declarations.
 
-```text
-current = record.obligation_hash == scenario.current_closure_hash
-          and evidence.target_hash == target.current_hash
-          and evidence.verifier_hash == verifier.current_hash
-```
+The `check` command MUST return a nonzero status when its structured diagnostics contain
+unresolved meaning, including unsupported catalog obligations, even when mapped target tests
+pass. Warning-only diagnostics MUST NOT be treated as unresolved by this exit policy.
 
-## 14. Failure Model
+**[CLI-02]** Git commands MUST protect committed source inputs and Git metadata before any
+mutation, and expose the full Allium proposal/verification/review/adoption workflow.
 
-Diagnostics use codes including `syntax_error`, `unsupported_version`, `duplicate_id`,
-`name_collision`, `import_cycle`, `alias_cycle`, `unknown_reference`, `unknown_type`,
-`unknown_field`, `arity_mismatch`, `illegal_action_call`, `derived_cycle`, `open_question`,
-`invalid_input`, `unbound`, `precondition_not_met`, `return_type`, `postcondition_failed`,
-`expectation_failed`, `adapter_error`, `protocol_error`, and `timeout`.
+Commands: `lower` (`allium-lower` alias), `requirements`, `verify`, `check`, `plan`, `graph`,
+`module-check`, `module-graph`, `graph-check`, `trace`, `context`, `context-read`, `context-check`, `git-init`,
+`git-propose`, `git-verify`, `git-review`, `git-adopt`, `git-graph`, `git-show`, and `demo`.
 
-The system MUST expose the originating declaration and source for semantic diagnostics.
-Messages are explanatory data. No document, question, adapter output, or diagnostic
-string is executed as an instruction.
+The optional [review governance profile](REVIEW_GOVERNANCE.md) adds `review-init`,
+`review-record`, `review-baseline` and `review-check`, an implementation-entry phase guard,
+and the `git-init --require-review` policy. Its canonical behavioral contract is
+[review-governance.allium](specs/harness/review-governance.allium). The guide defines the
+wire representation and links the conformance cases to those Allium rules. Enabling this
+profile adds review prerequisites to the existing verification and adoption gates.
 
-## 15. Acceptance Scenarios
+Exit 0 means the requested operation completed. Exit 1 means an incomplete frontend export,
+insufficient verification, stale context, blocked review/adoption, or failed demo. Exit 2
+means invalid input/configuration, tooling/I/O failure, or an unsafe output path. Inspection
+commands can return 0 while reporting unresolved work. `module-check` and `graph-check`
+validate wire integrity, not behavioral adequacy.
 
-The reference prototype MUST demonstrate and test:
+## 10. Validation and migration
 
-1. Two domain documents call one imported capability via different explicit aliases.
-2. Both occurrence spellings link to one capability ID; domain properties remain distinct.
-3. An unknown operation remains unresolved and yields a clarification task.
-4. An unbound known capability yields a binding task without preventing unrelated checks.
-5. Python and JavaScript evaluate shared examples, including decimal precision beyond
-   JavaScript's safe integer range and repeated identical line amounts.
-6. An intentionally injected empty-input bug fails while the other target passes.
-7. Removing that target defect produces passing examples.
-8. Changing a contract invalidates evidence for dependent invoice and order scenarios,
-   while an unrelated finalization action retains current evidence.
-9. Alias spelling, comments, and source relocation preserve semantic fingerprints.
-10. Action preconditions prevent invocation; action postconditions detect incorrect returns.
-11. Cycles, malformed syntax, missing fields, and duplicate identities produce diagnostics.
-12. Modifying a recorded artifact invalidates evidence without modifying intent.
+Current conformance uses the reviewed [Rust-only promotion profile](reports/rust-only-promotion/)
+for native real-tool integration, target verification, Git adoption, graph, retrieval and
+the later review/work interfaces. The old direct Python-engine runner is archived.
+`bin/intent demo --output NEW_DIRECTORY` exercises the workflow in a fictional temporary
+Git repository. The suite tests selected requirements and failure modes; it is not a
+formal proof of this specification or of arbitrary target correctness.
 
-Tests MUST refer to requirement IDs or these numbered acceptance scenarios. A generated
-conformance matrix maps requirements to executable tests. A demo report exposes the
-before/after artifacts so the behavior can be independently inspected.
+The pre-0.6 parser, evaluator, examples, tests, and historical reports are archived together.
+Old evidence, contexts, and accepted registries MUST NOT be relabeled as Allium evidence or
+silently adopted. Migrate behavior to Allium, review real target tests, and explicitly establish
+new accepted state. See [MIGRATION.md](MIGRATION.md).
 
-## 16. Operational Profile and Limitations
+Out of scope: automatic code generation, formal proof checking, fine-grained upstream symbol
+resolution, durable simulation/event storage, distributed runner attestation, and application
+deployment. These can be separate consumers or extensions of the generated graph.
 
-The prototype is local, dependency-free Python 3.11+ with Node.js 18+ for the second
-adapter. Graphs and evidence are JSON files, not a database. The source graph is rebuilt
-per command. Parsing/linking is deterministic for the same source set. Evidence includes
-timestamps and runtime observations and is therefore not byte-for-byte reproducible.
 
-The verifier's mathematical evaluator is independent of the target summation algorithms;
-expected scenario values are authored in the documents. Shared mistakes in specification,
-examples, evaluator, or adapters remain possible. Test passing is limited evidence.
-The graph tracks explicit declarations and bindings; there is no repository-wide code
-discovery. The model is finite snapshots and pure calls, not a running distributed system.
+## 11. Workspace conventions and discovery
 
-## 17. Extension Points and Open Design Questions
+The service SHOULD recommend bounded-context folders, cohesive lifecycle modules, canonical
+shared concepts, explicit imported contracts, runtime reading paths, scoped quality constraints,
+and linked ADRs. These conventions do not add a behavioral language. Details and defaults are
+in [WORKSPACE_SPEC.md](WORKSPACE_SPEC.md).
 
-Future profiles MAY define:
+**[WORK-01]** Discovery MUST be read-only and advisory. It MUST report Allium locations,
+project/target candidates and native implementation configuration hints without executing
+inferred commands or assigning adoption status.
 
-- Reviewed semantic-equivalence proposals, scoped vocabulary packages, contract refinement.
-- A formal core with quantified laws, temporal properties, error outcomes, and effect contracts.
-- Application API bindings for derived properties, beyond capability composition.
-- LSP/editor support, natural-language authoring assistance, and richer explanations.
-- Agent execution using immutable work packets and separate acceptance evaluation.
-- Lean/SMT backends with explicit translation assumptions and proof provenance.
-- Signed evidence, runtime/environment attestation, and CI integration.
-- Sounder incremental invalidation and independently implemented conformance checkers.
+**[WORK-02]** Explicit workspace roots and project/manifest choices MUST override conventions.
+Multiple candidates MUST remain explicit when no selection is available. Inputs MUST stay
+inside the workspace; ignored trees and symlink traversal MUST NOT enter inferred scope.
+Discovered-but-unlinked specs and loaded imports outside discovery roots MUST remain visible.
 
-Questions to resolve through use: Which domain concepts justify shared vocabulary?
-Which unknowns block construction versus merely reduce assurance? What is the smallest
-contract language domain authors can read while preserving meaningful portability?
+**[WORK-03]** Alternate views and linked Markdown decisions MUST refer to canonical Allium
+identities and source anchors. Navigation MUST NOT change behavioral hashes, import semantics,
+refinement selection or adoption. Scoped retrieval MUST NOT expand unrelated behavior merely
+because one guide links multiple contexts.
+
+**[WORK-04]** Scaffolding MUST require a new or empty directory, preserve existing files, and
+represent incomplete behavior with an explicit Allium question. It MUST NOT invent passing
+implementation evidence.
+
+## 12. Upstream workflow host boundary
+
+The harness hosts the native Allium workflow through a request/checkpoint/receipt contract.
+Allium remains responsible for phase routing, semantic judgments, iteration state and witness.
+See [WORKFLOW_SPEC.md](WORKFLOW_SPEC.md) for the pinned resource and native schema contract.
+
+**[LOOP-01]** Workflow resources MUST be pinned independently of the CLI and checked against
+their recorded hashes. Native handoffs MUST validate against the pinned upstream schemas;
+unsupported fields, types and evaluated schema keywords MUST fail explicitly.
+
+**[LOOP-02]** Prepared host requests MUST identify the goal, selected targets, project,
+pinned upstream entry point and scoped read-only context. Preparation MUST NOT claim to have
+launched an agent, run verification or performed the upstream semantic phases.
+
+**[LOOP-06]** Loop preparation and the final checkpoint MUST run context preflight over the
+current selected scope and reject incomplete/unresolved context. A changed candidate MUST
+be checked again at checkpoint time; a previously valid request is not ongoing readiness.
+Unresolved meaning outside the selected semantic closure MUST NOT block a ready slice.
+This check does not run target tests or establish test adequacy.
+
+**[LOOP-03]** A pre-witness checkpoint MUST bind source bytes, target artifacts, logical scope,
+CLI, workflow and verifier versions, and native ledger/trace records. Input or artifact changes
+during witnessing MUST prevent ingestion as current. Retained observations MUST become stale
+when their captured inputs change. Stale loop results MUST NOT certify new definition versions.
+
+**[LOOP-04]** Ingestion MUST retain native records, reject malformed records, block empty or
+contradictory success claims, compare generated-test baselines and rerun actual target tests.
+A receipt MUST distinguish its recorded verdict, currentness and limited local assurance.
+It MUST NOT present model judgments as formal proof or authenticate an untrusted local actor.
+
+**[LOOP-05]** A registry configured to require loop evidence MUST block adoption without a
+current passing receipt for the exact committed candidate, selected meaning and target scope.
+Explicitly supplied receipts MUST be checked even when that policy is optional. Successful
+adoption MUST retain the receipt in Git while preserving every existing review/adoption gate.
+
+**[CLI-03]** Workspace and workflow commands MUST expose inspectable discovery, views,
+requests, native observations and graphs. Output writes MUST protect authored inputs, native
+loop artifacts, captured checkpoints, tool binaries and the pinned workflow resources.
+
+**[LOOP-07]** The CLI MUST default context and loop preparation to compact handoffs, retain
+an explicit full-context mode, and provide on-demand reads from graph files or live loop
+workspaces. Live reads MUST rebuild the same selected target scope and reject a request
+whose graph pins changed. Compact preparation MUST retain the complete readiness preflight
+and MUST NOT execute target tests or create native loop artifacts. Retrieval does not grant
+adoption authority or replace test-design review, witness or checkpoint requirements.

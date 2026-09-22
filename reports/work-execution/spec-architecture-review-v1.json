@@ -1,0 +1,84 @@
+{
+  "schema": "intent-contract-architecture-review/1",
+  "reviewer": {
+    "kind": "agent",
+    "id": "/root/allium_work_host_architecture",
+    "spec_author": "/root/allium_elicit_work_host",
+    "authored_spec": false,
+    "authored_tests": false,
+    "authored_implementation": false
+  },
+  "verdict": "changes-requested",
+  "scope": "Bounded architectural consistency review of the minimal work contract and serialization/host guide, before independent test-design freeze.",
+  "input_sha256": {
+    "specs/harness/work-execution.allium": "f215a1419632c8e5065de0c7b76f49d0fe6ee040eb3f26bc9267fde655d2665e",
+    "WORK_EXECUTION.md": "d79c11e26e6d027689c7bd320caf65009ffc49c05993925a14e770e5373980bc"
+  },
+  "findings": [
+    {
+      "id": "WE-ARCH-01",
+      "severity": "blocking-clarification",
+      "source": [
+        "specs/harness/work-execution.allium:40",
+        "WORK_EXECUTION.md:17",
+        "native/src/workflow.rs:618"
+      ],
+      "issue": "WorkDefinition carries no goal while loop preparation requires one. The launch interface also has no goal input, leaving request meaning to an undocumented invention.",
+      "required_resolution": "Specify immutable goal or deterministic derivation from work identity and pinned canonical requirement/definition references; do not accept changing launch prose as unpinned behavioral authority.",
+      "owner_response": "Author will specify deterministic derivation from immutable references."
+    },
+    {
+      "id": "WE-ARCH-02",
+      "severity": "blocking",
+      "source": [
+        "specs/harness/work-execution.allium:141",
+        "specs/harness/work-execution.allium:451",
+        "WORK_EXECUTION.md:178"
+      ],
+      "issue": "A durable starting claim can race with hold/cancel before spawn or prompt delivery. Hold/cancel preserves fence, so fence equality alone does not establish continuing permission.",
+      "required_resolution": "Recheck active disposition/cancellation and current fence immediately before spawn/prompt delivery; if stop wins in the concurrent spawn window, stop only the owned child and reconcile. Never publish normal success/candidate after revoked disposition.",
+      "owner_response": "Author agreed to add pre-spawn/prompt disposition recheck and owned-stop behavior."
+    },
+    {
+      "id": "WE-ARCH-03",
+      "severity": "blocking-clarification",
+      "source": [
+        "WORK_EXECUTION.md:53",
+        "specs/harness/work-execution.allium:126"
+      ],
+      "issue": "Wire previous predecessor is unspecified as global or per-work, and published state must be checked against prior Git state to distinguish a valid truncated history from append-only extension.",
+      "required_resolution": "Choose predecessor scope and require exact prefix extension/parent consistency on publication and recovery."
+    },
+    {
+      "id": "WE-ARCH-04",
+      "severity": "blocking",
+      "source": [
+        "WORK_EXECUTION.md:77",
+        "specs/harness/work-execution.allium:153",
+        "native/src/cli.rs:439"
+      ],
+      "issue": "New --output paths are not explicitly required to protect managed control/work/native artifacts and selected host executable before side effects. Existing source/runtime/output safeguards must extend to this new stateful boundary.",
+      "required_resolution": "Add protected output preflight including canonical/same-file aliases before any CAS, spawn or signal; preserve standard source/test/runtime/authority inputs and newly managed paths."
+    },
+    {
+      "id": "WE-ARCH-05",
+      "severity": "blocking-clarification",
+      "source": [
+        "specs/harness/work-execution.allium:237",
+        "WORK_EXECUTION.md:199",
+        "native/src/git_registry.rs:646"
+      ],
+      "issue": "Completion must validate a real historical accepted decision without replaying current git-review on its original attempt, which is expected to be stale after adoption. Allowed previously accepted exact candidates make the distinction material.",
+      "required_resolution": "Define checks against stored accepted decision, original attempt/evidence and policy consistency while preserving current authority/policy floor; do not attempt adoption again or require current-review basis equality for a historical record."
+    }
+  ],
+  "positive_assessment": [
+    "Work and attempt lifecycles retain human holds, exact saved-session continuation, uncertainty and historical completed-dependency semantics.",
+    "Explicit accepted-record predecessor lineage avoids the dual-Git-parent ancestry trap.",
+    "Effective inherited review policy is retained even for old source bases.",
+    "The guide distinguishes deterministic protocol fixtures from real model execution and preserves the no-scheduler/Allium-routing boundary."
+  ],
+  "interruption_scope": "A supported supervisor/controller interruption with observed owned-child termination may resume. A hard-killed supervisor leaving uncertain child identity remains blocked until trustworthy quiescence evidence. Two successful model turns are connectivity/continuation evidence only.",
+  "user_choice_blockers": [],
+  "next": "Author corrections, reread exact revised files, then issue a separate final review report. No implementation or test baseline approval is granted by this report."
+}

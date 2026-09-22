@@ -1,0 +1,24 @@
+{
+  "schema": "intent-rust-only-completion/1",
+  "completed_at": "2026-09-21T15:42:38.868069+00:00",
+  "status": "converged",
+  "witness_verdict": "PASS",
+  "witness_sha256": "98f7243134b571d01b380ffb9adc5c47f5e687a81f57817d247e6b8c2d707ed6",
+  "current_ledger_sha256": "8a9cbbca6a333863202a6d02fe3a26901b6fee9c7e2558332b53b9a95a86d0e9",
+  "witnessed_ledger_sha256": "a93376b139dfae47452ed70ea373a759eb297467fc1d27ca4c7519f0a7e7a7ab",
+  "trace_unchanged": true,
+  "root_tests": 205,
+  "independent_tests": 205,
+  "exact_case_membership_confirmed": true,
+  "old_reports_unchanged": 790,
+  "native_inputs_unchanged": 54,
+  "binary_unchanged": true,
+  "real_git_unchanged": true,
+  "user_guide_sha256": "2698df883ad54efac62709ea41d2fe614c46b51071d81610f15865e994ca1a4e",
+  "report_sha256": "92252b9a5adde78bdc447fe8271d8c59ee9480fa0f1d241748a34b2932d78d80",
+  "post_witness_changes": [
+    "Current ledger completion bookkeeping; pre-witness bytes retained.",
+    "Human report and this completion record."
+  ],
+  "limits": "Witness attests the retained pre-witness ledger and unchanged implementation; final bookkeeping is not represented as a newly witnessed input."
+}

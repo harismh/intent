@@ -1,0 +1,484 @@
+{
+  "schema": "intent-agent-context/3",
+  "graph_fingerprint": "52efe457641b03e891f5fc6a3f491829848163825a8e3f067c0b068ef3896498",
+  "basis_id": null,
+  "purpose": "implementation",
+  "focus": [
+    "equipment.refinement.lifecycle"
+  ],
+  "max_definitions": null,
+  "max_bytes": 16384,
+  "query_id": "5fb6a375ec995d4f472770f84008b59ea96cddd4e30df2c79dc793e74923c219",
+  "closure": {
+    "complete": false,
+    "scope_count": 14,
+    "node_count": 92,
+    "edge_count": 411,
+    "frontier_count": 1,
+    "frontier_reasons": {
+      "unresolved-meaning": 1
+    }
+  },
+  "authority": {
+    "adopt": false,
+    "merge": false,
+    "deploy": false,
+    "external_actions": false
+  },
+  "index": {
+    "items": [
+      {
+        "ref": "definition:de4994a3c76afd1c81b04912623272d0a955be08ac191c3742d241f84dee7abe",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "refinement equipment.refinement.lifecycle",
+        "label_truncated": false,
+        "bytes": 1906
+      },
+      {
+        "ref": "definition:04a7355417ef4a409d64e52995c02492b048a7d4f36bec4208f27a38ace20080",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "goal equipment.goal.lifecycle",
+        "label_truncated": false,
+        "bytes": 640
+      },
+      {
+        "ref": "definition:0d72d35655dbd720b81cd87ae3a9d69bea9058063bf42f858c2683ac0a3b793c",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "rule equipment.approve",
+        "label_truncated": false,
+        "bytes": 2243
+      },
+      {
+        "ref": "definition:2771eb94c4eec2c925563ce90426a4550c8f2face072ba153bbbc025654c6e07",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "rule equipment.create",
+        "label_truncated": false,
+        "bytes": 1873
+      },
+      {
+        "ref": "definition:4a774013368dc4644f07ef8d0fc75fb308ffb0639175103850d86f6246afb48e",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "entity equipment.reservation",
+        "label_truncated": false,
+        "bytes": 1708
+      },
+      {
+        "ref": "definition:5625a5ca7d8d1d829cf43a517015b49579d37843a5dd89e672cd89f1200b4406",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "value-type equipment.principal",
+        "label_truncated": false,
+        "bytes": 888
+      },
+      {
+        "ref": "definition:58d43f689e6586aa0bcc947eb526bab9c5284e7d8bee10a70692ab99768e6845",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "module equipment.module",
+        "label_truncated": false,
+        "bytes": 1577
+      },
+      {
+        "ref": "definition:5b260a9aad36a567d90f9bc395e5e2c0da3803f1b181bd4daa235af0ce2fb7c0",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "surface equipment.custody_surface",
+        "label_truncated": false,
+        "bytes": 2935
+      },
+      {
+        "ref": "definition:8b44ce3f99f72ce0c59f18e936eaefe1126ee01aa06d1c4a702601283b8828b3",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "rule equipment.return",
+        "label_truncated": false,
+        "bytes": 2239
+      },
+      {
+        "ref": "definition:a0b6cd61dc89a19b477083f37124e7f31fdc22cb93c1ef92f055fe0257ec1dbd",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "actor equipment.member",
+        "label_truncated": false,
+        "bytes": 833
+      },
+      {
+        "ref": "definition:b59ef09bd85f5d95ffaa291d89e8a4cccc39fdbd4630624280757adbacaaab05",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "rule equipment.checkout",
+        "label_truncated": false,
+        "bytes": 2251
+      },
+      {
+        "ref": "definition:b6bb90524b9fbcc35ba1d76dd8b6d0458e88a8aabae9ad496771f753c7205a3b",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "rule equipment.cancel",
+        "label_truncated": false,
+        "bytes": 2548
+      },
+      {
+        "ref": "definition:c2772f6004b4d572b03e83909338c72fe81b0f7f310a4672ee391437deff01b9",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "actor equipment.custodian",
+        "label_truncated": false,
+        "bytes": 848
+      },
+      {
+        "ref": "definition:e15e26da4ed9338fc379960d73d3a9ad1e3413c0fe732d1e2ba27561ea937ece",
+        "kind": "definition",
+        "provenance": "authored",
+        "label": "surface equipment.member_surface",
+        "label_truncated": false,
+        "bytes": 2671
+      },
+      {
+        "ref": "assessment:2d6552f7e79de204285e3adbe7b0ff4fb80bc8eb2b098a13cc80b13e1dde71ee",
+        "kind": "assessment",
+        "provenance": "derived",
+        "label": "equipment.principal",
+        "label_truncated": false,
+        "bytes": 1600
+      },
+      {
+        "ref": "assessment:447d2647e90add6c95a23f3091170edc925050fdcfd08381c36de5440cdbebac",
+        "kind": "assessment",
+        "provenance": "derived",
+        "label": "equipment.approve",
+        "label_truncated": false,
+        "bytes": 5771
+      },
+      {
+        "ref": "assessment:4a3357d66137726928050a86d21660252033d644ce8031e8ece34058397a8fb9",
+        "kind": "assessment",
+        "provenance": "derived",
+        "label": "equipment.reservation",
+        "label_truncated": false,
+        "bytes": 4914
+      },
+      {
+        "ref": "assessment:4f1a1eae223071a3d41c630a5b38a15f5f4eae20944cc991ca6d6301e675b585",
+        "kind": "assessment",
+        "provenance": "derived",
+        "label": "equipment.checkout",
+        "label_truncated": false,
+        "bytes": 5812
+      },
+      {
+        "ref": "assessment:5ed417ad6ea0b078a2954bffc194c40bd1db036db3f5d2e93a0fd0b4b00a95c2",
+        "kind": "assessment",
+        "provenance": "derived",
+        "label": "equipment.create",
+        "label_truncated": false,
+        "bytes": 4478
+      },
+      {
+        "ref": "assessment:638869954d611ef472f9079f9bb002e5298b5f9aed7502d297d02516c0a3dae1",
+        "kind": "assessment",
+        "provenance": "derived",
+        "label": "equipment.return",
+        "label_truncated": false,
+        "bytes": 5790
+      },
+      {
+        "ref": "assessment:66eea79b6e9626c690a24b3dca20003b435a81439ccaa7f8819e0c6eaf40e39b",
+        "kind": "assessment",
+        "provenance": "derived",
+        "label": "equipment.member_surface",
+        "label_truncated": false,
+        "bytes": 6811
+      },
+      {
+        "ref": "assessment:cf38fbcd2484617a563723e81deabd1a18c2d0e210c7e7a43c994c48464f0573",
+        "kind": "assessment",
+        "provenance": "derived",
+        "label": "equipment.custody_surface",
+        "label_truncated": false,
+        "bytes": 6425
+      },
+      {
+        "ref": "assessment:e5aba6c8425f27cacb91f0d74bbdf4460925fbe671fede831623c14afc911cc2",
+        "kind": "assessment",
+        "provenance": "derived",
+        "label": "equipment.cancel",
+        "label_truncated": false,
+        "bytes": 6791
+      },
+      {
+        "ref": "binding:0fcba4992ed8f7ad98caa5cb210fbeda277684bcaf766a9299159c3e0811f421",
+        "kind": "binding",
+        "provenance": "authored",
+        "label": "equipment.member_surface",
+        "label_truncated": false,
+        "bytes": 507
+      },
+      {
+        "ref": "binding:11d62e973f24ca05f6807bed10c2f164e756751826f73f9e8f6613178e686542",
+        "kind": "binding",
+        "provenance": "authored",
+        "label": "equipment.custody_surface",
+        "label_truncated": false,
+        "bytes": 509
+      },
+      {
+        "ref": "binding:208a0c1d5e9d6f2546ebc6ddc8644135e197186415c130ab8e6f9d6e54a6154e",
+        "kind": "binding",
+        "provenance": "authored",
+        "label": "equipment.principal",
+        "label_truncated": false,
+        "bytes": 497
+      },
+      {
+        "ref": "binding:900494831d3c01dd8c873ac073432e0be33a40ab095610d3405dd2c2c557ea49",
+        "kind": "binding",
+        "provenance": "authored",
+        "label": "equipment.return",
+        "label_truncated": false,
+        "bytes": 500
+      },
+      {
+        "ref": "binding:a8e2b83f70b998343bb4711641639392aac34070675bb9ce1979cadb6bff2faa",
+        "kind": "binding",
+        "provenance": "authored",
+        "label": "equipment.checkout",
+        "label_truncated": false,
+        "bytes": 492
+      },
+      {
+        "ref": "binding:b5dc73e44dc52588cc964a48bbeab9f4abbfb7bf23fa736755a6fe399a960f9f",
+        "kind": "binding",
+        "provenance": "authored",
+        "label": "equipment.create",
+        "label_truncated": false,
+        "bytes": 488
+      },
+      {
+        "ref": "binding:bf942a35214ea38823ca3b6f0bedd3ff6f9dcd904f3a2a533bc0fb94017fee50",
+        "kind": "binding",
+        "provenance": "authored",
+        "label": "equipment.reservation",
+        "label_truncated": false,
+        "bytes": 500
+      },
+      {
+        "ref": "binding:c5dd157bda9c0371e05b6f1e9916f5929f6ae8ea436d9578da03ba32d0e4f1ea",
+        "kind": "binding",
+        "provenance": "authored",
+        "label": "equipment.cancel",
+        "label_truncated": false,
+        "bytes": 488
+      },
+      {
+        "ref": "binding:c65467eb6db7de725a78d94fb800e9993c84024933a1f5cb0a9f13d1a5b5e80d",
+        "kind": "binding",
+        "provenance": "authored",
+        "label": "equipment.approve",
+        "label_truncated": false,
+        "bytes": 490
+      },
+      {
+        "ref": "candidate:1e7d16d39ee3c38b12258ffe02c53a86e3f4e0fd2e766a52da4f5a1e2ed2456b",
+        "kind": "candidate",
+        "provenance": "derived",
+        "label": "candidate",
+        "label_truncated": false,
+        "bytes": 1236
+      },
+      {
+        "ref": "choice:3a189aa857ae0b1a3042188050619bba502039479cd0f6f7a5b3b7a31d7956f2",
+        "kind": "choice",
+        "provenance": "derived",
+        "label": "equipment.goal.lifecycle",
+        "label_truncated": false,
+        "bytes": 350
+      },
+      {
+        "ref": "concept:0d41187d7daffad726d787f750d590f26d733da938abf708886c8a1afb7e7ddb",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "equipment.custody_surface",
+        "label_truncated": false,
+        "bytes": 170
+      },
+      {
+        "ref": "concept:302ce5fcc96cb639f7aba9c7230b00c2b3f9bf2954ad80f62ef8d7452690b03f",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "equipment.principal",
+        "label_truncated": false,
+        "bytes": 164
+      },
+      {
+        "ref": "concept:313f0e956658e225bd696bda22ce55f3cb4ebe577c0cf674f982a5cbf1c86b03",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "equipment.refinement.lifecycle",
+        "label_truncated": false,
+        "bytes": 175
+      },
+      {
+        "ref": "concept:725bedc2a51ada10577bb1d21e4f8afdf7a2359f456a234388712e006da1be1a",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "equipment.reservation",
+        "label_truncated": false,
+        "bytes": 166
+      },
+      {
+        "ref": "concept:75838a9d00d768ef88f8e03ca57cf2bd58b1f34ed8e38a5e3badde68d893b899",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "equipment.member",
+        "label_truncated": false,
+        "bytes": 161
+      },
+      {
+        "ref": "concept:87eb067da18ebcf9e422afc3d7f91a9e75fe505c48c02a84f22cf9ca90f3f3cc",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "equipment.cancel",
+        "label_truncated": false,
+        "bytes": 161
+      },
+      {
+        "ref": "concept:8e05f5d14961b09446f90847ca9c1a9f726596ab834d057655b5660e651b3bde",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "equipment.checkout",
+        "label_truncated": false,
+        "bytes": 163
+      },
+      {
+        "ref": "concept:8ebf72210d5d9d9d0c2b00405dd5083f6b461d44d051191e961cea9d10d6c547",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "equipment.create",
+        "label_truncated": false,
+        "bytes": 161
+      },
+      {
+        "ref": "concept:92809851af007ac9a3d981ea3846cc4d76b3dc64381730ef43db2c68a72a1dbe",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "equipment.goal.lifecycle",
+        "label_truncated": false,
+        "bytes": 169
+      },
+      {
+        "ref": "concept:98b3bbab774091b7c4f3b1450f77eb390508a5dbccfa7fbaa90097ccd75e0777",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "equipment.member_surface",
+        "label_truncated": false,
+        "bytes": 169
+      },
+      {
+        "ref": "concept:a2ee6b0fd3f2ebebdbe8b964e26bbe9c1c0ef13b215737cf520900c9818e28e6",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "equipment.return",
+        "label_truncated": false,
+        "bytes": 161
+      },
+      {
+        "ref": "concept:ab35cec94c998810b4b9790e047d7cb519beeae8c7c637fd073130d3f208aba2",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "equipment.approve",
+        "label_truncated": false,
+        "bytes": 162
+      },
+      {
+        "ref": "concept:c2a7133e9e853d2ace01cf446bd4eefbb471d4b10b792b0277b85494de9ce17f",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "equipment.module",
+        "label_truncated": false,
+        "bytes": 161
+      },
+      {
+        "ref": "concept:e921d6667ead5bc8f29e82b8f584fbcea3b685519e87ddbbab8d339af7b67382",
+        "kind": "concept",
+        "provenance": "derived",
+        "label": "equipment.custodian",
+        "label_truncated": false,
+        "bytes": 164
+      },
+      {
+        "ref": "resolution:257c75b7ce34a996741a433d569603a6643b4ba9f32927ebabbc02f2e404d5cb",
+        "kind": "resolution",
+        "provenance": "derived",
+        "label": "equipment.reservation",
+        "label_truncated": false,
+        "bytes": 681
+      },
+      {
+        "ref": "resolution:3488fcdc001e2b75f5f7191260cfbb0ef28645bba663b86ac4c6d261e0a0c17a",
+        "kind": "resolution",
+        "provenance": "derived",
+        "label": "equipment.return",
+        "label_truncated": false,
+        "bytes": 676
+      },
+      {
+        "ref": "resolution:4fcaf0206e7aa3ddde93060ed365f853045a38025d3ad3d1fe07ffbbf41403b7",
+        "kind": "resolution",
+        "provenance": "derived",
+        "label": "equipment.member_surface",
+        "label_truncated": false,
+        "bytes": 684
+      },
+      {
+        "ref": "resolution:5ec4e153d78a1f553a363671870293e729abba717f6e65c5f20c3f03ea8df896",
+        "kind": "resolution",
+        "provenance": "derived",
+        "label": "equipment.principal",
+        "label_truncated": false,
+        "bytes": 679
+      },
+      {
+        "ref": "resolution:6528d8375257a03be949d015a48bc0cbadbdb4671dec4bb4f5f7117a7cd0d54b",
+        "kind": "resolution",
+        "provenance": "derived",
+        "label": "equipment.refinement.lifecycle",
+        "label_truncated": false,
+        "bytes": 1205
+      },
+      {
+        "ref": "resolution:963a94f284844000ce918aa607af8d13bdc32cf320b062db647bd4786aef9c78",
+        "kind": "resolution",
+        "provenance": "derived",
+        "label": "equipment.cancel",
+        "label_truncated": false,
+        "bytes": 676
+      },
+      {
+        "ref": "resolution:a2cbad76b00b46ba886e1eb2e59fc91d48438803bbfe113670a9f1ea59251aea",
+        "kind": "resolution",
+        "provenance": "derived",
+        "label": "equipment.custodian",
+        "label_truncated": false,
+        "bytes": 679
+      },
+      {
+        "ref": "resolution:a9b64834a1118112a8557c926772f502cecf9b8904db20f1b081266ce6789ed2",
+        "kind": "resolution",
+        "provenance": "derived",
+        "label": "equipment.member",
+        "label_truncated": false,
+        "bytes": 676
+      }
+    ],
+    "offset": 0,
+    "total": 92,
+    "next_cursor": "eyJpZCI6IjEzYzMwNzdlMDNhZDQxMTY4NmRmMDBiOGQ0ZmMyM2RjMTQ2ZTdiMjM2MmUwMGJkMmY3MzVmN2I2NWJjYTEwMTEiLCJvZmZzZXQiOjU2LCJxdWVyeV9pZCI6IjVmYjZhMzc1ZWM5OTVkNGY0NzI3NzBmODQwMDhiNTllYTk2Y2RkZDRlMzBkZjJjNzlkYzc5M2U3NDkyM2MyMTkiLCJyZXNvdXJjZSI6ImluZGV4In0"
+  },
+  "id": "c71d60359482616f3901503cddf62d56b3793f7d00b805701167cf019ec6de64"
+}

@@ -1,0 +1,223 @@
+{
+  "schema": "intent-loop-checkpoint/1",
+  "request": "1ed200ce7421169588a6e341cdf5d3b46067331cea37ce0a8a68c504730615c3",
+  "goal": "Implement portable compact delivery in go",
+  "focus": [
+    "retrieval.delivery"
+  ],
+  "scope": [
+    "retrieval.delivery",
+    "retrieval.freshness",
+    "retrieval.module",
+    "retrieval.packet",
+    "retrieval.page",
+    "retrieval.selection",
+    "retrieval.surface"
+  ],
+  "targets": [
+    "go"
+  ],
+  "projection": {
+    "retrieval.delivery": "a6e5908cdbe5c58672de42fe694d8597a742c110152a1fbdf97b92a50c3402ff",
+    "retrieval.freshness": "68666a6ec789dcb9510c33e0337de887b37248828b9c74a1cd864a9d51f2d29d",
+    "retrieval.module": "883632d30181531fae5b7a9809692f85b62e645f5a1dd9e95df17af9969da8a0",
+    "retrieval.packet": "327156909112cbc54fa3e7559ff561372f358935f90811b7d076dba220fcf294",
+    "retrieval.page": "bd2509efc5b5cc9fa7b718c28af0bf3f2dc358785b7fd6b32b59560c069629a1",
+    "retrieval.selection": "e52063263d0dcee8fd322fcac4374d9fd3bb2946e9e741520a61659628d33331",
+    "retrieval.surface": "3a89fde73138ee2d821ffc9901cb049477551564ba818d905912b268a142e26e"
+  },
+  "ledger_path": ".allium-loop/retrieval-go.json",
+  "witness_path": ".allium-loop/retrieval-go.witness.json",
+  "inputs": {
+    "project": "project.json",
+    "manifest": "targets.json",
+    "files": {
+      ".build/go/retrieval": "221675dd3daa397f3b90d0efd1400cecd517d6b565c724db07639e5d2bfa4fd7",
+      "build.py": "5a0aaafad96b00d1eb37d8fed06daa83c60a8cc33f303538060ad856e06b64e5",
+      "fixtures/documents.json": "a8dc53dddebec307d1263d92bd663b0d7eb8ab8cd02de43573d50a61d4822ae2",
+      "fixtures/equipment.json": "946c34ab3ac8b05c0627e2a11f8aa7c1ba49b956ca2239b5e0a8a00f7b01527f",
+      "fixtures/subscriptions.json": "b84d20f9e408547a8939415b8c8068f03a3ac03fcbb4b11d6f19c9f4819fc91a",
+      "host_bridge.py": "ab34bd9a1ab5352ce390ed75e6e4e33b49fb228ba632abe8ad99861c687717d6",
+      "implementations/go/go.mod": "54b57e5c1e6f091a14b199154fcf97af8599d50883c9267000305937d34757c7",
+      "implementations/go/main.go": "1326cdde6a54864d1b272ece4fdf94a195ce58390f45b57734f1e867f189e846",
+      "project.json": "522c237659136a87ae3875a259097d3cba157b6563871a7e3e079229484dd98b",
+      "reports/reconciliation.json": "76ac6db1690807cfa06bc146c3ebe2c9b6ba439ca0fe0e7335006ab8e48e7f6e",
+      "specs/retrieval/delivery.allium": "5e4be8f8ecdd7dafe5faf8472db930a7353a2541cedd5a599814b5e0f46eaa02",
+      "targets.json": "8021e18ac3b75f1cedfa1f8cf609a88282128c7b92ef4863154337d71c0db3c1",
+      "tests/contract_suite.py": "09a333fa4cc51d5f910b6cf7a36e61afd7ba6a2d283fa89eec1ae143b9ea920a",
+      "tests/coverage.json": "1917f12d572990717de277d2a60bf5379fd4da627135de774a67789937eb8cf2",
+      "tests/interop.py": "93a89682a361382ea5da74405c2e8b85b536451bafbc97ce803dc1369ad2c2da",
+      "tests/target_runner.py": "040d85c145a427ee40dda14c4fd50063b9c9d86796bc90810a30e91bf59ad61b"
+    },
+    "graph_fingerprint": "cadc19f6185207053c175d47b9142e41e923dc4e4fe287f3d2be10c5b7c42126",
+    "source_snapshot": {
+      "files": [
+        {
+          "path": "project.json",
+          "sha256": "522c237659136a87ae3875a259097d3cba157b6563871a7e3e079229484dd98b"
+        },
+        {
+          "path": "specs/retrieval/delivery.allium",
+          "sha256": "5e4be8f8ecdd7dafe5faf8472db930a7353a2541cedd5a599814b5e0f46eaa02"
+        }
+      ],
+      "fingerprint": "bc5292b31402e93cb91ed20634285c0e846e62dee8046e7c6f8a4e8d658b77a1"
+    },
+    "targets": {
+      "go": "c82ee5910b28874317d605ce8b67b5122553bd303644d1c401c43fbf54c7195a"
+    },
+    "tool_binaries": [
+      "94b007f70cd9a5ccb8b9a37b35ab228955c69ae996df5c13d579863bcb0910ba"
+    ],
+    "workflow": {
+      "repository": "https://github.com/juxt/allium.git",
+      "revision": "4870af97e4d742c66158e82a44fabec00d7a120a",
+      "version": "3.15.0",
+      "fingerprint": "d4bdc0684c2788046a0a90b66debecbda8bf74b85e1b823d389b45235f01f1d4"
+    },
+    "verifier": "63efea6ebdbdc9202dca501cc5e81fb46dcab3b40658ac3ae32eb51f826d75f8"
+  },
+  "artifacts": {
+    ".allium-loop/retrieval-go.json": "5aed8015f58b96d313db75584267d918ccc47f7ecfc7f826bd1d2d4c5a863667",
+    ".allium-loop/retrieval-go.trace.jsonl": "bc5d313e30a3cc317dd40aca7e3400de0fb34e7bc74617e71d9093b935bc4038"
+  },
+  "native": {
+    "ledger": {
+      "goal": "Implement portable compact delivery in go",
+      "mode": "spec-first",
+      "tick": 2,
+      "open_questions": [],
+      "generated_test_hashes": {
+        "tests/contract_suite.py": "09a333fa4cc51d5f910b6cf7a36e61afd7ba6a2d283fa89eec1ae143b9ea920a",
+        "tests/target_runner.py": "040d85c145a427ee40dda14c4fd50063b9c9d86796bc90810a30e91bf59ad61b",
+        "tests/interop.py": "93a89682a361382ea5da74405c2e8b85b536451bafbc97ce803dc1369ad2c2da",
+        "tests/coverage.json": "1917f12d572990717de277d2a60bf5379fd4da627135de774a67789937eb8cf2",
+        "fixtures/documents.json": "a8dc53dddebec307d1263d92bd663b0d7eb8ab8cd02de43573d50a61d4822ae2",
+        "fixtures/equipment.json": "946c34ab3ac8b05c0627e2a11f8aa7c1ba49b956ca2239b5e0a8a00f7b01527f",
+        "fixtures/subscriptions.json": "b84d20f9e408547a8939415b8c8068f03a3ac03fcbb4b11d6f19c9f4819fc91a"
+      },
+      "reconciliation": "13 native plan occurrences plus 11 manually reconciled source annotations; 24 covered, 0 uncovered, 20 executable black-box groups. Independent review approves mapping, not universal correctness.",
+      "last_results": {
+        "propagate": {
+          "phase": "propagate",
+          "obligations": {
+            "total": 24,
+            "covered": 24,
+            "uncovered": 0
+          },
+          "uncovered_obligations": [],
+          "generated_tests": [
+            {
+              "path": "tests/contract_suite.py",
+              "hash": "sha256:09a333fa4cc51d5f910b6cf7a36e61afd7ba6a2d283fa89eec1ae143b9ea920a"
+            },
+            {
+              "path": "tests/target_runner.py",
+              "hash": "sha256:040d85c145a427ee40dda14c4fd50063b9c9d86796bc90810a30e91bf59ad61b"
+            },
+            {
+              "path": "tests/interop.py",
+              "hash": "sha256:93a89682a361382ea5da74405c2e8b85b536451bafbc97ce803dc1369ad2c2da"
+            },
+            {
+              "path": "tests/coverage.json",
+              "hash": "sha256:1917f12d572990717de277d2a60bf5379fd4da627135de774a67789937eb8cf2"
+            },
+            {
+              "path": "fixtures/documents.json",
+              "hash": "sha256:a8dc53dddebec307d1263d92bd663b0d7eb8ab8cd02de43573d50a61d4822ae2"
+            },
+            {
+              "path": "fixtures/equipment.json",
+              "hash": "sha256:946c34ab3ac8b05c0627e2a11f8aa7c1ba49b956ca2239b5e0a8a00f7b01527f"
+            },
+            {
+              "path": "fixtures/subscriptions.json",
+              "hash": "sha256:b84d20f9e408547a8939415b8c8068f03a3ac03fcbb4b11d6f19c9f4819fc91a"
+            }
+          ],
+          "test_paths": [
+            "tests/contract_suite.py",
+            "tests/target_runner.py",
+            "tests/interop.py",
+            "tests/coverage.json",
+            "fixtures/documents.json",
+            "fixtures/equipment.json",
+            "fixtures/subscriptions.json"
+          ],
+          "open_questions": [],
+          "summary": "13 native plan occurrences plus 11 manually reconciled source annotations; 24 covered, 0 uncovered, 20 executable black-box groups. Independent review approves mapping, not universal correctness."
+        },
+        "weed": {
+          "phase": "weed",
+          "mode": "check",
+          "verdict": "clean",
+          "divergences": [],
+          "open_questions": [],
+          "artefacts": [],
+          "summary": "Go source review aligns prepare/read/check with all ten CompactDelivery invariants and HonestBoundary; 20 frozen contract groups pass."
+        }
+      },
+      "witness_records": [],
+      "test_design_review": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/reviews/test-design-review-2.json",
+      "reviewed_commit": "2b694ababe4f01615f1d19b515153b2fdec86e96",
+      "red_observation": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/results/go/red.json",
+      "red_limit": "20 native-stub failures demonstrate absent boundary behavior, not every assertion discriminating.",
+      "verification": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/results/go/evidence.json"
+    },
+    "trace": [
+      {
+        "tick": 1,
+        "phases": [
+          {
+            "name": "propagate",
+            "reason": "New Allium delivery contract; independent review and freeze before implementation"
+          },
+          {
+            "name": "tests",
+            "reason": "Observe reviewed tests against actual native not-implemented stub"
+          }
+        ],
+        "tests": {
+          "passed": 0,
+          "failed": 20
+        },
+        "weed": "dirty",
+        "uncovered_obligations": 0,
+        "open_questions": {
+          "blocking": 0,
+          "parked": 0
+        }
+      },
+      {
+        "tick": 2,
+        "phases": [
+          {
+            "name": "implement",
+            "reason": "Native implementation supplies reviewed delivery contract"
+          },
+          {
+            "name": "tests",
+            "reason": "Actual target runner emitted all reviewed groups passed"
+          },
+          {
+            "name": "weed",
+            "reason": "Implementer reviewed code against every source invariant"
+          }
+        ],
+        "tests": {
+          "passed": 20,
+          "failed": 0
+        },
+        "weed": "clean",
+        "uncovered_obligations": 0,
+        "open_questions": {
+          "blocking": 0,
+          "parked": 0
+        }
+      }
+    ]
+  },
+  "source_commit": null,
+  "fingerprint": "064b579c89d03bdf4243509ca36c1dcc5a4b6fdb142cc439b17fd43d4d75ea7f"
+}

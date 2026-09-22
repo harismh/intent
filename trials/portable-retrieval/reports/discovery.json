@@ -1,0 +1,76 @@
+{
+  "schema": "intent-workspace/1",
+  "namespace": "harness",
+  "spec_roots": [
+    "specs"
+  ],
+  "implementation_roots": [
+    "implementations"
+  ],
+  "decision_roots": [],
+  "project": "project.json",
+  "manifest": "targets.json",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "b06bab878471c8d50fc58e5c7ba4b5be8b1a4cc9ba94f506c52fde749e5962f1",
+      "role": "guide",
+      "context": null
+    },
+    {
+      "path": "allium-workspace.json",
+      "sha256": "7dc5eb353d617d0869c19a7cf1629b41312a29603f1718d278de94066842691a",
+      "role": "configuration",
+      "context": null
+    },
+    {
+      "path": "implementations/go/go.mod",
+      "sha256": "54b57e5c1e6f091a14b199154fcf97af8599d50883c9267000305937d34757c7",
+      "role": "configuration",
+      "context": null
+    },
+    {
+      "path": "implementations/rust/Cargo.toml",
+      "sha256": "982e9689dd8f410bcfaad65beb1226e9c4146dc92374aa4d9c10dfe6caab2300",
+      "role": "configuration",
+      "context": null
+    },
+    {
+      "path": "project.json",
+      "sha256": "5c6db6eb473ff0d6e1600c4c10dd1f7d58f9db883951238f8f1341f3edcd0ce4",
+      "role": "configuration",
+      "context": null
+    },
+    {
+      "path": "specs/retrieval/delivery.allium",
+      "sha256": "20b1afd149c7be8bacb7319ccfab2c75aa0e3d0950a6a6c5ddf37d2494e1c41c",
+      "role": "spec",
+      "context": "retrieval"
+    },
+    {
+      "path": "targets.json",
+      "sha256": "d7776a6363a3b2aedfdf84137fb8595fd92cf01a2caa0d64d1559fd7a8b8b159",
+      "role": "configuration",
+      "context": null
+    }
+  ],
+  "entry_files": [
+    "specs/retrieval/delivery.allium"
+  ],
+  "implementation_hints": [
+    {
+      "path": "implementations/go/go.mod",
+      "kind": "go.mod",
+      "claim": "candidate tool configuration; not an executable binding"
+    },
+    {
+      "path": "implementations/rust/Cargo.toml",
+      "kind": "Cargo.toml",
+      "claim": "candidate tool configuration; not an executable binding"
+    }
+  ],
+  "warnings": [],
+  "project_draft": null,
+  "authority": "advisory-discovery; names and locations do not establish semantic identity or adoption",
+  "fingerprint": "fdf255ce1f16a7aaf930ce4815342e26581bd4ad70160922cf321e7114bfd763"
+}

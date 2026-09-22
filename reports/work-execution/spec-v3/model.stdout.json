@@ -1,0 +1,537 @@
+{
+  "diagnostics": [],
+  "entities": [
+    {
+      "fields": [
+        {
+          "name": "revision",
+          "type_expr": "String"
+        },
+        {
+          "name": "diagnostics",
+          "type_expr": "Set<WorkDiagnostic>"
+        }
+      ],
+      "kind": "internal",
+      "name": "WorkAuthority",
+      "relationships": [
+        {
+          "name": "work_items",
+          "target": "WorkItem"
+        }
+      ]
+    },
+    {
+      "fields": [
+        {
+          "name": "authority",
+          "type_expr": "WorkAuthority"
+        },
+        {
+          "name": "definition",
+          "type_expr": "WorkDefinition"
+        },
+        {
+          "name": "status",
+          "type_expr": "WorkState"
+        },
+        {
+          "name": "fence",
+          "type_expr": "Integer"
+        },
+        {
+          "name": "current_attempt",
+          "optional": true,
+          "type_expr": "WorkAttempt?"
+        },
+        {
+          "name": "hold",
+          "optional": true,
+          "type_expr": "WorkHold?"
+        },
+        {
+          "name": "resolutions",
+          "type_expr": "Set<HoldResolution>"
+        },
+        {
+          "name": "handoff",
+          "optional": true,
+          "type_expr": "CandidateHandoff?"
+        },
+        {
+          "name": "completion",
+          "optional": true,
+          "type_expr": "AcceptanceObservation?"
+        }
+      ],
+      "kind": "internal",
+      "name": "WorkItem",
+      "relationships": [
+        {
+          "name": "attempts",
+          "target": "WorkAttempt"
+        }
+      ],
+      "transition_graphs": [
+        {
+          "edges": [
+            {
+              "from": "pending",
+              "to": "active"
+            },
+            {
+              "from": "pending",
+              "to": "held"
+            },
+            {
+              "from": "pending",
+              "to": "awaiting_acceptance"
+            },
+            {
+              "from": "pending",
+              "to": "cancelled"
+            },
+            {
+              "from": "active",
+              "to": "pending"
+            },
+            {
+              "from": "active",
+              "to": "held"
+            },
+            {
+              "from": "active",
+              "to": "cancelled"
+            },
+            {
+              "from": "held",
+              "to": "pending"
+            },
+            {
+              "from": "held",
+              "to": "awaiting_acceptance"
+            },
+            {
+              "from": "held",
+              "to": "cancelled"
+            },
+            {
+              "from": "awaiting_acceptance",
+              "to": "active"
+            },
+            {
+              "from": "awaiting_acceptance",
+              "to": "held"
+            },
+            {
+              "from": "awaiting_acceptance",
+              "to": "completed"
+            },
+            {
+              "from": "awaiting_acceptance",
+              "to": "cancelled"
+            }
+          ],
+          "field": "status",
+          "states": [
+            "active",
+            "awaiting_acceptance",
+            "cancelled",
+            "completed",
+            "held",
+            "pending"
+          ],
+          "terminal": [
+            "completed",
+            "cancelled"
+          ]
+        }
+      ]
+    },
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type_expr": "String"
+        },
+        {
+          "name": "work",
+          "type_expr": "WorkItem"
+        },
+        {
+          "name": "fence",
+          "type_expr": "Integer"
+        },
+        {
+          "name": "parent_attempt",
+          "optional": true,
+          "type_expr": "WorkAttempt?"
+        },
+        {
+          "name": "workspace",
+          "type_expr": "String"
+        },
+        {
+          "name": "status",
+          "type_expr": "AttemptState"
+        },
+        {
+          "name": "observation",
+          "type_expr": "HostObservation"
+        },
+        {
+          "name": "cancellation_requested",
+          "type_expr": "Boolean"
+        },
+        {
+          "name": "artifacts",
+          "type_expr": "Set<String>"
+        }
+      ],
+      "kind": "internal",
+      "name": "WorkAttempt",
+      "transition_graphs": [
+        {
+          "edges": [
+            {
+              "from": "starting",
+              "to": "running"
+            },
+            {
+              "from": "starting",
+              "to": "stopped"
+            },
+            {
+              "from": "starting",
+              "to": "uncertain"
+            },
+            {
+              "from": "running",
+              "to": "stopped"
+            },
+            {
+              "from": "running",
+              "to": "uncertain"
+            },
+            {
+              "from": "uncertain",
+              "to": "running"
+            },
+            {
+              "from": "uncertain",
+              "to": "stopped"
+            }
+          ],
+          "field": "status",
+          "states": [
+            "running",
+            "starting",
+            "stopped",
+            "uncertain"
+          ],
+          "terminal": [
+            "stopped"
+          ]
+        }
+      ]
+    },
+    {
+      "fields": [
+        {
+          "name": "identity",
+          "type_expr": "review/Contributor"
+        }
+      ],
+      "kind": "internal",
+      "name": "LocalController"
+    },
+    {
+      "fields": [
+        {
+          "name": "identity",
+          "type_expr": "String"
+        }
+      ],
+      "kind": "internal",
+      "name": "HostSupervisor"
+    }
+  ],
+  "enums": [
+    {
+      "name": "PreparationPhase",
+      "values": [
+        "elicit",
+        "propagate",
+        "review",
+        "implementation"
+      ]
+    },
+    {
+      "name": "WorkState",
+      "values": [
+        "pending",
+        "active",
+        "held",
+        "awaiting_acceptance",
+        "completed",
+        "cancelled"
+      ]
+    },
+    {
+      "name": "AttemptState",
+      "values": [
+        "starting",
+        "running",
+        "stopped",
+        "uncertain"
+      ]
+    },
+    {
+      "name": "HostOutcome",
+      "values": [
+        "pending",
+        "running",
+        "succeeded",
+        "failed",
+        "cancelled",
+        "unknown"
+      ]
+    }
+  ],
+  "value_types": [
+    {
+      "fields": [
+        {
+          "name": "goal",
+          "type_expr": "String"
+        },
+        {
+          "name": "refinement",
+          "type_expr": "String"
+        }
+      ],
+      "name": "RefinementSelection"
+    },
+    {
+      "fields": [
+        {
+          "name": "accepted_ref",
+          "type_expr": "String"
+        },
+        {
+          "name": "authority_fingerprint",
+          "type_expr": "String"
+        },
+        {
+          "name": "configuration_fingerprint",
+          "type_expr": "String"
+        },
+        {
+          "name": "selection",
+          "type_expr": "review/ScopeSelection"
+        },
+        {
+          "name": "refinements",
+          "type_expr": "Set<RefinementSelection>"
+        },
+        {
+          "name": "require_review",
+          "type_expr": "Boolean"
+        },
+        {
+          "name": "require_loop",
+          "type_expr": "Boolean"
+        }
+      ],
+      "name": "RequiredAcceptance"
+    },
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type_expr": "String"
+        },
+        {
+          "name": "requirements",
+          "type_expr": "Set<review/RevisionReference>"
+        },
+        {
+          "name": "selection",
+          "type_expr": "review/ScopeSelection"
+        },
+        {
+          "name": "base_revision",
+          "type_expr": "String"
+        },
+        {
+          "name": "dependencies",
+          "type_expr": "Set<String>"
+        },
+        {
+          "name": "preparation_phase",
+          "type_expr": "PreparationPhase"
+        },
+        {
+          "name": "required_acceptance",
+          "type_expr": "RequiredAcceptance"
+        }
+      ],
+      "name": "WorkDefinition"
+    },
+    {
+      "fields": [
+        {
+          "name": "invocation_id",
+          "type_expr": "String"
+        },
+        {
+          "name": "process_identity",
+          "optional": true,
+          "type_expr": "String?"
+        },
+        {
+          "name": "session_id",
+          "optional": true,
+          "type_expr": "String?"
+        },
+        {
+          "name": "outcome",
+          "type_expr": "HostOutcome"
+        },
+        {
+          "name": "quiescent",
+          "type_expr": "Boolean"
+        },
+        {
+          "name": "evidence",
+          "type_expr": "Set<String>"
+        },
+        {
+          "name": "diagnostic",
+          "optional": true,
+          "type_expr": "String?"
+        }
+      ],
+      "name": "HostObservation"
+    },
+    {
+      "fields": [
+        {
+          "name": "attempt_id",
+          "type_expr": "String"
+        },
+        {
+          "name": "fence",
+          "type_expr": "Integer"
+        },
+        {
+          "name": "candidate_commit",
+          "type_expr": "String"
+        },
+        {
+          "name": "artifacts",
+          "type_expr": "Set<String>"
+        }
+      ],
+      "name": "CandidateHandoff"
+    },
+    {
+      "fields": [
+        {
+          "name": "accepted_basis",
+          "type_expr": "String"
+        },
+        {
+          "name": "source_commit",
+          "type_expr": "String"
+        },
+        {
+          "name": "decision_id",
+          "type_expr": "String"
+        },
+        {
+          "name": "authority_fingerprint",
+          "type_expr": "String"
+        },
+        {
+          "name": "configuration_fingerprint",
+          "type_expr": "String"
+        },
+        {
+          "name": "selection",
+          "type_expr": "review/ScopeSelection"
+        },
+        {
+          "name": "refinements",
+          "type_expr": "Set<RefinementSelection>"
+        },
+        {
+          "name": "evidence",
+          "type_expr": "Set<String>"
+        }
+      ],
+      "name": "AcceptanceObservation"
+    },
+    {
+      "fields": [
+        {
+          "name": "id",
+          "type_expr": "String"
+        },
+        {
+          "name": "reason",
+          "type_expr": "String"
+        },
+        {
+          "name": "supplier",
+          "type_expr": "review/Contributor"
+        },
+        {
+          "name": "decision_references",
+          "type_expr": "Set<review/RevisionReference>"
+        }
+      ],
+      "name": "WorkHold"
+    },
+    {
+      "fields": [
+        {
+          "name": "hold_id",
+          "type_expr": "String"
+        },
+        {
+          "name": "rationale",
+          "type_expr": "String"
+        },
+        {
+          "name": "supplier",
+          "type_expr": "review/Contributor"
+        }
+      ],
+      "name": "HoldResolution"
+    },
+    {
+      "fields": [
+        {
+          "name": "code",
+          "type_expr": "String"
+        },
+        {
+          "name": "work_id",
+          "type_expr": "String"
+        },
+        {
+          "name": "attempt_id",
+          "optional": true,
+          "type_expr": "String?"
+        },
+        {
+          "name": "explanation",
+          "type_expr": "String"
+        }
+      ],
+      "name": "WorkDiagnostic"
+    }
+  ],
+  "version": 3
+}

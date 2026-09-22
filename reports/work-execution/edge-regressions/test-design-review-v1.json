@@ -1,0 +1,26 @@
+{
+  "schema": "intent-independent-test-design-review/1",
+  "verdict": "approved",
+  "reviewer": "/root/allium_work_host_architecture",
+  "author": "/root/allium_propagate_work_execution",
+  "manifest": "reports/work-execution/edge-regressions/test-coverage-v1.json",
+  "manifest_sha256": "6514aa12d722ddbc7047ca42e7ae1b5fd775ac4c8e0ae7fe0eb9532399adad8f",
+  "test_count": 2,
+  "invocation": "python3 tests/run_work_execution_edges.py --binary <actual executable> --output <new retained report>",
+  "findings": [],
+  "assessment": [
+    "The hold case observes the same actual current attempt initially without a cancellation request, then requires a new public Git-backed read to retain true after a real hold stops the fixture. Held, stopped and quiescent remain required, so the flag is not a substitute for real process observation.",
+    "The fresh-launch case first proves pending/stopped/quiescent and missing session, then requires a successful explicit new launch with new fence, parent=null, distinct managed workspace at the exact immutable base, preserved prior attempt and artifact bytes, and no completion.",
+    "Both clauses already exist in the frozen canonical contract. The two cases are post-discovery regressions, not a retroactive claim of a pre-implementation design gate.",
+    "The frozen mainv2 support/fixture remains unchanged. The new runner checks exact2 identities,185 input hashes before/after, stable actual binary hash, no skips/errors, unique output path and exact independent approval.",
+    "The runner distinguishes execution/environment errors from actual semantic assertion failures at the relevant observed public boundary.",
+    "No real model, human approval, native witness or adoption is claimed by deterministic fixture execution. Main189 and help1 remain separate;192 total identities may be reported only after all three actual runners execute."
+  ],
+  "execution_requirements": [
+    "Retain actual two-case counterexamples against the preserved build-v3 executable6ec6b40e..., with output/errors and unchanged binary identity.",
+    "Run the same approved two cases against the corrected exact candidate, preserving both reports and baseline checks.",
+    "Keep original146/history and mainv2/help/helper freezes unchanged."
+  ],
+  "syntax_and_baseline": "Both sources parsed independently; all185 declared hashes matched at approval.",
+  "independence": "Reviewer authored none of these tests, runner, canonical contract, or native correction."
+}

@@ -1,0 +1,14 @@
+{
+  "label": "allium-analyse",
+  "argv": [
+    "/Users/hareisu/Developer/intent-prototype/.tools/allium/bin/allium",
+    "analyse",
+    "specs/harness/bootstrap.allium"
+  ],
+  "cwd": "/Users/hareisu/Developer/intent-prototype",
+  "created_at": "2026-09-21T22:39:27.077550+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.0028265830042073503,
+  "stdout_sha256": "ba34616da14df3668bb69ec372f6d41d2301df8b29d26c85f854cff9d2374138",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

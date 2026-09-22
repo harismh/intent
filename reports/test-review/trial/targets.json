@@ -1,0 +1,69 @@
+{
+  "schema": "intent-targets/2",
+  "targets": [
+    {
+      "id": "python",
+      "command": [
+        "python3",
+        "implementations/python/tests.py"
+      ],
+      "artifacts": [
+        "implementations/python/app.py",
+        "implementations/python/tests.py"
+      ],
+      "bindings": {
+        "hold.entity": "app.create / app.expire",
+        "hold.create": "app.create",
+        "hold.expire": "app.expire",
+        "hold.surface": "app.available"
+      },
+      "checks": [
+        {
+          "id": "hold.create",
+          "intent_id": "hold.create",
+          "covers": [
+            "behavior",
+            "rule-success.CreateHold",
+            "rule-failure.CreateHold.1",
+            "rule-entity-creation.CreateHold.1"
+          ],
+          "against": "75a3cae345731584f3b7c8f2379d8e6b2207626f8998f812c61995ab3c769d2b"
+        },
+        {
+          "id": "hold.entity",
+          "intent_id": "hold.entity",
+          "covers": [
+            "behavior",
+            "transition-edge.Hold.open.expired",
+            "transition-rejected.Hold.status",
+            "transition-terminal.Hold.status",
+            "entity-fields.Hold"
+          ],
+          "against": "75a3cae345731584f3b7c8f2379d8e6b2207626f8998f812c61995ab3c769d2b"
+        },
+        {
+          "id": "hold.expire",
+          "intent_id": "hold.expire",
+          "covers": [
+            "behavior",
+            "rule-success.ExpireHold",
+            "rule-failure.ExpireHold.1",
+            "rule-failure.ExpireHold.2"
+          ],
+          "against": "75a3cae345731584f3b7c8f2379d8e6b2207626f8998f812c61995ab3c769d2b"
+        },
+        {
+          "id": "hold.surface",
+          "intent_id": "hold.surface",
+          "covers": [
+            "behavior",
+            "surface-actor.HoldBoundary",
+            "surface-provides.HoldBoundary@1",
+            "surface-provides.HoldBoundary@2"
+          ],
+          "against": "75a3cae345731584f3b7c8f2379d8e6b2207626f8998f812c61995ab3c769d2b"
+        }
+      ]
+    }
+  ]
+}

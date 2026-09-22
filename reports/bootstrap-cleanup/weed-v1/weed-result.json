@@ -1,0 +1,16 @@
+{
+  "phase": "weed",
+  "mode": "check",
+  "verdict": "dirty",
+  "divergences": [
+    {
+      "subject": "InstallToolchain.ExplicitBuild",
+      "classification": "code-bug",
+      "spec": "CARGO selects the caller toolchain through installation (specs/harness/bootstrap.allium:37).",
+      "code": "scripts/setup_allium.sh:13 uses cargo run, which replaces CARGO for the bootstrap child; smoke-v1 records only the native and bootstrap invocations, missing the Allium build through the selected Cargo wrapper."
+    }
+  ],
+  "open_questions": [],
+  "artefacts": [],
+  "summary": "One wrapper divergence: cargo run loses caller-selected CARGO before the Allium build; preserved smoke-v1 and source evidence require a corrected wrapper and follow-up smoke."
+}

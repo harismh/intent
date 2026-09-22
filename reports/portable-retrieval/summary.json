@@ -1,0 +1,67 @@
+{
+  "scope": "Independent native compact-delivery engines, driven by the unchanged Python Allium harness; not complete harness ports.",
+  "frozen_host_source": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/host",
+  "retained_work_root": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval",
+  "v1_reviewed_commit": "2b694ababe4f01615f1d19b515153b2fdec86e96",
+  "change_reviewed_commit": "9914f50848510cc8a5fd2084cc382cfa03bf5fc2",
+  "combined_v1_commit": "a4cbc21f273296448a62668b00917a04396465ef",
+  "combined_change_commit": "d14b3b5d30f0eb16709664bca64f9a783ae09a77",
+  "host_conformance": 93,
+  "runs": {
+    "go": {
+      "groups_passed": 20,
+      "host_subject_records_passed": 6,
+      "witness": "PASS",
+      "receipt": "0e244a8e96a04840c8bd63517e127a726573ef5f9f74848a70d68caac72943be",
+      "freshness_at_retained_worktree": "current",
+      "frozen_input_files": 27
+    },
+    "rust": {
+      "groups_passed": 20,
+      "host_subject_records_passed": 6,
+      "witness": "PASS",
+      "receipt": "e992e26a22a9ecabf86b67e733663dd8c5705f217413cf46323c4931d9f2699c",
+      "freshness_at_retained_worktree": "current",
+      "frozen_input_files": 27
+    },
+    "go-change": {
+      "groups_passed": 20,
+      "host_subject_records_passed": 6,
+      "witness": "PASS",
+      "receipt": "53823522c087628e4838858755b1bd76d88a84cda15959a7cfafe00d641d4e6e",
+      "freshness_at_retained_worktree": "current",
+      "frozen_input_files": 27
+    },
+    "rust-change": {
+      "groups_passed": 20,
+      "host_subject_records_passed": 6,
+      "witness": "PASS",
+      "receipt": "56372cb4344feceacd8b0c83101b6673de4580360539bdca217c1549ffd93bfb",
+      "freshness_at_retained_worktree": "current",
+      "frozen_input_files": 27
+    }
+  },
+  "interop": {
+    "v1": {
+      "nodes": 296,
+      "page_positions": 412,
+      "equal": true,
+      "exact": true,
+      "equipment_incomplete_preserved": true
+    },
+    "v2": {
+      "nodes": 296,
+      "page_positions": 412,
+      "equal": true,
+      "exact": true,
+      "equipment_incomplete_preserved": true
+    }
+  },
+  "limits": [
+    "Native engines trust host graph validation/selection and freshness of supplied snapshots.",
+    "Integer-only JSON profile, Unicode-scalar IDs/offsets, depth64 and bounded IDs are explicit trial constraints.",
+    "Native witnesses are unsigned local observations, not Git adoption or formal proofs.",
+    "Main v1 red is absent implementation; controlled change red discriminates the label boundary.",
+    "No performance, model-cost or token-use comparison was attempted."
+  ]
+}

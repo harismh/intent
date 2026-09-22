@@ -1,0 +1,19 @@
+{
+  "schema": "intent-attempt/3",
+  "kind": "attempt",
+  "change_kind": "policy",
+  "scope": "billing",
+  "basis_id": "e3299fa1a704ac5f7f26f2fcf229c162c61dd36a",
+  "graph_fingerprint": "5817ac4fb059932d3a702048d3d4cf9addaca1e418f97aa4880fa51711048794",
+  "selections": {
+    "billing.goal.issue": "billing.refinement.issue",
+    "arithmetic.goal.exact": "arithmetic.refinement.sum"
+  },
+  "targets": {
+    "javascript": "9f0608699a5fe7ab9e37e42d35005714df17027efc3fec45b46775cbcb0d28d1",
+    "python": "f8f88da3bcb30f5838c830f57603830f8e2634c8d456be24a1740a44951ed8f6"
+  },
+  "source_commit": "ac664470520d52168457dd274ba9929668cbb836",
+  "configuration_fingerprint": "7a0d5b1b3366dadff16d577f50d0393583d1df85e4fb780a182d54f358d65c39",
+  "id": "771599cb6b378bb278d13b6cbd9b14e262f2e8a0dc38f2fca1e2476d2efa21b4"
+}

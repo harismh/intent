@@ -1,0 +1,17 @@
+{
+  "schema": "intent-migration-stage-gate/1",
+  "stage": 1,
+  "gate": "passed",
+  "observed_at": "2026-09-20T04:46:03.994135+00:00",
+  "report": "reports/rust-migration/stage1-after.json",
+  "report_sha256": "79383a365850d46629a6b97114eb8582553e1abff159ad7541cb30483496c17a",
+  "binary_sha256": "9c6a5e1f2b2fcf972cc1f7974a96dc1da44af5bc2a16b103ca1a41bb1b119099",
+  "tests_executed": 16,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "baseline_changes": [],
+  "released_stage": 2,
+  "default_changed": false,
+  "limits": "Adapter-only finite conformance; this is not a full migration witness."
+}

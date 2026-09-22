@@ -1,0 +1,14 @@
+{
+  "schema": "intent-native-launcher-switch/1",
+  "observed_at": "2026-09-20T05:57:26.794256+00:00",
+  "gate": "reports/rust-migration/default-switch-gate.json",
+  "gate_sha256": "8473a19c66532f78f6fa924b17be1b2976423961f79c491e1fc671f55dd77191",
+  "path": "intent/__main__.py",
+  "before_sha256": "650036d1f9339f847206ec32232df68f3254c01b5d37477eeffb3d8bbd79ad99",
+  "after_sha256": "22e432b889e9dd5488dc50e2cd1b2a81dbdb66f731f8d61d7c3b64d9b87714d3",
+  "preserved_reference": "intent/reference_cli.py",
+  "reference_sha256": "650036d1f9339f847206ec32232df68f3254c01b5d37477eeffb3d8bbd79ad99",
+  "reviewed_delegate": "intent/native_cli.py",
+  "delegate_sha256": "e5ce7085ed3ef2b5029ed58aa070ad1751c6a353ec719df5ca7536cd26d7fe14",
+  "stage": "activated in isolated source; actual repository installation recorded separately"
+}

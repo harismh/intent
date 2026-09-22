@@ -1,0 +1,29 @@
+{
+  "harness": {
+    "new_tests": 9,
+    "full_suite": 80,
+    "failed": 0,
+    "review_rounds": 3,
+    "red_failures": 5,
+    "red_errors": 1,
+    "red_total_including_imported_existing_tests": 21
+  },
+  "trial": {
+    "review_rounds": 2,
+    "seeded_defects_found": 1,
+    "additional_coverage_defects_found": 1,
+    "native_groups": 4,
+    "red_failing_groups": 4,
+    "green_passing_groups": 4,
+    "planner_instances": 13,
+    "generic_declaration_items": 4,
+    "manual_review_items": 4,
+    "baseline_unchanged_through_implementation": true,
+    "subjective_variant": "human-decision-required; excluded from main scope",
+    "human_approvals": 0,
+    "later_misses": "not measured beyond the two retained counterexamples",
+    "review_seconds": null,
+    "review_token_usage": null
+  },
+  "assurance": "Finite agent review and local test observations; no completeness, formal proof, native convergence or adoption claim."
+}

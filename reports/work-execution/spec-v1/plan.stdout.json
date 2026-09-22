@@ -1,0 +1,2341 @@
+{
+  "diagnostics": [],
+  "obligations": [
+    {
+      "category": "value_equality",
+      "description": "Verify value type RefinementSelection has structural equality",
+      "id": "value-equality.RefinementSelection",
+      "source_construct": "RefinementSelection",
+      "source_span": {
+        "end": 1137,
+        "start": 1068
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on RefinementSelection are present with correct types",
+      "detail": {
+        "fields": [
+          "goal",
+          "refinement"
+        ]
+      },
+      "id": "entity-fields.RefinementSelection",
+      "source_construct": "RefinementSelection",
+      "source_span": {
+        "end": 1137,
+        "start": 1068
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type RequiredAcceptance has structural equality",
+      "id": "value-equality.RequiredAcceptance",
+      "source_construct": "RequiredAcceptance",
+      "source_span": {
+        "end": 1397,
+        "start": 1139
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on RequiredAcceptance are present with correct types",
+      "detail": {
+        "fields": [
+          "accepted_ref",
+          "authority_fingerprint",
+          "configuration_fingerprint",
+          "selection",
+          "refinements",
+          "require_review",
+          "require_loop"
+        ]
+      },
+      "id": "entity-fields.RequiredAcceptance",
+      "source_construct": "RequiredAcceptance",
+      "source_span": {
+        "end": 1397,
+        "start": 1139
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type WorkDefinition has structural equality",
+      "id": "value-equality.WorkDefinition",
+      "source_construct": "WorkDefinition",
+      "source_span": {
+        "end": 1663,
+        "start": 1399
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on WorkDefinition are present with correct types",
+      "detail": {
+        "fields": [
+          "id",
+          "requirements",
+          "selection",
+          "base_revision",
+          "dependencies",
+          "preparation_phase",
+          "required_acceptance"
+        ]
+      },
+      "id": "entity-fields.WorkDefinition",
+      "source_construct": "WorkDefinition",
+      "source_span": {
+        "end": 1663,
+        "start": 1399
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type HostObservation has structural equality",
+      "id": "value-equality.HostObservation",
+      "source_construct": "HostObservation",
+      "source_span": {
+        "end": 1868,
+        "start": 1665
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on HostObservation are present with correct types",
+      "detail": {
+        "fields": [
+          "invocation_id",
+          "process_identity",
+          "session_id",
+          "outcome",
+          "quiescent",
+          "evidence",
+          "diagnostic"
+        ]
+      },
+      "id": "entity-fields.HostObservation",
+      "source_construct": "HostObservation",
+      "source_span": {
+        "end": 1868,
+        "start": 1665
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type CandidateHandoff has structural equality",
+      "id": "value-equality.CandidateHandoff",
+      "source_construct": "CandidateHandoff",
+      "source_span": {
+        "end": 1994,
+        "start": 1870
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on CandidateHandoff are present with correct types",
+      "detail": {
+        "fields": [
+          "attempt_id",
+          "fence",
+          "candidate_commit",
+          "artifacts"
+        ]
+      },
+      "id": "entity-fields.CandidateHandoff",
+      "source_construct": "CandidateHandoff",
+      "source_span": {
+        "end": 1994,
+        "start": 1870
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type AcceptanceObservation has structural equality",
+      "id": "value-equality.AcceptanceObservation",
+      "source_construct": "AcceptanceObservation",
+      "source_span": {
+        "end": 2281,
+        "start": 1996
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on AcceptanceObservation are present with correct types",
+      "detail": {
+        "fields": [
+          "accepted_basis",
+          "source_commit",
+          "decision_id",
+          "authority_fingerprint",
+          "configuration_fingerprint",
+          "selection",
+          "refinements",
+          "evidence"
+        ]
+      },
+      "id": "entity-fields.AcceptanceObservation",
+      "source_construct": "AcceptanceObservation",
+      "source_span": {
+        "end": 2281,
+        "start": 1996
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type WorkHold has structural equality",
+      "id": "value-equality.WorkHold",
+      "source_construct": "WorkHold",
+      "source_span": {
+        "end": 2423,
+        "start": 2283
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on WorkHold are present with correct types",
+      "detail": {
+        "fields": [
+          "id",
+          "reason",
+          "supplier",
+          "decision_references"
+        ]
+      },
+      "id": "entity-fields.WorkHold",
+      "source_construct": "WorkHold",
+      "source_span": {
+        "end": 2423,
+        "start": 2283
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type HoldResolution has structural equality",
+      "id": "value-equality.HoldResolution",
+      "source_construct": "HoldResolution",
+      "source_span": {
+        "end": 2524,
+        "start": 2425
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on HoldResolution are present with correct types",
+      "detail": {
+        "fields": [
+          "hold_id",
+          "rationale",
+          "supplier"
+        ]
+      },
+      "id": "entity-fields.HoldResolution",
+      "source_construct": "HoldResolution",
+      "source_span": {
+        "end": 2524,
+        "start": 2425
+      }
+    },
+    {
+      "category": "value_equality",
+      "description": "Verify value type WorkDiagnostic has structural equality",
+      "id": "value-equality.WorkDiagnostic",
+      "source_construct": "WorkDiagnostic",
+      "source_span": {
+        "end": 2635,
+        "start": 2526
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on WorkDiagnostic are present with correct types",
+      "detail": {
+        "fields": [
+          "code",
+          "work_id",
+          "attempt_id",
+          "explanation"
+        ]
+      },
+      "id": "entity-fields.WorkDiagnostic",
+      "source_construct": "WorkDiagnostic",
+      "source_span": {
+        "end": 2635,
+        "start": 2526
+      }
+    },
+    {
+      "category": "contract_signature",
+      "description": "Verify implementation satisfies contract DurableWorkAuthority.inspect",
+      "id": "contract-signature.DurableWorkAuthority.inspect",
+      "source_construct": "DurableWorkAuthority.inspect",
+      "source_span": {
+        "end": 2847,
+        "start": 2809
+      }
+    },
+    {
+      "category": "contract_signature",
+      "description": "Verify implementation satisfies contract DurableWorkAuthority.recover",
+      "id": "contract-signature.DurableWorkAuthority.recover",
+      "source_construct": "DurableWorkAuthority.recover",
+      "source_span": {
+        "end": 2873,
+        "start": 2852
+      }
+    },
+    {
+      "category": "contract_signature",
+      "description": "Verify implementation satisfies contract ReferenceAgentHost.launch",
+      "id": "contract-signature.ReferenceAgentHost.launch",
+      "source_construct": "ReferenceAgentHost.launch",
+      "source_span": {
+        "end": 8282,
+        "start": 8233
+      }
+    },
+    {
+      "category": "contract_signature",
+      "description": "Verify implementation satisfies contract ReferenceAgentHost.observe",
+      "id": "contract-signature.ReferenceAgentHost.observe",
+      "source_construct": "ReferenceAgentHost.observe",
+      "source_span": {
+        "end": 8337,
+        "start": 8287
+      }
+    },
+    {
+      "category": "contract_signature",
+      "description": "Verify implementation satisfies contract ReferenceAgentHost.cancel",
+      "id": "contract-signature.ReferenceAgentHost.cancel",
+      "source_construct": "ReferenceAgentHost.cancel",
+      "source_span": {
+        "end": 8391,
+        "start": 8342
+      }
+    },
+    {
+      "category": "contract_signature",
+      "description": "Verify implementation satisfies contract AcceptedWorkOutcome.inspect_acceptance",
+      "id": "contract-signature.AcceptedWorkOutcome.inspect_acceptance",
+      "source_construct": "AcceptedWorkOutcome.inspect_acceptance",
+      "source_span": {
+        "end": 12281,
+        "start": 12196
+      }
+    },
+    {
+      "category": "enum_comparable",
+      "description": "Verify fields typed with enum PreparationPhase are comparable",
+      "id": "enum-comparable.PreparationPhase",
+      "source_construct": "PreparationPhase",
+      "source_span": {
+        "end": 14641,
+        "start": 14571
+      }
+    },
+    {
+      "category": "enum_comparable",
+      "description": "Verify fields typed with enum WorkState are comparable",
+      "id": "enum-comparable.WorkState",
+      "source_construct": "WorkState",
+      "source_span": {
+        "end": 14730,
+        "start": 14642
+      }
+    },
+    {
+      "category": "enum_comparable",
+      "description": "Verify fields typed with enum AttemptState are comparable",
+      "id": "enum-comparable.AttemptState",
+      "source_construct": "AttemptState",
+      "source_span": {
+        "end": 14793,
+        "start": 14731
+      }
+    },
+    {
+      "category": "enum_comparable",
+      "description": "Verify fields typed with enum HostOutcome are comparable",
+      "id": "enum-comparable.HostOutcome",
+      "source_construct": "HostOutcome",
+      "source_span": {
+        "end": 14875,
+        "start": 14794
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on WorkAuthority are present with correct types",
+      "detail": {
+        "fields": [
+          "revision",
+          "work_items",
+          "diagnostics"
+        ]
+      },
+      "id": "entity-fields.WorkAuthority",
+      "source_construct": "WorkAuthority",
+      "source_span": {
+        "end": 15141,
+        "start": 15012
+      }
+    },
+    {
+      "category": "entity_relationship",
+      "description": "Verify relationship WorkAuthority.work_items navigates to the correct related entities",
+      "id": "entity-relationship.WorkAuthority.work_items",
+      "source_construct": "WorkAuthority.work_items",
+      "source_span": {
+        "end": 15141,
+        "start": 15012
+      }
+    },
+    {
+      "category": "transition_edge",
+      "description": "Verify transition pending -> active on WorkItem.status is reachable via a witnessing rule",
+      "detail": {
+        "entity": "WorkItem",
+        "field": "status",
+        "from": "pending",
+        "to": "active"
+      },
+      "id": "transition-edge.WorkItem.pending.active",
+      "source_construct": "WorkItem.status",
+      "source_span": {
+        "end": 15517,
+        "start": 15500
+      }
+    },
+    {
+      "category": "transition_edge",
+      "description": "Verify transition pending -> held on WorkItem.status is reachable via a witnessing rule",
+      "detail": {
+        "entity": "WorkItem",
+        "field": "status",
+        "from": "pending",
+        "to": "held"
+      },
+      "id": "transition-edge.WorkItem.pending.held",
+      "source_construct": "WorkItem.status",
+      "source_span": {
+        "end": 15541,
+        "start": 15526
+      }
+    },
+    {
+      "category": "transition_edge",
+      "description": "Verify transition pending -> awaiting_acceptance on WorkItem.status is reachable via a witnessing rule",
+      "detail": {
+        "entity": "WorkItem",
+        "field": "status",
+        "from": "pending",
+        "to": "awaiting_acceptance"
+      },
+      "id": "transition-edge.WorkItem.pending.awaiting_acceptance",
+      "source_construct": "WorkItem.status",
+      "source_span": {
+        "end": 15580,
+        "start": 15550
+      }
+    },
+    {
+      "category": "transition_edge",
+      "description": "Verify transition pending -> cancelled on WorkItem.status is reachable via a witnessing rule",
+      "detail": {
+        "entity": "WorkItem",
+        "field": "status",
+        "from": "pending",
+        "to": "cancelled"
+      },
+      "id": "transition-edge.WorkItem.pending.cancelled",
+      "source_construct": "WorkItem.status",
+      "source_span": {
+        "end": 15609,
+        "start": 15589
+      }
+    },
+    {
+      "category": "transition_edge",
+      "description": "Verify transition active -> pending on WorkItem.status is reachable via a witnessing rule",
+      "detail": {
+        "entity": "WorkItem",
+        "field": "status",
+        "from": "active",
+        "to": "pending"
+      },
+      "id": "transition-edge.WorkItem.active.pending",
+      "source_construct": "WorkItem.status",
+      "source_span": {
+        "end": 15635,
+        "start": 15618
+      }
+    },
+    {
+      "category": "transition_edge",
+      "description": "Verify transition active -> held on WorkItem.status is reachable via a witnessing rule",
+      "detail": {
+        "entity": "WorkItem",
+        "field": "status",
+        "from": "active",
+        "to": "held"
+      },
+      "id": "transition-edge.WorkItem.active.held",
+      "source_construct": "WorkItem.status",
+      "source_span": {
+        "end": 15658,
+        "start": 15644
+      }
+    },
+    {
+      "category": "transition_edge",
+      "description": "Verify transition active -> cancelled on WorkItem.status is reachable via a witnessing rule",
+      "detail": {
+        "entity": "WorkItem",
+        "field": "status",
+        "from": "active",
+        "to": "cancelled"
+      },
+      "id": "transition-edge.WorkItem.active.cancelled",
+      "source_construct": "WorkItem.status",
+      "source_span": {
+        "end": 15686,
+        "start": 15667
+      }
+    },
+    {
+      "category": "transition_edge",
+      "description": "Verify transition held -> pending on WorkItem.status is reachable via a witnessing rule",
+      "detail": {
+        "entity": "WorkItem",
+        "field": "status",
+        "from": "held",
+        "to": "pending"
+      },
+      "id": "transition-edge.WorkItem.held.pending",
+      "source_construct": "WorkItem.status",
+      "source_span": {
+        "end": 15710,
+        "start": 15695
+      }
+    },
+    {
+      "category": "transition_edge",
+      "description": "Verify transition held -> awaiting_acceptance on WorkItem.status is reachable via a witnessing rule",
+      "detail": {
+        "entity": "WorkItem",
+        "field": "status",
+        "from": "held",
+        "to": "awaiting_acceptance"
+      },
+      "id": "transition-edge.WorkItem.held.awaiting_acceptance",
+      "source_construct": "WorkItem.status",
+      "source_span": {
+        "end": 15746,
+        "start": 15719
+      }
+    },
+    {
+      "category": "transition_edge",
+      "description": "Verify transition held -> cancelled on WorkItem.status is reachable via a witnessing rule",
+      "detail": {
+        "entity": "WorkItem",
+        "field": "status",
+        "from": "held",
+        "to": "cancelled"
+      },
+      "id": "transition-edge.WorkItem.held.cancelled",
+      "source_construct": "WorkItem.status",
+      "source_span": {
+        "end": 15772,
+        "start": 15755
+      }
+    },
+    {
+      "category": "transition_edge",
+      "description": "Verify transition awaiting_acceptance -> active on WorkItem.status is reachable via a witnessing rule",
+      "detail": {
+        "entity": "WorkItem",
+        "field": "status",
+        "from": "awaiting_acceptance",
+        "to": "active"
+      },
+      "id": "transition-edge.WorkItem.awaiting_acceptance.active",
+      "source_construct": "WorkItem.status",
+      "source_span": {
+        "end": 15810,
+        "start": 15781
+      }
+    },
+    {
+      "category": "transition_edge",
+      "description": "Verify transition awaiting_acceptance -> held on WorkItem.status is reachable via a witnessing rule",
+      "detail": {
+        "entity": "WorkItem",
+        "field": "status",
+        "from": "awaiting_acceptance",
+        "to": "held"
+      },
+      "id": "transition-edge.WorkItem.awaiting_acceptance.held",
+      "source_construct": "WorkItem.status",
+      "source_span": {
+        "end": 15846,
+        "start": 15819
+      }
+    },
+    {
+      "category": "transition_edge",
+      "description": "Verify transition awaiting_acceptance -> completed on WorkItem.status is reachable via a witnessing rule",
+      "detail": {
+        "entity": "WorkItem",
+        "field": "status",
+        "from": "awaiting_acceptance",
+        "to": "completed"
+      },
+      "id": "transition-edge.WorkItem.awaiting_acceptance.completed",
+      "source_construct": "WorkItem.status",
+      "source_span": {
+        "end": 15887,
+        "start": 15855
+      }
+    },
+    {
+      "category": "transition_edge",
+      "description": "Verify transition awaiting_acceptance -> cancelled on WorkItem.status is reachable via a witnessing rule",
+      "detail": {
+        "entity": "WorkItem",
+        "field": "status",
+        "from": "awaiting_acceptance",
+        "to": "cancelled"
+      },
+      "id": "transition-edge.WorkItem.awaiting_acceptance.cancelled",
+      "source_construct": "WorkItem.status",
+      "source_span": {
+        "end": 15928,
+        "start": 15896
+      }
+    },
+    {
+      "category": "transition_rejected",
+      "description": "Verify undeclared transitions on WorkItem.status are rejected",
+      "id": "transition-rejected.WorkItem.status",
+      "source_construct": "WorkItem.status",
+      "source_span": {
+        "end": 15973,
+        "start": 15471
+      }
+    },
+    {
+      "category": "transition_terminal",
+      "description": "Verify terminal states on WorkItem.status have no outbound transitions",
+      "detail": {
+        "entity": "WorkItem",
+        "field": "status",
+        "states": [
+          "completed",
+          "cancelled"
+        ]
+      },
+      "id": "transition-terminal.WorkItem.status",
+      "source_construct": "WorkItem.status",
+      "source_span": {
+        "end": 15973,
+        "start": 15471
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on WorkItem are present with correct types",
+      "detail": {
+        "fields": [
+          "authority",
+          "definition",
+          "status",
+          "fence",
+          "current_attempt",
+          "hold",
+          "resolutions",
+          "handoff",
+          "completion",
+          "attempts"
+        ]
+      },
+      "id": "entity-fields.WorkItem",
+      "source_construct": "WorkItem",
+      "source_span": {
+        "end": 15975,
+        "start": 15143
+      }
+    },
+    {
+      "category": "entity_optional",
+      "description": "Verify optional field WorkItem.current_attempt accepts null and non-null values",
+      "id": "entity-optional.WorkItem.current_attempt",
+      "source_construct": "WorkItem.current_attempt",
+      "source_span": {
+        "end": 15975,
+        "start": 15143
+      }
+    },
+    {
+      "category": "entity_optional",
+      "description": "Verify optional field WorkItem.hold accepts null and non-null values",
+      "id": "entity-optional.WorkItem.hold",
+      "source_construct": "WorkItem.hold",
+      "source_span": {
+        "end": 15975,
+        "start": 15143
+      }
+    },
+    {
+      "category": "entity_optional",
+      "description": "Verify optional field WorkItem.handoff accepts null and non-null values",
+      "id": "entity-optional.WorkItem.handoff",
+      "source_construct": "WorkItem.handoff",
+      "source_span": {
+        "end": 15975,
+        "start": 15143
+      }
+    },
+    {
+      "category": "entity_optional",
+      "description": "Verify optional field WorkItem.completion accepts null and non-null values",
+      "id": "entity-optional.WorkItem.completion",
+      "source_construct": "WorkItem.completion",
+      "source_span": {
+        "end": 15975,
+        "start": 15143
+      }
+    },
+    {
+      "category": "entity_relationship",
+      "description": "Verify relationship WorkItem.attempts navigates to the correct related entities",
+      "id": "entity-relationship.WorkItem.attempts",
+      "source_construct": "WorkItem.attempts",
+      "source_span": {
+        "end": 15975,
+        "start": 15143
+      }
+    },
+    {
+      "category": "transition_edge",
+      "description": "Verify transition starting -> running on WorkAttempt.status is reachable via a witnessing rule",
+      "detail": {
+        "entity": "WorkAttempt",
+        "field": "status",
+        "from": "starting",
+        "to": "running"
+      },
+      "id": "transition-edge.WorkAttempt.starting.running",
+      "source_construct": "WorkAttempt.status",
+      "source_span": {
+        "end": 16280,
+        "start": 16261
+      }
+    },
+    {
+      "category": "transition_edge",
+      "description": "Verify transition starting -> stopped on WorkAttempt.status is reachable via a witnessing rule",
+      "detail": {
+        "entity": "WorkAttempt",
+        "field": "status",
+        "from": "starting",
+        "to": "stopped"
+      },
+      "id": "transition-edge.WorkAttempt.starting.stopped",
+      "source_construct": "WorkAttempt.status",
+      "source_span": {
+        "end": 16308,
+        "start": 16289
+      }
+    },
+    {
+      "category": "transition_edge",
+      "description": "Verify transition starting -> uncertain on WorkAttempt.status is reachable via a witnessing rule",
+      "detail": {
+        "entity": "WorkAttempt",
+        "field": "status",
+        "from": "starting",
+        "to": "uncertain"
+      },
+      "id": "transition-edge.WorkAttempt.starting.uncertain",
+      "source_construct": "WorkAttempt.status",
+      "source_span": {
+        "end": 16338,
+        "start": 16317
+      }
+    },
+    {
+      "category": "transition_edge",
+      "description": "Verify transition running -> stopped on WorkAttempt.status is reachable via a witnessing rule",
+      "detail": {
+        "entity": "WorkAttempt",
+        "field": "status",
+        "from": "running",
+        "to": "stopped"
+      },
+      "id": "transition-edge.WorkAttempt.running.stopped",
+      "source_construct": "WorkAttempt.status",
+      "source_span": {
+        "end": 16365,
+        "start": 16347
+      }
+    },
+    {
+      "category": "transition_edge",
+      "description": "Verify transition running -> uncertain on WorkAttempt.status is reachable via a witnessing rule",
+      "detail": {
+        "entity": "WorkAttempt",
+        "field": "status",
+        "from": "running",
+        "to": "uncertain"
+      },
+      "id": "transition-edge.WorkAttempt.running.uncertain",
+      "source_construct": "WorkAttempt.status",
+      "source_span": {
+        "end": 16394,
+        "start": 16374
+      }
+    },
+    {
+      "category": "transition_edge",
+      "description": "Verify transition uncertain -> running on WorkAttempt.status is reachable via a witnessing rule",
+      "detail": {
+        "entity": "WorkAttempt",
+        "field": "status",
+        "from": "uncertain",
+        "to": "running"
+      },
+      "id": "transition-edge.WorkAttempt.uncertain.running",
+      "source_construct": "WorkAttempt.status",
+      "source_span": {
+        "end": 16423,
+        "start": 16403
+      }
+    },
+    {
+      "category": "transition_edge",
+      "description": "Verify transition uncertain -> stopped on WorkAttempt.status is reachable via a witnessing rule",
+      "detail": {
+        "entity": "WorkAttempt",
+        "field": "status",
+        "from": "uncertain",
+        "to": "stopped"
+      },
+      "id": "transition-edge.WorkAttempt.uncertain.stopped",
+      "source_construct": "WorkAttempt.status",
+      "source_span": {
+        "end": 16452,
+        "start": 16432
+      }
+    },
+    {
+      "category": "transition_rejected",
+      "description": "Verify undeclared transitions on WorkAttempt.status are rejected",
+      "id": "transition-rejected.WorkAttempt.status",
+      "source_construct": "WorkAttempt.status",
+      "source_span": {
+        "end": 16484,
+        "start": 16232
+      }
+    },
+    {
+      "category": "transition_terminal",
+      "description": "Verify terminal states on WorkAttempt.status have no outbound transitions",
+      "detail": {
+        "entity": "WorkAttempt",
+        "field": "status",
+        "states": [
+          "stopped"
+        ]
+      },
+      "id": "transition-terminal.WorkAttempt.status",
+      "source_construct": "WorkAttempt.status",
+      "source_span": {
+        "end": 16484,
+        "start": 16232
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on WorkAttempt are present with correct types",
+      "detail": {
+        "fields": [
+          "id",
+          "work",
+          "fence",
+          "parent_attempt",
+          "workspace",
+          "status",
+          "observation",
+          "cancellation_requested",
+          "artifacts"
+        ]
+      },
+      "id": "entity-fields.WorkAttempt",
+      "source_construct": "WorkAttempt",
+      "source_span": {
+        "end": 16486,
+        "start": 15977
+      }
+    },
+    {
+      "category": "entity_optional",
+      "description": "Verify optional field WorkAttempt.parent_attempt accepts null and non-null values",
+      "id": "entity-optional.WorkAttempt.parent_attempt",
+      "source_construct": "WorkAttempt.parent_attempt",
+      "source_span": {
+        "end": 16486,
+        "start": 15977
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on LocalController are present with correct types",
+      "detail": {
+        "fields": [
+          "identity"
+        ]
+      },
+      "id": "entity-fields.LocalController",
+      "source_construct": "LocalController",
+      "source_span": {
+        "end": 16547,
+        "start": 16488
+      }
+    },
+    {
+      "category": "entity_fields",
+      "description": "Verify all declared fields on HostSupervisor are present with correct types",
+      "detail": {
+        "fields": [
+          "identity"
+        ]
+      },
+      "id": "entity-fields.HostSupervisor",
+      "source_construct": "HostSupervisor",
+      "source_span": {
+        "end": 16595,
+        "start": 16549
+      }
+    },
+    {
+      "category": "rule_success",
+      "dependencies": {
+        "entities_created": [
+          "WorkItem"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule CreateReferencedWork succeeds when all preconditions are met",
+      "id": "rule-success.CreateReferencedWork",
+      "source_construct": "CreateReferencedWork",
+      "source_span": {
+        "end": 17208,
+        "start": 16729
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "entities_created": [
+          "WorkItem"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule CreateReferencedWork is rejected when requires clause fails",
+      "id": "rule-failure.CreateReferencedWork.1",
+      "source_construct": "CreateReferencedWork",
+      "source_span": {
+        "end": 16861,
+        "start": 16813
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "entities_created": [
+          "WorkItem"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule CreateReferencedWork is rejected when requires clause fails",
+      "id": "rule-failure.CreateReferencedWork.2",
+      "source_construct": "CreateReferencedWork",
+      "source_span": {
+        "end": 16924,
+        "start": 16866
+      }
+    },
+    {
+      "category": "rule_entity_creation",
+      "dependencies": {
+        "entities_created": [
+          "WorkItem"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify entity creation in rule CreateReferencedWork ensures clause produces the specified fields",
+      "id": "rule-entity-creation.CreateReferencedWork.1",
+      "source_construct": "CreateReferencedWork",
+      "source_span": {
+        "end": 17128,
+        "start": 16929
+      }
+    },
+    {
+      "category": "rule_success",
+      "dependencies": {
+        "entities_created": [
+          "WorkAttempt"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ClaimFirstInvocation succeeds when all preconditions are met",
+      "id": "rule-success.ClaimFirstInvocation",
+      "source_construct": "ClaimFirstInvocation",
+      "source_span": {
+        "end": 18155,
+        "start": 17210
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "entities_created": [
+          "WorkAttempt"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ClaimFirstInvocation is rejected when requires clause fails",
+      "id": "rule-failure.ClaimFirstInvocation.1",
+      "source_construct": "ClaimFirstInvocation",
+      "source_span": {
+        "end": 17348,
+        "start": 17300
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "entities_created": [
+          "WorkAttempt"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ClaimFirstInvocation is rejected when requires clause fails",
+      "id": "rule-failure.ClaimFirstInvocation.2",
+      "source_construct": "ClaimFirstInvocation",
+      "source_span": {
+        "end": 17384,
+        "start": 17353
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "entities_created": [
+          "WorkAttempt"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ClaimFirstInvocation is rejected when requires clause fails",
+      "id": "rule-failure.ClaimFirstInvocation.3",
+      "source_construct": "ClaimFirstInvocation",
+      "source_span": {
+        "end": 17438,
+        "start": 17389
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "entities_created": [
+          "WorkAttempt"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ClaimFirstInvocation is rejected when requires clause fails",
+      "id": "rule-failure.ClaimFirstInvocation.4",
+      "source_construct": "ClaimFirstInvocation",
+      "source_span": {
+        "end": 17484,
+        "start": 17443
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "entities_created": [
+          "WorkAttempt"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ClaimFirstInvocation is rejected when requires clause fails",
+      "id": "rule-failure.ClaimFirstInvocation.5",
+      "source_construct": "ClaimFirstInvocation",
+      "source_span": {
+        "end": 17534,
+        "start": 17489
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "entities_created": [
+          "WorkAttempt"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ClaimFirstInvocation is rejected when requires clause fails",
+      "id": "rule-failure.ClaimFirstInvocation.6",
+      "source_construct": "ClaimFirstInvocation",
+      "source_span": {
+        "end": 17588,
+        "start": 17539
+      }
+    },
+    {
+      "category": "rule_success",
+      "dependencies": {
+        "entities_created": [
+          "WorkAttempt"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ClaimExplicitContinuation succeeds when all preconditions are met",
+      "id": "rule-success.ClaimExplicitContinuation",
+      "source_construct": "ClaimExplicitContinuation",
+      "source_span": {
+        "end": 19273,
+        "start": 18157
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "entities_created": [
+          "WorkAttempt"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ClaimExplicitContinuation is rejected when requires clause fails",
+      "id": "rule-failure.ClaimExplicitContinuation.1",
+      "source_construct": "ClaimExplicitContinuation",
+      "source_span": {
+        "end": 18310,
+        "start": 18262
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "entities_created": [
+          "WorkAttempt"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ClaimExplicitContinuation is rejected when requires clause fails",
+      "id": "rule-failure.ClaimExplicitContinuation.2",
+      "source_construct": "ClaimExplicitContinuation",
+      "source_span": {
+        "end": 18370,
+        "start": 18315
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "entities_created": [
+          "WorkAttempt"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ClaimExplicitContinuation is rejected when requires clause fails",
+      "id": "rule-failure.ClaimExplicitContinuation.3",
+      "source_construct": "ClaimExplicitContinuation",
+      "source_span": {
+        "end": 18416,
+        "start": 18375
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "entities_created": [
+          "WorkAttempt"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ClaimExplicitContinuation is rejected when requires clause fails",
+      "id": "rule-failure.ClaimExplicitContinuation.4",
+      "source_construct": "ClaimExplicitContinuation",
+      "source_span": {
+        "end": 18456,
+        "start": 18421
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "entities_created": [
+          "WorkAttempt"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ClaimExplicitContinuation is rejected when requires clause fails",
+      "id": "rule-failure.ClaimExplicitContinuation.5",
+      "source_construct": "ClaimExplicitContinuation",
+      "source_span": {
+        "end": 18510,
+        "start": 18461
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "entities_created": [
+          "WorkAttempt"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ClaimExplicitContinuation is rejected when requires clause fails",
+      "id": "rule-failure.ClaimExplicitContinuation.6",
+      "source_construct": "ClaimExplicitContinuation",
+      "source_span": {
+        "end": 18556,
+        "start": 18515
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "entities_created": [
+          "WorkAttempt"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ClaimExplicitContinuation is rejected when requires clause fails",
+      "id": "rule-failure.ClaimExplicitContinuation.7",
+      "source_construct": "ClaimExplicitContinuation",
+      "source_span": {
+        "end": 18610,
+        "start": 18561
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "entities_created": [
+          "WorkAttempt"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ClaimExplicitContinuation is rejected when requires clause fails",
+      "id": "rule-failure.ClaimExplicitContinuation.8",
+      "source_construct": "ClaimExplicitContinuation",
+      "source_span": {
+        "end": 18660,
+        "start": 18615
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "entities_created": [
+          "WorkAttempt"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ClaimExplicitContinuation is rejected when requires clause fails",
+      "id": "rule-failure.ClaimExplicitContinuation.9",
+      "source_construct": "ClaimExplicitContinuation",
+      "source_span": {
+        "end": 18714,
+        "start": 18665
+      }
+    },
+    {
+      "category": "rule_success",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ObserveRunningHost succeeds when all preconditions are met",
+      "id": "rule-success.ObserveRunningHost",
+      "source_construct": "ObserveRunningHost",
+      "source_span": {
+        "end": 19842,
+        "start": 19275
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ObserveRunningHost is rejected when requires clause fails",
+      "id": "rule-failure.ObserveRunningHost.1",
+      "source_construct": "ObserveRunningHost",
+      "source_span": {
+        "end": 19423,
+        "start": 19375
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ObserveRunningHost is rejected when requires clause fails",
+      "id": "rule-failure.ObserveRunningHost.2",
+      "source_construct": "ObserveRunningHost",
+      "source_span": {
+        "end": 19476,
+        "start": 19428
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ObserveRunningHost is rejected when requires clause fails",
+      "id": "rule-failure.ObserveRunningHost.3",
+      "source_construct": "ObserveRunningHost",
+      "source_span": {
+        "end": 19530,
+        "start": 19481
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ObserveRunningHost is rejected when requires clause fails",
+      "id": "rule-failure.ObserveRunningHost.4",
+      "source_construct": "ObserveRunningHost",
+      "source_span": {
+        "end": 19592,
+        "start": 19535
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ObserveRunningHost is rejected when requires clause fails",
+      "id": "rule-failure.ObserveRunningHost.5",
+      "source_construct": "ObserveRunningHost",
+      "source_span": {
+        "end": 19636,
+        "start": 19597
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ObserveRunningHost is rejected when requires clause fails",
+      "id": "rule-failure.ObserveRunningHost.6",
+      "source_construct": "ObserveRunningHost",
+      "source_span": {
+        "end": 19676,
+        "start": 19641
+      }
+    },
+    {
+      "category": "rule_success",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainHostProgress succeeds when all preconditions are met",
+      "id": "rule-success.RetainHostProgress",
+      "source_construct": "RetainHostProgress",
+      "source_span": {
+        "end": 20315,
+        "start": 19844
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainHostProgress is rejected when requires clause fails",
+      "id": "rule-failure.RetainHostProgress.1",
+      "source_construct": "RetainHostProgress",
+      "source_span": {
+        "end": 19993,
+        "start": 19945
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainHostProgress is rejected when requires clause fails",
+      "id": "rule-failure.RetainHostProgress.2",
+      "source_construct": "RetainHostProgress",
+      "source_span": {
+        "end": 20046,
+        "start": 19998
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainHostProgress is rejected when requires clause fails",
+      "id": "rule-failure.RetainHostProgress.3",
+      "source_construct": "RetainHostProgress",
+      "source_span": {
+        "end": 20085,
+        "start": 20051
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainHostProgress is rejected when requires clause fails",
+      "id": "rule-failure.RetainHostProgress.4",
+      "source_construct": "RetainHostProgress",
+      "source_span": {
+        "end": 20147,
+        "start": 20090
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainHostProgress is rejected when requires clause fails",
+      "id": "rule-failure.RetainHostProgress.5",
+      "source_construct": "RetainHostProgress",
+      "source_span": {
+        "end": 20187,
+        "start": 20152
+      }
+    },
+    {
+      "category": "rule_success",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ObserveStoppedHost succeeds when all preconditions are met",
+      "id": "rule-success.ObserveStoppedHost",
+      "source_construct": "ObserveStoppedHost",
+      "source_span": {
+        "end": 21018,
+        "start": 20317
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ObserveStoppedHost is rejected when requires clause fails",
+      "id": "rule-failure.ObserveStoppedHost.1",
+      "source_construct": "ObserveStoppedHost",
+      "source_span": {
+        "end": 20465,
+        "start": 20417
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ObserveStoppedHost is rejected when requires clause fails",
+      "id": "rule-failure.ObserveStoppedHost.2",
+      "source_construct": "ObserveStoppedHost",
+      "source_span": {
+        "end": 20518,
+        "start": 20470
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ObserveStoppedHost is rejected when requires clause fails",
+      "id": "rule-failure.ObserveStoppedHost.3",
+      "source_construct": "ObserveStoppedHost",
+      "source_span": {
+        "end": 20581,
+        "start": 20523
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ObserveStoppedHost is rejected when requires clause fails",
+      "id": "rule-failure.ObserveStoppedHost.4",
+      "source_construct": "ObserveStoppedHost",
+      "source_span": {
+        "end": 20643,
+        "start": 20586
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ObserveStoppedHost is rejected when requires clause fails",
+      "id": "rule-failure.ObserveStoppedHost.5",
+      "source_construct": "ObserveStoppedHost",
+      "source_span": {
+        "end": 20679,
+        "start": 20648
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ObserveStoppedHost is rejected when requires clause fails",
+      "id": "rule-failure.ObserveStoppedHost.6",
+      "source_construct": "ObserveStoppedHost",
+      "source_span": {
+        "end": 20756,
+        "start": 20684
+      }
+    },
+    {
+      "category": "rule_success",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainUncertainHost succeeds when all preconditions are met",
+      "id": "rule-success.RetainUncertainHost",
+      "source_construct": "RetainUncertainHost",
+      "source_span": {
+        "end": 21590,
+        "start": 21020
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainUncertainHost is rejected when requires clause fails",
+      "id": "rule-failure.RetainUncertainHost.1",
+      "source_construct": "RetainUncertainHost",
+      "source_span": {
+        "end": 21171,
+        "start": 21123
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainUncertainHost is rejected when requires clause fails",
+      "id": "rule-failure.RetainUncertainHost.2",
+      "source_construct": "RetainUncertainHost",
+      "source_span": {
+        "end": 21224,
+        "start": 21176
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainUncertainHost is rejected when requires clause fails",
+      "id": "rule-failure.RetainUncertainHost.3",
+      "source_construct": "RetainUncertainHost",
+      "source_span": {
+        "end": 21276,
+        "start": 21229
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainUncertainHost is rejected when requires clause fails",
+      "id": "rule-failure.RetainUncertainHost.4",
+      "source_construct": "RetainUncertainHost",
+      "source_span": {
+        "end": 21338,
+        "start": 21281
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainUncertainHost is rejected when requires clause fails",
+      "id": "rule-failure.RetainUncertainHost.5",
+      "source_construct": "RetainUncertainHost",
+      "source_span": {
+        "end": 21382,
+        "start": 21343
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RetainUncertainHost is rejected when requires clause fails",
+      "id": "rule-failure.RetainUncertainHost.6",
+      "source_construct": "RetainUncertainHost",
+      "source_span": {
+        "end": 21422,
+        "start": 21387
+      }
+    },
+    {
+      "category": "rule_success",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule HoldDependentExecution succeeds when all preconditions are met",
+      "id": "rule-success.HoldDependentExecution",
+      "source_construct": "HoldDependentExecution",
+      "source_span": {
+        "end": 22134,
+        "start": 21592
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule HoldDependentExecution is rejected when requires clause fails",
+      "id": "rule-failure.HoldDependentExecution.1",
+      "source_construct": "HoldDependentExecution",
+      "source_span": {
+        "end": 21731,
+        "start": 21683
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule HoldDependentExecution is rejected when requires clause fails",
+      "id": "rule-failure.HoldDependentExecution.2",
+      "source_construct": "HoldDependentExecution",
+      "source_span": {
+        "end": 21764,
+        "start": 21736
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule HoldDependentExecution is rejected when requires clause fails",
+      "id": "rule-failure.HoldDependentExecution.3",
+      "source_construct": "HoldDependentExecution",
+      "source_span": {
+        "end": 21832,
+        "start": 21769
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule HoldDependentExecution is rejected when requires clause fails",
+      "id": "rule-failure.HoldDependentExecution.4",
+      "source_construct": "HoldDependentExecution",
+      "source_span": {
+        "end": 21881,
+        "start": 21837
+      }
+    },
+    {
+      "category": "rule_success",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReleaseHoldToPending succeeds when all preconditions are met",
+      "id": "rule-success.ReleaseHoldToPending",
+      "source_construct": "ReleaseHoldToPending",
+      "source_span": {
+        "end": 22787,
+        "start": 22136
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReleaseHoldToPending is rejected when requires clause fails",
+      "id": "rule-failure.ReleaseHoldToPending.1",
+      "source_construct": "ReleaseHoldToPending",
+      "source_span": {
+        "end": 22282,
+        "start": 22234
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReleaseHoldToPending is rejected when requires clause fails",
+      "id": "rule-failure.ReleaseHoldToPending.2",
+      "source_construct": "ReleaseHoldToPending",
+      "source_span": {
+        "end": 22315,
+        "start": 22287
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReleaseHoldToPending is rejected when requires clause fails",
+      "id": "rule-failure.ReleaseHoldToPending.3",
+      "source_construct": "ReleaseHoldToPending",
+      "source_span": {
+        "end": 22348,
+        "start": 22320
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReleaseHoldToPending is rejected when requires clause fails",
+      "id": "rule-failure.ReleaseHoldToPending.4",
+      "source_construct": "ReleaseHoldToPending",
+      "source_span": {
+        "end": 22382,
+        "start": 22353
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReleaseHoldToPending is rejected when requires clause fails",
+      "id": "rule-failure.ReleaseHoldToPending.5",
+      "source_construct": "ReleaseHoldToPending",
+      "source_span": {
+        "end": 22430,
+        "start": 22387
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReleaseHoldToPending is rejected when requires clause fails",
+      "id": "rule-failure.ReleaseHoldToPending.6",
+      "source_construct": "ReleaseHoldToPending",
+      "source_span": {
+        "end": 22477,
+        "start": 22435
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReleaseHoldToPending is rejected when requires clause fails",
+      "id": "rule-failure.ReleaseHoldToPending.7",
+      "source_construct": "ReleaseHoldToPending",
+      "source_span": {
+        "end": 22532,
+        "start": 22482
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReleaseHoldToPending is rejected when requires clause fails",
+      "id": "rule-failure.ReleaseHoldToPending.8",
+      "source_construct": "ReleaseHoldToPending",
+      "source_span": {
+        "end": 22578,
+        "start": 22537
+      }
+    },
+    {
+      "category": "rule_success",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReleaseHoldToAcceptance succeeds when all preconditions are met",
+      "id": "rule-success.ReleaseHoldToAcceptance",
+      "source_construct": "ReleaseHoldToAcceptance",
+      "source_span": {
+        "end": 23456,
+        "start": 22789
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReleaseHoldToAcceptance is rejected when requires clause fails",
+      "id": "rule-failure.ReleaseHoldToAcceptance.1",
+      "source_construct": "ReleaseHoldToAcceptance",
+      "source_span": {
+        "end": 22938,
+        "start": 22890
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReleaseHoldToAcceptance is rejected when requires clause fails",
+      "id": "rule-failure.ReleaseHoldToAcceptance.2",
+      "source_construct": "ReleaseHoldToAcceptance",
+      "source_span": {
+        "end": 22971,
+        "start": 22943
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReleaseHoldToAcceptance is rejected when requires clause fails",
+      "id": "rule-failure.ReleaseHoldToAcceptance.3",
+      "source_construct": "ReleaseHoldToAcceptance",
+      "source_span": {
+        "end": 23004,
+        "start": 22976
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReleaseHoldToAcceptance is rejected when requires clause fails",
+      "id": "rule-failure.ReleaseHoldToAcceptance.4",
+      "source_construct": "ReleaseHoldToAcceptance",
+      "source_span": {
+        "end": 23039,
+        "start": 23009
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReleaseHoldToAcceptance is rejected when requires clause fails",
+      "id": "rule-failure.ReleaseHoldToAcceptance.5",
+      "source_construct": "ReleaseHoldToAcceptance",
+      "source_span": {
+        "end": 23087,
+        "start": 23044
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReleaseHoldToAcceptance is rejected when requires clause fails",
+      "id": "rule-failure.ReleaseHoldToAcceptance.6",
+      "source_construct": "ReleaseHoldToAcceptance",
+      "source_span": {
+        "end": 23134,
+        "start": 23092
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReleaseHoldToAcceptance is rejected when requires clause fails",
+      "id": "rule-failure.ReleaseHoldToAcceptance.7",
+      "source_construct": "ReleaseHoldToAcceptance",
+      "source_span": {
+        "end": 23189,
+        "start": 23139
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReleaseHoldToAcceptance is rejected when requires clause fails",
+      "id": "rule-failure.ReleaseHoldToAcceptance.8",
+      "source_construct": "ReleaseHoldToAcceptance",
+      "source_span": {
+        "end": 23235,
+        "start": 23194
+      }
+    },
+    {
+      "category": "rule_success",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule CancelWorkDurably succeeds when all preconditions are met",
+      "id": "rule-success.CancelWorkDurably",
+      "source_construct": "CancelWorkDurably",
+      "source_span": {
+        "end": 23923,
+        "start": 23458
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule CancelWorkDurably is rejected when requires clause fails",
+      "id": "rule-failure.CancelWorkDurably.1",
+      "source_construct": "CancelWorkDurably",
+      "source_span": {
+        "end": 23588,
+        "start": 23540
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule CancelWorkDurably is rejected when requires clause fails",
+      "id": "rule-failure.CancelWorkDurably.2",
+      "source_construct": "CancelWorkDurably",
+      "source_span": {
+        "end": 23662,
+        "start": 23593
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule CancelWorkDurably is rejected when requires clause fails",
+      "id": "rule-failure.CancelWorkDurably.3",
+      "source_construct": "CancelWorkDurably",
+      "source_span": {
+        "end": 23695,
+        "start": 23667
+      }
+    },
+    {
+      "category": "rule_success",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReportCandidateForExistingAcceptance succeeds when all preconditions are met",
+      "id": "rule-success.ReportCandidateForExistingAcceptance",
+      "source_construct": "ReportCandidateForExistingAcceptance",
+      "source_span": {
+        "end": 24554,
+        "start": 23925
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReportCandidateForExistingAcceptance is rejected when requires clause fails",
+      "id": "rule-failure.ReportCandidateForExistingAcceptance.1",
+      "source_construct": "ReportCandidateForExistingAcceptance",
+      "source_span": {
+        "end": 24088,
+        "start": 24040
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReportCandidateForExistingAcceptance is rejected when requires clause fails",
+      "id": "rule-failure.ReportCandidateForExistingAcceptance.2",
+      "source_construct": "ReportCandidateForExistingAcceptance",
+      "source_span": {
+        "end": 24124,
+        "start": 24093
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReportCandidateForExistingAcceptance is rejected when requires clause fails",
+      "id": "rule-failure.ReportCandidateForExistingAcceptance.3",
+      "source_construct": "ReportCandidateForExistingAcceptance",
+      "source_span": {
+        "end": 24167,
+        "start": 24129
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReportCandidateForExistingAcceptance is rejected when requires clause fails",
+      "id": "rule-failure.ReportCandidateForExistingAcceptance.4",
+      "source_construct": "ReportCandidateForExistingAcceptance",
+      "source_span": {
+        "end": 24200,
+        "start": 24172
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReportCandidateForExistingAcceptance is rejected when requires clause fails",
+      "id": "rule-failure.ReportCandidateForExistingAcceptance.5",
+      "source_construct": "ReportCandidateForExistingAcceptance",
+      "source_span": {
+        "end": 24236,
+        "start": 24205
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReportCandidateForExistingAcceptance is rejected when requires clause fails",
+      "id": "rule-failure.ReportCandidateForExistingAcceptance.6",
+      "source_construct": "ReportCandidateForExistingAcceptance",
+      "source_span": {
+        "end": 24295,
+        "start": 24241
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReportCandidateForExistingAcceptance is rejected when requires clause fails",
+      "id": "rule-failure.ReportCandidateForExistingAcceptance.7",
+      "source_construct": "ReportCandidateForExistingAcceptance",
+      "source_span": {
+        "end": 24341,
+        "start": 24300
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule ReportCandidateForExistingAcceptance is rejected when requires clause fails",
+      "id": "rule-failure.ReportCandidateForExistingAcceptance.8",
+      "source_construct": "ReportCandidateForExistingAcceptance",
+      "source_span": {
+        "end": 24394,
+        "start": 24346
+      }
+    },
+    {
+      "category": "rule_success",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule CompleteObservedAcceptedWork succeeds when all preconditions are met",
+      "id": "rule-success.CompleteObservedAcceptedWork",
+      "source_construct": "CompleteObservedAcceptedWork",
+      "source_span": {
+        "end": 25239,
+        "start": 24556
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule CompleteObservedAcceptedWork is rejected when requires clause fails",
+      "id": "rule-failure.CompleteObservedAcceptedWork.1",
+      "source_construct": "CompleteObservedAcceptedWork",
+      "source_span": {
+        "end": 24715,
+        "start": 24667
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule CompleteObservedAcceptedWork is rejected when requires clause fails",
+      "id": "rule-failure.CompleteObservedAcceptedWork.2",
+      "source_construct": "CompleteObservedAcceptedWork",
+      "source_span": {
+        "end": 24763,
+        "start": 24720
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule CompleteObservedAcceptedWork is rejected when requires clause fails",
+      "id": "rule-failure.CompleteObservedAcceptedWork.3",
+      "source_construct": "CompleteObservedAcceptedWork",
+      "source_span": {
+        "end": 24796,
+        "start": 24768
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule CompleteObservedAcceptedWork is rejected when requires clause fails",
+      "id": "rule-failure.CompleteObservedAcceptedWork.4",
+      "source_construct": "CompleteObservedAcceptedWork",
+      "source_span": {
+        "end": 24837,
+        "start": 24801
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule CompleteObservedAcceptedWork is rejected when requires clause fails",
+      "id": "rule-failure.CompleteObservedAcceptedWork.5",
+      "source_construct": "CompleteObservedAcceptedWork",
+      "source_span": {
+        "end": 24901,
+        "start": 24842
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule CompleteObservedAcceptedWork is rejected when requires clause fails",
+      "id": "rule-failure.CompleteObservedAcceptedWork.6",
+      "source_construct": "CompleteObservedAcceptedWork",
+      "source_span": {
+        "end": 24947,
+        "start": 24906
+      }
+    },
+    {
+      "category": "rule_failure",
+      "dependencies": {
+        "trigger_source": "external"
+      },
+      "description": "Verify rule CompleteObservedAcceptedWork is rejected when requires clause fails",
+      "id": "rule-failure.CompleteObservedAcceptedWork.7",
+      "source_construct": "CompleteObservedAcceptedWork",
+      "source_span": {
+        "end": 25078,
+        "start": 25024
+      }
+    },
+    {
+      "category": "rule_success",
+      "dependencies": {
+        "trigger_emissions": [
+          "WorkRecovered"
+        ],
+        "trigger_source": "external"
+      },
+      "description": "Verify rule RecoverRecordedWork succeeds when all preconditions are met",
+      "id": "rule-success.RecoverRecordedWork",
+      "source_construct": "RecoverRecordedWork",
+      "source_span": {
+        "end": 25350,
+        "start": 25241
+      }
+    },
+    {
+      "category": "invariant",
+      "description": "Verify invariant UniqueWorkIds holds after every state-changing rule that touches constrained entities",
+      "expression": "for first in authority.work_items:\n        for second in authority.work_items:\n            first != second implies first.definition.id != second.definition.id",
+      "id": "invariant.UniqueWorkIds",
+      "source_construct": "UniqueWorkIds",
+      "source_span": {
+        "end": 25679,
+        "start": 25489
+      }
+    },
+    {
+      "category": "invariant",
+      "description": "Verify invariant CurrentAttemptOwnsFence holds after every state-changing rule that touches constrained entities",
+      "expression": "for work in authority.work_items:\n        work.current_attempt != null implies work.current_attempt.fence = work.fence",
+      "id": "invariant.CurrentAttemptOwnsFence",
+      "source_construct": "CurrentAttemptOwnsFence",
+      "source_span": {
+        "end": 25841,
+        "start": 25681
+      }
+    },
+    {
+      "category": "invariant",
+      "description": "Verify invariant StoppedAttemptIsQuiescent holds after every state-changing rule that touches constrained entities",
+      "expression": "for work in authority.work_items:\n        for attempt in work.attempts:\n            attempt.status = stopped implies attempt.observation.quiescent",
+      "id": "invariant.StoppedAttemptIsQuiescent",
+      "source_construct": "StoppedAttemptIsQuiescent",
+      "source_span": {
+        "end": 26033,
+        "start": 25843
+      }
+    },
+    {
+      "category": "invariant",
+      "description": "Verify invariant HeldWorkRetainsHold holds after every state-changing rule that touches constrained entities",
+      "expression": "for work in authority.work_items:\n        work.status = held implies work.hold != null",
+      "id": "invariant.HeldWorkRetainsHold",
+      "source_construct": "HeldWorkRetainsHold",
+      "source_span": {
+        "end": 26159,
+        "start": 26035
+      }
+    },
+    {
+      "category": "invariant",
+      "description": "Verify invariant OnlyHumanSuppliesHoldResolution holds after every state-changing rule that touches constrained entities",
+      "expression": "for work in authority.work_items:\n        for resolution in work.resolutions:\n            resolution.supplier.kind = human",
+      "id": "invariant.OnlyHumanSuppliesHoldResolution",
+      "source_construct": "OnlyHumanSuppliesHoldResolution",
+      "source_span": {
+        "end": 26333,
+        "start": 26161
+      }
+    },
+    {
+      "category": "invariant",
+      "description": "Verify invariant CompletedWorkNamesExactCandidate holds after every state-changing rule that touches constrained entities",
+      "expression": "for work in authority.work_items:\n        work.status = completed implies work.completion != null and\n            work.handoff != null and work.completion.source_commit = work.handoff.candidate_commit",
+      "id": "invariant.CompletedWorkNamesExactCandidate",
+      "source_construct": "CompletedWorkNamesExactCandidate",
+      "source_span": {
+        "end": 26586,
+        "start": 26335
+      }
+    },
+    {
+      "category": "surface_actor",
+      "description": "Verify surface WorkManagement is accessible only to the specified actor",
+      "id": "surface-actor.WorkManagement",
+      "source_construct": "WorkManagement",
+      "source_span": {
+        "end": 29394,
+        "start": 26870
+      }
+    },
+    {
+      "category": "surface_exposure",
+      "description": "Verify each exposed item on WorkManagement is accessible",
+      "detail": {
+        "items": [
+          "identity",
+          "revision",
+          "work_items",
+          "diagnostics"
+        ],
+        "surface": "WorkManagement"
+      },
+      "id": "surface-exposure.WorkManagement",
+      "source_construct": "WorkManagement",
+      "source_span": {
+        "end": 27065,
+        "start": 26943
+      }
+    },
+    {
+      "category": "surface_provides",
+      "description": "Verify provided operations on WorkManagement appear/hide based on when conditions",
+      "id": "surface-provides.WorkManagement",
+      "source_construct": "WorkManagement",
+      "source_span": {
+        "end": 27853,
+        "start": 27070
+      }
+    },
+    {
+      "category": "surface_actor",
+      "description": "Verify surface HostObservationBoundary is accessible only to the specified actor",
+      "id": "surface-actor.HostObservationBoundary",
+      "source_construct": "HostObservationBoundary",
+      "source_span": {
+        "end": 30348,
+        "start": 29396
+      }
+    },
+    {
+      "category": "surface_exposure",
+      "description": "Verify each exposed item on HostObservationBoundary is accessible",
+      "detail": {
+        "items": [
+          "identity",
+          "revision",
+          "work_items"
+        ],
+        "surface": "HostObservationBoundary"
+      },
+      "id": "surface-exposure.HostObservationBoundary",
+      "source_construct": "HostObservationBoundary",
+      "source_span": {
+        "end": 29573,
+        "start": 29481
+      }
+    },
+    {
+      "category": "surface_provides",
+      "description": "Verify provided operations on HostObservationBoundary appear/hide based on when conditions",
+      "id": "surface-provides.HostObservationBoundary",
+      "source_construct": "HostObservationBoundary",
+      "source_span": {
+        "end": 30050,
+        "start": 29578
+      }
+    }
+  ],
+  "version": 3
+}

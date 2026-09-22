@@ -1,0 +1,17 @@
+{
+  "schema": "intent-allium-project/1",
+  "namespace": "reviewtrial",
+  "files": [
+    "specs/hold.allium"
+  ],
+  "identities": {
+    "specs/hold.allium#Module": "hold.module",
+    "specs/hold.allium#Entity:Hold": "hold.entity",
+    "specs/hold.allium#Rule:ExpireHold": "hold.expire",
+    "specs/hold.allium#Rule:CreateHold": "hold.create",
+    "specs/hold.allium#Surface:HoldBoundary": "hold.surface"
+  },
+  "catalogs": [
+    "catalog.json"
+  ]
+}

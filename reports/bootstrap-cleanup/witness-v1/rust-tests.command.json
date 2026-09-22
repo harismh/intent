@@ -1,0 +1,21 @@
+{
+  "label": "rust-tests",
+  "argv": [
+    "/Users/hareisu/.cargo/bin/cargo",
+    "test",
+    "--offline",
+    "--locked",
+    "--manifest-path",
+    "tools/bootstrap/Cargo.toml",
+    "--target-dir",
+    ".tools/bootstrap/target",
+    "--test",
+    "installation"
+  ],
+  "cwd": "/Users/hareisu/Developer/intent-prototype",
+  "created_at": "2026-09-21T22:39:25.804564+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 1.2476476250012638,
+  "stdout_sha256": "a7bdf29189b9ab5c76986f8e1e0d3adf2a144509207bc05f0cfec1a5a9e0dfac",
+  "stderr_sha256": "cad08a68ed0102491d809e3fadae873cce5449f35bec5bb182f8d29cb2447622"
+}

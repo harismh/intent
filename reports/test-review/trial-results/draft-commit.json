@@ -1,0 +1,6 @@
+{
+  "commit": "6a15247169ae51547220d1e50224b77e13a2a3e6",
+  "recorded_at": "2026-09-20T00:31:00.366262+00:00",
+  "implementation_sha256": "1a192815bdbf7d0b1c68a72575d443aadce00cce0d5b257b7ddb21b789c87afb",
+  "implementation_state": "Only explicit NotImplementedError stubs"
+}

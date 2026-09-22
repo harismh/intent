@@ -1,0 +1,38 @@
+{
+  "schema": "intent-help-discovery-conformance/1",
+  "created_at": "2026-09-21T00:07:45.075665+00:00",
+  "scope": "one additive help regression; main189-case profile is separate",
+  "binary": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/intent-before",
+  "binary_sha256": "8b18a652d85e27dfc32de4bbc611ca5fe0376723ed37e43156ef11bbd7e4b31a",
+  "manifest_sha256": "9a7bd2869e89b34923defa9f29412efa0878279dd8e2a5da74260e837bbf4815",
+  "independent_review_sha256": "32f60884c396dfd58f90e9fc98d35738d9617eaacb04a485901cd50a92cd443c",
+  "tests_run": 1,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "baseline_changes": [],
+  "regression_passes": false,
+  "observation": {
+    "argv": [
+      "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/intent-before",
+      "--help"
+    ],
+    "exit_code": 0,
+    "stdout": "Allium-only authoring, native graph queries, workspace discovery and Git adoption.\nCommands: allium-lower, lower, module-check, module-graph, graph, graph-check, trace, context, context-read, context-check, workspace-init, discover, workspace-view, workspace-graph, loop-prepare, loop-read, loop-checkpoint, loop-ingest, loop-check, requirements, verify, check, plan, git-init, git-show, git-propose, git-verify, git-review, git-adopt, git-graph, demo.\n",
+    "stderr": ""
+  },
+  "failures_and_errors": [
+    {
+      "test": "test_help_discovery.HelpDiscovery.test_review_commands_are_discoverable",
+      "traceback": "Traceback (most recent call last):\n  File \"/Users/hareisu/Developer/intent-prototype/tests/test_help_discovery.py\", line 27, in test_review_commands_are_discoverable\n    self.assertEqual(sorted({\"review-init\", \"review-record\", \"review-baseline\", \"review-check\"} - tokens), [],\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                     \"The existing review commands must be discoverable through successful --help\")\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Lists differ: ['review-baseline', 'review-check', 'review-init', 'review-record'] != []\n\nFirst list contains 4 additional elements.\nFirst extra element 0:\n'review-baseline'\n\n- ['review-baseline', 'review-check', 'review-init', 'review-record']\n+ [] : The existing review commands must be discoverable through successful --help\n",
+      "classification": "meaningful-semantic-red"
+    }
+  ],
+  "limits": [
+    "One public help observation covers three narrow canonical mapping identities; these are not three independent behaviors.",
+    "This supplement does not execute or attest the unchanged main 189 cases.",
+    "The native binary under test is observed by hash, not included in the frozen test design.",
+    "This durable help case does not attest source/build/committed-candidate provenance; the frozen dogfood target and actual controller build/adoption evidence cover that separate boundary.",
+    "No live model is required by this regression. Real Codex interruption/resume, native phase evidence, independent witness and adoption are separately observed."
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "exit": 1,
+  "baseline_commit": "2b694ababe4f01615f1d19b515153b2fdec86e96",
+  "binary_sha256": "21d7eef9401a2f39b4b1d5e301144dfff22d29217a28a5da06ee7ef5bb9cfaa9",
+  "reason": "Actual native stub returns explicit not-implemented errors; demonstrates missing behavior at boundary, not discrimination of every assertion."
+}

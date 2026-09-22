@@ -1,0 +1,79 @@
+{
+  "schema": "intent-work-execution-test-design-review/1",
+  "version": 1,
+  "verdict": "changes-requested",
+  "reviewer": {
+    "kind": "agent",
+    "id": "/root/allium_work_host_architecture",
+    "test_author": "/root/allium_propagate_work_execution",
+    "authored_tests": false,
+    "authored_implementation": false
+  },
+  "scope": "Public-process work suite, support fixture, aggregate current-profile runner and narrow actual native help dogfood target; reviewed while drafts were still being finalized.",
+  "approved_for_implementation": false,
+  "inspected_input_sha256": {
+    "tests/test_work_execution.py": "79fa2b2e5fddfb29fd67f90d088be77a82cc10203fbe48e99d79218211c088eb",
+    "tests/work_execution_support.py": "1b8eb4d2a1f8c1254b610c31d9bd2449f5d59ebf34eb8677b7f37640a2707786",
+    "tests/work_execution_host_fixture.py": "1e34f16828315a9c194cf71ac1791d77af1fc4ddefd69c0dd72a25a20d465680",
+    "tests/run_work_execution.py": "5547acbd3f32f30c4d5f4b7bad8d0c90af48bd749ee4d42a106eb91a6f524c65",
+    "reports/work-execution/dogfood-template/tests/check_help.py": "2a8fc2220404851309d301ee999cc5dd11c7847741848c41ccd4ab512f61f15c",
+    "reports/work-execution/dogfood-template/targets.json": "3e635b77e3085595b79cc7cdab6a786336a62993a487c2c8ad56beb5d0d935c6"
+  },
+  "findings": [
+    {
+      "id": "WE-TEST-01",
+      "status_at_first_review": "changes-requested",
+      "issue": "Rejected operations originally observed too little state and duplicate fixture execs could overwrite one marker.",
+      "resolution_requested": "Compare all non-work refs, configuration and control/probe/signal evidence; record a unique exec-start marker for every actual process before stdin.",
+      "latest_observation": "Corrected in inspected support/fixture."
+    },
+    {
+      "id": "WE-TEST-02",
+      "status_at_first_review": "changes-requested",
+      "issue": "Startup interruption test could release the probe before asserting uncertainty, and probe cleanup was incomplete.",
+      "resolution_requested": "Assert refusal while the orphan probe remains live; track probe processes for isolated cleanup.",
+      "latest_observation": "Corrected in inspected fixture/tests."
+    },
+    {
+      "id": "WE-TEST-03",
+      "status_at_first_review": "changes-requested",
+      "issue": "Saved-request schema/phase expectations exceeded the existing prepared-request contract.",
+      "resolution_requested": "Use actual intent-loop-request/1 schema and inspect pinned focus/targets/workflow/request path; parse top-level request schema rather than matching any embedding JSON string.",
+      "latest_observation": "Schema and pinned fields corrected; top-level filter finalization requested."
+    },
+    {
+      "id": "WE-TEST-04",
+      "status_at_first_review": "changes-requested",
+      "issue": "Work help assertion originally had no canonical guarantee, and whitespace/comma parsing can reject permitted presentation.",
+      "resolution_requested": "Add authorized narrow canonical command-token guarantee and use exact boundary token matching.",
+      "latest_observation": "Canonical guarantee approved; test token parsing finalization requested."
+    },
+    {
+      "id": "WE-TEST-05",
+      "status_at_first_review": "changes-requested",
+      "issue": "Required-loop negative assertion searched for loop in diagnostic code but existing gate uses workflow_required.",
+      "resolution_requested": "Use the existing gate code or its documented meaning; do not invent a new diagnostic requirement."
+    },
+    {
+      "id": "WE-TEST-06",
+      "status_at_first_review": "changes-requested",
+      "issue": "Dogfood initially observed an executable without binding actual source/build inputs, and repeated the process for three mapping identities.",
+      "resolution_requested": "Bind native source, complete build inventory, exact executable and truthful receipt; validate receipt hashes before one shared --help observation. Compile outside runner.",
+      "latest_observation": "Manifest/input inventory/build guidance corrected; final provenance validation in runner pending."
+    },
+    {
+      "id": "WE-TEST-07",
+      "status_at_first_review": "changes-requested",
+      "issue": "Boundary coverage needed graceful SIGTERM versus abrupt uncertainty, current configuration identity at completion, and dirty user-file byte preservation.",
+      "resolution_requested": "Retain independent public-process tests for the supported interruption/resume path, pinned configuration drift, and exact user checkout bytes.",
+      "latest_observation": "Supported SIGTERM path drafted; drift and byte preservation finalization requested."
+    }
+  ],
+  "accepted_design_choices": [
+    "Actual local subprocess fixture with NDJSON/argv/stdin/cwd observations; no implementation imports or synthetic model/adoption claims.",
+    "Exact accepted-record predecessor-chain negative test distinguishes Git second-parent ancestry.",
+    "Existing legacy test bodies/helpers/manifests remain immutable; additive aggregate runner lists and executes the original 146 through the established NativeFacade.",
+    "Source/build provenance records are observations, not authenticated build or reproducibility claims."
+  ],
+  "remaining_gate": "Complete final stable coverage manifest, source/helper rereview, original146/historical preservation check, final approved review and frozen hashes. No implementation edits are approved by this draft review."
+}

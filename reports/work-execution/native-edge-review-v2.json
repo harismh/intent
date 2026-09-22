@@ -1,0 +1,79 @@
+{
+  "schema": "intent-independent-native-edge-review/1",
+  "reviewer": "/root/allium_work_host_architecture",
+  "verdict": "changes-requested",
+  "inputs": {
+    "reports/work-execution/implementation-build-v4.json": "d304138d28ba71d422eae53638c60ab08219d62679d54d0d7c851f4c3437ed81",
+    "reports/work-execution/implementation-full-v4.json": "eafbb548733cb1871f237ba332d69cb0647cf938d248d5852a1582fa41197568",
+    "reports/work-execution/edge-regressions/red-prefixed-build-v3.json": "df4ed6e5c656ac09103b512331f31002bffa3fc3857abbb58368949bf76bbeaf",
+    "reports/work-execution/edge-regressions/green-build-v4.json": "a065b1a9e8f4bc282e74ae2caa4fff9be3292086a8db7042206c6df22584bdf6",
+    "reports/work-execution/native-edge-review-v1.json": "25b90a032b16dbaa21a477104785a5563ddac67e41c6c2755d0f3c9d518ec12a",
+    "specs/harness/work-execution.allium": "32d946651a3290e41912b7cc2ef155e1ced772bc24a76990c6553b8f18d05998",
+    "WORK_EXECUTION.md": "3e9d04ac7c5fcfd580d2e9d3ad6513c466e1bad28ed60f447808160e3186bc94",
+    "native/src/work_execution.rs": "06491aaad08fee62f523dbf073b259043333aa6a73ef8a77b8154a926b4ffe79",
+    "native/src/codex_host.rs": "6338140167a89c120a3a593fd42a800829da57a3ae2419462e10b93b3f7d846b"
+  },
+  "verified_execution": {
+    "main": {
+      "tests": 189,
+      "failures": 0,
+      "errors": 0,
+      "baseline_changes": [],
+      "binary_sha256": "9d6c0a1515206df06e465b0f38fbf7941e6e2dfc189f0bdf19f33bba62a029d0"
+    },
+    "edge_regressions": {
+      "pre_fix_build_v3": "2 actual semantic assertion failures,0 errors",
+      "corrected_build_v4": "2 passes,0 errors",
+      "baseline_changes": []
+    }
+  },
+  "resolved_findings": [
+    {
+      "id": "WE-EDGE-01",
+      "resolution": "Same hold publication now durably sets cancellation_requested=true; actual public regression failed on v3 and passed on v4."
+    },
+    {
+      "id": "WE-EDGE-02",
+      "resolution": "Explicit fresh pending launch now checks all prior invocations quiescent and uses new fence/parent-null/base workspace. Actual missing-session regression failed on v3 and passed on v4; continuation keeps its separate exact-session contract."
+    },
+    {
+      "id": "WE-EDGE-03",
+      "resolution": "Pure no-output work-show now reads validated Git metadata without depending on unobstructed runtime paths. Mutations and effectful reads retain path gates; corresponding frozen main case passed in full v4."
+    }
+  ],
+  "findings": [
+    {
+      "id": "WE-EDGE-04",
+      "priority": "must-fix",
+      "source": "native/src/work_execution.rs: replay observation and observe retry boundary",
+      "canonical": "specs/harness/work-execution.allium: WorkAttempt transitions status, ObserveRunningHost, RetainUncertainHost",
+      "finding": "Replay validates owning identity/fence/workspace/session/cancellation but never validates old/new attempt status. A correctly fingerprinted, prefix-preserving appended observation may therefore revive stopped into running or uncertain, or regress running/uncertain into starting, contrary to the frozen state machine.",
+      "permitted_status_pairs": {
+        "starting": [
+          "starting",
+          "running",
+          "stopped",
+          "uncertain"
+        ],
+        "running": [
+          "running",
+          "stopped",
+          "uncertain"
+        ],
+        "uncertain": [
+          "uncertain",
+          "running",
+          "stopped"
+        ],
+        "stopped": [
+          "stopped"
+        ]
+      },
+      "profile_interpretation": "Same-state process/artifact observations are allowed; stopped is terminal as a status, not a newly invented prohibition on retaining later verified exit metadata. This finding does not broaden outcome/schema constraints.",
+      "concurrency_implication": "Source inspection permits a delayed same-fence owner progress publication after explicit recovery records a stopped/quiescent child. This is a plausible code interleaving, not an observed OS-race result. Terminal state must dominate stale non-stopped owner publication; actual late stopped exit evidence can still be sealed.",
+      "required_resolution": "Validate the transition table during replay; retain already-stopped current state when a live owner delivers stale non-stopped progress; never reopen or relaunch it. Independently review a separate additive public corruption-transition regression and retain exact pre-fix/fixed observations without altering existing freezes."
+    }
+  ],
+  "decision": "The full v4 green is real but insufficient to attest this missing contract boundary. Root retains the completed880-file snapshot as pre-fix evidence and has not launched the actual model trial.",
+  "independence": "This reviewer authored no tests, implementation, spec or controller. The independent weed agent separately identified the same transition gap."
+}

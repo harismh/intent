@@ -1,0 +1,289 @@
+{
+  "schema": "intent-targets/2",
+  "targets": [
+    {
+      "id": "python",
+      "command": [
+        "python3",
+        "implementations/python/python_tests.py"
+      ],
+      "artifacts": [
+        "implementations/python/python_app.py",
+        "implementations/python/python_tests.py"
+      ],
+      "bindings": {
+        "billing.create": "python_app.create_invoice",
+        "billing.issue": "python_app.issue_invoice",
+        "billing.invoice": "python_app.create_invoice:return",
+        "billing.surface": "python_app.billing",
+        "money.value": "python_app.money",
+        "arithmetic.sum": "python_app.total_values",
+        "arithmetic.total": "python_app.total_values:return",
+        "arithmetic.surface": "python_app.calculation",
+        "telemetry.record": "python_app.record_metric",
+        "telemetry.metric": "python_app.record_metric:return",
+        "telemetry.surface": "python_app.metrics"
+      },
+      "checks": [
+        {
+          "id": "arithmetic.sum",
+          "intent_id": "arithmetic.sum",
+          "covers": [
+            "behavior",
+            "rule-success.TotalValues",
+            "rule-entity-creation.TotalValues.1"
+          ],
+          "against": "50c8dc682ff6e701a8558c9c3d7e024633348bcb3b2d1b1e549be18fb926c4df"
+        },
+        {
+          "id": "arithmetic.surface",
+          "intent_id": "arithmetic.surface",
+          "covers": [
+            "behavior",
+            "surface-actor.Calculation",
+            "surface-provides.Calculation"
+          ],
+          "against": "50c8dc682ff6e701a8558c9c3d7e024633348bcb3b2d1b1e549be18fb926c4df"
+        },
+        {
+          "id": "arithmetic.total",
+          "intent_id": "arithmetic.total",
+          "covers": [
+            "behavior",
+            "invariant.Total.ExactTotal",
+            "invariant.Total.EmptyIsZero",
+            "entity-fields.Total"
+          ],
+          "against": "50c8dc682ff6e701a8558c9c3d7e024633348bcb3b2d1b1e549be18fb926c4df"
+        },
+        {
+          "id": "billing.create",
+          "intent_id": "billing.create",
+          "covers": [
+            "behavior",
+            "rule-success.CreateInvoice",
+            "rule-entity-creation.CreateInvoice.1"
+          ],
+          "against": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930"
+        },
+        {
+          "id": "billing.invoice",
+          "intent_id": "billing.invoice",
+          "covers": [
+            "behavior",
+            "when-presence.Invoice.issued_at",
+            "transition-edge.Invoice.draft.issued",
+            "transition-rejected.Invoice.status",
+            "transition-terminal.Invoice.status",
+            "entity-fields.Invoice"
+          ],
+          "against": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930"
+        },
+        {
+          "id": "billing.issue",
+          "intent_id": "billing.issue",
+          "covers": [
+            "behavior",
+            "rule-success.IssueInvoice",
+            "rule-failure.IssueInvoice.1",
+            "rule-failure.IssueInvoice.2",
+            "when-set.IssueInvoice.Invoice.issued_at"
+          ],
+          "against": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930"
+        },
+        {
+          "id": "billing.surface",
+          "intent_id": "billing.surface",
+          "covers": [
+            "behavior",
+            "surface-actor.Billing",
+            "surface-provides.Billing@1",
+            "surface-provides.Billing@2"
+          ],
+          "against": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930"
+        },
+        {
+          "id": "money.value",
+          "intent_id": "money.value",
+          "covers": [
+            "behavior",
+            "value-equality.Money",
+            "entity-fields.Money"
+          ],
+          "against": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930"
+        },
+        {
+          "id": "telemetry.metric",
+          "intent_id": "telemetry.metric",
+          "covers": [
+            "behavior",
+            "entity-fields.Metric"
+          ],
+          "against": "b68f5eff769cbc38e3d9053055ddacd64a4b34701460970ea4122f5469e7d8ce"
+        },
+        {
+          "id": "telemetry.record",
+          "intent_id": "telemetry.record",
+          "covers": [
+            "behavior",
+            "rule-success.RecordMetric",
+            "rule-entity-creation.RecordMetric.1"
+          ],
+          "against": "b68f5eff769cbc38e3d9053055ddacd64a4b34701460970ea4122f5469e7d8ce"
+        },
+        {
+          "id": "telemetry.surface",
+          "intent_id": "telemetry.surface",
+          "covers": [
+            "behavior",
+            "surface-actor.Metrics",
+            "surface-provides.Metrics"
+          ],
+          "against": "b68f5eff769cbc38e3d9053055ddacd64a4b34701460970ea4122f5469e7d8ce"
+        }
+      ]
+    },
+    {
+      "id": "javascript",
+      "command": [
+        "node",
+        "implementations/javascript/javascript_tests.mjs"
+      ],
+      "artifacts": [
+        "implementations/javascript/javascript_app.mjs",
+        "implementations/javascript/javascript_tests.mjs"
+      ],
+      "bindings": {
+        "billing.create": "javascript_app.createInvoice",
+        "billing.issue": "javascript_app.issueInvoice",
+        "billing.invoice": "javascript_app.createInvoice:return",
+        "billing.surface": "javascript_app.billing",
+        "money.value": "javascript_app.money",
+        "arithmetic.sum": "javascript_app.totalValues",
+        "arithmetic.total": "javascript_app.totalValues:return",
+        "arithmetic.surface": "javascript_app.calculation",
+        "telemetry.record": "javascript_app.recordMetric",
+        "telemetry.metric": "javascript_app.recordMetric:return",
+        "telemetry.surface": "javascript_app.metrics"
+      },
+      "checks": [
+        {
+          "id": "arithmetic.sum",
+          "intent_id": "arithmetic.sum",
+          "covers": [
+            "behavior",
+            "rule-success.TotalValues",
+            "rule-entity-creation.TotalValues.1"
+          ],
+          "against": "50c8dc682ff6e701a8558c9c3d7e024633348bcb3b2d1b1e549be18fb926c4df"
+        },
+        {
+          "id": "arithmetic.surface",
+          "intent_id": "arithmetic.surface",
+          "covers": [
+            "behavior",
+            "surface-actor.Calculation",
+            "surface-provides.Calculation"
+          ],
+          "against": "50c8dc682ff6e701a8558c9c3d7e024633348bcb3b2d1b1e549be18fb926c4df"
+        },
+        {
+          "id": "arithmetic.total",
+          "intent_id": "arithmetic.total",
+          "covers": [
+            "behavior",
+            "invariant.Total.ExactTotal",
+            "invariant.Total.EmptyIsZero",
+            "entity-fields.Total"
+          ],
+          "against": "50c8dc682ff6e701a8558c9c3d7e024633348bcb3b2d1b1e549be18fb926c4df"
+        },
+        {
+          "id": "billing.create",
+          "intent_id": "billing.create",
+          "covers": [
+            "behavior",
+            "rule-success.CreateInvoice",
+            "rule-entity-creation.CreateInvoice.1"
+          ],
+          "against": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930"
+        },
+        {
+          "id": "billing.invoice",
+          "intent_id": "billing.invoice",
+          "covers": [
+            "behavior",
+            "when-presence.Invoice.issued_at",
+            "transition-edge.Invoice.draft.issued",
+            "transition-rejected.Invoice.status",
+            "transition-terminal.Invoice.status",
+            "entity-fields.Invoice"
+          ],
+          "against": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930"
+        },
+        {
+          "id": "billing.issue",
+          "intent_id": "billing.issue",
+          "covers": [
+            "behavior",
+            "rule-success.IssueInvoice",
+            "rule-failure.IssueInvoice.1",
+            "rule-failure.IssueInvoice.2",
+            "when-set.IssueInvoice.Invoice.issued_at"
+          ],
+          "against": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930"
+        },
+        {
+          "id": "billing.surface",
+          "intent_id": "billing.surface",
+          "covers": [
+            "behavior",
+            "surface-actor.Billing",
+            "surface-provides.Billing@1",
+            "surface-provides.Billing@2"
+          ],
+          "against": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930"
+        },
+        {
+          "id": "money.value",
+          "intent_id": "money.value",
+          "covers": [
+            "behavior",
+            "value-equality.Money",
+            "entity-fields.Money"
+          ],
+          "against": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930"
+        },
+        {
+          "id": "telemetry.metric",
+          "intent_id": "telemetry.metric",
+          "covers": [
+            "behavior",
+            "entity-fields.Metric"
+          ],
+          "against": "b68f5eff769cbc38e3d9053055ddacd64a4b34701460970ea4122f5469e7d8ce"
+        },
+        {
+          "id": "telemetry.record",
+          "intent_id": "telemetry.record",
+          "covers": [
+            "behavior",
+            "rule-success.RecordMetric",
+            "rule-entity-creation.RecordMetric.1"
+          ],
+          "against": "b68f5eff769cbc38e3d9053055ddacd64a4b34701460970ea4122f5469e7d8ce"
+        },
+        {
+          "id": "telemetry.surface",
+          "intent_id": "telemetry.surface",
+          "covers": [
+            "behavior",
+            "surface-actor.Metrics",
+            "surface-provides.Metrics"
+          ],
+          "against": "b68f5eff769cbc38e3d9053055ddacd64a4b34701460970ea4122f5469e7d8ce"
+        }
+      ]
+    }
+  ]
+}

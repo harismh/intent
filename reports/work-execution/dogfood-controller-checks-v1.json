@@ -1,0 +1,26 @@
+{
+  "schema": "intent-dogfood-controller-checks/1",
+  "scope": "Disposable synthetic setup guard checks only; no model, work lifecycle, build, witness, or adoption claim",
+  "helper_sha256": "9e3aa83b946c24adb5c1fd5b0b333ea1a5f55ee239fd71c6e7d4fa716d6d8495",
+  "checks": [
+    {
+      "name": "dirty receipt projection rejected before materialization",
+      "passed": true,
+      "failure_retained": true
+    },
+    {
+      "name": "clean snapshot accepted and original AGENTS prefix retained",
+      "passed": true
+    },
+    {
+      "name": "retry retained a new failure without overwriting earlier evidence",
+      "passed": true,
+      "retained_runs": 2
+    },
+    {
+      "name": "guard rejects unauthorized original-source drift",
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

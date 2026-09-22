@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/rust-only-promotion-2026-09-21/validate_handoff.py",
+    "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/rust-only-promotion-2026-09-21/weed-v1/weed-result.json",
+    "/Users/hareisu/Developer/intent-prototype/vendor/allium/skills/allium/references/schemas/weed-result.schema.json"
+  ],
+  "exit_code": 0,
+  "record_sha256": "0091a4f79140b899b338f9270fcdc48bf6e48924e04e335bf4117d33df4d5844",
+  "schema_sha256": "556f1feb11fb57d10f8808b0bf03b61d897d8912c60e4ca6c9757253c1ad161a",
+  "validator_sha256": "1326fbef786ada65f7cfe6b884f499bcdd881a4a26610b990d9d3b0fb8b50040",
+  "stdout_sha256": "cbaf06e92720b7b7c56ef8ae140d37bf7cd1be8765563184daac53e0a366b97e",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "valid": true,
+  "method": "Reviewed coordination-only validator covers every keyword present in the pinned weed schema; unknown keywords fail."
+}

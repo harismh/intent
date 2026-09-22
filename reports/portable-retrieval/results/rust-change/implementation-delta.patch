@@ -1,0 +1,11 @@
+--- frozen-v1/main.rs
++++ adapted-v2/main.rs
+@@ -8,7 +8,7 @@
+ 
+ const SAFE_INTEGER: i64 = 9_007_199_254_740_991;
+ const MAX_DEPTH: usize = 64;
+-const LABEL_LIMIT: usize = 160;
++const LABEL_LIMIT: usize = 96;
+ const QUERY_FIELDS: [&str; 5] = [
+     "graph_fingerprint",
+     "basis_id",

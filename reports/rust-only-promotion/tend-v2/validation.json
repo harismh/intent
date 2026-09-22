@@ -1,0 +1,151 @@
+{
+  "schema": "intent-rust-only-tend-validation/1",
+  "phase": "tend",
+  "status": "complete",
+  "prior_partial_evidence": "reports/rust-only-promotion/tend-v1",
+  "inputs": {
+    "specs/harness/rust-only-promotion.allium": {
+      "sha256": "f0224a7d5939793d1ced69044dfb58a4dc22620b3a90aa641b878da3f4789671",
+      "mode": 420
+    },
+    "ALLIUM_SPEC.md": {
+      "sha256": "482592d987cea691839837dfd591c666b23b472ed18fef25df2ad9995d77f7e8",
+      "mode": 420
+    },
+    "MIGRATION.md": {
+      "sha256": "195ef850bac849a2ab5dc0c16f47e5a36a01757497c20fafba9c5b0b256cabcf",
+      "mode": 420
+    },
+    "README.md": {
+      "sha256": "23bcb44ddda9c418613fd1b2224326a79668c0dfb0bdf570ac99376109792b2f",
+      "mode": 384
+    },
+    "SPEC.md": {
+      "sha256": "9c6928cb94e50e2ca19cf70cf6af66b8e3e6015a09003b57b726a382b08e8f86",
+      "mode": 420
+    },
+    "WORKFLOW_SPEC.md": {
+      "sha256": "3af3a7f0f4799207cc2d642e9fbc5a0ee9b8a57131f828960357846de0104b14",
+      "mode": 420
+    },
+    "WORKSPACE_SPEC.md": {
+      "sha256": "3be8166b66a960a6025c282fa8b4668ed670fe7b4311f47c73917558be8da579",
+      "mode": 420
+    },
+    "WORK_EXECUTION.md": {
+      "sha256": "6e8a775e841abdff68c7cbc991c026849611769844d2b538f32b8d93278ac87a",
+      "mode": 420
+    },
+    "archive/README.md": {
+      "sha256": "f5fc80464ad36d2c75bf98b6b38d13c102a29078271f5ac7c8010b89d6605e98",
+      "mode": 420
+    },
+    "examples/billing/README.md": {
+      "sha256": "3c611937de8f14c0edf009ff8b119cfe492875137aa81111ed309eb6747193bb",
+      "mode": 420
+    },
+    "native/README.md": {
+      "sha256": "ed0cf7b51845bae33950a892bda6ba8fae6928c9f6d6d6b89fd11a261317267c",
+      "mode": 420
+    },
+    "specs/harness/README.md": {
+      "sha256": "f27237d503d3a16265a729cf958202bba79eff9155fba10bb859b735ba864856",
+      "mode": 420
+    },
+    "trials/portable-retrieval/README.md": {
+      "sha256": "8a11eb92c8e7ff7b90ed2746ee0b2064a57933014e3c861be5396bd92722e477",
+      "mode": 420
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/.tools/allium/bin/allium",
+        "check",
+        "specs/harness/rust-only-promotion.allium"
+      ],
+      "exit_code": 0,
+      "stdout": "check.stdout.json",
+      "stdout_sha256": "801c4c52c47f935bdc0b287cdf316025c51364f34ea8c0a61cb26b361b370d91",
+      "stderr": "check.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "diagnostics": [],
+      "findings": []
+    },
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/.tools/allium/bin/allium",
+        "analyse",
+        "specs/harness/rust-only-promotion.allium"
+      ],
+      "exit_code": 0,
+      "stdout": "analyse.stdout.json",
+      "stdout_sha256": "cc154ccec132c7286830d763c39d74b5cb8ed6b7d284a8b49a03b751b3732a21",
+      "stderr": "analyse.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "diagnostics": [],
+      "findings": []
+    },
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/.tools/allium/bin/allium",
+        "model",
+        "specs/harness/rust-only-promotion.allium"
+      ],
+      "exit_code": 0,
+      "stdout": "model.stdout.json",
+      "stdout_sha256": "f066f82c2c541ebcea324abe172ec3c4ef80e1a8cdf7474dddc3dedcd0720f45",
+      "stderr": "model.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "diagnostics": [],
+      "findings": []
+    },
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/.tools/allium/bin/allium",
+        "plan",
+        "specs/harness/rust-only-promotion.allium"
+      ],
+      "exit_code": 0,
+      "stdout": "plan.stdout.json",
+      "stdout_sha256": "ba8df2761045a79dbb615487a43e4c5a68466ecb1cdb3e881f39acaac22d8ea1",
+      "stderr": "plan.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "diagnostics": [],
+      "findings": []
+    }
+  ],
+  "scope_limits": [
+    "The module is a current process-boundary contract, with no lifecycle controller or service implementation.",
+    "The five generated planner obligations do not enumerate all nine prose invariants/guarantees; RP-01 through RP-05 reconcile those boundaries.",
+    "No tests, runtime removal, bridge changes, archive packaging or native build occurred in tend."
+  ],
+  "preservation": {
+    "baseline_path": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/rust-only-promotion-2026-09-21/before.json",
+    "baseline_sha256": "53c5b9bd2d0a4001d265f40f0d13647df9714fd45b60e9294721533cf43f844d",
+    "changed_existing_paths": [
+      "ALLIUM_SPEC.md",
+      "MIGRATION.md",
+      "README.md",
+      "SPEC.md",
+      "WORKFLOW_SPEC.md",
+      "WORKSPACE_SPEC.md",
+      "WORK_EXECUTION.md",
+      "archive/README.md",
+      "examples/billing/README.md",
+      "native/README.md",
+      "specs/harness/README.md",
+      "trials/portable-retrieval/README.md"
+    ],
+    "unexpected_changed_paths": [],
+    "missing_baseline_paths": [],
+    "old_reports_checked": 790,
+    "historical_spec_sha256": "b421fc2ffb67c83110b9b6b7aeebc3a3fb59e39e29fe8728c2066646e101401e",
+    "head": "16e415f1dcc7237909f19a41e1e0018ade7688c6",
+    "refs": "16e415f1dcc7237909f19a41e1e0018ade7688c6 refs/heads/exercise/02-alternative-models\n16e415f1dcc7237909f19a41e1e0018ade7688c6 refs/heads/exercise/05-changing-basis\n16e415f1dcc7237909f19a41e1e0018ade7688c6 refs/heads/exercise/06-disputed-intent\n16e415f1dcc7237909f19a41e1e0018ade7688c6 refs/heads/main\n",
+    "index_sha256": "26c38a9416d37162bf44958e68c199c1b827a6ceff0aee755bf34e09cb7a4058",
+    "installed_binary_sha256": "dfcaa8164e45923a6ff690ab4b8a7ddd2bf4db0827f4e2affe79286ab4f7addc",
+    "all_preservation_checks_passed": true
+  },
+  "open_questions": []
+}

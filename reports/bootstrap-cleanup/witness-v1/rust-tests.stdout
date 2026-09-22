@@ -1,0 +1,15 @@
+
+running 10 tests
+test installs_pinned_vendored_cli_without_python_and_records_actual_bytes ... ok
+test rejects_modified_vendored_source_before_build_and_preserves_installation ... ok
+test failed_build_preserves_existing_binary_and_receipt ... ok
+test accepts_clean_pinned_checkout_without_changing_its_git_state ... ok
+test reports_invalid_arguments_and_installation_io_failures ... ok
+test wrong_or_unsuccessful_version_cannot_replace_existing_installation ... ok
+test rejects_receipt_lock_mismatch_and_declared_upstream_modifications ... ok
+test rejects_undeclared_duplicate_escaping_and_symlink_source_paths ... ok
+test rejects_wrong_revision_and_dirty_checkout ... ok
+test rejects_source_changes_during_build ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.21s
+

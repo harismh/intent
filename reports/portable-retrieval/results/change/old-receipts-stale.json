@@ -1,0 +1,26 @@
+[
+  {
+    "language": "go",
+    "old_receipt_against_changed_spec": {
+      "schema": "intent-loop-status/1",
+      "receipt": "0e244a8e96a04840c8bd63517e127a726573ef5f9f74848a70d68caac72943be",
+      "freshness": "stale",
+      "status": "witness-pass",
+      "blockers": [],
+      "adoption": "requires-explicit-git-decision",
+      "assurance": "unsigned-local-workflow-observation; semantic phase judgments are not formal proofs"
+    }
+  },
+  {
+    "language": "rust",
+    "old_receipt_against_changed_spec": {
+      "schema": "intent-loop-status/1",
+      "receipt": "e992e26a22a9ecabf86b67e733663dd8c5705f217413cf46323c4931d9f2699c",
+      "freshness": "stale",
+      "status": "witness-pass",
+      "blockers": [],
+      "adoption": "requires-explicit-git-decision",
+      "assurance": "unsigned-local-workflow-observation; semantic phase judgments are not formal proofs"
+    }
+  }
+]

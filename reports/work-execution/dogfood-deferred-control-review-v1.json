@@ -1,0 +1,61 @@
+{
+  "schema": "intent-independent-procedural-review/1",
+  "created_at": "2026-09-21T02:42:03.988868+00:00",
+  "verdict": "approved",
+  "reviewer": "/root/allium_work_host_architecture",
+  "author": "/root/allium_propagate_work_execution",
+  "manifest": "reports/work-execution/dogfood-deferred-control-manifest-v1.json",
+  "manifest_sha256": "97c294c223354802489158c1d1aa10d6cc8fe7ebb3ad25733fadb1e512155bd5",
+  "scope": "Additive fresh macOS actual-trial controller; deferred observed cessation and narrow runtime-lock cleanup",
+  "findings": [],
+  "assessment": [
+    "The supplement imports the exact frozen original controller. Its manifest pins28 procedural inputs plus the already approved external snapshot helper. Canonical work behavior, template, 45-second guidance, pinned Allium routing, host sandbox and explicit session resumption are unchanged.",
+    "Each stage retains its own profile, exact supplement/manifest/base-helper and native-driver identities in the external control directory. Recovery and continuation require supplement-origin successful prerequisite records and exact current attempt/fence/workspace/session. The failed old v2 stage cannot satisfy these gates or be relabelled successful.",
+    "Actual process observations use the macOS PROC_PIDTBSDINFO136-byte ABI and microsecond start identity before and after scoped ps/session reads. I checked the structure against the retained local SDK proc_info.h. Global reads contain PID/parent metadata only; command lines are read only for the owned tree or already attributed identities.",
+    "Each complete snapshot shares at most five seconds, bounded by the remaining observation budget, and at most128 selected identities. Explicit ps exit1 with empty stdout/stderr plus ESRCH is absence; an observed disappearance receives a bounded confirmation. Malformed/empty output, permission failure, changed non-null birth, changed live command/group/session or partial deadline exhaustion cannot certify cessation.",
+    "The actual owned launch method still requires changed scoped source, the exact readiness marker, durable and raw saved-session observations and a visible goal-bearing Codex child. It sends SIGTERM only through its own live supervisor Popen handle and retains its exit1. No stored PID or detached descendant is signalled.",
+    "After supervisor exit, native uncertain/nonquiescent with supervisor_interrupted and non-success may produce a specifically named quiescence-pending stage. A native stopped/quiescent claim concurrent with independently remaining known processes fails. This is observed controller progress, not completed cleanup or permission to resume.",
+    "The separate observe-cessation stage performs no native state mutation or signals. It records complete scoped observations and requires absence or a same-birth/group/session zombie for each known identity. A bounded timeout retains failure evidence. The recover stage independently repeats cessation, then invokes public work-recover with fresh revision/fence; exact identity continuity, pending work and stopped/quiescent state remain required.",
+    "Recovery may retain cancelled, unknown or failed outcome without inventing model success. The current managed workspace must then have an actual source-matching build receipt before explicit exact-session resume. The original phase, checkpoint, independent witness, ingestion, Git review/adoption, candidate handoff and accepted-decision completion gates remain in force.",
+    "The new cleanup-review-lock stage is limited to a marked disposable base before any work ref. It binds the actual requirement/baseline/review records, nonblockingly holds both controller and native advisory locks through verified NOFOLLOW regular/current-user/single-link descriptors, archives the exact empty runtime file, and removes only that untracked pathname. Full authored byte/mode inventory, HEAD, all refs, index, configuration, marker, governance and retained input hashes must match before and after.",
+    "The lock stage generalizes the separately approved one-time v2 runtime cleanup without changing source classification or ignores. Its cooperative-lock limit is explicit: root must not run an unrelated metadata command concurrently.",
+    "The final checks-v4 bind the final helper/checker bytes and retain15 pure/mocked guards plus actual observations of the checker and its naturally exiting two-second child. They are procedural evidence only, add no behavioral test IDs and establish no actual native/controller/model/witness/adoption outcome."
+  ],
+  "resolved_preapproval_findings": [
+    "Replaced seconds-only actual-process identity with independently read microsecond OS birth; lstart is display corroboration.",
+    "Made global/scoped parsing and absence fail closed, bounded all snapshots with shared deadlines, and added a128-identity cap.",
+    "Confirmed ordinary disappearance through a bounded read-only absence recheck while rejecting non-null birth changes and permission ambiguity.",
+    "Required the native interruption diagnostic in the uncertain launch result; retained later recovery unknown outcome.",
+    "Retained earlier procedural check versions as historical evidence; final checks-v4 match the final inputs."
+  ],
+  "execution_prerequisites": [
+    "Use a fresh full source snapshot and external control directory after the corrected native source passes193 pre-help cases and independent source/weed review. Preserve old failed v2 trial bytes.",
+    "The actual newly materialized baseline/build/guidance pins still require a real independent intent-test-design-review/2 before registration. This procedural approval is not that actual review.",
+    "Run setup and metadata stages serially. Read and retain each actual stage result; a failed or uncertain prerequisite cannot be replaced by a fabricated success record.",
+    "Keep readiness, cessation, recovery, model outcome, source-bound final194 cases, native witness, explicit adoption and exact work completion as separate observed facts."
+  ],
+  "validation": {
+    "declared_files": 28,
+    "external_snapshot_helper_count": 1,
+    "input_changes": [],
+    "failed_v2_artifact_changes": [],
+    "independent_python_parse_count": 2,
+    "procedural_checks": "reports/work-execution/dogfood-deferred-controller-checks-v4.json",
+    "procedural_checks_sha256": "62ae39b061cb05d508246c6c20f85da7a42365d7ace5e0fa62e7abea670a9002",
+    "prior_frozen_file_counts": [
+      704,
+      23,
+      16,
+      187,
+      187,
+      188
+    ],
+    "prior_frozen_changes": []
+  },
+  "limits": [
+    "This controller profile is macOS only. The native adapter may support other platforms, but this review makes no such procedural portability claim.",
+    "Birth-bound scoped observations cover observed identities; they do not establish universal containment or discover every unobserved descendant.",
+    "The reviewer ran no controller/host stage, sent no process signal, and wrote no implementation, test, fixture, guidance or helper byte.",
+    "This approves exact procedural inputs for later authorized execution. It does not declare native correction, actual interruption/resumption, convergence, witness or adoption complete."
+  ]
+}

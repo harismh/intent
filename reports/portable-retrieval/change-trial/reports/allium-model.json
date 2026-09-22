@@ -1,0 +1,199 @@
+{
+  "diagnostics": [],
+  "value_types": [
+    {
+      "fields": [
+        {
+          "name": "schema",
+          "type_expr": "String"
+        },
+        {
+          "name": "graph_fingerprint",
+          "type_expr": "String"
+        },
+        {
+          "name": "basis_id",
+          "optional": true,
+          "type_expr": "String?"
+        },
+        {
+          "name": "purpose",
+          "type_expr": "String"
+        },
+        {
+          "name": "focus",
+          "type_expr": "List<String>"
+        },
+        {
+          "name": "max_definitions",
+          "optional": true,
+          "type_expr": "Integer?"
+        },
+        {
+          "name": "scope",
+          "type_expr": "List<String>"
+        },
+        {
+          "name": "nodes",
+          "type_expr": "List<Any>"
+        },
+        {
+          "name": "edges",
+          "type_expr": "List<Any>"
+        },
+        {
+          "name": "complete",
+          "type_expr": "Boolean"
+        },
+        {
+          "name": "frontier",
+          "type_expr": "List<Any>"
+        },
+        {
+          "name": "id",
+          "type_expr": "String"
+        }
+      ],
+      "name": "Selection"
+    },
+    {
+      "fields": [
+        {
+          "name": "schema",
+          "type_expr": "String"
+        },
+        {
+          "name": "graph_fingerprint",
+          "type_expr": "String"
+        },
+        {
+          "name": "basis_id",
+          "optional": true,
+          "type_expr": "String?"
+        },
+        {
+          "name": "purpose",
+          "type_expr": "String"
+        },
+        {
+          "name": "focus",
+          "type_expr": "List<String>"
+        },
+        {
+          "name": "max_definitions",
+          "optional": true,
+          "type_expr": "Integer?"
+        },
+        {
+          "name": "max_bytes",
+          "type_expr": "Integer"
+        },
+        {
+          "name": "query_id",
+          "type_expr": "String"
+        },
+        {
+          "name": "closure",
+          "type_expr": "Any"
+        },
+        {
+          "name": "authority",
+          "type_expr": "Any"
+        },
+        {
+          "name": "index",
+          "type_expr": "Any"
+        },
+        {
+          "name": "id",
+          "type_expr": "String"
+        }
+      ],
+      "name": "Packet"
+    },
+    {
+      "fields": [
+        {
+          "name": "schema",
+          "type_expr": "String"
+        },
+        {
+          "name": "packet_id",
+          "type_expr": "String"
+        },
+        {
+          "name": "query_id",
+          "type_expr": "String"
+        },
+        {
+          "name": "graph_fingerprint",
+          "type_expr": "String"
+        },
+        {
+          "name": "resource",
+          "type_expr": "String"
+        },
+        {
+          "name": "max_bytes",
+          "type_expr": "Integer"
+        },
+        {
+          "name": "encoding",
+          "type_expr": "`json-items` | `json-text`"
+        },
+        {
+          "name": "offset",
+          "type_expr": "Integer"
+        },
+        {
+          "name": "total",
+          "type_expr": "Integer"
+        },
+        {
+          "name": "items",
+          "type_expr": "List<Any> when encoding = `json-items`"
+        },
+        {
+          "name": "text",
+          "type_expr": "String when encoding = `json-text`"
+        },
+        {
+          "name": "next_cursor",
+          "optional": true,
+          "type_expr": "String?"
+        },
+        {
+          "name": "id",
+          "type_expr": "String"
+        }
+      ],
+      "name": "Page"
+    },
+    {
+      "fields": [
+        {
+          "name": "schema",
+          "type_expr": "String"
+        },
+        {
+          "name": "packet_id",
+          "type_expr": "String"
+        },
+        {
+          "name": "status",
+          "type_expr": "current | stale"
+        },
+        {
+          "name": "reasons",
+          "type_expr": "List<String>"
+        },
+        {
+          "name": "authority",
+          "type_expr": "String"
+        }
+      ],
+      "name": "Freshness"
+    }
+  ],
+  "version": 3
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "intent-review-governance-test-preservation/1",
+  "previous_tests_sha256": "7dc9918b7de8e1e0cff408d1d91badf2bda7474898908fa20e1146d7695c3cdf",
+  "current_tests_sha256": "6bf0f95fc5d122a60a7291d9790327bb0fceac1345e62f93b7153e04cb2cb949",
+  "unchanged_old_method_count": 58,
+  "unchanged_original_test_count": 35,
+  "added_methods": [
+    "adopt_profile_after_legacy_initialization",
+    "ignored_dependency_baseline",
+    "reviewed_output_aliases",
+    "test_adopted_late_opt_in_remains_required_at_both_git_boundaries",
+    "test_adopted_late_opt_in_remains_required_at_local_boundaries",
+    "test_broad_target_approval_allows_independently_prepared_narrow_checkpoint",
+    "test_broad_target_approval_allows_narrow_implementation_request",
+    "test_direct_baselines_require_canonical_runner_cwd",
+    "test_incoming_baseline_output_cannot_overwrite_newly_declared_dependency",
+    "test_manifest_relocation_changes_runner_baseline_and_requires_review",
+    "test_readonly_outputs_cannot_overwrite_ignored_reviewed_dependency_or_alias"
+  ],
+  "added_tests": [
+    "test_adopted_late_opt_in_remains_required_at_both_git_boundaries",
+    "test_adopted_late_opt_in_remains_required_at_local_boundaries",
+    "test_broad_target_approval_allows_independently_prepared_narrow_checkpoint",
+    "test_broad_target_approval_allows_narrow_implementation_request",
+    "test_direct_baselines_require_canonical_runner_cwd",
+    "test_incoming_baseline_output_cannot_overwrite_newly_declared_dependency",
+    "test_manifest_relocation_changes_runner_baseline_and_requires_review",
+    "test_readonly_outputs_cannot_overwrite_ignored_reviewed_dependency_or_alias"
+  ],
+  "added_helpers": [
+    "adopt_profile_after_legacy_initialization",
+    "ignored_dependency_baseline",
+    "reviewed_output_aliases"
+  ],
+  "runner_unchanged": true,
+  "check": "Every preexisting method source segment is byte-for-byte identical; original102 sources remain bound to immutable historical manifest."
+}

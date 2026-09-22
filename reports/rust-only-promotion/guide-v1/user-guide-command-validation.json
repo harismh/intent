@@ -1,0 +1,389 @@
+{
+  "schema": "intent-user-guide-command-validation/1",
+  "scope": "Actual executions of introductory read/verify/context/preparation/scaffolding commands and isolated native demo. Work/review lifecycle templates are documented from local contracts and are not claimed as a new live agent run.",
+  "artifact_directory": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-user-guide-irogvyvy",
+  "commands": [
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/bin/intent",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "00-version.stdout",
+      "stderr": "00-version.stderr",
+      "stdout_sha256": "e049f05225cdaeced8e6b0e155719457f937896b13a4b25700836cc33132907c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/bin/intent",
+        "discover",
+        "--root",
+        "examples/billing"
+      ],
+      "exit_code": 0,
+      "stdout": "01-discover.stdout",
+      "stderr": "01-discover.stderr",
+      "stdout_sha256": "a8fa4593c68d439107a2b60ba776eb575ea645c79b26357c6e3fa9b2da53443c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/bin/intent",
+        "workspace-view",
+        "--root",
+        "examples/billing",
+        "--by",
+        "context"
+      ],
+      "exit_code": 0,
+      "stdout": "02-workspace-view.stdout",
+      "stderr": "02-workspace-view.stderr",
+      "stdout_sha256": "20de4c42f8da02d7b14be67abc992c7ad4b0b9973ad4f2bf55020eaa66765256",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/bin/intent",
+        "workspace-view",
+        "--root",
+        "examples/billing",
+        "--by",
+        "lifecycle"
+      ],
+      "exit_code": 0,
+      "stdout": "03-workspace-view.stdout",
+      "stderr": "03-workspace-view.stderr",
+      "stdout_sha256": "9f4f8e5decfcef4936b9582757c6d2329e279fd34d31bf4dd3c59ae0797cd7a5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/bin/intent",
+        "lower",
+        "--project",
+        "examples/billing/project.json",
+        "--output",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-user-guide-irogvyvy/module.json"
+      ],
+      "exit_code": 0,
+      "stdout": "04-lower.stdout",
+      "stderr": "04-lower.stderr",
+      "stdout_sha256": "0ef22a98e9c142de9d6405f55b1594d34f263a5f731df2d5d19d865f39cca6ab",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/bin/intent",
+        "module-check",
+        "--module",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-user-guide-irogvyvy/module.json"
+      ],
+      "exit_code": 0,
+      "stdout": "05-module-check.stdout",
+      "stderr": "05-module-check.stderr",
+      "stdout_sha256": "6afbe562b44f7705d87c52fff6f57b220b515bcd969b1f61b5e0f5bad278b02e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/bin/intent",
+        "requirements",
+        "--project",
+        "examples/billing/project.json",
+        "--output",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-user-guide-irogvyvy/requirements.json"
+      ],
+      "exit_code": 0,
+      "stdout": "06-requirements.stdout",
+      "stderr": "06-requirements.stderr",
+      "stdout_sha256": "4685281ab86d34ef4de779d16f69db4050c3958180d6969bf82a4104861bd894",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/bin/intent",
+        "verify",
+        "--project",
+        "examples/billing/project.json",
+        "--manifest",
+        "examples/billing/targets.json",
+        "--output",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-user-guide-irogvyvy/evidence.json"
+      ],
+      "exit_code": 0,
+      "stdout": "07-verify.stdout",
+      "stderr": "07-verify.stderr",
+      "stdout_sha256": "4fc0e42851530cd908c693f327421582c0cc08c4ed977fd4d48ec4862d1e1915",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/bin/intent",
+        "check",
+        "--project",
+        "examples/billing/project.json",
+        "--manifest",
+        "examples/billing/targets.json",
+        "--evidence",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-user-guide-irogvyvy/evidence.json"
+      ],
+      "exit_code": 0,
+      "stdout": "08-check.stdout",
+      "stderr": "08-check.stderr",
+      "stdout_sha256": "4bbf96db888e44f25568376c7e179c098bdc5298cf1ac93a48088c3da5188633",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/bin/intent",
+        "plan",
+        "--project",
+        "examples/billing/project.json",
+        "--manifest",
+        "examples/billing/targets.json",
+        "--evidence",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-user-guide-irogvyvy/evidence.json"
+      ],
+      "exit_code": 0,
+      "stdout": "09-plan.stdout",
+      "stderr": "09-plan.stderr",
+      "stdout_sha256": "d6518335eebbda3dd3f8da4c27564cdee43382ee96ceb40610ead6009c873d68",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/bin/intent",
+        "graph",
+        "--project",
+        "examples/billing/project.json",
+        "--manifest",
+        "examples/billing/targets.json",
+        "--evidence",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-user-guide-irogvyvy/evidence.json",
+        "--output",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-user-guide-irogvyvy/graph.json"
+      ],
+      "exit_code": 0,
+      "stdout": "10-graph.stdout",
+      "stderr": "10-graph.stderr",
+      "stdout_sha256": "71aa4b72b8ff4f0f9232661c140523ca99540ba1ad8c88af9fa826ac12cf39f7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/bin/intent",
+        "graph-check",
+        "--graph",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-user-guide-irogvyvy/graph.json"
+      ],
+      "exit_code": 0,
+      "stdout": "11-graph-check.stdout",
+      "stderr": "11-graph-check.stderr",
+      "stdout_sha256": "cdd59d799202884cf0dcc70d03b1718a17a5a82295155dcd245d209a5a468b60",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/bin/intent",
+        "trace",
+        "--graph",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-user-guide-irogvyvy/graph.json",
+        "--intent",
+        "billing.issue"
+      ],
+      "exit_code": 0,
+      "stdout": "12-trace.stdout",
+      "stderr": "12-trace.stderr",
+      "stdout_sha256": "87207c380d4cbe0fdc8a37ee8649d5725be9b345c597fc64e9c0168564e92255",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/bin/intent",
+        "context",
+        "--graph",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-user-guide-irogvyvy/graph.json",
+        "--focus",
+        "billing.issue",
+        "--purpose",
+        "implementation",
+        "--output",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-user-guide-irogvyvy/context.json"
+      ],
+      "exit_code": 0,
+      "stdout": "13-context.stdout",
+      "stderr": "13-context.stderr",
+      "stdout_sha256": "b92bdedcea55f0dd73f27e39a40854032c3c453f215a87c14527aa585c0f8719",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/bin/intent",
+        "context-check",
+        "--graph",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-user-guide-irogvyvy/graph.json",
+        "--packet",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-user-guide-irogvyvy/context.json"
+      ],
+      "exit_code": 0,
+      "stdout": "14-context-check.stdout",
+      "stderr": "14-context-check.stderr",
+      "stdout_sha256": "f0aaeec2c2f8f7e6386e25170025f7aea816f3bf53811d7f9dab187dd30c8e2c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/bin/intent",
+        "context-read",
+        "--graph",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-user-guide-irogvyvy/graph.json",
+        "--packet",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-user-guide-irogvyvy/context.json",
+        "--resource",
+        "scope"
+      ],
+      "exit_code": 0,
+      "stdout": "15-context-read.stdout",
+      "stderr": "15-context-read.stderr",
+      "stdout_sha256": "7185f6305a65fcc002e3ea31c906bddd6dc0f0ee7f639c32372633d9d51e1a80",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/bin/intent",
+        "workspace-init",
+        "--root",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-user-guide-irogvyvy/new-project",
+        "--namespace",
+        "commerce"
+      ],
+      "exit_code": 0,
+      "stdout": "16-workspace-init.stdout",
+      "stderr": "16-workspace-init.stderr",
+      "stdout_sha256": "be4cb6613ff3b5848c35abc9aa1572705d269284f3e94fbd0b73340747b18e3a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/bin/intent",
+        "loop-prepare",
+        "--root",
+        "examples/billing",
+        "--goal",
+        "Implement reviewed billing and exact-total behavior",
+        "--slug",
+        "guide-trial",
+        "--focus",
+        "billing.refinement.issue",
+        "--focus",
+        "arithmetic.refinement.sum",
+        "--target",
+        "python",
+        "--target",
+        "javascript",
+        "--output",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-user-guide-irogvyvy/request.json"
+      ],
+      "exit_code": 0,
+      "stdout": "17-loop-prepare.stdout",
+      "stderr": "17-loop-prepare.stderr",
+      "stdout_sha256": "53ad57a4025664c699f9a9aa09549641dd0d439cd442d7935ab5807bb5ff8bbe",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/bin/intent",
+        "loop-read",
+        "--root",
+        "examples/billing",
+        "--request",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-user-guide-irogvyvy/request.json",
+        "--resource",
+        "scope"
+      ],
+      "exit_code": 0,
+      "stdout": "18-loop-read.stdout",
+      "stderr": "18-loop-read.stderr",
+      "stdout_sha256": "bdace2c201e4f6b0b9194d56e200f341ddc7e429daa3424a64fc53f72f8948c3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/bin/intent",
+        "discover",
+        "--root",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-user-guide-irogvyvy/new-project"
+      ],
+      "exit_code": 0,
+      "stdout": "supplement-00-discover.stdout",
+      "stderr": "supplement-00-discover.stderr",
+      "stdout_sha256": "be4cb6613ff3b5848c35abc9aa1572705d269284f3e94fbd0b73340747b18e3a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/bin/intent",
+        "loop-prepare",
+        "--root",
+        "examples/billing",
+        "--goal",
+        "Implement the reviewed billing and exact-total behavior",
+        "--slug",
+        "billing-totals",
+        "--phase",
+        "propagate",
+        "--focus",
+        "billing.refinement.issue",
+        "--focus",
+        "arithmetic.refinement.sum",
+        "--target",
+        "python",
+        "--target",
+        "javascript",
+        "--output",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-user-guide-irogvyvy/propagation-request.json"
+      ],
+      "exit_code": 0,
+      "stdout": "supplement-01-loop-prepare.stdout",
+      "stderr": "supplement-01-loop-prepare.stderr",
+      "stdout_sha256": "cfc27b1b29fdf7645eda8b60a755a7dc4f2bf148ce203d0981d00a2be3e5c52d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/bin/intent",
+        "context-read",
+        "--graph",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-user-guide-irogvyvy/graph.json",
+        "--packet",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-user-guide-irogvyvy/context.json",
+        "--resource",
+        "index",
+        "--max-bytes",
+        "8192"
+      ],
+      "exit_code": 0,
+      "stdout": "supplement-02-context-read.stdout",
+      "stderr": "supplement-02-context-read.stderr",
+      "stdout_sha256": "09d12835d7cdd7c8b8c24c4bd56dbecce06378cd345c297c01b2aa8dd90ea14a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/bin/intent",
+        "demo",
+        "--output",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-user-guide-irogvyvy/demo"
+      ],
+      "exit_code": 0,
+      "stdout": "supplement-03-demo.stdout",
+      "stderr": "supplement-03-demo.stderr",
+      "stdout_sha256": "c06d3b2029dfe4e2ef63793dbac78617408d505ac95ffb34a117ff271c84fe34",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "passed": 23,
+  "failed": 0,
+  "native_binary_sha256": "dfcaa8164e45923a6ff690ab4b8a7ddd2bf4db0827f4e2affe79286ab4f7addc"
+}

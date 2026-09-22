@@ -1,0 +1,10 @@
+{
+  "exit": 1,
+  "passed": 19,
+  "failed": 1,
+  "failing_group": "test_label_fallback_and_scalar_truncation",
+  "baseline_commit": "9914f50848510cc8a5fd2084cc382cfa03bf5fc2",
+  "binary_sha256": "221675dd3daa397f3b90d0efd1400cecd517d6b565c724db07639e5d2bfa4fd7",
+  "previous_source_sha256": "1326cdde6a54864d1b272ece4fdf94a195ce58390f45b57734f1e867f189e846",
+  "reason": "Reviewed 96-scalar labels fail against prior 160-scalar native implementation; 19 other groups still pass."
+}

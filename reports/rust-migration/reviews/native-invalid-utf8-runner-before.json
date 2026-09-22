@@ -1,0 +1,18 @@
+{
+  "scope": "Disposable target fixture with invalid UTF-8 byte ff in runner result details; no implementation/tests changed",
+  "binary_sha256": "993088f70bb0e1c599ad28d12ea1a60d8382985e5375db857d2b2de9f2643dbc",
+  "runner_source": "import json,sys\nr=json.load(sys.stdin)\nout={\"schema\":\"intent-test-results/1\",\"request_id\":r[\"request_id\"],\"results\":[{\"check_id\":c[\"id\"],\"outcome\":\"passed\",\"details\":\"INVALID_UTF8\"} for c in r[\"checks\"]]}\nsys.stdout.buffer.write(json.dumps(out).encode().replace(b\"INVALID_UTF8\",bytes([255])))\n",
+  "exit_code": 0,
+  "stderr": "",
+  "summary": {
+    "blocked": 0,
+    "failing": 0,
+    "passing-tests": 11
+  },
+  "observed_outcomes": [
+    "passing-tests"
+  ],
+  "observed_details": [
+    "\ufffd"
+  ]
+}

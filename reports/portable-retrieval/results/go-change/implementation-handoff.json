@@ -1,0 +1,19 @@
+{
+  "candidate_commit": "0ff105ee41144fbbed41ce93624b658c12ccde0b",
+  "branch": "trial-go-change",
+  "worktree": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/worktrees/go-change",
+  "implementation": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/worktrees/go-change/implementations/go/main.go",
+  "implementation_sha256": "d8601c6dfb120d370ef743da7f4f4a75d66cd807b4015eb6e45c1fd73b232eb3",
+  "binary": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/worktrees/go-change/.build/go/retrieval",
+  "binary_sha256": "a174ab28db83caa9f87b3522e2efbff9adad13a323b9264cc83f49e0e8a70242",
+  "frozen_at": "2026-09-20T02:17:22.573050+00:00",
+  "frozen_file_count": 27,
+  "frozen_files_unchanged": true,
+  "original_go_source_and_binary_unchanged": true,
+  "test_groups": 20,
+  "passed": 20,
+  "failed": 0,
+  "weed": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/results/go-change/weed.json",
+  "witness_written": false,
+  "convergence_claimed": false
+}

@@ -1,0 +1,156 @@
+{
+  "assurance": "template for reviewed test mappings; not implemented tests or evidence",
+  "graph_fingerprint": "6318c4ffe3d992924891f93c0b94c70ccfc1ed823755b707acd8d305090b2020",
+  "requirements": {
+    "help.invocation": [
+      {
+        "description": "Reviewed tests for this Allium declaration",
+        "id": "behavior",
+        "kind": "declaration"
+      }
+    ],
+    "help.show": [
+      {
+        "description": "Reviewed tests for this Allium declaration",
+        "id": "behavior",
+        "kind": "declaration"
+      },
+      {
+        "id": "rule-success.ShowHelp",
+        "kind": "allium-plan",
+        "upstream": {
+          "category": "rule_success",
+          "dependencies": {
+            "trigger_emissions": [
+              "HelpDisplayed"
+            ],
+            "trigger_source": "external"
+          },
+          "description": "Verify rule ShowHelp succeeds when all preconditions are met",
+          "id": "rule-success.ShowHelp",
+          "source_construct": "ShowHelp",
+          "source_span": {
+            "end": 386,
+            "start": 194
+          }
+        }
+      }
+    ],
+    "help.surface": [
+      {
+        "description": "Reviewed tests for this Allium declaration",
+        "id": "behavior",
+        "kind": "declaration"
+      },
+      {
+        "id": "surface-actor.HelpOutput",
+        "kind": "allium-plan",
+        "upstream": {
+          "category": "surface_actor",
+          "description": "Verify surface HelpOutput is accessible only to the specified actor",
+          "id": "surface-actor.HelpOutput",
+          "source_construct": "HelpOutput",
+          "source_span": {
+            "end": 824,
+            "start": 452
+          }
+        }
+      },
+      {
+        "id": "surface-provides.HelpOutput",
+        "kind": "allium-plan",
+        "upstream": {
+          "category": "surface_provides",
+          "description": "Verify provided operations on HelpOutput appear/hide based on when conditions",
+          "id": "surface-provides.HelpOutput",
+          "source_construct": "HelpOutput",
+          "source_span": {
+            "end": 543,
+            "start": 514
+          }
+        }
+      }
+    ]
+  },
+  "review_template": [
+    {
+      "against": "358699376052e15edcb9b2addac09d5e4be6a8030c77ff58f7b4a94bc153ecef",
+      "covers": [
+        "behavior"
+      ],
+      "id": "help.invocation",
+      "intent_id": "help.invocation"
+    },
+    {
+      "against": "358699376052e15edcb9b2addac09d5e4be6a8030c77ff58f7b4a94bc153ecef",
+      "covers": [
+        "behavior",
+        "rule-success.ShowHelp"
+      ],
+      "id": "help.show",
+      "intent_id": "help.show"
+    },
+    {
+      "against": "358699376052e15edcb9b2addac09d5e4be6a8030c77ff58f7b4a94bc153ecef",
+      "covers": [
+        "behavior",
+        "surface-actor.HelpOutput",
+        "surface-provides.HelpOutput"
+      ],
+      "id": "help.surface",
+      "intent_id": "help.surface"
+    }
+  ],
+  "schema": "intent-coverage-plan/1",
+  "subjects": [
+    {
+      "catalog_obligation": false,
+      "guidance": "Keep in context; review actor predicates through governing rules/surfaces.",
+      "id": "help.caller",
+      "kind": "actor",
+      "target_binding": false
+    },
+    {
+      "catalog_obligation": false,
+      "guidance": "Context or organizational declaration; not a direct behavioral obligation.",
+      "id": "help.goal.discovery",
+      "kind": "goal",
+      "target_binding": false
+    },
+    {
+      "catalog_obligation": true,
+      "guidance": "Review native tests against this behavioral declaration.",
+      "id": "help.invocation",
+      "kind": "entity",
+      "target_binding": true
+    },
+    {
+      "catalog_obligation": false,
+      "guidance": "Context or organizational declaration; not a direct behavioral obligation.",
+      "id": "help.module",
+      "kind": "module",
+      "target_binding": false
+    },
+    {
+      "catalog_obligation": false,
+      "guidance": "Context or organizational declaration; not a direct behavioral obligation.",
+      "id": "help.refinement.commands",
+      "kind": "refinement",
+      "target_binding": false
+    },
+    {
+      "catalog_obligation": true,
+      "guidance": "Review native tests against this behavioral declaration.",
+      "id": "help.show",
+      "kind": "rule",
+      "target_binding": true
+    },
+    {
+      "catalog_obligation": true,
+      "guidance": "Review native tests against this behavioral declaration.",
+      "id": "help.surface",
+      "kind": "surface",
+      "target_binding": true
+    }
+  ]
+}

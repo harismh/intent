@@ -1,0 +1,14 @@
+-- allium: 3
+entity Total {
+    values: List<Decimal>
+    amount: Decimal
+    invariant ExactTotal { this.amount = this.values.sum }
+    invariant EmptyIsZero { this.values.count != 0 or this.amount = 0 }
+}
+rule TotalValues {
+    when: TotalValues(values)
+    ensures: Total.created(values: values, amount: values.sum)
+}
+surface Calculation {
+    provides: TotalValues(values: List<Decimal>)
+}

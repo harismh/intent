@@ -1,0 +1,23 @@
+{
+  "schema": "intent-supplemental-regression-review/1",
+  "reviewer": "/root",
+  "test_author": "/root/allium_review_migration",
+  "reviewed_at": "2026-09-20T05:34:44.109461+00:00",
+  "verdict": "approved",
+  "rationale": "Finite independent counterexamples directly exercise existing output-protection and malformed-result requirements; no contract narrowing or assertion relaxation. Runtime fixes only. Existing131-file source/test freeze and102-case manifest remain unchanged.",
+  "regressions": [
+    {
+      "evidence": "reports/rust-migration/reviews/native-cli-tool-overwrite-before.json",
+      "sha256": "f04b2aa3b8efe482913028d31da0d28217681824c296c3388cbfafc4f60d59f7",
+      "requirement": "CLI-01",
+      "expected": "Exit2 before any mutation; every runtime input byte and Git registry/ref stays unchanged."
+    },
+    {
+      "evidence": "reports/rust-migration/reviews/native-invalid-utf8-runner-before.json",
+      "sha256": "42b7a6c45266295a21c172c0052fb9968fbac74030b731948fc25617d0a6e19c",
+      "requirement": "TEST-05",
+      "expected": "Malformed UTF8 in either runner stream blocks target evidence; malformed official-tool text is rejected explicitly."
+    }
+  ],
+  "counting": "Additional review probes, outside the102 declared conformance cases. Actual post-fix replay and full suite rerun are required."
+}

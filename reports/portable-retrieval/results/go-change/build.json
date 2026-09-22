@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "python3",
+    "build.py",
+    "go"
+  ],
+  "cwd": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/worktrees/go-change",
+  "environment": {
+    "GO": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/toolchains/go/go1.27.1.darwin-arm64/go/bin/go",
+    "GOTOOLCHAIN": "local",
+    "GOCACHE": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/toolchains/go/cache",
+    "GOENV": "off",
+    "GOWORK": "off",
+    "TEST_TELEMETRY_DIR": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/toolchains/go/telemetry",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "RETRIEVAL_COMMAND": "[\"/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/worktrees/go-change/.build/go/retrieval\"]"
+  },
+  "started_at": "2026-09-20T02:15:56.796583+00:00",
+  "elapsed_seconds": 0.3176645829807967,
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": ""
+}

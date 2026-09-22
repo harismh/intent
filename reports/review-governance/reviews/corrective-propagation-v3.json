@@ -1,0 +1,115 @@
+{
+  "schema": "intent-review-governance-corrective-propagation/1",
+  "created_at": "2026-09-20T12:43:27.466389+00:00",
+  "phase": "propagate",
+  "scope": "RG-WEED-05 only under unchanged canonical contract and guide",
+  "review_status": "pending-independent-test-design-freeze",
+  "native_fix_started": false,
+  "original_regression_count": 102,
+  "previous_governance_count": 43,
+  "current_governance_count": 44,
+  "full_expected_count": 146,
+  "added_cases": [
+    "test_review_governance.ReviewGovernance.test_legacy_registry_marker_cannot_hide_adopted_git_review_policy"
+  ],
+  "added_helpers": [],
+  "coverage_manifest": "reports/review-governance/test-coverage.json",
+  "coverage_manifest_sha256": "ea53cf51dae23b01a3f52c39ab8b236870e22051a3295f64863ccec43ad37f7c",
+  "propagate_result": "reports/review-governance/propagate-result-v3.json",
+  "propagate_result_sha256": "99e9b437ced51a7b90cf8b1786d2e804737c8a1edc2c3776778ec224b00ca3f7",
+  "preservation_proof": "reports/review-governance/reviews/corrective-test-preservation-v3.json",
+  "preservation_proof_sha256": "eb36e78d63544c812835ec908e4dc010bbe102625e10430d650790d19482147b",
+  "inputs_before": {
+    "tests/test_review_governance.py": "6bf0f95fc5d122a60a7291d9790327bb0fceac1345e62f93b7153e04cb2cb949",
+    "tests/run_review_governance.py": "9382ffcd6b04dabbcc2f85832a2227cb20c149ba5bf128c373e74c5b70c95390",
+    "reports/review-governance/test-coverage.json": "9894d36534b0f3d6dae6cac414602db4371717e14fa2c5147f841c3747e3034a",
+    "reports/review-governance/propagate-result.json": "1e61ff8da3284d7013d4feed2d6649397a75f397ad549b7c9e45b2cb3206444a",
+    "reports/review-governance/propagate-result-v2.json": "1e61ff8da3284d7013d4feed2d6649397a75f397ad549b7c9e45b2cb3206444a"
+  },
+  "inputs_after": {
+    "tests/test_review_governance.py": "87a2a1307142b4f78430bcdbf0d21b9212f1b85bf41e2303057225c4231def4b",
+    "tests/run_review_governance.py": "9382ffcd6b04dabbcc2f85832a2227cb20c149ba5bf128c373e74c5b70c95390",
+    "reports/review-governance/test-coverage.json": "ea53cf51dae23b01a3f52c39ab8b236870e22051a3295f64863ccec43ad37f7c",
+    "reports/review-governance/propagate-result.json": "99e9b437ced51a7b90cf8b1786d2e804737c8a1edc2c3776778ec224b00ca3f7",
+    "reports/review-governance/propagate-result-v2.json": "1e61ff8da3284d7013d4feed2d6649397a75f397ad549b7c9e45b2cb3206444a"
+  },
+  "independent_red": {
+    "path": "reports/review-governance/reviews/independent-shadow-red-v2.json",
+    "sha256": "f57fa1020f3cc3c719c848add8e9da923fb85e83c94ae6392089b6393404c4a7",
+    "observer": {
+      "kind": "agent",
+      "id": "/root/allium_review_integration_design"
+    },
+    "binary": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/review-governance-2026-09-20/intent-release-v2",
+    "binary_sha256": "03a60eec3687eac3f2b00ed4bded4cf0efed83ab45a332a7594f0f5917d690e5",
+    "test_source_sha256": "87a2a1307142b4f78430bcdbf0d21b9212f1b85bf41e2303057225c4231def4b",
+    "tests_run": 1,
+    "assertion_subcase_failures": 2,
+    "errors": 0,
+    "skips": 0,
+    "classification": "meaningful-semantic-red",
+    "summary": "A real late opt-in adoption followed by deleted governance correctly blocks both local boundaries. Adding root registry.json={} without changing accepted policy causes both boundaries to permit; the gate has no baseline/review. Restoring exact accepted governance permits valid recovery while marker remains.",
+    "reuse": "The independent reviewer already executed the exact appended source in a disposable local repository; this propagation record retains that exact result without repeating the execution."
+  },
+  "reconciliation": {
+    "total": 94,
+    "covered": 94,
+    "uncovered": 0
+  },
+  "reviewed_test_design": "Both public commands run before either denial assertion. Prior missing-profile denial establishes eligibility controls; HEAD/status/index/accepted ref are compared; restoring exact adopted records while the marker remains verifies valid recovery.",
+  "native_source_hashes_before": {
+    "native/src/allium.rs": "8183f4231d62eba0111237ecf5ff8024689cf85953ce5b8362ade10dea45f3e7",
+    "native/src/catalog.rs": "4f2fe9ca92452e01be3807fe60b3ad8284cf2b7502f4e77f9e191deb7731a4b1",
+    "native/src/cli.rs": "f2f7eb46fbd296a2ea025e9778a9247c0f71b185333f474cba236aa50a95bfb5",
+    "native/src/context_graph.rs": "c3bf7ae3605f221d28fa6158ad5e7725adcfdfe5a4daeadcf3412060d2a1f19f",
+    "native/src/demo.rs": "1c4818fa4fb9740a1932e93d7d686946313da6e187eb2420cbdb313a2865c502",
+    "native/src/frontend.rs": "b7e9255d490b4386138ff3915bf94c17dd7e5f6d3183ba8c5243a89592883e90",
+    "native/src/git_registry.rs": "547115c4dbfee12d64d89e5003ef2aea6ec729c0d5061d23a7dc558d6118335f",
+    "native/src/lib.rs": "169c5fa400c53fdbd399426f6048b6168da7de208a343aa3c4de6628e2e26def",
+    "native/src/linked.rs": "9fb1b06942e5f8d821c196a45d88591b7aa555d4838d83814e0a314ae6197b2b",
+    "native/src/main.rs": "ebce867a3f9d549d743c6de20241cd3267eb513f0ddf8c5de7255c37b6669f9f",
+    "native/src/query.rs": "65172d7bf44a4e02eccbc1ca681c7304c191ffc6b055502cf89dfc2afb2219fb",
+    "native/src/registry.rs": "967efa5de3a7bdda64760d9db4294c0016e6a554ef652a3bc8ed0f2ebc304210",
+    "native/src/retrieval.rs": "144864ee3ea3e57417c2ce0746fa95e6918a0b10e6735b764eb55505b898d191",
+    "native/src/review.rs": "938cd9fb0efe0e294fc90f5e58931d03971bb9614e8a10b5183f6d19666bfd3d",
+    "native/src/rpc.rs": "0f0fa91aa6b7273b7250dd15985bf4dc3aa14cc451cdc2ffd1b6360163239057",
+    "native/src/service.rs": "4ae48aa4772039159ed63e6871bf52af220621263ff64066f31f6d9869d9bb13",
+    "native/src/util.rs": "93f6638bff3efec211061980a4d2278f6d23c9247030e00c6c613c4b88dae03d",
+    "native/src/verification.rs": "66e80114c97333289a2a31f7b8cc3ac621a33a3b8309e2263872125d6a790c5e",
+    "native/src/workflow.rs": "0ed51ea6fb42e42a1720e8557172e6837937f900c270e0ef1c1dbf8f382187b5",
+    "native/src/workspace.rs": "5de0379824592661c69f69985bf6b58e88a749c9c3d4b8cde07f210923cada71"
+  },
+  "native_source_hashes_after": {
+    "native/src/allium.rs": "8183f4231d62eba0111237ecf5ff8024689cf85953ce5b8362ade10dea45f3e7",
+    "native/src/catalog.rs": "4f2fe9ca92452e01be3807fe60b3ad8284cf2b7502f4e77f9e191deb7731a4b1",
+    "native/src/cli.rs": "f2f7eb46fbd296a2ea025e9778a9247c0f71b185333f474cba236aa50a95bfb5",
+    "native/src/context_graph.rs": "c3bf7ae3605f221d28fa6158ad5e7725adcfdfe5a4daeadcf3412060d2a1f19f",
+    "native/src/demo.rs": "1c4818fa4fb9740a1932e93d7d686946313da6e187eb2420cbdb313a2865c502",
+    "native/src/frontend.rs": "b7e9255d490b4386138ff3915bf94c17dd7e5f6d3183ba8c5243a89592883e90",
+    "native/src/git_registry.rs": "547115c4dbfee12d64d89e5003ef2aea6ec729c0d5061d23a7dc558d6118335f",
+    "native/src/lib.rs": "169c5fa400c53fdbd399426f6048b6168da7de208a343aa3c4de6628e2e26def",
+    "native/src/linked.rs": "9fb1b06942e5f8d821c196a45d88591b7aa555d4838d83814e0a314ae6197b2b",
+    "native/src/main.rs": "ebce867a3f9d549d743c6de20241cd3267eb513f0ddf8c5de7255c37b6669f9f",
+    "native/src/query.rs": "65172d7bf44a4e02eccbc1ca681c7304c191ffc6b055502cf89dfc2afb2219fb",
+    "native/src/registry.rs": "967efa5de3a7bdda64760d9db4294c0016e6a554ef652a3bc8ed0f2ebc304210",
+    "native/src/retrieval.rs": "144864ee3ea3e57417c2ce0746fa95e6918a0b10e6735b764eb55505b898d191",
+    "native/src/review.rs": "938cd9fb0efe0e294fc90f5e58931d03971bb9614e8a10b5183f6d19666bfd3d",
+    "native/src/rpc.rs": "0f0fa91aa6b7273b7250dd15985bf4dc3aa14cc451cdc2ffd1b6360163239057",
+    "native/src/service.rs": "4ae48aa4772039159ed63e6871bf52af220621263ff64066f31f6d9869d9bb13",
+    "native/src/util.rs": "93f6638bff3efec211061980a4d2278f6d23c9247030e00c6c613c4b88dae03d",
+    "native/src/verification.rs": "66e80114c97333289a2a31f7b8cc3ac621a33a3b8309e2263872125d6a790c5e",
+    "native/src/workflow.rs": "0ed51ea6fb42e42a1720e8557172e6837937f900c270e0ef1c1dbf8f382187b5",
+    "native/src/workspace.rs": "5de0379824592661c69f69985bf6b58e88a749c9c3d4b8cde07f210923cada71"
+  },
+  "unchanged_spec_guide_runner": {
+    "tests/run_review_governance.py": "9382ffcd6b04dabbcc2f85832a2227cb20c149ba5bf128c373e74c5b70c95390",
+    "specs/harness/review-governance.allium": "fc122f68442f727df2eb3b0bf57ee4205132dc4ee33239fb0aacdcd69b9d8b4c",
+    "REVIEW_GOVERNANCE.md": "dd0a9d11cacec7acda4fff08e2351cd6b909440c53fb8504555d06b6a178c104"
+  },
+  "limits": [
+    "One bounded offline conformance case addresses one known requirement-persistence defect; two assertion failures do not imply two bugs.",
+    "Uses existing public CLI and saved local executable with synthetic records in disposable repositories only.",
+    "No native implementation, original43 test/helper body, runner, original102 source, canonical contract, guide or historical green/weed/review/freeze was edited.",
+    "Does not establish review adequacy, contributor authentication, undeclared dependency completeness or production authorization."
+  ]
+}

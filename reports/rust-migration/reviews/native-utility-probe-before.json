@@ -1,0 +1,24 @@
+{
+  "schema": "intent-bounded-code-review-probe/1",
+  "reviewer": "/root/allium_review_migration",
+  "library": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/rust-migration/project/native/target/debug/deps/libintent_harness-ea7473ac4cd6ffd8.rlib",
+  "library_sha256": "56692745028c401ee24c0ede455f28e0a5d533c6a0911fffa3dc2e29fecfc285",
+  "probe_source": "\nuse intent_harness::util::{run,TempDir};\nuse std::time::Instant;\nfn main(){\n let mode=std::env::args().nth(1).unwrap();\n if mode==\"temp-mode\" {\n  let d=TempDir::new(\"intent-review-mode-\").unwrap();\n  #[cfg(unix)] {use std::os::unix::fs::PermissionsExt;let mode=std::fs::metadata(d.path()).unwrap().permissions().mode()&0o777;println!(\"{{\\\"mode\\\":\\\"{:03o}\\\",\\\"path\\\":{:?}}}\",mode,d.path().to_string_lossy());}\n  return;\n }\n let command=if mode==\"pipe-exit\" {\"sleep 3 & printf sample\"} else {\"sleep 3 & sleep 3\"};\n let begin=Instant::now();let result=run(&[\"/bin/sh\".into(),\"-c\".into(),command.into()],None,None,1);\n match result {Ok(p)=>println!(\"{{\\\"elapsed_seconds\\\":{},\\\"ok\\\":true,\\\"status\\\":{}}}\",begin.elapsed().as_secs_f64(),p.status),Err(e)=>println!(\"{{\\\"elapsed_seconds\\\":{},\\\"ok\\\":false,\\\"code\\\":{}}}\",begin.elapsed().as_secs_f64(),e.detail[\"code\"])}\n}\n",
+  "results": {
+    "pipe-exit": {
+      "elapsed_seconds": 3.012795792,
+      "ok": true,
+      "status": 0
+    },
+    "pipe-kill": {
+      "elapsed_seconds": 3.00983175,
+      "ok": false,
+      "code": "process_timeout"
+    },
+    "temp-mode": {
+      "mode": "755",
+      "path": "/private/tmp/intent-review-mode-3647df099b2c0231eafccd2bb785cfc3"
+    }
+  },
+  "scope": "Finite three-second child process probes and temporary-directory permissions; no production source or frozen tests edited. Child sleeps terminate within three seconds; temporary probe and snapshot directory are removed."
+}

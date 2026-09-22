@@ -1,0 +1,16 @@
+{
+  "phase": "weed",
+  "mode": "check",
+  "verdict": "dirty",
+  "divergences": [
+    {
+      "subject": "Recovery owner identity ambiguity",
+      "classification": "code-bug",
+      "spec": "specs/harness/work-execution.allium:167-176 and WORK_EXECUTION.md:208-214 require uncertainty until trustworthy evidence proves process quiescence.",
+      "code": "native/src/codex_host.rs:180-185 collapses missing/invalid saved supervisor birth and unreadable current birth to false. recover at1366 then reconciles only the root and known descendants and may seal stopped at1396 without established owner cessation."
+    }
+  ],
+  "open_questions": [],
+  "artefacts": [],
+  "summary": "1 later divergence: recovery must preserve uncertainty when supervisor identity cannot prove owner cessation."
+}

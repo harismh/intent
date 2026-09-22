@@ -1,0 +1,36 @@
+{
+  "schema": "intent-witness-evidence/1",
+  "created_at": "2026-09-20T13:07:58.680776+00:00",
+  "goal_slug": "review-governance",
+  "tick": 3,
+  "witness": "/root/allium_review_integration_design",
+  "candidate_sha256": "8b18a652d85e27dfc32de4bbc611ca5fe0376723ed37e43156ef11bbd7e4b31a",
+  "frozen_baseline": {
+    "path": "reports/review-governance/reviews/frozen-baseline-v4.json",
+    "sha256": "33f75636ade7e8d37b0a66fc27e72b71e0dba0e7c567bdaa408ce523160efba8",
+    "verified_files": 121
+  },
+  "native_files_unchanged": 20,
+  "evidence": {
+    "reports/review-governance/witness/after.json": "55e130b0c92d67a1aae32feea41825c62bf4d7672a7b9dcff7549afd3d963e3b",
+    "reports/review-governance/witness/allium-analyse-execution.json": "96f5ef62a4e168cfff874f8920691cb5455f7db08fbad64771c2babdaeed8c5e",
+    "reports/review-governance/witness/allium-analyse.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/review-governance/witness/allium-analyse.stdout.txt": "30496ae8972bfab6a0b1424c0ecb8e47ad091dddd1ea85de3e6bfe97153f50d5",
+    "reports/review-governance/witness/allium-check-execution.json": "f9baf64959429ab09d5a695597a9c4c695ef2b8bb214d6f7940945457932d447",
+    "reports/review-governance/witness/allium-check.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/review-governance/witness/allium-check.stdout.txt": "75a84e38c028d03f9d27d2d2a49ac4e4cb470824f8285e8f8a38028f5c86a947",
+    "reports/review-governance/witness/before.json": "b8ed39c46b470539fc5bd95e5fc7e4ac401c3e4e8088e63632a6f691d8872ede",
+    "reports/review-governance/witness/deterministic_checks.py": "3088d3a6b57a349dc31dd12e5d69491d7f72704fef8b69cf71a8813c8e8be493",
+    "reports/review-governance/witness/ledger.json": "8efc1128b76fa31b8cda588fc53c177b59397bb2ed1250bc98cda793f6cdd069",
+    "reports/review-governance/witness/red-history.json": "51c4aab5ef8a1365575f59d912101fe49f0d640f9f42c96635e04d692a675cfe",
+    "reports/review-governance/witness/static-checks.json": "fb79296df86fffea5cdee5f4d6dbb9190aaaf8b8705f0331803fe73679276795",
+    "reports/review-governance/witness/tests-execution.json": "efead9245a58facd823b82d73d5ec954fc272779989dc3c18b6f0effefad28be",
+    "reports/review-governance/witness/tests.json": "85e7c60266043a3afcca68e626ff0c0b005d3a7f7d2de7ca6d4add69f3283859",
+    "reports/review-governance/witness/tests.stderr.txt": "fb511774d4f3cbb4e226d2cf548da51d94c22f8f8786ada6f4b0721da16e5a7b",
+    "reports/review-governance/witness/tests.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reports/review-governance/witness/trace.jsonl": "cc709a1171b74a31b7cfeef7d65d5b37b4115bb33af45e7dfd72bbb2c071988a"
+  },
+  "authority": "Trusted declared local records and content hashes, not authenticated identity or committed approval.",
+  "execution_limits": "Deterministic rerun and retained-record checks only. No source, generated test, spec, Git ref/index/HEAD, or installed binary changed. No model-heavy phase rerun.",
+  "collector_note": "Collector setup accounted for the original detailed-weed history link, separate review/freeze path and hash fields, and subtest suffixes when counting corrective cases. These were evidence-layout handling corrections; no product input or conformance assertion was changed."
+}

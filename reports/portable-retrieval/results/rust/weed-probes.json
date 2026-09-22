@@ -1,0 +1,219 @@
+{
+  "schema": "rust-weed-probes/1",
+  "count_unit": "named black-box assertion case; recovery cases counted separately",
+  "cases": 42,
+  "failed": 0,
+  "source_sha256": "d21e52594cc5afcfb0a77a24b0c88cb1897737b4f193cc70b21609707f5ee918",
+  "observations": [
+    {
+      "case": "baseline",
+      "result": "pass",
+      "expected_error": null
+    },
+    {
+      "case": "escaped duplicate at depth",
+      "result": "pass",
+      "expected_error": "invalid_input"
+    },
+    {
+      "case": "recovery after escaped duplicate at depth",
+      "result": "pass",
+      "expected_error": null
+    },
+    {
+      "case": "duplicate nested in array",
+      "result": "pass",
+      "expected_error": "invalid_input"
+    },
+    {
+      "case": "recovery after duplicate nested in array",
+      "result": "pass",
+      "expected_error": null
+    },
+    {
+      "case": "lone high surrogate key",
+      "result": "pass",
+      "expected_error": "invalid_input"
+    },
+    {
+      "case": "recovery after lone high surrogate key",
+      "result": "pass",
+      "expected_error": null
+    },
+    {
+      "case": "lone low surrogate value",
+      "result": "pass",
+      "expected_error": "invalid_input"
+    },
+    {
+      "case": "recovery after lone low surrogate value",
+      "result": "pass",
+      "expected_error": null
+    },
+    {
+      "case": "high surrogate followed by non-low",
+      "result": "pass",
+      "expected_error": "invalid_input"
+    },
+    {
+      "case": "recovery after high surrogate followed by non-low",
+      "result": "pass",
+      "expected_error": null
+    },
+    {
+      "case": "trailing document",
+      "result": "pass",
+      "expected_error": "invalid_input"
+    },
+    {
+      "case": "recovery after trailing document",
+      "result": "pass",
+      "expected_error": null
+    },
+    {
+      "case": "empty physical line",
+      "result": "pass",
+      "expected_error": "invalid_input"
+    },
+    {
+      "case": "recovery after empty physical line",
+      "result": "pass",
+      "expected_error": null
+    },
+    {
+      "case": "invalid UTF-8 outside string",
+      "result": "pass",
+      "expected_error": "invalid_input"
+    },
+    {
+      "case": "recovery after invalid UTF-8 outside string",
+      "result": "pass",
+      "expected_error": null
+    },
+    {
+      "case": "number token -0.0",
+      "result": "pass",
+      "expected_error": "invalid_input"
+    },
+    {
+      "case": "recovery after number token -0.0",
+      "result": "pass",
+      "expected_error": null
+    },
+    {
+      "case": "number token 0e0",
+      "result": "pass",
+      "expected_error": "invalid_input"
+    },
+    {
+      "case": "recovery after number token 0e0",
+      "result": "pass",
+      "expected_error": null
+    },
+    {
+      "case": "number token -0E+0",
+      "result": "pass",
+      "expected_error": "invalid_input"
+    },
+    {
+      "case": "recovery after number token -0E+0",
+      "result": "pass",
+      "expected_error": null
+    },
+    {
+      "case": "number token 1e-999",
+      "result": "pass",
+      "expected_error": "invalid_input"
+    },
+    {
+      "case": "recovery after number token 1e-999",
+      "result": "pass",
+      "expected_error": null
+    },
+    {
+      "case": "number token 9007199254740992",
+      "result": "pass",
+      "expected_error": "invalid_input"
+    },
+    {
+      "case": "recovery after number token 9007199254740992",
+      "result": "pass",
+      "expected_error": null
+    },
+    {
+      "case": "number token -9007199254740992",
+      "result": "pass",
+      "expected_error": "invalid_input"
+    },
+    {
+      "case": "recovery after number token -9007199254740992",
+      "result": "pass",
+      "expected_error": null
+    },
+    {
+      "case": "number token 00",
+      "result": "pass",
+      "expected_error": "invalid_input"
+    },
+    {
+      "case": "recovery after number token 00",
+      "result": "pass",
+      "expected_error": null
+    },
+    {
+      "case": "number token -00",
+      "result": "pass",
+      "expected_error": "invalid_input"
+    },
+    {
+      "case": "recovery after number token -00",
+      "result": "pass",
+      "expected_error": null
+    },
+    {
+      "case": "number token --0",
+      "result": "pass",
+      "expected_error": "invalid_input"
+    },
+    {
+      "case": "recovery after number token --0",
+      "result": "pass",
+      "expected_error": null
+    },
+    {
+      "case": "number token +0",
+      "result": "pass",
+      "expected_error": "invalid_input"
+    },
+    {
+      "case": "recovery after number token +0",
+      "result": "pass",
+      "expected_error": null
+    },
+    {
+      "case": "integer negative zero normalization",
+      "result": "pass",
+      "expected_error": null
+    },
+    {
+      "case": "escaped key accepted when unique",
+      "result": "pass",
+      "expected_error": null
+    },
+    {
+      "case": "cursor duplicate key",
+      "result": "pass",
+      "expected_error": "invalid_cursor"
+    },
+    {
+      "case": "cursor exponent",
+      "result": "pass",
+      "expected_error": "invalid_cursor"
+    },
+    {
+      "case": "cursor equivalent escaped field",
+      "result": "pass",
+      "expected_error": "invalid_cursor"
+    }
+  ]
+}

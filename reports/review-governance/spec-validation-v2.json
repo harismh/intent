@@ -1,0 +1,27 @@
+{
+  "schema": "intent-spec-validation/1",
+  "checks": [
+    {
+      "argv": [
+        ".tools/allium/bin/allium",
+        "check",
+        "specs/harness/review-governance.allium"
+      ],
+      "returncode": 0,
+      "stdout": "reports/review-governance/allium-check-v2.json",
+      "stdout_sha256": "75a84e38c028d03f9d27d2d2a49ac4e4cb470824f8285e8f8a38028f5c86a947",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        ".tools/allium/bin/allium",
+        "analyse",
+        "specs/harness/review-governance.allium"
+      ],
+      "returncode": 0,
+      "stdout": "reports/review-governance/allium-analyse-v2.json",
+      "stdout_sha256": "30496ae8972bfab6a0b1424c0ecb8e47ad091dddd1ea85de3e6bfe97153f50d5",
+      "stderr": ""
+    }
+  ]
+}

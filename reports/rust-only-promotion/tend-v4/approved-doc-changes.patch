@@ -1,0 +1,546 @@
+--- before/ALLIUM_SPEC.md
++++ current/ALLIUM_SPEC.md
+@@ -1,36 +1,38 @@
+ # Allium frontend integration
+ 
+-Status: preserved service contract with authorized Rust frontend integration.
+-Adapters: preserved Python `intent-allium-adapter/0.6`; native Rust `intent-allium-adapter/0.8`.
++Status: preserved service contract with the Rust native frontend.
++Current adapter: Rust `intent-allium-adapter/0.8`; historical Python producer: `intent-allium-adapter/0.6`.
+ Module schema: `intent-module/1`. Semantic profile: `allium-ast-3.6.1/1`.
+ 
+ ## 1. Purpose and ownership
+ 
+ Allium Tools owns Allium parsing, structural checking, process analysis and generation
+-of test obligations. The Python reference invokes its official CLI. The native adapter
+-uses the unchanged official parser crates at the locked revision in process and retains
+-the official CLI for `check`, `analyse` and `plan`; neither adapter contains an Allium
++of test obligations. The historical Python reference invoked its official CLI. The native
++adapter uses the unchanged official parser crates at the locked revision in process and
++retains the official CLI for `check`, `analyse` and `plan`; neither adapter contains an Allium
+ lexer, grammar or alternative expression evaluator. The graph adapter preserves upstream
+ structures and attaches logical identities, organizational intent and source provenance.
+ 
+ The implementation pins Allium Tools 3.6.1 at the upstream commit in
+-[allium-tools.lock.json](allium-tools.lock.json). The Python reference consumes CLI `parse`,
+-`check`, `analyse` and `plan`; the native adapter consumes crate parse results and CLI
++[allium-tools.lock.json](allium-tools.lock.json). The historical Python reference consumed CLI
++`parse`, `check`, `analyse` and `plan`; the native adapter consumes crate parse results and CLI
+ `check`, `analyse` and `plan`. The full AST is the behavioral payload. The smaller `model` export
+ is not used as a replacement for rules, invariants, annotations or expressions.
+ 
+ ## 2. Installation and execution
+ 
+-Python 3.11+, Git and the pinned Allium CLI are required. Building the CLI also requires
+-Cargo and network access for the upstream repository and locked Rust dependencies:
++The Rust harness, Git and the pinned Allium CLI are required at runtime. Python 3.11+
++is used by the bootstrap script and test/target tooling. Building requires Cargo and
++cached sources/dependencies or download access:
+ 
+ ```sh
+ python3 scripts/setup_allium.py
+-python3 -m intent allium-lower --project examples/billing/project.json --output reports/allium-module.json
+-python3 -m intent module-check --module reports/allium-module.json
+-python3 -m intent module-graph --module reports/allium-module.json --output reports/allium-graph.json
+-python3 -m intent context --graph reports/allium-graph.json --focus billing.issue --purpose implementation --output reports/allium-context.json
+-python3 -m intent trace --graph reports/allium-graph.json --intent billing.issue
++sh scripts/setup_native.sh
++bin/intent allium-lower --project examples/billing/project.json --output reports/allium-module.json
++bin/intent module-check --module reports/allium-module.json
++bin/intent module-graph --module reports/allium-module.json --output reports/allium-graph.json
++bin/intent context --graph reports/allium-graph.json --focus billing.issue --purpose implementation --output reports/allium-context.json
++bin/intent trace --graph reports/allium-graph.json --intent billing.issue
+ ```
+ 
+ The setup script builds the unchanged official CLI at the locked revision into
+@@ -136,7 +138,7 @@
+ Read a committed project without changing its working tree, index or current branch:
+ 
+ ```sh
+-python3 -m intent allium-lower --repository /path/to/project --candidate HEAD \
++bin/intent allium-lower --repository /path/to/project --candidate HEAD \
+   --project path/from/repository/project.json --output /tmp/module.json
+ ```
+ 
+@@ -185,10 +187,11 @@
+ and reviewed portable test boundary are in `specs/harness/` and `reports/rust-migration/`.
+ 
+ ```sh
+-PYTHONPATH=tests python3 -m unittest test_allium -v
+-python3 tests/run_conformance.py --output reports/conformance.json
+-python3 -m intent demo --output /tmp/allium-new-run
++bin/intent --help
++bin/intent demo --output /tmp/allium-new-run
+ ```
+ 
+-The tests require the real pinned tool and fail explicitly if it is missing. They do not
+-substitute a parser or skip integration. Read the [executed report](reports/demo/REPORT.md).
++Current conformance uses the real native engine and pinned tool, with Python limited to
++reviewed test transport. It fails explicitly when required tools are missing. The
++[Rust-only profile](specs/harness/rust-only-promotion.allium) and its new reviewed records
++account for retirement without relabeling the [historical executed report](reports/demo/REPORT.md).
+--- before/MIGRATION.md
++++ current/MIGRATION.md
+@@ -1,8 +1,29 @@
+-# Migration to the Rust harness 0.8
++# Current Rust-only harness
+ 
+-Build with `sh scripts/setup_native.sh` and run `bin/intent`. The compatibility command
+-`python3 -m intent` executes that same Rust binary. A missing native installation is an
+-explicit setup error; the launcher never selects another engine automatically.
++Run `bin/intent`, or its selected Rust executable directly. `INTENT_NATIVE_BINARY` selects
++the executable; `INTENT_HOME` selects the harness resource root. With neither override,
++the launcher uses this repository even when invoked from another directory. A missing
++or non-executable native installation exits 2 with setup guidance; it does not build,
++download, invoke Python or select another engine. Build explicitly with `sh scripts/setup_native.sh`.
++
++The active distribution has no supported Python package API, module launcher or reference
++engine. [The retirement archive](archive/README.md) preserves the authored Python files and
++old direct conformance runner with their original bytes and modes. Recover them only into
++a separate directory. Python remains available for bootstrap, test/process tooling and
++independent targets; those tools do not compute harness answers. The portable-retrieval
++bridge projects the native `context --format full` result.
++
++[The current contract](specs/harness/rust-only-promotion.allium) changes this runtime boundary,
++while existing service contracts retain their meaning. New reviewed conformance records
++account explicitly for archived and evolved paths. Earlier specs, reports, frozen hashes
++and results remain historical and are not rewritten. This promotion does not change the
++Rust producer version or require a rebuild when native source and build inputs are unchanged.
++
++# Historical migration to the Rust harness 0.8
++
++The earlier native-default migration introduced `bin/intent` and retained the compatibility
++command `python3 -m intent`, which executed the same Rust binary. That compatibility entry
++point belonged to the earlier migration scope and is retired by the current contract above.
+ 
+ The official parser crate is consumed in process at the unchanged pinned Allium revision.
+ The official CLI still supplies check, analyse and plan reports. Both sources are identified
+@@ -15,17 +36,18 @@
+ or refresh reviewed test mappings merely to make a run pass. Accepted Git history remains
+ readable, and its historical observations remain historical.
+ 
+-The Python implementation remains available as a comparison reference, with its original CLI
+-at `python3 -m intent.reference_cli`. The unchanged original test bodies run against Rust via
+-`tests/rust_conformance.py`; that test transport performs no service computation. Python and
+-JavaScript example targets remain independent programs. The Go/Rust retrieval experiments
+-remain under `trials/portable-retrieval` and are not runtime dependencies.
++That migration retained the Python implementation as a comparison reference, with its CLI
++at `python3 -m intent.reference_cli`. The current promotion archives that reference. The
++unchanged original test bodies were run against Rust via `tests/rust_conformance.py`; that
++test transport performs no service computation. Python and JavaScript example targets remain
++independent programs. The Go/Rust retrieval experiments remain under
++`trials/portable-retrieval` and are not runtime dependencies.
+ 
+ The [migration record](reports/rust-migration/README.md) distinguishes executable engine
+ conformance from manually checked migration process duties. It is not a formal proof or a
+ synthetic native loop receipt.
+ 
+-# Migration to workspace profile 0.7
++# Historical migration to workspace profile 0.7
+ 
+ Existing 0.6 Allium projects, target mappings and Git registries continue to work. The adapter
+ and behavioral profile are unchanged. Workspace discovery and native loop integration add
+@@ -86,7 +108,8 @@
+ must be rebuilt, not relabeled. Old example evidence cannot verify an Allium implementation.
+ 
+ The `.intent/accepted.json` path inside accepted Git commits is registry metadata. It is not
+-an `.intent` behavioral document. The `intent` package/CLI name is retained.
++an `.intent` behavioral document. That migration retained the `intent` package/CLI name;
++the current Rust-only promotion retains the CLI name and retires the Python package.
+ 
+ This refactor does not initialize or modify accepted refs in the user's repository. Its
+ adoption demonstrations and tests use isolated temporary Git repositories.
+--- before/README.md
++++ current/README.md
+@@ -6,6 +6,8 @@
+ crate directly. The official Allium Tools CLI supplies checking, analysis and test planning.
+ The service preserves its AST in a generated graph, tracks multiple implementations,
+ and records accepted revisions in Git. There is no second behavioral DSL or expression runtime.
++
++[The user's guide](USER_GUIDE.md) covers common commands and day-to-day agentic workflows.
+ 
+ [The specification](SPEC.md) is the service contract. [Allium integration](ALLIUM_SPEC.md)
+ and [graph interfaces](GRAPH_SPEC.md) describe its implementation boundaries.
+@@ -87,8 +89,9 @@
+ The upstream Allium skills and phase schemas are pinned separately from the CLI and vendored
+ unchanged. `loop-prepare` emits a scoped request for an agent host; `loop-checkpoint`,
+ `loop-ingest` and `loop-check` bind its native ledger/trace/witness to current source and target
+-revisions. [Follow the host contract](WORKFLOW_SPEC.md) to run this flow. This CLI does not
+-launch the agent loop. An optional `git-init --require-loop` policy makes retained current
++revisions. [Follow the host contract](WORKFLOW_SPEC.md) to run this flow. `loop-prepare`
++prepares a request; `work-launch` provides the optional local Codex execution path.
++An optional `git-init --require-loop` policy makes retained current
+ loop evidence an additional adoption gate. Tests passing, witness PASS and adoption remain
+ separate states.
+ 
+@@ -113,8 +116,11 @@
+ Both installations stay in the ignored `.tools` directory. Set `INTENT_ALLIUM` or use
+ `--allium PATH` for an existing compatible installation. After setup, these operations work
+ offline. [The tool lock](allium-tools.lock.json) records the upstream commit, and the native
+-build verifies the captured official parser sources. `python3 -m intent` remains a thin
+-launcher for the Rust binary; it never falls back to the Python engine.
++build verifies the captured official parser sources. `bin/intent` and its selected Rust
++executable are the supported harness entry points. The [Rust-only contract](specs/harness/rust-only-promotion.allium)
++retires the Python launcher and reference engine from the active distribution; historical
++sources remain recoverable in the [archive](archive/README.md). Missing native installations
++fail with setup guidance instead of selecting another engine.
+ 
+ `requirements` exposes Allium's generated obligations, subject eligibility and a review
+ template. Actor declarations remain in context but are not standalone binding/catalog
+@@ -143,7 +149,7 @@
+ Contexts retain the relevant import component, source anchors, observations, and outstanding
+ work. Independent modules stay outside that slice. Traversal terminates through visited
+ context/definition pairs; an optional definition budget exposes its remaining frontier.
+-The CLI produces packets for agents; it does not launch agents or grant adoption authority.
++The `context` command produces packets for agents; it does not launch agents or grant adoption authority.
+ 
+ The default packet is a compact index with references, capped at 16 KiB. Follow its
+ `next_cursor` using `--cursor TOKEN`, or fetch a listed reference with
+@@ -169,14 +175,16 @@
+ ## Reproduce the checks
+ 
+ ```sh
+-python3 tests/run_review_governance.py --binary .tools/intent/bin/intent --output /tmp/intent-native-conformance.json
++bin/intent verify --project examples/billing/project.json --manifest examples/billing/targets.json --output /tmp/billing-evidence.json
++bin/intent check --project examples/billing/project.json --manifest examples/billing/targets.json --evidence /tmp/billing-evidence.json
+ # Choose a fresh directory; existing reports are preserved.
+ bin/intent demo --output /tmp/intent-allium-demo
+ ```
+ 
+-The current runner checks the new review-governance cases and the unchanged 102-case
+-migration suite. Its own reviewed baseline records the subsequent documentation changes;
+-the original migration manifest and reports retain their historical hashes.
++The current harness conformance profile is reviewed under the [Rust-only promotion](reports/rust-only-promotion/)
++and preserves all 196 existing case bodies and identities. Python runners and the test-only
++RPC facade execute the native engine. Earlier runners and frozen manifests retain their
++original scope and hashes; they are historical evidence, not interchangeable current baselines.
+ 
+ The [migration report](reports/rust-migration/README.md) retains the reviewed baseline,
+ staged native conformance and independent review. Its 102 cases include all 93 original
+--- before/SPEC.md
++++ current/SPEC.md
+@@ -1,7 +1,8 @@
+ # Allium-driven Intent Service Specification
+ 
+-Status: draft 0.7 with the authorized Rust frontend integration migration.
+-Preserved reference implementation: Python 3.11+; native candidate: Rust.
++Status: draft 0.7 service semantics with the Rust native runtime.
++Current entry-point contract: [Rust-only promotion](specs/harness/rust-only-promotion.allium).
++The earlier Python implementation is a historical reference, outside the active runtime.
+ 
+ ## 1. Purpose and scope
+ 
+@@ -61,7 +62,7 @@
+ 
+ The project schema is `intent-allium-project/1` with exactly `schema`, `namespace`, `files`,
+ `identities`, and `catalogs`. Paths are relative to its directory. The pinned semantic profile
+-is `allium-ast-3.6.1/1`; the preserved Python producer is `intent-allium-adapter/0.6`
++is `allium-ast-3.6.1/1`; the historical Python producer is `intent-allium-adapter/0.6`
+ and the native Rust producer is `intent-allium-adapter/0.8`. Official CLI commands remain
+ the boundary for checks, analysis and plans whose stable crate APIs are unavailable.
+ The producer change MUST NOT relabel old evidence or change semantic AST hashes.
+@@ -319,13 +320,13 @@
+ Run the workflow in a repository with the project and target files committed:
+ 
+ ```sh
+-python3 -m intent git-init --repository . --project examples/billing/project.json --manifest examples/billing/targets.json --scope billing --required-goal billing.goal.issue --required-goal arithmetic.goal.exact --required-target python --required-target javascript
+-python3 -m intent git-propose --repository . --candidate HEAD --kind policy --select billing.goal.issue=billing.refinement.issue --select arithmetic.goal.exact=arithmetic.refinement.sum --output /tmp/attempt.json
+-python3 -m intent git-verify --repository . --candidate HEAD --output /tmp/evidence.json
+-python3 -m intent git-review --repository . --attempt /tmp/attempt.json --evidence /tmp/evidence.json
+-python3 -m intent git-adopt --repository . --attempt /tmp/attempt.json --evidence /tmp/evidence.json --reason "Accept reviewed Allium behavior"
+-python3 -m intent git-graph --repository . --candidate HEAD --evidence /tmp/evidence.json --output /tmp/accepted-graph.json
+-python3 -m intent git-show --repository .
++bin/intent git-init --repository . --project examples/billing/project.json --manifest examples/billing/targets.json --scope billing --required-goal billing.goal.issue --required-goal arithmetic.goal.exact --required-target python --required-target javascript
++bin/intent git-propose --repository . --candidate HEAD --kind policy --select billing.goal.issue=billing.refinement.issue --select arithmetic.goal.exact=arithmetic.refinement.sum --output /tmp/attempt.json
++bin/intent git-verify --repository . --candidate HEAD --output /tmp/evidence.json
++bin/intent git-review --repository . --attempt /tmp/attempt.json --evidence /tmp/evidence.json
++bin/intent git-adopt --repository . --attempt /tmp/attempt.json --evidence /tmp/evidence.json --reason "Accept reviewed Allium behavior"
++bin/intent git-graph --repository . --candidate HEAD --evidence /tmp/evidence.json --output /tmp/accepted-graph.json
++bin/intent git-show --repository .
+ ```
+ 
+ Git provides immutable object identity and version history. Repository access provides local
+@@ -364,11 +365,12 @@
+ 
+ ## 10. Validation and migration
+ 
+-`python3 tests/run_conformance.py` runs real-tool integration, target verification, Git
+-adoption, graph, and retrieval tests and writes a requirement-to-test matrix. `python3 -m
+-intent demo --output NEW_DIRECTORY` exercises the workflow in a fictional temporary Git
+-repository. The suite tests selected requirements and failure modes; it is not a formal
+-proof of this specification or of arbitrary target correctness.
++Current conformance uses the reviewed [Rust-only promotion profile](reports/rust-only-promotion/)
++for native real-tool integration, target verification, Git adoption, graph, retrieval and
++the later review/work interfaces. The old direct Python-engine runner is archived.
++`bin/intent demo --output NEW_DIRECTORY` exercises the workflow in a fictional temporary
++Git repository. The suite tests selected requirements and failure modes; it is not a
++formal proof of this specification or of arbitrary target correctness.
+ 
+ The pre-0.6 parser, evaluator, examples, tests, and historical reports are archived together.
+ Old evidence, contexts, and accepted registries MUST NOT be relabeled as Allium evidence or
+--- before/WORKFLOW_SPEC.md
++++ current/WORKFLOW_SPEC.md
+@@ -22,7 +22,7 @@
+ ## Host request
+ 
+ ```sh
+-python3 -m intent loop-prepare --root examples/billing \
++bin/intent loop-prepare --root examples/billing \
+   --goal "Implement the reviewed billing and exact-total behavior" --slug billing-totals \
+   --focus billing.refinement.issue --focus arithmetic.refinement.sum \
+   --target python --target javascript --output /tmp/allium-request.json
+@@ -45,17 +45,18 @@
+ workspace using the saved request:
+ 
+ ```sh
+-python3 -m intent loop-read --root examples/billing --request /tmp/allium-request.json --resource index
+-python3 -m intent loop-read --root examples/billing --request /tmp/allium-request.json --resource scope
++bin/intent loop-read --root examples/billing --request /tmp/allium-request.json --resource index
++bin/intent loop-read --root examples/billing --request /tmp/allium-request.json --resource scope
+ # Use a listed node reference for a definition, source anchor, work item or evidence:
+-# python3 -m intent loop-read --root examples/billing --request /tmp/allium-request.json --resource 'node:<node ID>'
++# bin/intent loop-read --root examples/billing --request /tmp/allium-request.json --resource 'node:<node ID>'
+ ```
+ 
+ Read relevant source and evidence before test review or implementation. Continue paged
+ results with `--cursor`; all reads have a byte budget and retain exact graph pins. A source,
+ target or workspace change requires a fresh request for retrieval. Final checkpointing
+ continues to check the current candidate independently. `--context-format full` preserves
+-the previous CLI envelope; Python `workflow.prepare` callers retain that full default.
++the previous CLI envelope. The test-only RPC compatibility transport retains that full
++default for preserved service tests; it is not a supported Python product API.
+ Neither mode runs agents or writes native loop artifacts. See [RETRIEVAL_SPEC.md](RETRIEVAL_SPEC.md).
+ 
+ ## Test-design review before implementation
+@@ -104,13 +105,13 @@
+    checks generated-test hashes and reruns the declared target suites.
+ 
+ ```sh
+-python3 -m intent loop-checkpoint --root examples/billing \
++bin/intent loop-checkpoint --root examples/billing \
+   --request /tmp/allium-request.json --output /tmp/allium-checkpoint.json
+ # The agent host now runs the pinned upstream witness against the frozen workspace.
+-python3 -m intent loop-ingest --root examples/billing \
++bin/intent loop-ingest --root examples/billing \
+   --checkpoint /tmp/allium-checkpoint.json --output /tmp/allium-receipt.json
+-python3 -m intent loop-check --root examples/billing --receipt /tmp/allium-receipt.json
+-python3 -m intent workspace-graph --root examples/billing \
++bin/intent loop-check --root examples/billing --receipt /tmp/allium-receipt.json
++bin/intent workspace-graph --root examples/billing \
+   --receipt /tmp/allium-receipt.json --output /tmp/loop-graph.json
+ ```
+ 
+@@ -163,9 +164,9 @@
+ then it is checked and retained if adopted.
+ 
+ ```sh
+-python3 -m intent git-review --repository . --attempt /tmp/attempt.json \
++bin/intent git-review --repository . --attempt /tmp/attempt.json \
+   --evidence /tmp/evidence.json --loop-receipt /tmp/allium-receipt.json
+-python3 -m intent git-adopt --repository . --attempt /tmp/attempt.json \
++bin/intent git-adopt --repository . --attempt /tmp/attempt.json \
+   --evidence /tmp/evidence.json --loop-receipt /tmp/allium-receipt.json \
+   --reason "Accept the reviewed Allium behavior and implementations"
+ ```
+--- before/WORKSPACE_SPEC.md
++++ current/WORKSPACE_SPEC.md
+@@ -119,11 +119,11 @@
+ ## Commands
+ 
+ ```sh
+-python3 -m intent workspace-init --root /tmp/new-allium-project --namespace commerce
+-python3 -m intent discover --root examples/billing
+-python3 -m intent workspace-view --root examples/billing --by lifecycle
+-python3 -m intent workspace-graph --root examples/billing --output /tmp/workspace-graph.json
+-python3 -m intent context --graph /tmp/workspace-graph.json --focus billing.issue --purpose implementation
++bin/intent workspace-init --root /tmp/new-allium-project --namespace commerce
++bin/intent discover --root examples/billing
++bin/intent workspace-view --root examples/billing --by lifecycle
++bin/intent workspace-graph --root examples/billing --output /tmp/workspace-graph.json
++bin/intent context --graph /tmp/workspace-graph.json --focus billing.issue --purpose implementation
+ ```
+ 
+ Scaffolding requires a new or empty directory. It writes reading guides, an Allium open
+--- before/WORK_EXECUTION.md
++++ current/WORK_EXECUTION.md
+@@ -83,7 +83,7 @@
+ 
+ ## CLI boundary
+ 
+-All commands use `python3 -m intent COMMAND --repository REPO`. `--output FILE`
++All commands use `bin/intent COMMAND --repository REPO`. `--output FILE`
+ may retain the usual JSON result. Mutations require `--expected-revision REV`;
+ a stale value fails without a ref change, child launch or signal. Work-local
+ mutations also bind the current work and fence as shown below. The foreground
+--- before/archive/README.md
++++ current/archive/README.md
+@@ -1,4 +1,23 @@
+-# Historical prototype
++# Historical sources
++
++## Python harness before Rust-only promotion
++
++The Rust-only distribution retains `python-harness-pre-rust-only.zip` for the retired
++authored `intent/*.py` package and the old direct Python-engine conformance runner,
++`tests/run_conformance.py`. Its accompanying `python-harness-pre-rust-only.manifest.json`
++maps each original repository path to the archive member, SHA-256 digest and original
++file mode. Archived members preserve those exact bytes and modes; caches and tool
++installations are excluded. The archive is outside the active import/runtime path.
++It also retains clearly labeled historical copies of the guides and trial bridge whose
++current paths evolve during promotion. The current profile can therefore resolve old
++frozen hashes against their exact original bytes, rather than against revised content.
++
++Recover historical code only into a separate directory. Current tooling executes the
++Rust harness; it does not import the archive or restore a fallback engine. Earlier
++reports and frozen baselines retain their original bytes and scope. A new reviewed
++profile accounts explicitly for moved or evolved paths without rewriting those records.
++
++## Prototype 0.5
+ 
+ `prototype-0.5.zip` preserves the source, documentation, examples, tests, and reports from
+ before the Allium-only refactor. It excludes `.git`, `.tools`, and generated Python caches.
+--- before/examples/billing/README.md
++++ current/examples/billing/README.md
+@@ -7,9 +7,9 @@
+ From the repository root:
+ 
+ ```sh
+-python3 -m intent discover --root examples/billing
+-python3 -m intent workspace-view --root examples/billing --by context
+-python3 -m intent workspace-graph --root examples/billing --output /tmp/billing-workspace.json
++bin/intent discover --root examples/billing
++bin/intent workspace-view --root examples/billing --by context
++bin/intent workspace-graph --root examples/billing --output /tmp/billing-workspace.json
+ ```
+ 
+ The map, folder names and ADRs aid navigation. Behavior lives in Allium; Git adoption records
+--- before/native/README.md
++++ current/native/README.md
+@@ -1,8 +1,10 @@
+ # Rust harness
+ 
+ The native executable implements the same Allium graph, retrieval, target-test,
+-workflow and Git interfaces described by the root specifications. The migration
+-gate and retained observations live in `reports/rust-migration`.
++workflow and Git interfaces described by the root specifications. `bin/intent` and the
++selected native executable are the sole supported harness entry points under the
++[current runtime contract](../specs/harness/rust-only-promotion.allium). The earlier
++native-default migration observations remain historical in `reports/rust-migration`.
+ 
+ The parser dependency is the unchanged official `allium-parser` crate. Its source
+ is captured at the revision in `../allium-tools.lock.json`; `build.rs` checks the
+@@ -14,7 +16,6 @@
+ ```sh
+ sh scripts/setup_native.sh
+ bin/intent --version
+-python3 tests/rust_conformance.py --binary .tools/intent/bin/intent --output /tmp/intent-native-conformance.json
+ ```
+ 
+ The setup script builds for the Rust host target. Its only optional argument is
+@@ -28,8 +29,10 @@
+ transport. Normal commands perform the operations in Rust and invoke declared
+ target test programs through the documented process protocol.
+ 
+-Python remains useful for conformance and the example target implementation. It
+-is not a fallback engine for the native executable. Old evidence is expected to
++Python remains useful for reviewed conformance/process tooling and independent target
++implementations. There is no active Python launcher, product API or fallback engine.
++The [retirement archive](../archive/README.md) retains historical source for recovery.
++Current conformance records live in `reports/rust-only-promotion`; old evidence is expected to
+ become stale because the verifier and parser provenance now identify the native
+ implementation; rerun verification against reviewed mappings.
+ 
+--- before/specs/harness/README.md
++++ current/specs/harness/README.md
+@@ -1,4 +1,36 @@
+-# Rust migration acceptance contract
++# Harness contracts
++
++## Current Rust-only runtime
++
++[rust-only-promotion.allium](rust-only-promotion.allium) is the current runtime and
++distribution contract. It makes `bin/intent` and its selected native executable the
++supported harness entry points, retires the active Python launcher/reference engine,
++and preserves historical source bytes and modes in the [retirement archive](../../archive/README.md).
++Python remains available for bootstrap, native test transport, process fixtures and
++independent targets. The portable-retrieval bridge projects native full context; it
++does not implement harness parsing, validation or selection.
++
++This contract changes the runtime boundary of the earlier native-default migration.
++It does not replace service behavior, the review/work execution contracts, or Allium's
++own loop. Current conformance must use a newly reviewed profile that accounts for
++retired and evolved paths; [earlier reports](../../reports/rust-migration/README.md)
++and frozen baseline bytes remain historical. Promotion records belong under
++`reports/rust-only-promotion/`.
++
++| Group | Boundary to verify | Canonical anchors |
++| --- | --- | --- |
++| RP-01 | Native invocation, selected executable, resource root, argument/stream/exit preservation and explicit missing-native failure | `NativeRuntimeOnly`, `LauncherPreservesInvocation`, `MissingNativeIsExplicit` |
++| RP-02 | Active Python runtime retirement and exact archival path/byte/mode recovery | `PythonRuntimeRetired`, `ExactHistoricalRecovery` |
++| RP-03 | Native service meaning and unchanged prior case identities/assertions through test-only transport | `ExistingServiceMeaning`, `PythonToolingIsNotAnEngine` |
++| RP-04 | Complete and limited portable trial selections projected from actual native full context, with exact pins/frontier and propagated native errors | `TrialSelectionUsesNativeContext` |
++| RP-05 | Current native usage guidance, explicit historical scope, preserved prior evidence and real Git authority | `CurrentGuidanceAndHistoricalEvidence` |
++
++The catalog bounds the promotion checks; it is not an executable expectation DSL.
++The command completion type represents process streams and exit status, not a new
++CLI JSON envelope. Structural Allium checks cannot prove the prose guarantees or
++replace independent test-design review, execution, weed and witness.
++
++## Historical native-default migration
+ 
+ The subsequent [review governance contract](review-governance.allium) is canonical
+ Allium for durable requirement context and enforced test-design review. Its
+@@ -13,7 +45,7 @@
+ The unchanged normative service requirements are in [SPEC.md](../../SPEC.md), with detail
+ in [ALLIUM_SPEC.md](../../ALLIUM_SPEC.md), [GRAPH_SPEC.md](../../GRAPH_SPEC.md),
+ [RETRIEVAL_SPEC.md](../../RETRIEVAL_SPEC.md), [WORKSPACE_SPEC.md](../../WORKSPACE_SPEC.md)
+-and [WORKFLOW_SPEC.md](../../WORKFLOW_SPEC.md). The only authorized source change permits
++and [WORKFLOW_SPEC.md](../../WORKFLOW_SPEC.md). That migration's authorized source change permitted
+ official pinned parser crates in process, producer 0.8 and truthful parser/native verifier
+ provenance. Semantic profile, hashes and service behavior remain preserved. Prior Python
+ evidence remains a historical observation; it is not relabeled as native evidence.
+--- before/trials/portable-retrieval/README.md
++++ current/trials/portable-retrieval/README.md
+@@ -1,21 +1,22 @@
+ # Go and Rust compact-delivery trial
+ 
+ The behavioral authority is `specs/retrieval/delivery.allium`. Both native targets
+-implement prepare/read/check over a fresh selected closure. The existing Python
+-host continues to parse Allium, validate graphs, select semantic context and
+-rebuild live state. This is a portable delivery engine, not a complete harness port.
+-`host_bridge.py` projects a host-validated selection into the typed transport
+-boundary; it does not perform native delivery work.
++implement prepare/read/check over a fresh selected closure. The Rust harness owns
++Allium parsing, graph validation, semantic context selection and rebuilding live state.
++`host_bridge.py` is Python trial tooling: it invokes the native `context --format full`
++command, then projects its result and transport digest into the trial boundary. It
++computes no harness validation, selection or native delivery behavior. The targets
++remain portable delivery engines, not complete harness ports.
+ 
+ Build with `python3 build.py go` / `python3 build.py rust`. Set GO to the installed
+ Go executable and CARGO/CARGO_HOME/RUSTC as needed for an offline Rust build.
+ The exact toolchains used by the trial are retained in the trial report; binary
+ and cache outputs are deliberately outside version control.
+ 
+-Run each target through the frozen host:
++From the harness repository root, run each target through the native host:
+ 
+ ```
+-python3 -m intent verify --project /absolute/trial/project.json --manifest /absolute/trial/targets.json --output /absolute/evidence.json
++bin/intent verify --project /absolute/trial/project.json --manifest /absolute/trial/targets.json --output /absolute/evidence.json
+ ```
+ 
+ Run the 20 portable black-box groups directly with RETRIEVAL_COMMAND set to a JSON
+@@ -32,9 +33,9 @@
+ 
+ Encoding/profile decisions exposed by this experiment are explicit in Allium:
+ integers only, JSON container depth at most 64, Unicode scalar positions/order, three precise JSON encodings,
+-maximal fitting prefixes, and canonical cursor spelling. The current Python
+-retrieval entry point accepts more cursor spellings and wider JSON values; native
+-compatibility is scoped to this profile. The supplied graph fingerprint is the
++maximal fitting prefixes, and canonical cursor spelling. The historical Python
++retrieval entry point accepted more cursor spellings and wider JSON values; this
++trial's delivery compatibility remains scoped to its declared profile. The supplied graph fingerprint is the
+ full graph pin, not a replacement selected-slice hash.
+ 
+ A native target can reject a stale packet compared with its supplied current

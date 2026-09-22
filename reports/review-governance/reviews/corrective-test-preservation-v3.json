@@ -1,0 +1,19 @@
+{
+  "schema": "intent-review-governance-test-preservation/1",
+  "created_at": "2026-09-20T12:42:20.473386+00:00",
+  "previous_source": "reports/review-governance/baselines/v2/tests/test_review_governance.py",
+  "previous_source_sha256": "6bf0f95fc5d122a60a7291d9790327bb0fceac1345e62f93b7153e04cb2cb949",
+  "current_source_sha256": "87a2a1307142b4f78430bcdbf0d21b9212f1b85bf41e2303057225c4231def4b",
+  "unchanged_old_method_count": 69,
+  "unchanged_original_test_count": 43,
+  "added_tests": [
+    "test_legacy_registry_marker_cannot_hide_adopted_git_review_policy"
+  ],
+  "added_helpers": [],
+  "unchanged_runner_spec_guide": {
+    "tests/run_review_governance.py": "9382ffcd6b04dabbcc2f85832a2227cb20c149ba5bf128c373e74c5b70c95390",
+    "specs/harness/review-governance.allium": "fc122f68442f727df2eb3b0bf57ee4205132dc4ee33239fb0aacdcd69b9d8b4c",
+    "REVIEW_GOVERNANCE.md": "dd0a9d11cacec7acda4fff08e2351cd6b909440c53fb8504555d06b6a178c104"
+  },
+  "check": "Every preexisting43 test and all helper method source segments are byte-identical. One case added; two public boundaries run before either denial assertion. Existing102 source hashes remain tied to the untouched migration manifest."
+}

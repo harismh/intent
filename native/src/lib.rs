@@ -1,0 +1,22 @@
+//! Native implementation of the Allium-driven intent harness.
+pub mod util;
+pub mod git_registry;
+pub mod rpc;
+pub mod linked;
+pub mod catalog;
+pub mod frontend;
+pub mod allium;
+pub mod verification;
+pub mod service;
+pub mod workspace;
+pub mod query;
+pub mod retrieval;
+pub mod cli;
+pub mod context_graph;
+pub mod registry;
+pub mod workflow;
+pub mod review;
+pub mod work_execution;
+pub mod codex_host;
+pub mod demo;
+pub use util::{IntentError, Result};

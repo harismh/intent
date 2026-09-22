@@ -1,0 +1,483 @@
+{
+  "schema": "intent-loop-request/1",
+  "goal": "Adapt portable compact delivery in go to the reviewed 96-scalar label contract",
+  "slug": "retrieval-go-change",
+  "focus": [
+    "retrieval.delivery"
+  ],
+  "targets": [
+    "go"
+  ],
+  "project": "project.json",
+  "manifest": "targets.json",
+  "workflow": {
+    "repository": "https://github.com/juxt/allium.git",
+    "revision": "4870af97e4d742c66158e82a44fabec00d7a120a",
+    "version": "3.15.0",
+    "fingerprint": "d4bdc0684c2788046a0a90b66debecbda8bf74b85e1b823d389b45235f01f1d4"
+  },
+  "context": {
+    "schema": "intent-agent-context/3",
+    "graph_fingerprint": "5cc0b716257f20fa69295a1f97ff1d6c1b20914fcc6c8b63d6c192a16a32bb9d",
+    "basis_id": null,
+    "purpose": "implementation",
+    "focus": [
+      "retrieval.delivery"
+    ],
+    "max_definitions": null,
+    "max_bytes": 16384,
+    "query_id": "f1e4da489fd82d83edb6513cd857c4eb06db72d669d355a2fa04da503cc781ed",
+    "closure": {
+      "complete": true,
+      "scope_count": 7,
+      "node_count": 50,
+      "edge_count": 155,
+      "frontier_count": 0,
+      "frontier_reasons": {}
+    },
+    "authority": {
+      "adopt": false,
+      "merge": false,
+      "deploy": false,
+      "external_actions": false
+    },
+    "index": {
+      "items": [
+        {
+          "ref": "definition:6db43fc0da6054fa0f95e7a0f81d6e23d5bda154058067bbdbc4cc8e955198d9",
+          "kind": "definition",
+          "provenance": "authored",
+          "label": "contract retrieval.delivery",
+          "label_truncated": false,
+          "bytes": 10933
+        },
+        {
+          "ref": "definition:0cb059fcaba97b048f85d7c1b1b57d6aa6b2a063a01fe5d5a970a1c602a4e267",
+          "kind": "definition",
+          "provenance": "authored",
+          "label": "value-type retrieval.packet",
+          "label_truncated": false,
+          "bytes": 1778
+        },
+        {
+          "ref": "definition:143fa2802fc859d2eee3f10a3c0c00c008db80a7001bbb6f957ef1780b218b0a",
+          "kind": "definition",
+          "provenance": "authored",
+          "label": "value-type retrieval.page",
+          "label_truncated": false,
+          "bytes": 2217
+        },
+        {
+          "ref": "definition:2c0ef025bd19438be97030dee3a2e47956edbd7e66a73c02587db8227ef000bf",
+          "kind": "definition",
+          "provenance": "authored",
+          "label": "value-type retrieval.selection",
+          "label_truncated": false,
+          "bytes": 2023
+        },
+        {
+          "ref": "definition:52d802e01f8cfac93dfc3b9ee5ed1c0557366bd6463a97caa351d6170f7073e3",
+          "kind": "definition",
+          "provenance": "authored",
+          "label": "surface retrieval.surface",
+          "label_truncated": false,
+          "bytes": 1375
+        },
+        {
+          "ref": "definition:59df5e278c432e1ce2db8ad35af3b0d1eb45e4a3eb3228dcf42b1aac99958cbd",
+          "kind": "definition",
+          "provenance": "authored",
+          "label": "value-type retrieval.freshness",
+          "label_truncated": false,
+          "bytes": 1169
+        },
+        {
+          "ref": "definition:8c8004f44bb76191475829003c3eedd169581a23a47fd301ca4f0ad6dfe58cfe",
+          "kind": "definition",
+          "provenance": "authored",
+          "label": "module retrieval.module",
+          "label_truncated": false,
+          "bytes": 1083
+        },
+        {
+          "ref": "assessment:14f7cb1f4a7f7b05532b0fab4bbd7b7181321f3c441781abe0d54ab59c4cdfc1",
+          "kind": "assessment",
+          "provenance": "derived",
+          "label": "retrieval.surface",
+          "label_truncated": false,
+          "bytes": 1927
+        },
+        {
+          "ref": "assessment:35ec88bc6d5af72d64dc8c6b3098a15ef02eae06cf88420284c840c861b9fc47",
+          "kind": "assessment",
+          "provenance": "derived",
+          "label": "retrieval.packet",
+          "label_truncated": false,
+          "bytes": 3826
+        },
+        {
+          "ref": "assessment:8a43e95f5c650a3607bc004daf8a212f25074be436bcbe7c4d052dc5e713dddc",
+          "kind": "assessment",
+          "provenance": "derived",
+          "label": "retrieval.delivery",
+          "label_truncated": false,
+          "bytes": 7729
+        },
+        {
+          "ref": "assessment:c983175d6b52bbe69726912e9abac531f2c67d2e5325b594e5c847ae2ef8bb2e",
+          "kind": "assessment",
+          "provenance": "derived",
+          "label": "retrieval.freshness",
+          "label_truncated": false,
+          "bytes": 2550
+        },
+        {
+          "ref": "assessment:f3dfc8663df2efa38afef320a6545e50dd6e53b28f41cc54ef9f863c66ced0f0",
+          "kind": "assessment",
+          "provenance": "derived",
+          "label": "retrieval.selection",
+          "label_truncated": false,
+          "bytes": 4614
+        },
+        {
+          "ref": "assessment:f9e9022004e2359d290644a50cfbf7c55dfae6e4cbdad6b435c6b3284279c006",
+          "kind": "assessment",
+          "provenance": "derived",
+          "label": "retrieval.page",
+          "label_truncated": false,
+          "bytes": 5038
+        },
+        {
+          "ref": "binding:0ca7d4aa1accd05da0d2a48542be92c7b90170012c693084ac92115e4adff451",
+          "kind": "binding",
+          "provenance": "authored",
+          "label": "retrieval.selection",
+          "label_truncated": false,
+          "bytes": 681
+        },
+        {
+          "ref": "binding:333e118fbc12b4e9252fb19ef7d61b3b6d4283504305c0a2c086e59c81ad41f0",
+          "kind": "binding",
+          "provenance": "authored",
+          "label": "retrieval.freshness",
+          "label_truncated": false,
+          "bytes": 681
+        },
+        {
+          "ref": "binding:46456d3f2850c7e9cb2af03f76c23df3998be49a4bf905cb966b5a69d62db18b",
+          "kind": "binding",
+          "provenance": "authored",
+          "label": "retrieval.packet",
+          "label_truncated": false,
+          "bytes": 675
+        },
+        {
+          "ref": "binding:58bb755c97ecbdd6ee7558ed4cdd49bdb79b5f7e974cf2bbaf0c683a64a99dd2",
+          "kind": "binding",
+          "provenance": "authored",
+          "label": "retrieval.page",
+          "label_truncated": false,
+          "bytes": 671
+        },
+        {
+          "ref": "binding:970eef60b0630c663c37d254f43a90ce56cbde26d51ed8639f305958d6275200",
+          "kind": "binding",
+          "provenance": "authored",
+          "label": "retrieval.surface",
+          "label_truncated": false,
+          "bytes": 677
+        },
+        {
+          "ref": "binding:f9a8a4bb5da68afa89d8b986fc4b88ecaf7a88191cc4363005a7ab9e4043daf5",
+          "kind": "binding",
+          "provenance": "authored",
+          "label": "retrieval.delivery",
+          "label_truncated": false,
+          "bytes": 679
+        },
+        {
+          "ref": "candidate:146e6170efa0b610caf75d3805072b275c6b441041607e7b1c11c0f26d8bc7f2",
+          "kind": "candidate",
+          "provenance": "derived",
+          "label": "candidate",
+          "label_truncated": false,
+          "bytes": 670
+        },
+        {
+          "ref": "concept:0d0ba9603f4bd5966bd2502561e5a833b63e27b9fe79772a6d15a5ecc919cc3d",
+          "kind": "concept",
+          "provenance": "derived",
+          "label": "retrieval.packet",
+          "label_truncated": false,
+          "bytes": 161
+        },
+        {
+          "ref": "concept:246d896da326e1c1a04b0029430f4a3c6e7615b918319680da563e4575d9d627",
+          "kind": "concept",
+          "provenance": "derived",
+          "label": "retrieval.page",
+          "label_truncated": false,
+          "bytes": 159
+        },
+        {
+          "ref": "concept:7eef12218e52bc58d73f7cb4a6df3597beaa0b5566ccdcbc882b80e3bbc949df",
+          "kind": "concept",
+          "provenance": "derived",
+          "label": "retrieval.selection",
+          "label_truncated": false,
+          "bytes": 164
+        },
+        {
+          "ref": "concept:88d5b96e197fbbf9611abf88d546336fdfd3624f12438c6d8ec7fb57a065170d",
+          "kind": "concept",
+          "provenance": "derived",
+          "label": "retrieval.surface",
+          "label_truncated": false,
+          "bytes": 162
+        },
+        {
+          "ref": "concept:955cfd8222687b94e4b0736f3421a4d7675da97f0f1330bc3b8978cf4b674f20",
+          "kind": "concept",
+          "provenance": "derived",
+          "label": "retrieval.delivery",
+          "label_truncated": false,
+          "bytes": 163
+        },
+        {
+          "ref": "concept:a5d18f58f803d43f4142e6f880447566c55745e0e57b3607c10bb624a7d35521",
+          "kind": "concept",
+          "provenance": "derived",
+          "label": "retrieval.freshness",
+          "label_truncated": false,
+          "bytes": 164
+        },
+        {
+          "ref": "concept:a6811c3662bc9dd8a45b4a8286d4316d7c6cd098043432e5af50528b842921c3",
+          "kind": "concept",
+          "provenance": "derived",
+          "label": "retrieval.module",
+          "label_truncated": false,
+          "bytes": 161
+        },
+        {
+          "ref": "resolution:067dbc340bd80c793787cee9541e62ecb682c72e17f162d448fbad0b097c27f9",
+          "kind": "resolution",
+          "provenance": "derived",
+          "label": "retrieval.delivery",
+          "label_truncated": false,
+          "bytes": 532
+        },
+        {
+          "ref": "resolution:151cc0409a2653f55e3a3601e0e99fe2cf71301388cdfddfd1cc28b978d0aa76",
+          "kind": "resolution",
+          "provenance": "derived",
+          "label": "retrieval.packet",
+          "label_truncated": false,
+          "bytes": 530
+        },
+        {
+          "ref": "resolution:2acaf0da04f6d7359f18d5fbc2d1f17bedf1614dc1e51d0bdb02b5ef61e10bae",
+          "kind": "resolution",
+          "provenance": "derived",
+          "label": "retrieval.selection",
+          "label_truncated": false,
+          "bytes": 533
+        },
+        {
+          "ref": "resolution:59c9ad27a4d32bf63ca6d0c63c8e5389e23ea0b22431b3e526ec1bde49b5af03",
+          "kind": "resolution",
+          "provenance": "derived",
+          "label": "retrieval.surface",
+          "label_truncated": false,
+          "bytes": 531
+        },
+        {
+          "ref": "resolution:81e777e49d2e57aff9039ec3572a671ee6adface971af0e53ea80fbd0eedd8d5",
+          "kind": "resolution",
+          "provenance": "derived",
+          "label": "retrieval.module",
+          "label_truncated": false,
+          "bytes": 530
+        },
+        {
+          "ref": "resolution:abad1858cbbe49d94b165e2802c075be0db4032e3a6c1a37744597d9e99c5834",
+          "kind": "resolution",
+          "provenance": "derived",
+          "label": "retrieval.page",
+          "label_truncated": false,
+          "bytes": 528
+        },
+        {
+          "ref": "resolution:cccefeb5137b3932659b9e4dadb54cbe1f2484a45b9fbabdbff9e5d7d210a431",
+          "kind": "resolution",
+          "provenance": "derived",
+          "label": "retrieval.freshness",
+          "label_truncated": false,
+          "bytes": 533
+        },
+        {
+          "ref": "source:26e0aa46f5961c7d08a4597945927ae824d34d22adadff97b144ac56b7493afd",
+          "kind": "source",
+          "provenance": "authored",
+          "label": "retrieval.module",
+          "label_truncated": false,
+          "bytes": 4376
+        },
+        {
+          "ref": "source:4564633804819c9c838a7a2886accb9883e3f958c9ac663e83ed4c562fdc8993",
+          "kind": "source",
+          "provenance": "authored",
+          "label": "retrieval.surface",
+          "label_truncated": false,
+          "bytes": 1130
+        },
+        {
+          "ref": "source:5252f40f6fbf0372c993d0a3b773922f0912b99c00d182650174a8a969184330",
+          "kind": "source",
+          "provenance": "authored",
+          "label": "retrieval.delivery",
+          "label_truncated": false,
+          "bytes": 6779
+        },
+        {
+          "ref": "source:952e6e17b8c10ee777c58ab1918a122e2eaeba3aedc72c3225b2455bf187bf29",
+          "kind": "source",
+          "provenance": "authored",
+          "label": "retrieval.freshness",
+          "label_truncated": false,
+          "bytes": 1750
+        },
+        {
+          "ref": "source:bac49ad7d9627fc9a140bd2fe79979e0a346658665f9c86e5e4c955ae991815e",
+          "kind": "source",
+          "provenance": "authored",
+          "label": "retrieval.selection",
+          "label_truncated": false,
+          "bytes": 3814
+        },
+        {
+          "ref": "source:d6c99874d410681d598d76d591a99b79495177d9bd7d74d1a0c3fc0ff5ec9ef1",
+          "kind": "source",
+          "provenance": "authored",
+          "label": "retrieval.packet",
+          "label_truncated": false,
+          "bytes": 3044
+        },
+        {
+          "ref": "source:ee60e46995c9ef1475f118a9e14b5407bb134631302511f7f1d3c254491f1757",
+          "kind": "source",
+          "provenance": "authored",
+          "label": "retrieval.page",
+          "label_truncated": false,
+          "bytes": 4268
+        },
+        {
+          "ref": "target:41129c0c80f1615a221b660a8c64f515f576932c7b1978e8db9cf276556552c6",
+          "kind": "target",
+          "provenance": "derived",
+          "label": "go",
+          "label_truncated": false,
+          "bytes": 226
+        },
+        {
+          "ref": "work:46068e3324986d760139d3875fb39fa9aead93705d6ae63529e2701f621bd492",
+          "kind": "work",
+          "provenance": "derived",
+          "label": "retrieval.selection",
+          "label_truncated": false,
+          "bytes": 4202
+        },
+        {
+          "ref": "work:4879a5e9b7c665d1a554c68d40bcff491274b775ebd3c0af1d87436fc24a9ac9",
+          "kind": "work",
+          "provenance": "derived",
+          "label": "retrieval.packet",
+          "label_truncated": false,
+          "bytes": 3423
+        },
+        {
+          "ref": "work:68205428586f7e8c0735cadec067d252df267a630ee1d5a8f778151b3d773c6a",
+          "kind": "work",
+          "provenance": "derived",
+          "label": "retrieval.freshness",
+          "label_truncated": false,
+          "bytes": 2138
+        },
+        {
+          "ref": "work:8546494377b1c42d0eba0ecfca346ce0bb261705fdff6e328159e16f65cea270",
+          "kind": "work",
+          "provenance": "derived",
+          "label": "retrieval.delivery",
+          "label_truncated": false,
+          "bytes": 7236
+        },
+        {
+          "ref": "work:865efb59c60e854eb019c44b56a0cf162f1aa839eb1af2b202b869473c331c1a",
+          "kind": "work",
+          "provenance": "derived",
+          "label": "retrieval.page",
+          "label_truncated": false,
+          "bytes": 4641
+        },
+        {
+          "ref": "work:ba3bafec36e5e50e816078a81c2f84f8a289d0e120bb756158737557b42d5153",
+          "kind": "work",
+          "provenance": "derived",
+          "label": "retrieval.surface",
+          "label_truncated": false,
+          "bytes": 1516
+        },
+        {
+          "ref": "workspace:2837c7dd32b5f8f5814db76bf6e1add0c8eb939535ee802c36560ac2cc14e592",
+          "kind": "workspace",
+          "provenance": "derived",
+          "label": "workspace",
+          "label_truncated": false,
+          "bytes": 288
+        },
+        {
+          "ref": "workspace_file:4cc7cb4ffb30f5953db4259801774aabdcb8b3cc885ad7e1171e783d2009e024",
+          "kind": "workspace_file",
+          "provenance": "authored",
+          "label": "specs/retrieval/delivery.allium",
+          "label_truncated": false,
+          "bytes": 298
+        }
+      ],
+      "offset": 0,
+      "total": 50,
+      "next_cursor": null
+    },
+    "id": "51f21ffa35e3baae93ea7c34c63cb08c6fc6f036ce91f0279ee35988d088b4fb"
+  },
+  "entrypoint": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/host/vendor/allium/skills/allium/SKILL.md",
+  "ledger": ".allium-loop/retrieval-go-change.json",
+  "witness": ".allium-loop/retrieval-go-change.witness.json",
+  "commands": [
+    {
+      "target": "go",
+      "cwd": ".",
+      "argv": [
+        "python3",
+        "tests/target_runner.py",
+        "go"
+      ],
+      "protocol": "intent-test-request/1; use intent verify, not a bare invocation"
+    }
+  ],
+  "host_contract": [
+    "Run the pinned upstream Allium skill for this goal in the selected workspace/worktree.",
+    "Use its native routing, phase schemas, ledger, trace, caps and witness; the harness does not replace them.",
+    "For compact context, use intent loop-read with this saved request and the selected workspace root. Read the index, follow cursors, and fetch relevant node references for definitions, sources, work and evidence before acting. See /Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/host/RETRIEVAL_SPEC.md. A complete closure does not mean all content has been delivered or reviewed.",
+    "After propagation and before implementation, follow /Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/host/TEST_REVIEW.md: independently review assertions and source reconciliation, resolve blocking human judgments, and freeze the reviewed source/test/mapping baseline. This host protocol is additional to the native witness.",
+    "Before the final witness, commit candidate inputs if Git adoption is intended, remove any previous witness artifact, and run intent loop-checkpoint.",
+    "Freeze spec/code/tests/ledger/trace while the witness runs. Then run intent loop-ingest.",
+    "Readiness or witness PASS does not grant Git adoption, merge or deployment authority."
+  ],
+  "authority": {
+    "adopt": false,
+    "merge": false,
+    "deploy": false
+  },
+  "fingerprint": "88a1a8cc8a5bea94bb2ee3a11e7bdedcf22f9195bd1731465ee76b1d11db68f1"
+}

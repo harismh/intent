@@ -1,0 +1,9 @@
+{
+  "purpose": "Relocation map for original absolute paths in retained review/run records; original records are preserved byte-for-byte. Prefix destinations are relative to the repository root.",
+  "prefixes": {
+    "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/test-review-v0.8/prototype/": "",
+    "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/test-review-v0.8/trial/": "reports/test-review/trial/",
+    "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/test-review-v0.8/trial-results/": "reports/test-review/trial-results/"
+  },
+  "historical_files": "Draft reviewed test and reconciliation bytes are in trial-results/draft-tests.py and draft-reconciliation.json and in the first commit of trial.bundle. Current trial files match review 2. Harness baseline file paths are relative to the repository root."
+}

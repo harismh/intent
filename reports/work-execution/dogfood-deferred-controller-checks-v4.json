@@ -1,0 +1,112 @@
+{
+  "actual_own_python_birth": {
+    "pid": 48316,
+    "source": "macOS PROC_PIDTBSDINFO",
+    "start_microseconds": 317941,
+    "start_seconds": 1789958344
+  },
+  "actual_owned_short_child_after": [],
+  "actual_owned_short_child_before": {
+    "argv_text": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python -c import time; time.sleep(2)",
+    "birth": {
+      "pid": 48324,
+      "source": "macOS PROC_PIDTBSDINFO",
+      "start_microseconds": 414261,
+      "start_seconds": 1789958344
+    },
+    "comm": "/opt/homebrew/Ce",
+    "pgid": 48316,
+    "pid": 48324,
+    "ppid": 48316,
+    "sid": 48316,
+    "started": "Mon Sep 21 11:39:04 2026",
+    "stat": "S"
+  },
+  "ast_parse": true,
+  "checker_sha256": "1a70dedb858d52e58dd16c6468c536df9e78b9821c6297d541102142b884060a",
+  "classification_checks": [
+    {
+      "check": "missing known identity is ceased",
+      "kind": "synthetic pure classifier",
+      "result": "pass"
+    },
+    {
+      "check": "same live identity blocks",
+      "kind": "synthetic pure classifier",
+      "result": "pass"
+    },
+    {
+      "check": "reparented identity remains live",
+      "kind": "synthetic pure classifier",
+      "result": "pass"
+    },
+    {
+      "check": "same-birth zombie has ceased",
+      "kind": "synthetic pure classifier",
+      "result": "pass"
+    },
+    {
+      "check": "microsecond birth change is ambiguous",
+      "kind": "synthetic pure classifier",
+      "result": "pass"
+    },
+    {
+      "check": "live group change is ambiguous",
+      "kind": "synthetic pure classifier",
+      "result": "pass"
+    },
+    {
+      "check": "live argv change is ambiguous",
+      "kind": "synthetic pure classifier",
+      "result": "pass"
+    },
+    {
+      "check": "disappearance recheck accepts explicit absence plus ESRCH",
+      "kind": "mocked read-only OS response boundary",
+      "result": "pass"
+    },
+    {
+      "check": "changed non-null birth is not disappearance",
+      "kind": "mocked read-only OS response boundary",
+      "result": "pass"
+    },
+    {
+      "check": "absence recheck permission error fails",
+      "kind": "mocked read-only OS response boundary",
+      "result": "pass"
+    },
+    {
+      "check": "exit0 empty scoped output is not absence",
+      "kind": "mocked read-only OS response boundary",
+      "result": "pass"
+    },
+    {
+      "check": "empty global parent census fails",
+      "kind": "mocked read-only OS response boundary",
+      "result": "pass"
+    },
+    {
+      "check": "malformed global parent census fails",
+      "kind": "mocked read-only OS response boundary",
+      "result": "pass"
+    },
+    {
+      "check": "expired shared snapshot budget fails closed",
+      "kind": "bounded observation guard",
+      "result": "pass"
+    },
+    {
+      "check": "more than 128 selected identities fails closed",
+      "kind": "bounded observation guard",
+      "result": "pass"
+    }
+  ],
+  "helper_sha256": "333b95b672db958c74a3c37d59810e54d84c887d743c903b16a4c58e86e679bf",
+  "limits": [
+    "Only this Python process and its naturally exiting child were observed.",
+    "No actual controller stage, native work command, model, Git mutation, review, witness or adoption occurred.",
+    "These procedural checks add no behavioral conformance test identities."
+  ],
+  "saved_pid_signals": 0,
+  "schema": "intent-dogfood-controller-static-checks/1"
+}

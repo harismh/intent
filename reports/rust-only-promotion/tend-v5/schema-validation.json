@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python3",
+    "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/rust-only-promotion-2026-09-21/validate_handoff.py",
+    "/Users/hareisu/Developer/intent-prototype/reports/rust-only-promotion/tend-v5/tend-result.json",
+    "/Users/hareisu/Developer/intent-prototype/vendor/allium/skills/allium/references/schemas/tend-result.schema.json"
+  ],
+  "exit_code": 0,
+  "schema_sha256": "4c38cee772268f576d98a453ebe0f35f857cf9563f1a3e2b2c1db362f750763e",
+  "validator_sha256": "1326fbef786ada65f7cfe6b884f499bcdd881a4a26610b990d9d3b0fb8b50040",
+  "record_sha256": "5d1eb4bb3473e3997a9f86cf2b6f92db43563b4695031cfd7a005ca4273a7291",
+  "valid": true
+}

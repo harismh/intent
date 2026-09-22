@@ -1,0 +1,138 @@
+{
+  "schema": "intent-spec-validation/1",
+  "tool_sha256": "94b007f70cd9a5ccb8b9a37b35ab228955c69ae996df5c13d579863bcb0910ba",
+  "inputs": {
+    "specs/harness/work-execution.allium": "6cf1749b0df2201a636da4d71fdffb0dbc7beeb1868bd62f8c5e92bb8a2f0876",
+    "specs/harness/review-governance.allium": "fc122f68442f727df2eb3b0bf57ee4205132dc4ee33239fb0aacdcd69b9d8b4c",
+    "WORK_EXECUTION.md": "9569d3104dc87585353c391671d9b98c83423f078c46217425f3ff01435dae85",
+    "README.md": "459fe1553749fa5b81980c2d30656c283651f040364942be30cf1e37b562d2d8",
+    "reports/work-execution/dogfood-template/specs/command-discovery.allium": "628996c525837c650cdec68aa6fb94a497e60b74a7e490552e83232214f9b590",
+    "reports/work-execution/dogfood-template/project.json": "b107e594098eaebf82b821130e42000cb031fee15e5ab54f262040993e23dc4b",
+    "reports/work-execution/dogfood-template/catalog.json": "e7ce71bd5f5342d18d59d7c0c694661c8573dfae6bdad1055bf8d99fa89ee541",
+    "reports/work-execution/dogfood-template/targets.json": "6b5fc2535f36b8aa265eb8ad95c96e7946db4e07802adffba8dd4024acebf35d"
+  },
+  "commands": [
+    {
+      "label": "check",
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/.tools/allium/bin/allium",
+        "check",
+        "specs/harness/work-execution.allium",
+        "specs/harness/review-governance.allium"
+      ],
+      "exit_code": 0,
+      "stdout": "reports/work-execution/spec-v1/check.stdout.txt",
+      "stdout_sha256": "273984adb51ecdd429a947b9ec0117c66237a5e7ddcf3f2c7cb91d7167e5da08",
+      "stderr": "reports/work-execution/spec-v1/check.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "analyse",
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/.tools/allium/bin/allium",
+        "analyse",
+        "specs/harness/work-execution.allium",
+        "specs/harness/review-governance.allium"
+      ],
+      "exit_code": 0,
+      "stdout": "reports/work-execution/spec-v1/analyse.stdout.txt",
+      "stdout_sha256": "39041983f62c5622c02b212da4d343f8d7277f71347e6397aee2312f962d23f4",
+      "stderr": "reports/work-execution/spec-v1/analyse.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "model",
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/.tools/allium/bin/allium",
+        "model",
+        "specs/harness/work-execution.allium"
+      ],
+      "exit_code": 0,
+      "stdout": "reports/work-execution/spec-v1/model.stdout.json",
+      "stdout_sha256": "8048608953cdb4288b098ac04c1c4ad52f88d880e7a298ef96e11af38d41cb76",
+      "stderr": "reports/work-execution/spec-v1/model.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "plan",
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/.tools/allium/bin/allium",
+        "plan",
+        "specs/harness/work-execution.allium"
+      ],
+      "exit_code": 0,
+      "stdout": "reports/work-execution/spec-v1/plan.stdout.json",
+      "stdout_sha256": "5994843e0153418137fb3cbe5ee0346543f48e7e1fcece012181dc1ed7b6c863",
+      "stderr": "reports/work-execution/spec-v1/plan.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "dogfood-check",
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/.tools/allium/bin/allium",
+        "check",
+        "reports/work-execution/dogfood-template/specs/command-discovery.allium"
+      ],
+      "exit_code": 0,
+      "stdout": "reports/work-execution/spec-v1/dogfood-check.stdout.json",
+      "stdout_sha256": "3df88a06f1f2dbf3f9db2da45bfc95dfbf5be7c696df49a035c7dd07f0893e7d",
+      "stderr": "reports/work-execution/spec-v1/dogfood-check.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "dogfood-analyse",
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/.tools/allium/bin/allium",
+        "analyse",
+        "reports/work-execution/dogfood-template/specs/command-discovery.allium"
+      ],
+      "exit_code": 0,
+      "stdout": "reports/work-execution/spec-v1/dogfood-analyse.stdout.json",
+      "stdout_sha256": "55c800300edf6c0d1c69862650883b8a9109520953b1a4205fb0a2bb1d250746",
+      "stderr": "reports/work-execution/spec-v1/dogfood-analyse.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "dogfood-model",
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/.tools/allium/bin/allium",
+        "model",
+        "reports/work-execution/dogfood-template/specs/command-discovery.allium"
+      ],
+      "exit_code": 0,
+      "stdout": "reports/work-execution/spec-v1/dogfood-model.stdout.json",
+      "stdout_sha256": "52b5c3132d459aa2cdfc5630c6a05967e20da9c0c9466d4f40c76dfbb4951f33",
+      "stderr": "reports/work-execution/spec-v1/dogfood-model.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "dogfood-plan",
+      "argv": [
+        "/Users/hareisu/Developer/intent-prototype/.tools/allium/bin/allium",
+        "plan",
+        "reports/work-execution/dogfood-template/specs/command-discovery.allium"
+      ],
+      "exit_code": 0,
+      "stdout": "reports/work-execution/spec-v1/dogfood-plan.stdout.json",
+      "stdout_sha256": "dbe047b646a3a360d5cf419fc85fe9489112d98a7c59422401c38aa1d5571be2",
+      "stderr": "reports/work-execution/spec-v1/dogfood-plan.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "dogfood-requirements",
+      "argv": [
+        "python3",
+        "-m",
+        "intent",
+        "requirements",
+        "--project",
+        "reports/work-execution/dogfood-template/project.json"
+      ],
+      "exit_code": 0,
+      "stdout": "reports/work-execution/spec-v1/dogfood-requirements.stdout.json",
+      "stdout_sha256": "101e2a335712cb01cff6c313175134f90754b596ebbd56904abca65762242c6d",
+      "stderr": "reports/work-execution/spec-v1/dogfood-requirements.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

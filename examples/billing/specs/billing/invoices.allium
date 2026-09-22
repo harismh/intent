@@ -1,0 +1,32 @@
+-- allium: 3
+use "../shared/money.allium" as money
+
+entity Invoice {
+    amount: money/Money
+    status: draft | issued
+    issued_at: Timestamp when status = issued
+
+    transitions status {
+        draft -> issued
+        terminal: issued
+    }
+}
+
+rule CreateInvoice {
+    when: CreateInvoice(amount)
+    ensures: Invoice.created(amount: amount, status: draft)
+}
+
+rule IssueInvoice {
+    when: IssueInvoice(invoice)
+    requires: invoice.status = draft
+    requires: invoice.amount.amount >= 0
+    ensures:
+        invoice.status = issued
+        invoice.issued_at = now
+}
+
+surface Billing {
+    provides: CreateInvoice(amount: money/Money)
+    provides: IssueInvoice(invoice: Invoice)
+}

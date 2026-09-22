@@ -1,0 +1,40 @@
+{
+  "schema": "intent-preimplementation-preservation/1",
+  "initial_observation": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/review-governance-2026-09-20/before.json",
+  "changed_existing_files": [
+    "README.md",
+    "SPEC.md",
+    "TEST_REVIEW.md",
+    "WORKFLOW_SPEC.md",
+    "specs/harness/README.md"
+  ],
+  "unexpected_changes": [],
+  "native_sources_unchanged": true,
+  "native_sources": {
+    "native/src/allium.rs": "8183f4231d62eba0111237ecf5ff8024689cf85953ce5b8362ade10dea45f3e7",
+    "native/src/catalog.rs": "4f2fe9ca92452e01be3807fe60b3ad8284cf2b7502f4e77f9e191deb7731a4b1",
+    "native/src/cli.rs": "31059e8b1a7f4b747abc06af94a0085bd6585f15fb09dcb374c42712bb405929",
+    "native/src/context_graph.rs": "c3bf7ae3605f221d28fa6158ad5e7725adcfdfe5a4daeadcf3412060d2a1f19f",
+    "native/src/demo.rs": "1c4818fa4fb9740a1932e93d7d686946313da6e187eb2420cbdb313a2865c502",
+    "native/src/frontend.rs": "b7e9255d490b4386138ff3915bf94c17dd7e5f6d3183ba8c5243a89592883e90",
+    "native/src/git_registry.rs": "15ce7a09b43af48b3df5af94f6d59fe664775f88515719e556d12ef66f46b448",
+    "native/src/lib.rs": "f51fc78d3b2d31f283435df448fb6a4d1b57616fd89f1b05d91a4f4a1070fb79",
+    "native/src/linked.rs": "9fb1b06942e5f8d821c196a45d88591b7aa555d4838d83814e0a314ae6197b2b",
+    "native/src/main.rs": "ebce867a3f9d549d743c6de20241cd3267eb513f0ddf8c5de7255c37b6669f9f",
+    "native/src/query.rs": "65172d7bf44a4e02eccbc1ca681c7304c191ffc6b055502cf89dfc2afb2219fb",
+    "native/src/registry.rs": "967efa5de3a7bdda64760d9db4294c0016e6a554ef652a3bc8ed0f2ebc304210",
+    "native/src/retrieval.rs": "144864ee3ea3e57417c2ce0746fa95e6918a0b10e6735b764eb55505b898d191",
+    "native/src/rpc.rs": "0f0fa91aa6b7273b7250dd15985bf4dc3aa14cc451cdc2ffd1b6360163239057",
+    "native/src/service.rs": "4ae48aa4772039159ed63e6871bf52af220621263ff64066f31f6d9869d9bb13",
+    "native/src/util.rs": "93f6638bff3efec211061980a4d2278f6d23c9247030e00c6c613c4b88dae03d",
+    "native/src/verification.rs": "66e80114c97333289a2a31f7b8cc3ac621a33a3b8309e2263872125d6a790c5e",
+    "native/src/workflow.rs": "7ec7bd6cb241b800f5748d7ef80ebb72d66782284ede843a093609353c042424",
+    "native/src/workspace.rs": "5de0379824592661c69f69985bf6b58e88a749c9c3d4b8cde07f210923cada71"
+  },
+  "original_test_sources_unchanged": true,
+  "git_head_unchanged": true,
+  "git_refs_unchanged": true,
+  "git_index_unchanged": true,
+  "installed_binary_sha256": "d5902f7de0df602a709771d078eea81f1358f858571747f052f9bc4f8b5240bf",
+  "passed": true
+}

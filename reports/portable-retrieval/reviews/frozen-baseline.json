@@ -1,0 +1,41 @@
+{
+  "schema": "intent-reviewed-baseline/1",
+  "source_commit": "2b694ababe4f01615f1d19b515153b2fdec86e96",
+  "files": {
+    "specs/retrieval/delivery.allium": "5e4be8f8ecdd7dafe5faf8472db930a7353a2541cedd5a599814b5e0f46eaa02",
+    "tests/contract_suite.py": "09a333fa4cc51d5f910b6cf7a36e61afd7ba6a2d283fa89eec1ae143b9ea920a",
+    "tests/target_runner.py": "040d85c145a427ee40dda14c4fd50063b9c9d86796bc90810a30e91bf59ad61b",
+    "tests/coverage.json": "1917f12d572990717de277d2a60bf5379fd4da627135de774a67789937eb8cf2",
+    "tests/interop.py": "93a89682a361382ea5da74405c2e8b85b536451bafbc97ce803dc1369ad2c2da",
+    "host_bridge.py": "ab34bd9a1ab5352ce390ed75e6e4e33b49fb228ba632abe8ad99861c687717d6",
+    "build.py": "5a0aaafad96b00d1eb37d8fed06daa83c60a8cc33f303538060ad856e06b64e5",
+    "project.json": "522c237659136a87ae3875a259097d3cba157b6563871a7e3e079229484dd98b",
+    "targets.json": "8021e18ac3b75f1cedfa1f8cf609a88282128c7b92ef4863154337d71c0db3c1",
+    "allium-workspace.json": "7dc5eb353d617d0869c19a7cf1629b41312a29603f1718d278de94066842691a",
+    "README.md": "b7daf7fc186e389cc5309fc0a5fb417ac63a548544cd09c12cb0634877d022ea",
+    ".gitignore": "0a58d0607f6a4bc18ae135e2d18ced14eaef4ea5ef42dc2a81f72169d682c583",
+    "implementations/go/go.mod": "54b57e5c1e6f091a14b199154fcf97af8599d50883c9267000305937d34757c7",
+    "implementations/rust/Cargo.toml": "f6601ec96be54ab272359df6e195095c715817b1610fbadd7654f8bee603d122",
+    "implementations/rust/Cargo.lock": "d7ac28b7e00e34fb349c80978cc814f7ea8709e746bf3b38da72377de2077de7",
+    "reports/allium-analyse.json": "53c357b59ddfb2fb70e1c98e4861f1e077e14bafed6b33d707604e88a4a30455",
+    "reports/allium-check.json": "7b9dc2734f35ebbdc2546351ded19bfbd1f6eb795b2b116c5bc357de64ce1314",
+    "reports/allium-model.json": "54b3f6893d45725004d75a91fea049cba3c0f5ca0590835641a53bc7186f6190",
+    "reports/allium-plan.json": "13190cfd2703683fcb4446ff1bf67ba50c1d25043daa502ca6d1542cc54aab37",
+    "reports/allium-status.json": "8382ce94dd573ff6285c531835d97f1be48f50124c35693409e5a4a65c37d4dc",
+    "reports/discovery.json": "2cc4df0da99abae9317a4737bccea3185c9eeef3f3900ca067f0bdd431ebaa55",
+    "reports/real-fixture-profile.json": "96594ec5f99928a59c1b11d0c9d21e9d5480e1fa212179ccd6a538134c9a0cf7",
+    "reports/reconciliation.json": "76ac6db1690807cfa06bc146c3ebe2c9b6ba439ca0fe0e7335006ab8e48e7f6e",
+    "reports/requirements.json": "a31e0fce461c3904494d8283e3801f36d115e36697a71eaac056e01a667369f8",
+    "fixtures/documents.json": "a8dc53dddebec307d1263d92bd663b0d7eb8ab8cd02de43573d50a61d4822ae2",
+    "fixtures/equipment.json": "946c34ab3ac8b05c0627e2a11f8aa7c1ba49b956ca2239b5e0a8a00f7b01527f",
+    "fixtures/subscriptions.json": "b84d20f9e408547a8939415b8c8068f03a3ac03fcbb4b11d6f19c9f4819fc91a"
+  },
+  "review": "reports/test-design-review.json",
+  "review_sha256": "d9338f135809dce4a66d2f4047283e5307a670e2853e9c112e7c10b7b5b15ea1",
+  "implementation_excluded": [
+    "implementations/go/main.go",
+    "implementations/rust/src/main.rs",
+    ".build/"
+  ],
+  "approval": "independent agent /root/graph_alternatives"
+}

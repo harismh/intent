@@ -1,0 +1,239 @@
+{
+  "schema": "intent-review-governance-weed-review/1",
+  "created_at": "2026-09-20T12:36:55.135647+00:00",
+  "reviewer": {
+    "role": "independent implementation reviewer",
+    "agent": "allium_propagate_review_contract",
+    "disclosure": "Authored the conformance tests and this review evidence; did not author native implementation. Synthetic probe identities exercise enforcement only."
+  },
+  "mode": "check",
+  "verdict": "dirty",
+  "binary_sha256": "03a60eec3687eac3f2b00ed4bded4cf0efed83ab45a332a7594f0f5917d690e5",
+  "preserved_binary": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/review-governance-2026-09-20/intent-release-v2",
+  "reviewed_start_hashes": {
+    "native/src/allium.rs": "8183f4231d62eba0111237ecf5ff8024689cf85953ce5b8362ade10dea45f3e7",
+    "native/src/catalog.rs": "4f2fe9ca92452e01be3807fe60b3ad8284cf2b7502f4e77f9e191deb7731a4b1",
+    "native/src/cli.rs": "f2f7eb46fbd296a2ea025e9778a9247c0f71b185333f474cba236aa50a95bfb5",
+    "native/src/context_graph.rs": "c3bf7ae3605f221d28fa6158ad5e7725adcfdfe5a4daeadcf3412060d2a1f19f",
+    "native/src/demo.rs": "1c4818fa4fb9740a1932e93d7d686946313da6e187eb2420cbdb313a2865c502",
+    "native/src/frontend.rs": "b7e9255d490b4386138ff3915bf94c17dd7e5f6d3183ba8c5243a89592883e90",
+    "native/src/git_registry.rs": "547115c4dbfee12d64d89e5003ef2aea6ec729c0d5061d23a7dc558d6118335f",
+    "native/src/lib.rs": "169c5fa400c53fdbd399426f6048b6168da7de208a343aa3c4de6628e2e26def",
+    "native/src/linked.rs": "9fb1b06942e5f8d821c196a45d88591b7aa555d4838d83814e0a314ae6197b2b",
+    "native/src/main.rs": "ebce867a3f9d549d743c6de20241cd3267eb513f0ddf8c5de7255c37b6669f9f",
+    "native/src/query.rs": "65172d7bf44a4e02eccbc1ca681c7304c191ffc6b055502cf89dfc2afb2219fb",
+    "native/src/registry.rs": "967efa5de3a7bdda64760d9db4294c0016e6a554ef652a3bc8ed0f2ebc304210",
+    "native/src/retrieval.rs": "144864ee3ea3e57417c2ce0746fa95e6918a0b10e6735b764eb55505b898d191",
+    "native/src/review.rs": "938cd9fb0efe0e294fc90f5e58931d03971bb9614e8a10b5183f6d19666bfd3d",
+    "native/src/rpc.rs": "0f0fa91aa6b7273b7250dd15985bf4dc3aa14cc451cdc2ffd1b6360163239057",
+    "native/src/service.rs": "4ae48aa4772039159ed63e6871bf52af220621263ff64066f31f6d9869d9bb13",
+    "native/src/util.rs": "93f6638bff3efec211061980a4d2278f6d23c9247030e00c6c613c4b88dae03d",
+    "native/src/verification.rs": "66e80114c97333289a2a31f7b8cc3ac621a33a3b8309e2263872125d6a790c5e",
+    "native/src/workflow.rs": "0ed51ea6fb42e42a1720e8557172e6837937f900c270e0ef1c1dbf8f382187b5",
+    "native/src/workspace.rs": "5de0379824592661c69f69985bf6b58e88a749c9c3d4b8cde07f210923cada71"
+  },
+  "reviewed_end_hashes": {
+    "native/src/allium.rs": "8183f4231d62eba0111237ecf5ff8024689cf85953ce5b8362ade10dea45f3e7",
+    "native/src/catalog.rs": "4f2fe9ca92452e01be3807fe60b3ad8284cf2b7502f4e77f9e191deb7731a4b1",
+    "native/src/cli.rs": "f2f7eb46fbd296a2ea025e9778a9247c0f71b185333f474cba236aa50a95bfb5",
+    "native/src/context_graph.rs": "c3bf7ae3605f221d28fa6158ad5e7725adcfdfe5a4daeadcf3412060d2a1f19f",
+    "native/src/demo.rs": "1c4818fa4fb9740a1932e93d7d686946313da6e187eb2420cbdb313a2865c502",
+    "native/src/frontend.rs": "b7e9255d490b4386138ff3915bf94c17dd7e5f6d3183ba8c5243a89592883e90",
+    "native/src/git_registry.rs": "547115c4dbfee12d64d89e5003ef2aea6ec729c0d5061d23a7dc558d6118335f",
+    "native/src/lib.rs": "169c5fa400c53fdbd399426f6048b6168da7de208a343aa3c4de6628e2e26def",
+    "native/src/linked.rs": "9fb1b06942e5f8d821c196a45d88591b7aa555d4838d83814e0a314ae6197b2b",
+    "native/src/main.rs": "ebce867a3f9d549d743c6de20241cd3267eb513f0ddf8c5de7255c37b6669f9f",
+    "native/src/query.rs": "65172d7bf44a4e02eccbc1ca681c7304c191ffc6b055502cf89dfc2afb2219fb",
+    "native/src/registry.rs": "967efa5de3a7bdda64760d9db4294c0016e6a554ef652a3bc8ed0f2ebc304210",
+    "native/src/retrieval.rs": "144864ee3ea3e57417c2ce0746fa95e6918a0b10e6735b764eb55505b898d191",
+    "native/src/review.rs": "938cd9fb0efe0e294fc90f5e58931d03971bb9614e8a10b5183f6d19666bfd3d",
+    "native/src/rpc.rs": "0f0fa91aa6b7273b7250dd15985bf4dc3aa14cc451cdc2ffd1b6360163239057",
+    "native/src/service.rs": "4ae48aa4772039159ed63e6871bf52af220621263ff64066f31f6d9869d9bb13",
+    "native/src/util.rs": "93f6638bff3efec211061980a4d2278f6d23c9247030e00c6c613c4b88dae03d",
+    "native/src/verification.rs": "66e80114c97333289a2a31f7b8cc3ac621a33a3b8309e2263872125d6a790c5e",
+    "native/src/workflow.rs": "0ed51ea6fb42e42a1720e8557172e6837937f900c270e0ef1c1dbf8f382187b5",
+    "native/src/workspace.rs": "5de0379824592661c69f69985bf6b58e88a749c9c3d4b8cde07f210923cada71"
+  },
+  "native_sources_unchanged_during_review": true,
+  "changes_from_prior_review": {
+    "native/src/review.rs": {
+      "prior_v1": "bc57132b3a328d64e0b07ef258f02ea9c992d9a8223d7e4ad2e4e44eb45d84d5",
+      "reviewed_v2": "938cd9fb0efe0e294fc90f5e58931d03971bb9614e8a10b5183f6d19666bfd3d"
+    },
+    "native/src/cli.rs": {
+      "prior_v1": "48ffecba53f9a130676c4a01134ded480df386f211febf35b32767e53a4c9dd4",
+      "reviewed_v2": "f2f7eb46fbd296a2ea025e9778a9247c0f71b185333f474cba236aa50a95bfb5"
+    },
+    "native/src/workflow.rs": {
+      "prior_v1": "960ee6ea73224aa9a56e46dc502e250b74d5120fef21e27eecbd04b682f84f3c",
+      "reviewed_v2": "0ed51ea6fb42e42a1720e8557172e6837937f900c270e0ef1c1dbf8f382187b5"
+    },
+    "native/src/git_registry.rs": {
+      "prior_v1": "93cbe74b933a167be2ad93b13714d52798feb0d17a86e62af56c54919245c39b",
+      "reviewed_v2": "547115c4dbfee12d64d89e5003ef2aea6ec729c0d5061d23a7dc558d6118335f"
+    }
+  },
+  "comparison_basis": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/review-governance-2026-09-20/native-before/native/src",
+  "review_scope": "Read-only comparison against retained original native snapshot, first review evidence and current canonical contract. Revisit the original four counterexamples, output validation-before-read, and the authority-selection branch inside the policy-persistence fix; no unrelated feature audit.",
+  "frozen_inputs": {
+    "path": "reports/review-governance/reviews/frozen-baseline-v3.json",
+    "sha256": "90e14e4948e1d280ef5fe89cfb6824281611edeaa9fe0c599a724405c26bf9bb",
+    "verified": 104,
+    "changed": []
+  },
+  "prior_finding_dispositions": [
+    {
+      "id": "RG-WEED-01",
+      "original_counterexample": "resolved",
+      "code": "workflow.rs prepare_for_phase supplies all loaded targets to assess while emitted context selects requested targets; checkpoint keeps all_targets separate and revalidates broader baseline before selected target pins.",
+      "observation": {
+        "baseline_targets": [
+          "javascript",
+          "python"
+        ],
+        "diagnostics": null,
+        "loop_prepare_exit": 0,
+        "loop_prepare_schema": "intent-loop-request/1",
+        "loop_prepare_status": null,
+        "review_check_status": "permitted"
+      },
+      "checkpoint_evidence": "Exact145 report passes independently reachable broad-approval narrow checkpoint and subsequent ingest case."
+    },
+    {
+      "id": "RG-WEED-02",
+      "original_counterexample": "resolved; related guard bypass remains as RG-WEED-05",
+      "code": "git_registry::review_required reads immutable accepted review_governance observation as well as pinned configuration; evaluate and local required consult accepted state. No separate non-atomic policy write occurs.",
+      "observation": {
+        "after_profile_deletion_adoption_status": "blocked",
+        "blockers": [
+          {
+            "code": "review_required",
+            "message": "Required review governance metadata is missing",
+            "subjects": [
+              "arithmetic.goal.exact",
+              "arithmetic.module",
+              "arithmetic.refinement.sum",
+              "arithmetic.sum",
+              "arithmetic.surface",
+              "arithmetic.total",
+              "billing.create",
+              "billing.goal.issue",
+              "billing.import.money",
+              "billing.invoice",
+              "billing.issue",
+              "billing.module",
+              "billing.refinement.issue",
+              "billing.surface",
+              "money.module",
+              "money.value"
+            ],
+            "targets": [
+              "javascript",
+              "python"
+            ]
+          }
+        ],
+        "initial_adoption": "adopted",
+        "initial_gate_retained": true,
+        "loop_prepare_exit": 1,
+        "loop_prepare_schema": "intent-review-check/1",
+        "review_governance_present": true
+      }
+    },
+    {
+      "id": "RG-WEED-03",
+      "original_counterexample": "resolved",
+      "code": "review::protected_paths gathers retained and incoming baseline file inventory even when stale; CLI guards declared workspace/source/manifest/artifact inputs and committed candidate/accepted dependencies before mutation; protect compares effective path and device/inode aliases.",
+      "observation": {
+        "after_sha256": "44085793c2b0daeb7141a9d8e7f9dba2c58eb8931d617e1c0291ca9c5eeea25f",
+        "before_sha256": "44085793c2b0daeb7141a9d8e7f9dba2c58eb8931d617e1c0291ca9c5eeea25f",
+        "exit_code": 2,
+        "resulting_file_schema": null,
+        "reviewed_input_overwritten": false
+      },
+      "alias_evidence": "Exact145 report passes retained and incoming baseline direct/lexical/symbolic/hard-link overwrite controls."
+    },
+    {
+      "id": "RG-WEED-04",
+      "original_counterexample": "resolved",
+      "code": "review::inputs includes target_cwd normalized to workspace-relative directory, validate_inputs requires canonical cwd, baseline_current recomputes it; adoption reloads runners in inspected candidate snapshot so ephemeral snapshot directories do not enter identity.",
+      "observation": {
+        "baseline_identity_unchanged": false,
+        "captured_cwd_after": "alternate",
+        "captured_cwd_before": ".",
+        "new_runner_cwd": "alternate",
+        "now_executed_test_file": "alternate/implementations/python/python_tests.py",
+        "old_runner_cwd": ".",
+        "review_check_status": "blocked",
+        "reviewed_test_paths": [
+          "implementations/python/python_tests.py"
+        ]
+      }
+    }
+  ],
+  "preflight_order": {
+    "code": "review::protected_paths calls safe workspace-relative path validation before read_json of governance metadata; workspace::relative rejects symlink ancestors before following/reading content.",
+    "observation": {
+      "blocked_read_or_timeout": false,
+      "elapsed_seconds": 0.0044,
+      "error": {
+        "code": "invalid_review_governance",
+        "message": "Workspace inputs cannot be symlinks: review-governance.json",
+        "source": null
+      },
+      "exit_code": 2,
+      "output_created": false
+    },
+    "probe": "Governance path points outside the temporary workspace to a FIFO without writer. Any attempted read would block; actual command rejects immediately with invalid_review_governance and creates no output. Three-second safety deadline was not reached."
+  },
+  "remaining_divergence": {
+    "id": "RG-WEED-05",
+    "subject": "ProfilePersistence when legacy registry metadata appears beside an authoritative Git registry",
+    "classification": "code-bug",
+    "spec": "Adopted review policy remains required at implementation entry; worktree metadata cannot remove the required guard (specs/harness/review-governance.allium:246, ProfilePersistence and ProtectedBoundaries).",
+    "code": "review::required uses git_registry::configured, whose backend-selection predicate returns false whenever root registry.json exists. After adopting the enabled profile and deleting review-governance.json, adding registry.json={} changes review-check from blocked to permitted without any baseline/review and loop-prepare emits a runnable request while the accepted ref remains unchanged (native/src/review.rs:397; native/src/git_registry.rs:136-139).",
+    "observation": {
+      "accepted_ref_unchanged": true,
+      "baselines": [],
+      "diagnostics": [],
+      "gate_status": "permitted",
+      "prepare_exit": 0,
+      "prepare_schema": "intent-loop-request/1",
+      "reviews": [],
+      "with_legacy_marker_exit": 0,
+      "without_legacy_marker_exit": 1
+    },
+    "reproduction": [
+      "Initialize a legacy Git registry without review policy.",
+      "Create valid broad Python+JavaScript requirements, baseline and independent approval, commit and successfully git-adopt.",
+      "Delete review-governance.json; review-check --phase implementation is blocked with exit1.",
+      "Create root registry.json containing {} without changing accepted refs.",
+      "Repeat review-check and default loop-prepare: both return exit0, gate is permitted with empty baselines/reviews, and preparation schema is intent-loop-request/1."
+    ],
+    "implication": "Backend selection and mandatory-policy discovery must remain separate. This is an enforcement code bug under the existing contract, not a requested new feature or spec expansion."
+  },
+  "public_probes": {
+    "script": "reports/review-governance/reviews/weed-probes-v2.py",
+    "script_sha256": "3dd601adbe8881e26e4c64f55668963b78415421cf5aedf40d9299cc94bede17",
+    "observations": "reports/review-governance/reviews/weed-probe-observations-v2.json",
+    "observations_sha256": "103ffc2c803a959b7c6c5d0c045030ba1e92ace698e27b3611bd88724cd30be3",
+    "invocation": "PYTHONDONTWRITEBYTECODE=1 python3 reports/review-governance/reviews/weed-probes-v2.py --root /Users/hareisu/Developer/intent-prototype --binary /Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/review-governance-2026-09-20/intent-release-v2 --output /tmp/weed-probe-observations-v2.json",
+    "boundaries": "Actual compiled public CLI; no RPC/internal calls; every Git change isolated in temporary fixture repositories; no user refs/index/HEAD changed."
+  },
+  "conformance_observed": {
+    "path": "reports/review-governance/green-implementation-v3.json",
+    "sha256": "1657ef7c280292314cb6e4190d6b74e12ceeb2fc9b3b43495a2aaffe09a3eeff",
+    "tests_run": 145,
+    "failures": 0,
+    "errors": 0,
+    "skipped": [],
+    "full_conformance_passes": true,
+    "meaning": "All145 frozen finite cases pass on exact03a60eec, but the additional reachable authority-selection counterexample prevents convergence."
+  },
+  "limits": [
+    "No implementation, test, guide, canonical spec or frozen104 file was edited during this review.",
+    "Trusted local identity assertions are not authentication.",
+    "No claim of review adequacy, undeclared dependency completeness, arbitrary power-loss safety, or production authorization.",
+    "This check-mode audit does not establish the final native witness or loop convergence."
+  ]
+}

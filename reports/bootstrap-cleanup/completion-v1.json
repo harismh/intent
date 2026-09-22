@@ -1,0 +1,22 @@
+{
+  "schema": "intent-bootstrap-completion/1",
+  "status": "converged",
+  "completed_at": "2026-09-21T22:44:18.186236+00:00",
+  "witness_sha256": "fe790a6448a2da83c3f5e1ca15ad5ccc509c0c286451f0adff4ed9d1f4771567",
+  "witness_verdict": "PASS",
+  "current_ledger_sha256": "c5f91888f26cfe63b181503afff2f00c4aa6f3fcd774d1e89f532cdf678ff654",
+  "witnessed_ledger_sha256": "077c190ae00ff52d67a60578684d1c15b418b9f8f9c4fdfcf9385bf47aff3774",
+  "trace_unchanged": true,
+  "report_sha256": "6378db4505da5b2cdf67903f4e7b88a72bdfab1e754eae31b92c95d8f3eae748",
+  "user_guide_sha256": "54508297db65986c8b69376fe87e5089ffb2bef8bd51d955d0f19fba40f0f15c",
+  "focused_tests": {
+    "rust_installation": 10,
+    "native_promotion": 9
+  },
+  "fresh_full205_claim": false,
+  "post_witness_changes": [
+    "Local ledger completion bookkeeping",
+    "Human report, documentation-check copy and this completion record"
+  ],
+  "limits": "The independent witness attests the retained pre-witness ledger and unchanged implementation; completion bookkeeping is not a newly witnessed input."
+}

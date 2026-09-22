@@ -1,0 +1,403 @@
+{
+  "schema": "intent-coverage-plan/1",
+  "graph_fingerprint": "cadc19f6185207053c175d47b9142e41e923dc4e4fe287f3d2be10c5b7c42126",
+  "requirements": {
+    "retrieval.delivery": [
+      {
+        "id": "behavior",
+        "kind": "declaration",
+        "description": "Reviewed tests for this Allium declaration"
+      },
+      {
+        "id": "contract-signature.CompactDelivery.prepare",
+        "kind": "allium-plan",
+        "upstream": {
+          "category": "contract_signature",
+          "description": "Verify implementation satisfies contract CompactDelivery.prepare",
+          "id": "contract-signature.CompactDelivery.prepare",
+          "source_construct": "CompactDelivery.prepare",
+          "source_span": {
+            "end": 1413,
+            "start": 1352
+          }
+        }
+      },
+      {
+        "id": "contract-signature.CompactDelivery.read",
+        "kind": "allium-plan",
+        "upstream": {
+          "category": "contract_signature",
+          "description": "Verify implementation satisfies contract CompactDelivery.read",
+          "id": "contract-signature.CompactDelivery.read",
+          "source_construct": "CompactDelivery.read",
+          "source_span": {
+            "end": 1525,
+            "start": 1418
+          }
+        }
+      },
+      {
+        "id": "contract-signature.CompactDelivery.check",
+        "kind": "allium-plan",
+        "upstream": {
+          "category": "contract_signature",
+          "description": "Verify implementation satisfies contract CompactDelivery.check",
+          "id": "contract-signature.CompactDelivery.check",
+          "source_construct": "CompactDelivery.check",
+          "source_span": {
+            "end": 1588,
+            "start": 1530
+          }
+        }
+      }
+    ],
+    "retrieval.freshness": [
+      {
+        "id": "behavior",
+        "kind": "declaration",
+        "description": "Reviewed tests for this Allium declaration"
+      },
+      {
+        "id": "value-equality.Freshness",
+        "kind": "allium-plan",
+        "upstream": {
+          "category": "value_equality",
+          "description": "Verify value type Freshness has structural equality",
+          "id": "value-equality.Freshness",
+          "source_construct": "Freshness",
+          "source_span": {
+            "end": 1319,
+            "start": 1183
+          }
+        }
+      },
+      {
+        "id": "entity-fields.Freshness",
+        "kind": "allium-plan",
+        "upstream": {
+          "category": "entity_fields",
+          "description": "Verify all declared fields on Freshness are present with correct types",
+          "detail": {
+            "fields": [
+              "schema",
+              "packet_id",
+              "status",
+              "reasons",
+              "authority"
+            ]
+          },
+          "id": "entity-fields.Freshness",
+          "source_construct": "Freshness",
+          "source_span": {
+            "end": 1319,
+            "start": 1183
+          }
+        }
+      }
+    ],
+    "retrieval.packet": [
+      {
+        "id": "behavior",
+        "kind": "declaration",
+        "description": "Reviewed tests for this Allium declaration"
+      },
+      {
+        "id": "value-equality.Packet",
+        "kind": "allium-plan",
+        "upstream": {
+          "category": "value_equality",
+          "description": "Verify value type Packet has structural equality",
+          "id": "value-equality.Packet",
+          "source_construct": "Packet",
+          "source_span": {
+            "end": 816,
+            "start": 545
+          }
+        }
+      },
+      {
+        "id": "entity-fields.Packet",
+        "kind": "allium-plan",
+        "upstream": {
+          "category": "entity_fields",
+          "description": "Verify all declared fields on Packet are present with correct types",
+          "detail": {
+            "fields": [
+              "schema",
+              "graph_fingerprint",
+              "basis_id",
+              "purpose",
+              "focus",
+              "max_definitions",
+              "max_bytes",
+              "query_id",
+              "closure",
+              "authority",
+              "index",
+              "id"
+            ]
+          },
+          "id": "entity-fields.Packet",
+          "source_construct": "Packet",
+          "source_span": {
+            "end": 816,
+            "start": 545
+          }
+        }
+      }
+    ],
+    "retrieval.page": [
+      {
+        "id": "behavior",
+        "kind": "declaration",
+        "description": "Reviewed tests for this Allium declaration"
+      },
+      {
+        "id": "value-equality.Page",
+        "kind": "allium-plan",
+        "upstream": {
+          "category": "value_equality",
+          "description": "Verify value type Page has structural equality",
+          "id": "value-equality.Page",
+          "source_construct": "Page",
+          "source_span": {
+            "end": 1182,
+            "start": 817
+          }
+        }
+      },
+      {
+        "id": "entity-fields.Page",
+        "kind": "allium-plan",
+        "upstream": {
+          "category": "entity_fields",
+          "description": "Verify all declared fields on Page are present with correct types",
+          "detail": {
+            "fields": [
+              "schema",
+              "packet_id",
+              "query_id",
+              "graph_fingerprint",
+              "resource",
+              "max_bytes",
+              "encoding",
+              "offset",
+              "total",
+              "items",
+              "text",
+              "next_cursor",
+              "id"
+            ]
+          },
+          "id": "entity-fields.Page",
+          "source_construct": "Page",
+          "source_span": {
+            "end": 1182,
+            "start": 817
+          }
+        }
+      }
+    ],
+    "retrieval.selection": [
+      {
+        "id": "behavior",
+        "kind": "declaration",
+        "description": "Reviewed tests for this Allium declaration"
+      },
+      {
+        "id": "value-equality.Selection",
+        "kind": "allium-plan",
+        "upstream": {
+          "category": "value_equality",
+          "description": "Verify value type Selection has structural equality",
+          "id": "value-equality.Selection",
+          "source_construct": "Selection",
+          "source_span": {
+            "end": 544,
+            "start": 253
+          }
+        }
+      },
+      {
+        "id": "entity-fields.Selection",
+        "kind": "allium-plan",
+        "upstream": {
+          "category": "entity_fields",
+          "description": "Verify all declared fields on Selection are present with correct types",
+          "detail": {
+            "fields": [
+              "schema",
+              "graph_fingerprint",
+              "basis_id",
+              "purpose",
+              "focus",
+              "max_definitions",
+              "scope",
+              "nodes",
+              "edges",
+              "complete",
+              "frontier",
+              "id"
+            ]
+          },
+          "id": "entity-fields.Selection",
+          "source_construct": "Selection",
+          "source_span": {
+            "end": 544,
+            "start": 253
+          }
+        }
+      }
+    ],
+    "retrieval.surface": [
+      {
+        "id": "behavior",
+        "kind": "declaration",
+        "description": "Reviewed tests for this Allium declaration"
+      },
+      {
+        "id": "surface-actor.Retrieval",
+        "kind": "allium-plan",
+        "upstream": {
+          "category": "surface_actor",
+          "description": "Verify surface Retrieval is accessible only to the specified actor",
+          "id": "surface-actor.Retrieval",
+          "source_construct": "Retrieval",
+          "source_span": {
+            "end": 11894,
+            "start": 11263
+          }
+        }
+      },
+      {
+        "id": "surface-exposure.Retrieval",
+        "kind": "allium-plan",
+        "upstream": {
+          "category": "surface_exposure",
+          "description": "Verify each exposed item on Retrieval is accessible",
+          "id": "surface-exposure.Retrieval",
+          "source_construct": "Retrieval",
+          "source_span": {
+            "end": 11326,
+            "start": 11287
+          }
+        }
+      }
+    ]
+  },
+  "subjects": [
+    {
+      "id": "retrieval.delivery",
+      "kind": "contract",
+      "target_binding": true,
+      "catalog_obligation": true,
+      "guidance": "Review native tests against this behavioral declaration."
+    },
+    {
+      "id": "retrieval.freshness",
+      "kind": "value-type",
+      "target_binding": true,
+      "catalog_obligation": true,
+      "guidance": "Review native tests against this behavioral declaration."
+    },
+    {
+      "id": "retrieval.module",
+      "kind": "module",
+      "target_binding": false,
+      "catalog_obligation": false,
+      "guidance": "Context or organizational declaration; not a direct behavioral obligation."
+    },
+    {
+      "id": "retrieval.packet",
+      "kind": "value-type",
+      "target_binding": true,
+      "catalog_obligation": true,
+      "guidance": "Review native tests against this behavioral declaration."
+    },
+    {
+      "id": "retrieval.page",
+      "kind": "value-type",
+      "target_binding": true,
+      "catalog_obligation": true,
+      "guidance": "Review native tests against this behavioral declaration."
+    },
+    {
+      "id": "retrieval.selection",
+      "kind": "value-type",
+      "target_binding": true,
+      "catalog_obligation": true,
+      "guidance": "Review native tests against this behavioral declaration."
+    },
+    {
+      "id": "retrieval.surface",
+      "kind": "surface",
+      "target_binding": true,
+      "catalog_obligation": true,
+      "guidance": "Review native tests against this behavioral declaration."
+    }
+  ],
+  "review_template": [
+    {
+      "id": "retrieval.delivery",
+      "intent_id": "retrieval.delivery",
+      "covers": [
+        "behavior",
+        "contract-signature.CompactDelivery.prepare",
+        "contract-signature.CompactDelivery.read",
+        "contract-signature.CompactDelivery.check"
+      ],
+      "against": "cadc19f6185207053c175d47b9142e41e923dc4e4fe287f3d2be10c5b7c42126"
+    },
+    {
+      "id": "retrieval.freshness",
+      "intent_id": "retrieval.freshness",
+      "covers": [
+        "behavior",
+        "value-equality.Freshness",
+        "entity-fields.Freshness"
+      ],
+      "against": "cadc19f6185207053c175d47b9142e41e923dc4e4fe287f3d2be10c5b7c42126"
+    },
+    {
+      "id": "retrieval.packet",
+      "intent_id": "retrieval.packet",
+      "covers": [
+        "behavior",
+        "value-equality.Packet",
+        "entity-fields.Packet"
+      ],
+      "against": "cadc19f6185207053c175d47b9142e41e923dc4e4fe287f3d2be10c5b7c42126"
+    },
+    {
+      "id": "retrieval.page",
+      "intent_id": "retrieval.page",
+      "covers": [
+        "behavior",
+        "value-equality.Page",
+        "entity-fields.Page"
+      ],
+      "against": "cadc19f6185207053c175d47b9142e41e923dc4e4fe287f3d2be10c5b7c42126"
+    },
+    {
+      "id": "retrieval.selection",
+      "intent_id": "retrieval.selection",
+      "covers": [
+        "behavior",
+        "value-equality.Selection",
+        "entity-fields.Selection"
+      ],
+      "against": "cadc19f6185207053c175d47b9142e41e923dc4e4fe287f3d2be10c5b7c42126"
+    },
+    {
+      "id": "retrieval.surface",
+      "intent_id": "retrieval.surface",
+      "covers": [
+        "behavior",
+        "surface-actor.Retrieval",
+        "surface-exposure.Retrieval"
+      ],
+      "against": "cadc19f6185207053c175d47b9142e41e923dc4e4fe287f3d2be10c5b7c42126"
+    }
+  ],
+  "assurance": "template for reviewed test mappings; not implemented tests or evidence"
+}

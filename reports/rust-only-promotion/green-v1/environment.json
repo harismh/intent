@@ -1,0 +1,19 @@
+{
+  "schema": "intent-conformance-environment-observation/1",
+  "argv": [
+    "/bin/ps",
+    "-p",
+    "7459",
+    "-o",
+    "pid=,ppid=,pgid="
+  ],
+  "sandbox": "default workspace-write",
+  "interpretation": "The supervisor and work-fixture cleanup require process inspection; unchanged frozen suite will be rerun with approved process access.",
+  "exception": "PermissionError",
+  "errno": 1,
+  "error": "[Errno 1] Operation not permitted: '/bin/ps'",
+  "generated_inputs": {
+    "tests/run_rust_only_promotion.py": "f42f210ed8a1253a35888598960e5bc2347e8ec7836621b86ea7c60afaeac2d4",
+    "tests/test_rust_only_promotion.py": "c484cf1ca4cffba72c2ebf19c2af8360532c9d16937dd85f99915b109a08d043"
+  }
+}

@@ -1,0 +1,3 @@
+   Compiling intent-bootstrap v0.1.0 (/Users/hareisu/Developer/intent-prototype/tools/bootstrap)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.17s
+     Running tests/installation.rs (.tools/bootstrap/target/debug/deps/installation-1169b7d730000a65)

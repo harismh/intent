@@ -1,0 +1,28 @@
+{
+  "scope": "Independent parser-field-only freshness discriminator; native actual target execution; no source/spec/test changes",
+  "binary_sha256": "d5902f7de0df602a709771d078eea81f1358f858571747f052f9bc4f8b5240bf",
+  "semantic_fingerprint_unchanged": true,
+  "original": {
+    "meaning": [
+      "resolved"
+    ],
+    "freshness": [
+      "current"
+    ],
+    "evidence": [
+      "passing-tests"
+    ]
+  },
+  "changed_parser_provenance": {
+    "meaning": [
+      "resolved"
+    ],
+    "freshness": [
+      "stale"
+    ],
+    "evidence": [
+      "none"
+    ]
+  },
+  "callbacks": []
+}

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "/Users/hareisu/Developer/intent-prototype/.tools/allium/bin/allium",
+    "check",
+    "specs/retrieval/delivery.allium"
+  ],
+  "cwd": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/portable-retrieval/worktrees/rust-change",
+  "exit": 0,
+  "elapsed_seconds": 0.003144979476928711,
+  "source_sha256": "48922936713ed04d228728dc89ed4655ad4df7e66cd3e34987248a2383aedf09",
+  "binary_sha256": "0c51f1efc92a9576fd5e1528f19e665ebdae138ff1a7d2f03cae84be0693a71f"
+}

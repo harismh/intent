@@ -1,0 +1,74 @@
+{
+  "schema": "intent-independent-weed-review/1",
+  "created_at": "2026-09-21T02:51:21.846157+00:00",
+  "mode": "check",
+  "verdict": "changes-needed",
+  "reviewer": "/root/allium_propagate_work_execution",
+  "native_implementation_authorship": false,
+  "subject": "reports/work-execution/weed-v6/subject-before.json",
+  "binary_sha256": "9c357c64613ef28e8d7346bcaf13288bf89e6d4e37da39d8ad9b74ba968d9969",
+  "review_scope": "All changed codex_host.rs paths reconciled against frozen process ownership/quiescence/recovery invariants; unchanged native files remain pinned to the previous construct review.",
+  "findings": [
+    {
+      "id": "WEED-03",
+      "subject": "RecoverWithoutInventingProgress with non-object retained process identity",
+      "classification": "code-bug",
+      "spec": "specs/harness/work-execution.allium:167-176 requires conservative uncertainty when process ownership cannot be established; WORK_EXECUTION.md:150-162 declares an opaque string process_identity and structured status results.",
+      "code": "native/src/work_execution.rs:449-477 accepts process_identity as nullable nonempty string. native/src/codex_host.rs:1355-1369 parses any JSON value then observe_tree assigns owned[\"descendants\"] at line473. serde_json1.0.149 panics for string-key mutable indexing of scalar/array values.",
+      "evidence_kind": "independently confirmed source path; scalar/array public runtime case is not yet executed",
+      "remedy": "Accept only a parsed JSON object for host identity reconciliation; unknown nonobject identities follow the existing uncertain fallback."
+    }
+  ],
+  "open_questions": [],
+  "hardening_suggestions": [],
+  "resolved_findings": [
+    {
+      "id": "WEED-02",
+      "subject": "Known escaped descendant omitted from quiescence",
+      "spec": "specs/harness/work-execution.allium:156-176,236-257",
+      "pre_fix_source": "reports/work-execution/weed-v6/codex_host.v5.rs:181-204,288-334,862-905",
+      "pre_fix_red": "reports/work-execution/descendant-regression/red-build-v5.json",
+      "actual_discovery": "reports/work-execution/descendant-regression/test-coverage-v1.json discovery pins the separately retained failed actual v2 trial",
+      "resolution": "v6 captures birth-bound live ancestry, persists bounded raw numeric evidence on relevant changes/boundaries, retains known descendants across reparenting and combines original-group and known-tree cessation. Missing, ambiguous, truncated or legacy census evidence is sticky uncertainty. Recovery returns the nonterminal attempt while its birth-bound supervisor lives, preventing terminal sealing before pending owner evidence publication. Signals remain confined to actual owned Child/original process group; read-only recovery creates no goal or saved-PID signal.",
+      "dynamic_evidence": "reports/work-execution/descendant-regression/green-build-v6.json",
+      "limits": "The deterministic case directly establishes the separate-session boundary and natural cessation/recovery/resume. Live-supervisor publication ordering is independently source-reviewed, not a reproduced scheduler race. Unseen descendants are not claimed to be universally contained."
+    }
+  ],
+  "verification": {
+    "allium_check": "reports/work-execution/weed-v6/allium-check.json",
+    "allium_analyse": "reports/work-execution/weed-v6/allium-analyse.json",
+    "supplemental_green": {
+      "reports/work-execution/descendant-regression/green-build-v6.json": {
+        "sha256": "80833cc47f2bbdf142bfc196ec64e0e0615e17d420fd16bbcfe19eea2b7f580f",
+        "tests_run": 1,
+        "binary_sha256": "9c357c64613ef28e8d7346bcaf13288bf89e6d4e37da39d8ad9b74ba968d9969"
+      },
+      "reports/work-execution/edge-regressions/green-build-v6.json": {
+        "sha256": "7b6670cde6e648d73050d6d1f9836d91d97d25a6b0158d54934f62fac1d95da3",
+        "tests_run": 2,
+        "binary_sha256": "9c357c64613ef28e8d7346bcaf13288bf89e6d4e37da39d8ad9b74ba968d9969"
+      },
+      "reports/work-execution/lifecycle-regression/green-build-v6.json": {
+        "sha256": "f4cac6b6bf267170e914b497ce26f3f5f8cc9114b41cdb8b10b814e908267e56",
+        "tests_run": 1,
+        "binary_sha256": "9c357c64613ef28e8d7346bcaf13288bf89e6d4e37da39d8ad9b74ba968d9969"
+      }
+    },
+    "current_main189": {
+      "status": "interrupted; no full conformance claim",
+      "path": "reports/work-execution/implementation-full-v6-interrupted.json"
+    },
+    "serde_index_source": {
+      "path": "/Users/hareisu/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.149/src/value/index.rs",
+      "sha256": "f1404ed12e795a5553da4bdf72835c441a5e0cc0f6e794fee875eaa887d65319",
+      "lines": "96-102"
+    },
+    "source_before_after_equal": true
+  },
+  "limits": [
+    "Supplemental4 passing cases do not cover the newly confirmed scalar/array input path.",
+    "The prior v5 clean review and actual v5 failure remain chronological evidence; neither is overwritten.",
+    "A separately reviewed malformed-recovery regression and preserved-v6 red must precede the source guard; this review does not self-approve them.",
+    "No actual new Codex/model, witness, adoption or completion has run under the corrected candidate."
+  ]
+}

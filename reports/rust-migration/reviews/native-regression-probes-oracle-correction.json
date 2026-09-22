@@ -1,0 +1,18 @@
+{
+  "schema": "intent-review-oracle-correction/1",
+  "reason": "The reference process printed a library result; its process exit0 was not the lower CLI exit policy. The unchanged source has diagnostic output, requiring CLI exit1. No production or frozen tests changed.",
+  "old_script_sha256": "34cdbcc2ce721c99eeefef7bf9978837231d6a83bef72b52bd56b647a184e42e",
+  "new_script_sha256": "495d32c17fd2cf7e1e7291eb94448d49ab042a370855e9d0c34a9d63995989c4",
+  "old_script": "reports/rust-migration/reviews/native_regression_probes_v1.py",
+  "diff": "reports/rust-migration/reviews/native-regression-probes-oracle-correction.diff",
+  "preserved_attempt": "reports/rust-migration/reviews/native-regression-probes-after.json",
+  "corrected_actual_rerun": "reports/rust-migration/reviews/native-regression-probes-after2.json",
+  "predicate_replay_on_retained_before": {
+    "new_execution": false,
+    "native_exit_code": 2,
+    "expected_cli_exit_code": 1,
+    "native_module_available": false,
+    "still_rejects_original_missing_file_failure": true
+  },
+  "diagnostic_equivalence": "Exact structured diagnostic equality, with no diagnostic normalization or removal."
+}

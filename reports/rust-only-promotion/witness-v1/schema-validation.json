@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/rust-only-promotion-2026-09-21/validate_handoff.py",
+    "/Users/hareisu/Developer/intent-prototype/.allium-loop/rust-only-promotion.witness.json",
+    "/Users/hareisu/Developer/intent-prototype/vendor/allium/skills/allium/references/schemas/witness-result.schema.json"
+  ],
+  "exit_code": 0,
+  "record_sha256": "98f7243134b571d01b380ffb9adc5c47f5e687a81f57817d247e6b8c2d707ed6",
+  "schema_sha256": "ea03ee7c93c7d668a42a8aaa51f79eadd9536886373b404df24e6dff81159f8c",
+  "validator_sha256": "1326fbef786ada65f7cfe6b884f499bcdd881a4a26610b990d9d3b0fb8b50040",
+  "stdout_sha256": "2dca7e38564c41d3cab8f942e41960d4ed2bfa612b1f1927f63b2fe7d5ac2cd2",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "valid": true
+}

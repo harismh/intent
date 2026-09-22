@@ -1,0 +1,37 @@
+{
+  "schema": "intent-independent-test-design-review/1",
+  "reviewer": "/root/allium_work_host_architecture",
+  "author": "/root/allium_propagate_work_execution",
+  "verdict": "approved",
+  "manifest": "reports/work-execution/help-regression/test-coverage-v1.json",
+  "manifest_sha256": "9a7bd2869e89b34923defa9f29412efa0878279dd8e2a5da74260e837bbf4815",
+  "test_count": 1,
+  "main_profile_count_separately_required": 189,
+  "invocation": "python3 tests/run_help_discovery.py --binary <actual native executable> --output <new retained report>",
+  "findings": [],
+  "assessment": [
+    "The single public process assertion directly implements ShowHelp and the exact-token/stdout/success guarantee, while allowing other text. It invokes the actual supplied executable from a fresh temporary directory.",
+    "The two surface obligations are explicitly honest adaptations sharing one observation, not additional independently executed behavior or authenticated actor exclusion.",
+    "The runner requires this exact manifest approval, checks all14 declared baseline files before/after, preserves unique evidence paths, and records actual binary hash/stdout/stderr/exit/failure without freezing implementation bytes.",
+    "The case supplements and does not replace the43 work plus146 original cases. Source/build receipt integrity and actual committed acceptance are covered by the independently frozen target/controller/trial boundaries, not claimed by this one regression.",
+    "Python sources parsed successfully and all declared baseline hashes matched during review. No test execution or successful native behavior is inferred from static approval."
+  ],
+  "required_execution": "Retain the genuine old/current unpatched binary semantic red before using actual-host patch green as evidence. Run the main profile separately against the final candidate.",
+  "baseline_files": {
+    "tests/test_help_discovery.py": "398d7cc288f786d9057afb46ccbd87e56f0635b27c9edc33c787136636a8bdba",
+    "tests/run_help_discovery.py": "65592543df681c613b68cdf7eb127874cb9bc90edeb07779809fe66c4b44be1e",
+    "tests/rust_facade.py": "2f910b6c8d73a1c1e312d744a2f9cbad3dc7704d13c39e9c5afcce7a7c7e197c",
+    "reports/work-execution/dogfood-template/specs/command-discovery.allium": "628996c525837c650cdec68aa6fb94a497e60b74a7e490552e83232214f9b590",
+    "reports/work-execution/dogfood-template/project.json": "b107e594098eaebf82b821130e42000cb031fee15e5ab54f262040993e23dc4b",
+    "reports/work-execution/dogfood-template/catalog.json": "e7ce71bd5f5342d18d59d7c0c694661c8573dfae6bdad1055bf8d99fa89ee541",
+    "reports/work-execution/dogfood-template/targets.json": "3e635b77e3085595b79cc7cdab6a786336a62993a487c2c8ad56beb5d0d935c6",
+    "reports/work-execution/dogfood-template/build-inputs.json": "561c6b9a483348099e70e313ad60549adfad9b3f63400fe710224508d4cc7629",
+    "reports/work-execution/dogfood-template/BUILD_PROVENANCE.md": "9b02a65b6779e8f96699d552380db67296c7989d2da95ab61d35e4bdfcd1e082",
+    "reports/work-execution/dogfood-template/tests/check_help.py": "2a8fc2220404851309d301ee999cc5dd11c7847741848c41ccd4ab512f61f15c",
+    "reports/work-execution/spec-v1/dogfood-plan.stdout.json": "dbe047b646a3a360d5cf419fc85fe9489112d98a7c59422401c38aa1d5571be2",
+    "reports/work-execution/frozen-test-design-v1.json": "0576a584bd11c1263dfc20158780fe0bffcefad5b1c64771ec4f5c6fc5b05257",
+    "reports/work-execution/test-coverage-v1.json": "d1c0662b595c8b3d7410bcea0fb37d283a8d3bd4ecec7d6ee750696821aabea4",
+    "reports/work-execution/test-design-review-v2.json": "54a837131b94fea46ee2df06aee7af260233575c767f85779131db795e262a72"
+  },
+  "independence": "Reviewer authored none of the canonical specification, tests, runner, controller, native implementation or guidance."
+}
