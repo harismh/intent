@@ -1,0 +1,385 @@
+{
+  "schema": "intent-rebuild-final-test-inventory/1",
+  "status": "independently-reviewed-design",
+  "source_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+  "native_group_count": 53,
+  "files": {
+    "native/tests/rebuild_admission.rs": {
+      "sha256": "9f433c2a5e2fa355e3fe06e3a705accad2ec086a92dcc80d716fd1c30464c947",
+      "test_groups": [
+        "core_init_and_load_reject_fake_control_directories_and_aliases_without_any_tree_changes",
+        "requirement_references_pin_the_selected_revision_and_reject_dangling_or_false_exact_revisions"
+      ],
+      "exact_file_approvals": [
+        {
+          "path": "reviews/admission-lexical-alias-amendment-02.json",
+          "sha256": "0f0a9752e352876a4292909b9a1e53bb80b70db0645c58c9e6562807942d036d",
+          "scope": "lexical-reserved-alias-store-protection"
+        }
+      ]
+    },
+    "native/tests/rebuild_atomic.rs": {
+      "sha256": "590d8b169282d22ba2d760a012bf79f55f8d0a7c29aebbe411249c0daa6e1e36",
+      "test_groups": [
+        "concurrent_store_successors_have_one_winner_and_no_silently_lost_or_merged_records",
+        "execution_input_changes_are_exposed_and_duplicate_ids_are_rejected_before_spawning"
+      ],
+      "exact_file_approvals": [
+        {
+          "path": "reviews/atomic-review-01.json",
+          "sha256": "db9b0e0d5ce131ee4d68df33f8478ee901dfbeb84c78c0d718fc0680524f5ff8",
+          "scope": "atomic-publication-and-execution-capture-two-groups"
+        }
+      ]
+    },
+    "native/tests/rebuild_authority.rs": {
+      "sha256": "53fd07a3a6bfceea6fb746f2c7950379e696f8c28192597a6ced2d9838aa3871",
+      "test_groups": [
+        "source_inventory_accepts_exact_projection_and_detects_drift_without_rewriting",
+        "authority_rejects_missing_sources_duplicate_ownership_and_escaping_paths"
+      ],
+      "exact_file_approvals": [
+        {
+          "path": "reviews/authority-review-02.json",
+          "sha256": "e86dbbc686a9fd5a4c6c9518149472c91188ec6df5407725e0973e313d307f25",
+          "scope": "authority-projection-and-inventory"
+        }
+      ]
+    },
+    "native/tests/rebuild_cache.rs": {
+      "sha256": "fad3776dcdb80299596a53817077452d2735fb7bf070ed4391ac37d4c449e256",
+      "test_groups": [
+        "ordinary_cached_pages_are_exact_scoped_bounded_and_do_not_reinvoke_allium_lowering",
+        "ordinary_cache_rejects_body_manifest_and_current_input_tampering"
+      ],
+      "exact_file_approvals": [
+        {
+          "path": "reviews/cache-review-01.json",
+          "sha256": "ccfdaeb3d8ed1bb577d37e6d147017c1fde42385601ef0c3fdc00991ff836fcd",
+          "scope": "ordinary-loop-immutable-cache"
+        }
+      ]
+    },
+    "native/tests/rebuild_currency.rs": {
+      "sha256": "db6e1e105e5fe46b5df26fae8a1389454db94c8c1927fe88de2f77ef474a35ec",
+      "test_groups": [
+        "both_maintained_money_implementations_accept_and_preserve_the_entire_string_currency_domain",
+        "expanding_currency_coverage_does_not_weaken_the_nonnegative_amount_constraint"
+      ],
+      "exact_file_approvals": [
+        {
+          "path": "reviews/currency-review-01.json",
+          "sha256": "bca4e730763181779d574d1e407fd9c6ab515a5b24539e4f513942ac44216cc5",
+          "scope": "maintained-billing-currency-regression"
+        }
+      ]
+    },
+    "native/tests/rebuild_delivery.rs": {
+      "sha256": "c389ba732cb2eb037b41a7c581c47b35a763e5da4d7354ccafd98ac6fcd5fe42",
+      "test_groups": [
+        "delivery_task_requires_the_actual_matching_git_acceptance_for_its_bound_work",
+        "existing_work_continuation_rechecks_durable_authority_findings_before_host_delivery"
+      ],
+      "exact_file_approvals": [
+        {
+          "path": "reviews/delivery-review-01.json",
+          "sha256": "843701564c9061e9f95d2ad13f1846fe4d45b333b363aded844eae16ebe5b3e9",
+          "scope": "exact-delivery-completion-and-authority-finding-continuation"
+        }
+      ]
+    },
+    "native/tests/rebuild_dependencies.rs": {
+      "sha256": "edd73fea2d60e4fcbb29d26f80ae7d4438d9d0ddbd8b79075c6d0d695ac6308a",
+      "test_groups": [
+        "canonical_review_captures_mandatory_dependencies_and_ignores_unrelated_guide_and_implementation_edits",
+        "stale_broad_review_cannot_supply_narrow_coverage_but_independent_current_narrow_review_can",
+        "common_gate_combines_exact_subject_target_pairs_without_inventing_cross_product_support",
+        "canonical_baseline_reference_is_a_validated_id_string_and_never_an_ignored_exact_object",
+        "one_canonical_core_test_review_serves_ordinary_gates_without_a_duplicate_legacy_approval",
+        "imported_and_native_review_heads_cannot_shadow_each_other_or_repair_a_divergent_mirror"
+      ],
+      "exact_file_approvals": [
+        {
+          "path": "reviews/dependencies-single-authority-amendment-03.json",
+          "sha256": "395aec587dbb2518df2217bdbf4060cb5388b8d518b803e9ceb92aa25a7c701f",
+          "scope": "one-canonical-governance-authority-and-checked-compatibility-projection"
+        }
+      ]
+    },
+    "native/tests/rebuild_dispositions.rs": {
+      "sha256": "74c605cd40f38aa12c1314386d67243a5444566dea77a09c4106acd10ff0cbc0",
+      "test_groups": [
+        "nonblocking_creation_and_deferral_need_current_applicable_explicit_policy",
+        "deferred_findings_can_resolve_with_current_support_or_reopen_with_new_observation",
+        "superseding_each_nonterminal_finding_retains_a_real_successor_and_terminal_history",
+        "historical_resolution_stays_recorded_but_stale_or_contradicted_support_blocks_current_use",
+        "current_adverse_review_can_reopen_from_observed_counterevidence_without_a_failed_native_run",
+        "intent_change_resolution_requires_a_changed_original_canonical_definition_not_an_unrelated_new_pin"
+      ],
+      "exact_file_approvals": [
+        {
+          "path": "reviews/dispositions-intent-change-amendment-03.json",
+          "sha256": "5966602d53a5f46f8ee218edba1ee011933134c239fb546e96721f0aaed04a27",
+          "scope": "intent-change-resolution-exact-original-canonical-basis"
+        }
+      ]
+    },
+    "native/tests/rebuild_final_boundaries.rs": {
+      "sha256": "aa1a8db8c5e52bb1cade913047eb1bb58bcb74696700f9979c2dc3181659d075",
+      "test_groups": [
+        "alternate_store_output_protects_its_configured_authority_and_selected_executor_before_effects",
+        "native_governance_without_a_legacy_file_still_requires_design_review_at_git_boundaries"
+      ],
+      "exact_file_approvals": [
+        {
+          "path": "reviews/final-boundaries-executor-amendment-02.json",
+          "sha256": "5f70ae9a14429c9be2f9740ec1e81fdda7da1c9aa047fa28444b7b8caac2c39f",
+          "scope": "actual-executable-selection-and-current-invocation-context"
+        }
+      ]
+    },
+    "native/tests/rebuild_findings.rs": {
+      "sha256": "2f58ba73b8e894ad55ba578ff2da55d0e603d79968ee2df1a29d37df7e99a59d",
+      "test_groups": [
+        "findings_survive_restart_green_runs_and_explicit_blocking_deferral",
+        "resolving_requires_the_correction_and_current_counterexample_review_then_reopening_requires_new_evidence"
+      ],
+      "exact_file_approvals": [
+        {
+          "path": "reviews/recording-findings-review-01.json",
+          "sha256": "ceaa82832eefb09561aada240146c27cda37d2663206e5786b49cfab31de93e6",
+          "scope": "standalone-native-recording-and-finding-lifecycle"
+        }
+      ]
+    },
+    "native/tests/rebuild_identity.rs": {
+      "sha256": "80e2d0e2f12e94c30b6ca97b1023e41a48ed1fc2a5c3d90fc18fef5c383f737c",
+      "test_groups": [
+        "explicit_file_move_preserves_definition_identity_and_invalidates_old_navigation_context",
+        "identity_move_rejects_changed_definition_wrong_basis_and_destination_collision_atomically"
+      ],
+      "exact_file_approvals": [
+        {
+          "path": "reviews/used-money-fixture-amendment-02.json",
+          "sha256": "955ea557437356469f664341fd6d43c82f50dcda2cf9d41bbb6171f19710b6df",
+          "scope": "resolved-source-prerequisite-for-native-target-and-identity-tests"
+        }
+      ]
+    },
+    "native/tests/rebuild_imported_holds.rs": {
+      "sha256": "2313b1bb6f544384ccb52983d16f86f3a298bfd19ef530b27fb1cd8799280087",
+      "test_groups": [
+        "current_imported_adverse_review_blocks_continuation_while_unrelated_and_approved_heads_do_not",
+        "current_imported_blocking_decision_reaches_continuation_without_copying_the_authority_checkout"
+      ],
+      "exact_file_approvals": [
+        {
+          "path": "reviews/imported-holds-review-01.json",
+          "sha256": "ecec0a80af28157cf68487696f2bf83fb1b9625c75715fb208ef050cd572cbbc",
+          "scope": "current-imported-judgment-holds-at-isolated-continuation"
+        }
+      ]
+    },
+    "native/tests/rebuild_inherited.rs": {
+      "sha256": "08aa365bb74dfb98b1c864578143291885eb5491248793dc0ce4c302f13fc8c6",
+      "test_groups": [
+        "omitted_local_records_cannot_erase_an_inherited_finding_or_deliver_a_host_goal"
+      ],
+      "exact_file_approvals": [
+        {
+          "path": "reviews/inherited-review-01.json",
+          "sha256": "07b280f240d81313f37ee538a996af97f20f4e7774a44ca146f6f70f02111074",
+          "scope": "accepted-history-finding-inheritance"
+        }
+      ]
+    },
+    "native/tests/rebuild_phases.rs": {
+      "sha256": "03dfab6cc4864969bf81385c01fbccaaf4ccbdfa2946f67a09cd6afd15819d73",
+      "test_groups": [
+        "phase_admission_validates_schema_paths_and_run_identity_without_claiming_agent_execution",
+        "projections_are_deterministic_and_use_actual_test_counts_with_pinned_phase_results"
+      ],
+      "exact_file_approvals": [
+        {
+          "path": "reviews/phases-review-01.json",
+          "sha256": "61de0c894e785eff22cf473ee933dbd28f57334e57b2740e4ae6b07ef0a88d33",
+          "scope": "validated-phase-submissions-and-deterministic-projections"
+        }
+      ]
+    },
+    "native/tests/rebuild_queries.rs": {
+      "sha256": "31de0389037a0eadd4f0adf03a38edb13e5edd2c148bd0db4c7bb6e4d518507a",
+      "test_groups": [
+        "evidence_currentness_is_scoped_and_historical_snapshot_queries_repeat_after_live_edits",
+        "finding_queries_preserve_exact_scope_bounded_progress_and_cursor_identity",
+        "blockers_query_and_live_gate_share_scoped_question_decision_and_review_holds_without_rewriting_snapshots"
+      ],
+      "exact_file_approvals": [
+        {
+          "path": "reviews/queries-holds-amendment-02.json",
+          "sha256": "1d58737db9cbb80c3da9c2f6c6865817dca1cdde39ab81c585b5e2b348c9723e",
+          "scope": "shared-actionable-hold-snapshot-projection"
+        }
+      ]
+    },
+    "native/tests/rebuild_recording.rs": {
+      "sha256": "8bba318a11b86bda7aa428ea561c5fab7a3086aa6cad09b4198d790597692f93",
+      "test_groups": [
+        "native_unittest_success_captures_actual_command_inputs_counts_and_exact_output",
+        "native_failures_zero_tests_skips_and_malformed_summaries_do_not_become_success",
+        "configurable_process_timeout_keeps_partial_evidence_and_cannot_relabel_history",
+        "execution_facts_cannot_be_submitted_as_judgment_or_forged_input_digest",
+        "exit_status_command_success_keeps_counts_unknown_and_spawn_failure_distinct"
+      ],
+      "exact_file_approvals": [
+        {
+          "path": "reviews/recording-zero-fixture-amendment-03.json",
+          "sha256": "0ce0cded06104da176b5cd0e226df33c9ac7b9973fa426767bee73eddd537150",
+          "scope": "native-zero-test-fixture-compatibility"
+        }
+      ]
+    },
+    "native/tests/rebuild_support.rs": {
+      "sha256": "8d2ef3dc72b60979675ff4089fd1011939595791877bcf797772a198b68fd4dc",
+      "test_groups": [],
+      "exact_file_approvals": [
+        {
+          "path": "reviews/admission-review-01.json",
+          "sha256": "a891b35fab81330fe17acab353c4887fc4b18fd986e9dd1039bbdfc377f94c09",
+          "scope": "protected-store-paths-and-exact-references"
+        },
+        {
+          "path": "reviews/atomic-review-01.json",
+          "sha256": "db9b0e0d5ce131ee4d68df33f8478ee901dfbeb84c78c0d718fc0680524f5ff8",
+          "scope": "atomic-publication-and-execution-capture-two-groups"
+        },
+        {
+          "path": "reviews/cache-review-01.json",
+          "sha256": "ccfdaeb3d8ed1bb577d37e6d147017c1fde42385601ef0c3fdc00991ff836fcd",
+          "scope": "ordinary-loop-immutable-cache"
+        },
+        {
+          "path": "reviews/currency-review-01.json",
+          "sha256": "bca4e730763181779d574d1e407fd9c6ab515a5b24539e4f513942ac44216cc5",
+          "scope": "maintained-billing-currency-regression"
+        },
+        {
+          "path": "reviews/delivery-review-01.json",
+          "sha256": "843701564c9061e9f95d2ad13f1846fe4d45b333b363aded844eae16ebe5b3e9",
+          "scope": "exact-delivery-completion-and-authority-finding-continuation"
+        },
+        {
+          "path": "reviews/dependencies-review-01.json",
+          "sha256": "7caf6dce1dcb3443d056795c9cb4fa96229830ce09ff5ac67752c933602fb1cf",
+          "scope": "canonical-review-dependencies-and-exact-pair-gates"
+        },
+        {
+          "path": "reviews/dependencies-single-authority-amendment-03.json",
+          "sha256": "395aec587dbb2518df2217bdbf4060cb5388b8d518b803e9ceb92aa25a7c701f",
+          "scope": "one-canonical-governance-authority-and-checked-compatibility-projection"
+        },
+        {
+          "path": "reviews/dispositions-review-01.json",
+          "sha256": "fed4359b4b1088e49ac9aa4f27f63f39b1c129e477732a8dede8d223293e61ad",
+          "scope": "finding-disposition-four-groups"
+        },
+        {
+          "path": "reviews/final-boundaries-review-01.json",
+          "sha256": "dd402ee3ae038c5e583f17f07b4773ff2a9a0385df79350e7f94ace0a7eb1f0f",
+          "scope": "alternate-store-output-and-native-governance-git-entry"
+        },
+        {
+          "path": "reviews/identity-review-01.json",
+          "sha256": "657799cdd8fa96d7ee7a814a64504b09db318b5d1b48d2b25a60eb6089cabc58",
+          "scope": "explicit-definition-relocation-and-navigation-freshness"
+        },
+        {
+          "path": "reviews/inherited-review-01.json",
+          "sha256": "07b280f240d81313f37ee538a996af97f20f4e7774a44ca146f6f70f02111074",
+          "scope": "accepted-history-finding-inheritance"
+        },
+        {
+          "path": "reviews/phases-review-01.json",
+          "sha256": "61de0c894e785eff22cf473ee933dbd28f57334e57b2740e4ae6b07ef0a88d33",
+          "scope": "validated-phase-submissions-and-deterministic-projections"
+        },
+        {
+          "path": "reviews/queries-review-01.json",
+          "sha256": "a87e0e2d39d0fe31f4933998e3f0b245f65567d39dd13ed4e2e870df1b8513af",
+          "scope": "core-snapshot-query-and-declared-input-currentness"
+        },
+        {
+          "path": "reviews/recording-findings-review-01.json",
+          "sha256": "ceaa82832eefb09561aada240146c27cda37d2663206e5786b49cfab31de93e6",
+          "scope": "standalone-native-recording-and-finding-lifecycle"
+        },
+        {
+          "path": "reviews/targets-review-01.json",
+          "sha256": "cbe4fb4b37c73580acc43713293f8a8241d650f3651be6d32e9a8a39d43bcf0a",
+          "scope": "ordinary-target-v3-native-case-verification"
+        },
+        {
+          "path": "reviews/tasks-cancellation-amendment-02.json",
+          "sha256": "dbca93102772672399e3b09bdbf1712368bac9c1437499b4041077a289ee7b4e",
+          "scope": "task-cancellation-and-dependent-completion"
+        },
+        {
+          "path": "reviews/tasks-workflow-review-01.json",
+          "sha256": "3ab6ae0661f64ecd243f0bc47ae4c25c906d332f46aff3595b7461d4681eec6f",
+          "scope": "purpose-specific-tasks-and-ordinary-gate-integration"
+        }
+      ]
+    },
+    "native/tests/rebuild_targets.rs": {
+      "sha256": "8022dd6ecf6e9ae3406a25727526251eccc3644c5421f2ed0eda13834a28a625",
+      "test_groups": [
+        "ordinary_target_verification_maps_each_real_native_case_and_retains_source_coverage",
+        "aggregate_success_missing_duplicate_skipped_malformed_or_failed_native_cases_cannot_fill_mapped_coverage",
+        "target_execution_limits_are_real_inputs_and_noncoverage_adapters_are_rejected",
+        "native_target_freshness_tracks_cwd_and_executable_bytes_but_preserves_git_authority_context"
+      ],
+      "exact_file_approvals": [
+        {
+          "path": "reviews/targets-context-amendment-05.json",
+          "sha256": "05f718bd82a0170b90c542342816cddc5863f86d01c3556305be06e3c4dc09bb",
+          "scope": "native-target-effective-execution-context"
+        }
+      ]
+    },
+    "native/tests/rebuild_tasks.rs": {
+      "sha256": "c2443d617529091608ed1f2202737ec246c773f476531040fa6a8e05aca1f7ed",
+      "test_groups": [
+        "targetless_elicitation_completes_with_retained_question_but_does_not_permit_implementation",
+        "failed_experiment_completes_from_actual_observation_and_rejects_wrong_scope_or_kind",
+        "negative_review_is_valid_review_completion_and_unbound_delivery_cannot_be_fabricated",
+        "task_cancellation_is_a_terminal_disposition_and_never_completes_a_dependency"
+      ],
+      "exact_file_approvals": [
+        {
+          "path": "reviews/tasks-cancellation-amendment-02.json",
+          "sha256": "dbca93102772672399e3b09bdbf1712368bac9c1437499b4041077a289ee7b4e",
+          "scope": "task-cancellation-and-dependent-completion"
+        }
+      ]
+    },
+    "native/tests/rebuild_workflow.rs": {
+      "sha256": "e052284fc5e4f637f6387fd57b8aa3e2eeb035144069a02135b9de6e54b6fb88",
+      "test_groups": [
+        "green_target_tests_do_not_supply_missing_design_review_at_normal_implementation_entry",
+        "historical_maintained_currency_finding_survives_green_verify_and_blocks_real_loop_and_git_boundaries"
+      ],
+      "exact_file_approvals": [
+        {
+          "path": "reviews/tasks-workflow-review-01.json",
+          "sha256": "3ab6ae0661f64ecd243f0bc47ae4c25c906d332f46aff3595b7461d4681eec6f",
+          "scope": "purpose-specific-tasks-and-ordinary-gate-integration"
+        }
+      ]
+    }
+  },
+  "limits": [
+    "Exact review metadata is not reviewer authentication.",
+    "Design approval and syntax compilation do not assert runtime success.",
+    "Partial source branch and property coverage limits remain in SOURCE_RECONCILIATION.json."
+  ]
+}

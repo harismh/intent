@@ -1,0 +1,1789 @@
+[
+  {
+    "sequence": 1,
+    "operation": "git",
+    "argv": [
+      "git",
+      "-C",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "init",
+      "-q"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:27.047219+00:00",
+    "ended_at": "2026-09-22T03:42:27.059667+00:00",
+    "wall_ms": 12.462041995604523,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 2,
+    "operation": "git",
+    "argv": [
+      "git",
+      "-C",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "config",
+      "user.name",
+      "Synthetic work conformance contributor"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:27.059842+00:00",
+    "ended_at": "2026-09-22T03:42:27.066668+00:00",
+    "wall_ms": 6.836832995759323,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 3,
+    "operation": "git",
+    "argv": [
+      "git",
+      "-C",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "config",
+      "user.email",
+      "work-conformance@example.invalid"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:27.066826+00:00",
+    "ended_at": "2026-09-22T03:42:27.073706+00:00",
+    "wall_ms": 6.8909999972675,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 4,
+    "operation": "git",
+    "argv": [
+      "git",
+      "-C",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "add",
+      "."
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:27.074092+00:00",
+    "ended_at": "2026-09-22T03:42:27.092638+00:00",
+    "wall_ms": 18.563999998150393,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 5,
+    "operation": "git",
+    "argv": [
+      "git",
+      "-C",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "commit",
+      "-qm",
+      "Initial isolated work fixture"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:27.092842+00:00",
+    "ended_at": "2026-09-22T03:42:27.113457+00:00",
+    "wall_ms": 20.624749988201074,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 6,
+    "operation": "git",
+    "argv": [
+      "git",
+      "-C",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:27.113683+00:00",
+    "ended_at": "2026-09-22T03:42:27.119980+00:00",
+    "wall_ms": 6.310124997980893,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/8bbe5cafd17d0316b9c6318f88b39de89fed8e48aea40181f60eeb20cb1e1086",
+      "sha256": "8bbe5cafd17d0316b9c6318f88b39de89fed8e48aea40181f60eeb20cb1e1086",
+      "byte_length": 41
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 7,
+    "operation": "immutable-source",
+    "argv": [
+      "git",
+      "-C",
+      "/Users/hareisu/Developer/intent-prototype",
+      "show",
+      "ec6625e0894fa68d95a28b0a792014023d5b5922:examples/billing/implementations/python/python_app.py"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:27.120672+00:00",
+    "ended_at": "2026-09-22T03:42:27.128401+00:00",
+    "wall_ms": 7.743209003820084,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/17b4536dbfb6c1090b765e09ebd32424570a764e5a92f6d7ddc65d8f9819407f",
+      "sha256": "17b4536dbfb6c1090b765e09ebd32424570a764e5a92f6d7ddc65d8f9819407f",
+      "byte_length": 1461
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 8,
+    "operation": "immutable-source",
+    "argv": [
+      "git",
+      "-C",
+      "/Users/hareisu/Developer/intent-prototype",
+      "show",
+      "ec6625e0894fa68d95a28b0a792014023d5b5922:examples/billing/implementations/javascript/javascript_app.mjs"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:27.128735+00:00",
+    "ended_at": "2026-09-22T03:42:27.135936+00:00",
+    "wall_ms": 7.212541997432709,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/b1bbb83ee946247adce81ee8cf3f75643550c1b65cf926a5e6cb3ac94c10a878",
+      "sha256": "b1bbb83ee946247adce81ee8cf3f75643550c1b65cf926a5e6cb3ac94c10a878",
+      "byte_length": 1747
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 9,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "core",
+      "init",
+      "--store",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository/intent-records",
+      "--input",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/trial-core-1.json"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:27.136699+00:00",
+    "ended_at": "2026-09-22T03:42:27.210251+00:00",
+    "wall_ms": 73.56445799814537,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/a92c3f12c600b9e55ab061acfe974b57b84e6d46fd66ad722b65f2bec2f678f3",
+      "sha256": "a92c3f12c600b9e55ab061acfe974b57b84e6d46fd66ad722b65f2bec2f678f3",
+      "byte_length": 259
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 10,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "graph",
+      "--project",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository/project.json"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:27.210520+00:00",
+    "ended_at": "2026-09-22T03:42:27.259831+00:00",
+    "wall_ms": 49.32187500526197,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/7d6eaca7dcda83ca5db3ef7451cfd9183b73406d78bfa9785cb1351c623ee53f",
+      "sha256": "7d6eaca7dcda83ca5db3ef7451cfd9183b73406d78bfa9785cb1351c623ee53f",
+      "byte_length": 234251
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 11,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "review-record",
+      "--root",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "--record",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/record-1.json",
+      "--expected",
+      "fee604c101c1f695f74e1ade70696d520151212bbc9cb95738d69eb3fd74cce0"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:27.261071+00:00",
+    "ended_at": "2026-09-22T03:42:27.453874+00:00",
+    "wall_ms": 192.82162499439437,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/0abebcda72c4c824e2b3a660b0a31bcb7fb52d9f15fdea30c6edfded108258cb",
+      "sha256": "0abebcda72c4c824e2b3a660b0a31bcb7fb52d9f15fdea30c6edfded108258cb",
+      "byte_length": 2506
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 12,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "review-baseline",
+      "--root",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "--focus",
+      "billing.refinement.issue",
+      "--focus",
+      "arithmetic.refinement.sum",
+      "--target",
+      "python",
+      "--target",
+      "javascript",
+      "--test",
+      "implementations/python/python_tests.py",
+      "--test",
+      "implementations/javascript/javascript_tests.mjs",
+      "--reconciliation",
+      "work-reconciliation.json",
+      "--test-author",
+      "synthetic-test-author",
+      "--test-author-kind",
+      "agent",
+      "--output",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/output-2.json"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:27.454281+00:00",
+    "ended_at": "2026-09-22T03:42:27.749881+00:00",
+    "wall_ms": 295.61141699377913,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/181b5fe027c3dcfb73076589efb85b73d69abb01136e170a0c5aaaa85f6c5a4b",
+      "sha256": "181b5fe027c3dcfb73076589efb85b73d69abb01136e170a0c5aaaa85f6c5a4b",
+      "byte_length": 159
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 13,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "review-record",
+      "--root",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "--record",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/record-3.json",
+      "--expected",
+      "e8050c56e2a1edef0b7facc0e1de00b9ba18d6a158df1b167ccb4b8640f1e3f3"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:27.750441+00:00",
+    "ended_at": "2026-09-22T03:42:27.942437+00:00",
+    "wall_ms": 192.0092910004314,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/b0a61d2178e6e3e668b98a1423ac02aeeb04e2660743ebd68d99590f29dea018",
+      "sha256": "b0a61d2178e6e3e668b98a1423ac02aeeb04e2660743ebd68d99590f29dea018",
+      "byte_length": 14231
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 14,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "review-record",
+      "--root",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "--record",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/record-4.json",
+      "--expected",
+      "0c12b8bfea88a05a82a6977365fb857d56823acaa22c5d04cd490be4bbaab7bb"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:27.943118+00:00",
+    "ended_at": "2026-09-22T03:42:28.131481+00:00",
+    "wall_ms": 188.37683300080243,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/9d884d58ef475b8f6af687d71a72e326add95d02e00690587b8e7fb3c684f908",
+      "sha256": "9d884d58ef475b8f6af687d71a72e326add95d02e00690587b8e7fb3c684f908",
+      "byte_length": 15448
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 15,
+    "operation": "git",
+    "argv": [
+      "git",
+      "-C",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "add",
+      "."
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:28.131934+00:00",
+    "ended_at": "2026-09-22T03:42:28.147945+00:00",
+    "wall_ms": 16.024958007619716,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 16,
+    "operation": "git",
+    "argv": [
+      "git",
+      "-C",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "commit",
+      "-qm",
+      "Canonical reviewed fixture"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:28.148231+00:00",
+    "ended_at": "2026-09-22T03:42:28.168851+00:00",
+    "wall_ms": 20.63366699439939,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 17,
+    "operation": "git",
+    "argv": [
+      "git",
+      "-C",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:28.169162+00:00",
+    "ended_at": "2026-09-22T03:42:28.176166+00:00",
+    "wall_ms": 7.019750002655201,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/e3f1703a157d9812fefc1dc50cfefc671636aa44afc4ae9101a83af1afa59da4",
+      "sha256": "e3f1703a157d9812fefc1dc50cfefc671636aa44afc4ae9101a83af1afa59da4",
+      "byte_length": 41
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 18,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "git-init",
+      "--repository",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "--project",
+      "project.json",
+      "--manifest",
+      "targets.json",
+      "--scope",
+      "billing",
+      "--required-goal",
+      "billing.goal.issue",
+      "--required-goal",
+      "arithmetic.goal.exact",
+      "--required-target",
+      "python",
+      "--required-target",
+      "javascript",
+      "--require-review"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:28.176469+00:00",
+    "ended_at": "2026-09-22T03:42:29.341158+00:00",
+    "wall_ms": 1164.7005419945344,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/6b12e723d735a1addd8e77bb12d38c7c3d4637e5629a4b8860afab3cbc4c0e87",
+      "sha256": "6b12e723d735a1addd8e77bb12d38c7c3d4637e5629a4b8860afab3cbc4c0e87",
+      "byte_length": 312
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 19,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "core",
+      "run",
+      "--store",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository/intent-records",
+      "--input",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/trial-core-2.json"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:29.341850+00:00",
+    "ended_at": "2026-09-22T03:42:29.783146+00:00",
+    "wall_ms": 441.3101249956526,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/0c684d1c2a0864328214f21b3cef029288b2a9f3df879d0ee4f5f2afafad4427",
+      "sha256": "0c684d1c2a0864328214f21b3cef029288b2a9f3df879d0ee4f5f2afafad4427",
+      "byte_length": 7096
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 20,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "core",
+      "run",
+      "--store",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository/intent-records",
+      "--input",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/trial-core-3.json"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:29.783633+00:00",
+    "ended_at": "2026-09-22T03:42:30.492714+00:00",
+    "wall_ms": 709.0939170011552,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/7542098adef2b3cba851b67984347413138ac851cbe8be0702ac5801aa35a916",
+      "sha256": "7542098adef2b3cba851b67984347413138ac851cbe8be0702ac5801aa35a916",
+      "byte_length": 6730
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 21,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "graph",
+      "--project",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository/project.json"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:30.493221+00:00",
+    "ended_at": "2026-09-22T03:42:30.551018+00:00",
+    "wall_ms": 57.81058399588801,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/7d6eaca7dcda83ca5db3ef7451cfd9183b73406d78bfa9785cb1351c623ee53f",
+      "sha256": "7d6eaca7dcda83ca5db3ef7451cfd9183b73406d78bfa9785cb1351c623ee53f",
+      "byte_length": 234251
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 22,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "core",
+      "finding",
+      "--store",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository/intent-records",
+      "--input",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/trial-core-4.json"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:30.555297+00:00",
+    "ended_at": "2026-09-22T03:42:30.597423+00:00",
+    "wall_ms": 42.138500008150004,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/8445ab3f80e280023c9e522c98d0c829b66e74735266c9e13e38bc67799e519a",
+      "sha256": "8445ab3f80e280023c9e522c98d0c829b66e74735266c9e13e38bc67799e519a",
+      "byte_length": 5947
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 23,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "core",
+      "record",
+      "--store",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository/intent-records",
+      "--input",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/trial-core-5.json"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:30.601488+00:00",
+    "ended_at": "2026-09-22T03:42:30.794832+00:00",
+    "wall_ms": 193.35733300249558,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/74ddb8d8b09cdb6ec2d0004d88deddf3d91e0fc1eef0c531a553a9ac069e87bf",
+      "sha256": "74ddb8d8b09cdb6ec2d0004d88deddf3d91e0fc1eef0c531a553a9ac069e87bf",
+      "byte_length": 3847
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 24,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "core",
+      "gate",
+      "--store",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository/intent-records",
+      "--input",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/trial-core-6.json"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:30.795638+00:00",
+    "ended_at": "2026-09-22T03:42:32.371491+00:00",
+    "wall_ms": 1575.8654580131406,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/c48211f09ab4afd6ee0223a2af842b86b94cfa01f14b078d1c3b11d0b420673d",
+      "sha256": "c48211f09ab4afd6ee0223a2af842b86b94cfa01f14b078d1c3b11d0b420673d",
+      "byte_length": 12452
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 25,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "core",
+      "record",
+      "--store",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository/intent-records",
+      "--input",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/trial-core-7.json"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:32.372025+00:00",
+    "ended_at": "2026-09-22T03:42:32.547339+00:00",
+    "wall_ms": 175.32666699844413,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/a6c9f6ed67cf39bd3202346022408fbd0adffa73bab898b9532a89cd8b6821e2",
+      "sha256": "a6c9f6ed67cf39bd3202346022408fbd0adffa73bab898b9532a89cd8b6821e2",
+      "byte_length": 3992
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 26,
+    "operation": "git",
+    "argv": [
+      "git",
+      "-C",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "add",
+      "."
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:32.548035+00:00",
+    "ended_at": "2026-09-22T03:42:32.565853+00:00",
+    "wall_ms": 17.83120799518656,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 27,
+    "operation": "git",
+    "argv": [
+      "git",
+      "-C",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "commit",
+      "-qm",
+      "Apply independently reviewed maintained currency correction"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:32.566193+00:00",
+    "ended_at": "2026-09-22T03:42:32.587299+00:00",
+    "wall_ms": 21.117582989973016,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 28,
+    "operation": "git",
+    "argv": [
+      "git",
+      "-C",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:32.587670+00:00",
+    "ended_at": "2026-09-22T03:42:32.594400+00:00",
+    "wall_ms": 6.746834013029002,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/8e974ff9e8f42417511e8877c9052448c1e36c5e14fe91176b9d07f2aa293b37",
+      "sha256": "8e974ff9e8f42417511e8877c9052448c1e36c5e14fe91176b9d07f2aa293b37",
+      "byte_length": 41
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 29,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "core",
+      "run",
+      "--store",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository/intent-records",
+      "--input",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/trial-core-8.json"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:32.594883+00:00",
+    "ended_at": "2026-09-22T03:42:33.051664+00:00",
+    "wall_ms": 456.794625002658,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/6e56ad55d9757b67220d4c0e070199d370b644eb739a2bedfd7a1786c7bfd9c5",
+      "sha256": "6e56ad55d9757b67220d4c0e070199d370b644eb739a2bedfd7a1786c7bfd9c5",
+      "byte_length": 7096
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 30,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "core",
+      "run",
+      "--store",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository/intent-records",
+      "--input",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/trial-core-9.json"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:33.052353+00:00",
+    "ended_at": "2026-09-22T03:42:33.780587+00:00",
+    "wall_ms": 728.2465000025695,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/8cc7d711d04e9cc00472d91b642611acb64cd9567bf11b04f65862e248189125",
+      "sha256": "8cc7d711d04e9cc00472d91b642611acb64cd9567bf11b04f65862e248189125",
+      "byte_length": 6729
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 31,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "core",
+      "snapshot",
+      "--store",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository/intent-records",
+      "--input",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/trial-core-10.json"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:33.785424+00:00",
+    "ended_at": "2026-09-22T03:42:34.419520+00:00",
+    "wall_ms": 634.1107500047656,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/12debbf7a6804a1ae0af222875de9d26d42760dff4e5b3a87eb56de5f7ebb3d0",
+      "sha256": "12debbf7a6804a1ae0af222875de9d26d42760dff4e5b3a87eb56de5f7ebb3d0",
+      "byte_length": 18168
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 32,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "core",
+      "query",
+      "--store",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository/intent-records",
+      "--input",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/trial-core-11.json"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:34.420082+00:00",
+    "ended_at": "2026-09-22T03:42:34.425919+00:00",
+    "wall_ms": 5.850124987773597,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/ea46ddc425f0440eeca212779af6991dd9ebe4c6c8e67b0c762fbdbf495bbd40",
+      "sha256": "ea46ddc425f0440eeca212779af6991dd9ebe4c6c8e67b0c762fbdbf495bbd40",
+      "byte_length": 6494
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 33,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "core",
+      "record",
+      "--store",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository/intent-records",
+      "--input",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/trial-core-12.json"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:34.426514+00:00",
+    "ended_at": "2026-09-22T03:42:34.595326+00:00",
+    "wall_ms": 168.8221660006093,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/2f34e5028161318f7ff1d1e42882d712abdec8e0e4f707d450c2edc62b7f8bab",
+      "sha256": "2f34e5028161318f7ff1d1e42882d712abdec8e0e4f707d450c2edc62b7f8bab",
+      "byte_length": 5268
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 34,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "core",
+      "finding",
+      "--store",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository/intent-records",
+      "--input",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/trial-core-13.json"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:34.595837+00:00",
+    "ended_at": "2026-09-22T03:42:34.981389+00:00",
+    "wall_ms": 385.5643340066308,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/fcb1f90360093107131dd1c81ae7c508023b49ee0abcf7f21e1f9f05224a5116",
+      "sha256": "fcb1f90360093107131dd1c81ae7c508023b49ee0abcf7f21e1f9f05224a5116",
+      "byte_length": 6857
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 35,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "review-baseline",
+      "--root",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "--focus",
+      "billing.refinement.issue",
+      "--focus",
+      "arithmetic.refinement.sum",
+      "--target",
+      "python",
+      "--target",
+      "javascript",
+      "--test",
+      "implementations/python/python_tests.py",
+      "--test",
+      "implementations/javascript/javascript_tests.mjs",
+      "--test",
+      ".trial-tests/currency.py",
+      "--test",
+      ".trial-tests/currency.mjs",
+      "--reconciliation",
+      "work-reconciliation.json",
+      "--test-author",
+      "synthetic-trial-test-author",
+      "--test-author-kind",
+      "agent",
+      "--output",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/output-5.json"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:34.981804+00:00",
+    "ended_at": "2026-09-22T03:42:35.281569+00:00",
+    "wall_ms": 299.77937499643303,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/32ba5ffb7d77adfe973ec8882b405f4fd5736e22468b8bf1d4a25c9ea3b3e669",
+      "sha256": "32ba5ffb7d77adfe973ec8882b405f4fd5736e22468b8bf1d4a25c9ea3b3e669",
+      "byte_length": 159
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 36,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "review-record",
+      "--root",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "--record",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/record-6.json",
+      "--expected",
+      "0c3da43e5dd9e2822707003a8d478506920bd4cf33f0874f9af5033915a01c39"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:35.282254+00:00",
+    "ended_at": "2026-09-22T03:42:35.475849+00:00",
+    "wall_ms": 193.61204199958593,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/3a34a3d006740d713f08e80a1690c7c6821fa76ff2f0a7e9c6dd7d20e4612131",
+      "sha256": "3a34a3d006740d713f08e80a1690c7c6821fa76ff2f0a7e9c6dd7d20e4612131",
+      "byte_length": 27580
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 37,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "review-record",
+      "--root",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "--record",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/record-7.json",
+      "--expected",
+      "0e5f08c086c6783a490c100f5a5b1a01d67992cbeb2b55370fec137ee5f0f433"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:35.476865+00:00",
+    "ended_at": "2026-09-22T03:42:35.665718+00:00",
+    "wall_ms": 188.8692080101464,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/f6fb5ebca0ad0689da8e7144261446063fed857c6b3641a83b6981539bf3fd97",
+      "sha256": "f6fb5ebca0ad0689da8e7144261446063fed857c6b3641a83b6981539bf3fd97",
+      "byte_length": 28942
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 38,
+    "operation": "git",
+    "argv": [
+      "git",
+      "-C",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "add",
+      "."
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:35.666276+00:00",
+    "ended_at": "2026-09-22T03:42:35.772290+00:00",
+    "wall_ms": 106.02491699683014,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 39,
+    "operation": "git",
+    "argv": [
+      "git",
+      "-C",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "commit",
+      "-qm",
+      "Retain corrected evidence and explicit finding resolution"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:35.772685+00:00",
+    "ended_at": "2026-09-22T03:42:35.793145+00:00",
+    "wall_ms": 20.472124990192242,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 40,
+    "operation": "git",
+    "argv": [
+      "git",
+      "-C",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:35.793568+00:00",
+    "ended_at": "2026-09-22T03:42:35.799936+00:00",
+    "wall_ms": 6.381792001775466,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/ac8303ed68295e9620b45b1e7bcbe4cfbfcbbcd4f7406632d7724af4b198fc57",
+      "sha256": "ac8303ed68295e9620b45b1e7bcbe4cfbfcbbcd4f7406632d7724af4b198fc57",
+      "byte_length": 41
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 41,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "git-show",
+      "--repository",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:35.800551+00:00",
+    "ended_at": "2026-09-22T03:42:36.334900+00:00",
+    "wall_ms": 534.3660839862423,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/eb00844c5262b3b19618fd3ff6ae7f62e6ee302c4811700f604854ea05b1c369",
+      "sha256": "eb00844c5262b3b19618fd3ff6ae7f62e6ee302c4811700f604854ea05b1c369",
+      "byte_length": 756
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 42,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "work-create",
+      "--repository",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "--definition",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/interrupted-definition.json",
+      "--expected-revision",
+      "none"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:36.341773+00:00",
+    "ended_at": "2026-09-22T03:42:37.263494+00:00",
+    "wall_ms": 921.7361249902751,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/91eb096f4903ab3609152781b8adda9abc756d5b376b60c33d845b6e395bfd79",
+      "sha256": "91eb096f4903ab3609152781b8adda9abc756d5b376b60c33d845b6e395bfd79",
+      "byte_length": 1470
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 43,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "work-show",
+      "--repository",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "--work",
+      "interrupted"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:37.264025+00:00",
+    "ended_at": "2026-09-22T03:42:37.313853+00:00",
+    "wall_ms": 49.83945899584796,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/91eb096f4903ab3609152781b8adda9abc756d5b376b60c33d845b6e395bfd79",
+      "sha256": "91eb096f4903ab3609152781b8adda9abc756d5b376b60c33d845b6e395bfd79",
+      "byte_length": 1470
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 44,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "work-show",
+      "--repository",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "--work",
+      "interrupted"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:52.975009+00:00",
+    "ended_at": "2026-09-22T03:42:53.094417+00:00",
+    "wall_ms": 119.41887499415316,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/6fac0a6b8b283b2b2de6733aa2370dd92d4e477fec5a16e35e31c7cc54c1bc11",
+      "sha256": "6fac0a6b8b283b2b2de6733aa2370dd92d4e477fec5a16e35e31c7cc54c1bc11",
+      "byte_length": 4467
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 45,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "work-show",
+      "--repository",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "--work",
+      "interrupted"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:53.109989+00:00",
+    "ended_at": "2026-09-22T03:42:53.241400+00:00",
+    "wall_ms": 131.42579200211912,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/28fab3f5f939fa47d1a5924818d0ce934e4a1e070a0d8300f6bfbb081fd6ae75",
+      "sha256": "28fab3f5f939fa47d1a5924818d0ce934e4a1e070a0d8300f6bfbb081fd6ae75",
+      "byte_length": 4467
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 46,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "work-show",
+      "--repository",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "--work",
+      "interrupted"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:53.256951+00:00",
+    "ended_at": "2026-09-22T03:42:53.400853+00:00",
+    "wall_ms": 143.91462500498164,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/4960b78d25ccf6afd05ac6d0d4110022eb5e24bcd23fa6d01611b3453a679a23",
+      "sha256": "4960b78d25ccf6afd05ac6d0d4110022eb5e24bcd23fa6d01611b3453a679a23",
+      "byte_length": 4485
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 47,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "work-show",
+      "--repository",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "--work",
+      "interrupted"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:53.404517+00:00",
+    "ended_at": "2026-09-22T03:42:53.547075+00:00",
+    "wall_ms": 142.56845900672488,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/4960b78d25ccf6afd05ac6d0d4110022eb5e24bcd23fa6d01611b3453a679a23",
+      "sha256": "4960b78d25ccf6afd05ac6d0d4110022eb5e24bcd23fa6d01611b3453a679a23",
+      "byte_length": 4485
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 48,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "work-show",
+      "--repository",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "--work",
+      "interrupted"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:53.549428+00:00",
+    "ended_at": "2026-09-22T03:42:53.689393+00:00",
+    "wall_ms": 139.9764590023551,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/4960b78d25ccf6afd05ac6d0d4110022eb5e24bcd23fa6d01611b3453a679a23",
+      "sha256": "4960b78d25ccf6afd05ac6d0d4110022eb5e24bcd23fa6d01611b3453a679a23",
+      "byte_length": 4485
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 49,
+    "operation": "intent-background",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "work-launch",
+      "--repository",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "--work",
+      "interrupted",
+      "--attempt",
+      "first",
+      "--host-executable",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/protocol host ; $(not-a-command).py",
+      "--expected-revision",
+      "9bfd1c7bf1f91b66aaa6be2f06957161cbc58316"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:37.315825+00:00",
+    "ended_at": "2026-09-22T03:42:54.678010+00:00",
+    "wall_ms": 17362.543333001668,
+    "exit_code": 1,
+    "stdout": {
+      "path": "bodies/c3407da9f14ab4dd070e6c1291922674409f7661245693d0121493d24f3f2074",
+      "sha256": "c3407da9f14ab4dd070e6c1291922674409f7661245693d0121493d24f3f2074",
+      "byte_length": 6540
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 50,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "work-show",
+      "--repository",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "--work",
+      "interrupted"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:54.678642+00:00",
+    "ended_at": "2026-09-22T03:42:54.877015+00:00",
+    "wall_ms": 198.38695898943115,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/c3407da9f14ab4dd070e6c1291922674409f7661245693d0121493d24f3f2074",
+      "sha256": "c3407da9f14ab4dd070e6c1291922674409f7661245693d0121493d24f3f2074",
+      "byte_length": 6540
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 51,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "work-show",
+      "--repository",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "--work",
+      "interrupted"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:54.877576+00:00",
+    "ended_at": "2026-09-22T03:42:55.073637+00:00",
+    "wall_ms": 196.07404198904987,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/c3407da9f14ab4dd070e6c1291922674409f7661245693d0121493d24f3f2074",
+      "sha256": "c3407da9f14ab4dd070e6c1291922674409f7661245693d0121493d24f3f2074",
+      "byte_length": 6540
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 52,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "work-recover",
+      "--repository",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "--work",
+      "interrupted",
+      "--expected-revision",
+      "ff994e3877b99b8c60d406ec5a34eaad6edfa0a7",
+      "--fence",
+      "1"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:55.077475+00:00",
+    "ended_at": "2026-09-22T03:42:55.318099+00:00",
+    "wall_ms": 240.64191700017545,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/3f4846e34188de344af985a3fbfe55988ff266d34f80e25c6ebd2e2be07e6695",
+      "sha256": "3f4846e34188de344af985a3fbfe55988ff266d34f80e25c6ebd2e2be07e6695",
+      "byte_length": 6540
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 53,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "work-show",
+      "--repository",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "--work",
+      "interrupted"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:55.322734+00:00",
+    "ended_at": "2026-09-22T03:42:55.531834+00:00",
+    "wall_ms": 209.11237499967683,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/3f4846e34188de344af985a3fbfe55988ff266d34f80e25c6ebd2e2be07e6695",
+      "sha256": "3f4846e34188de344af985a3fbfe55988ff266d34f80e25c6ebd2e2be07e6695",
+      "byte_length": 6540
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 54,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "work-resume",
+      "--repository",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "--work",
+      "interrupted",
+      "--attempt",
+      "second",
+      "--host-executable",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/protocol host ; $(not-a-command).py",
+      "--from-attempt",
+      "first",
+      "--expected-revision",
+      "962527dfd91ba9da72acd2d8d0dfc54c773becc0"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:42:55.535461+00:00",
+    "ended_at": "2026-09-22T03:43:11.750022+00:00",
+    "wall_ms": 16214.57008300058,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/1fe96975eeb62793748178aee05c5debfc57fead5b3771edb999ab60c810f866",
+      "sha256": "1fe96975eeb62793748178aee05c5debfc57fead5b3771edb999ab60c810f866",
+      "byte_length": 10998
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 55,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "work-show",
+      "--repository",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "--work",
+      "interrupted"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:43:11.750497+00:00",
+    "ended_at": "2026-09-22T03:43:12.067070+00:00",
+    "wall_ms": 316.58587499987334,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/1fe96975eeb62793748178aee05c5debfc57fead5b3771edb999ab60c810f866",
+      "sha256": "1fe96975eeb62793748178aee05c5debfc57fead5b3771edb999ab60c810f866",
+      "byte_length": 10998
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 56,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "review-record",
+      "--root",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "--record",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/record-8.json",
+      "--expected",
+      "9868e280102d2f0ba659ee2a567cd9377d182f816ad12e6631811a3f3fe96eff"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:43:12.068111+00:00",
+    "ended_at": "2026-09-22T03:43:12.255805+00:00",
+    "wall_ms": 187.7050839975709,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/334cc196f5ebdbeefb5b8a341a5d377188fe264243c90c525ac3df4afdb61ab3",
+      "sha256": "334cc196f5ebdbeefb5b8a341a5d377188fe264243c90c525ac3df4afdb61ab3",
+      "byte_length": 31373
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 57,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "work-show",
+      "--repository",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "--work",
+      "interrupted"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:43:12.256458+00:00",
+    "ended_at": "2026-09-22T03:43:12.577028+00:00",
+    "wall_ms": 320.58374999905936,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/1fe96975eeb62793748178aee05c5debfc57fead5b3771edb999ab60c810f866",
+      "sha256": "1fe96975eeb62793748178aee05c5debfc57fead5b3771edb999ab60c810f866",
+      "byte_length": 10998
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 58,
+    "operation": "git",
+    "argv": [
+      "git",
+      "-C",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "ls-files",
+      "--cached",
+      "--others",
+      "--exclude-standard",
+      "-z"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:43:12.577580+00:00",
+    "ended_at": "2026-09-22T03:43:12.583405+00:00",
+    "wall_ms": 5.832958995597437,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/6c1738378f17e2ba591a01c4deea9b84b649c785f3ef18529928fa1ee8665946",
+      "sha256": "6c1738378f17e2ba591a01c4deea9b84b649c785f3ef18529928fa1ee8665946",
+      "byte_length": 7013
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 59,
+    "operation": "git",
+    "argv": [
+      "git",
+      "-C",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:43:12.590074+00:00",
+    "ended_at": "2026-09-22T03:43:12.595062+00:00",
+    "wall_ms": 4.996333998860791,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/ac8303ed68295e9620b45b1e7bcbe4cfbfcbbcd4f7406632d7724af4b198fc57",
+      "sha256": "ac8303ed68295e9620b45b1e7bcbe4cfbfcbbcd4f7406632d7724af4b198fc57",
+      "byte_length": 41
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 60,
+    "operation": "git",
+    "argv": [
+      "git",
+      "-C",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "rev-parse",
+      "refs/heads/intent-accepted"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:43:12.595526+00:00",
+    "ended_at": "2026-09-22T03:43:12.600498+00:00",
+    "wall_ms": 4.9782080022851005,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/84b2917db907d5dda2470b629855f0c893db7800d998c54b48fa36a957e18fe8",
+      "sha256": "84b2917db907d5dda2470b629855f0c893db7800d998c54b48fa36a957e18fe8",
+      "byte_length": 41
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 61,
+    "operation": "git",
+    "argv": [
+      "git",
+      "-C",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "status",
+      "--porcelain"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:43:12.600831+00:00",
+    "ended_at": "2026-09-22T03:43:12.607655+00:00",
+    "wall_ms": 6.832250001025386,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/cb199343fee35a72e1da228212fe43917f36d4abb73a4e06004b7e32deaec70c",
+      "sha256": "cb199343fee35a72e1da228212fe43917f36d4abb73a4e06004b7e32deaec70c",
+      "byte_length": 329
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 62,
+    "operation": "git",
+    "argv": [
+      "git",
+      "-C",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "show-ref"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:43:12.612880+00:00",
+    "ended_at": "2026-09-22T03:43:12.618229+00:00",
+    "wall_ms": 5.357791000278667,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/3f8a174955091547f4021255ef124c00ad2f161cf2efa55fd4acac55f81a15a2",
+      "sha256": "3f8a174955091547f4021255ef124c00ad2f161cf2efa55fd4acac55f81a15a2",
+      "byte_length": 193
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  },
+  {
+    "sequence": 63,
+    "operation": "intent",
+    "argv": [
+      "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+      "work-resume",
+      "--repository",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/repository",
+      "--work",
+      "interrupted",
+      "--attempt",
+      "third",
+      "--host-executable",
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-xnjbg540/protocol host ; $(not-a-command).py",
+      "--from-attempt",
+      "second",
+      "--expected-revision",
+      "416b721e91587da63ba791e639066c84c4b17135"
+    ],
+    "cwd": "/Users/hareisu/Developer/intent-prototype",
+    "started_at": "2026-09-22T03:43:12.620419+00:00",
+    "ended_at": "2026-09-22T03:43:29.968732+00:00",
+    "wall_ms": 17348.32199999073,
+    "exit_code": 0,
+    "stdout": {
+      "path": "bodies/f0d88c4d75dfd36a166ec7048627411e00c8add3c2c499ee97f9af680661dfe7",
+      "sha256": "f0d88c4d75dfd36a166ec7048627411e00c8add3c2c499ee97f9af680661dfe7",
+      "byte_length": 15472
+    },
+    "stderr": {
+      "path": "bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "byte_length": 0
+    }
+  }
+]

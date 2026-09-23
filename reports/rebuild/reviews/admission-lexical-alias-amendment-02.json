@@ -1,0 +1,32 @@
+{
+  "schema": "intent-rebuild-test-review/1",
+  "scope": "lexical-reserved-alias-store-protection",
+  "verdict": "approved",
+  "reviewer": {
+    "kind": "agent",
+    "id": "/root/allium_review_rebuild"
+  },
+  "test_author": "/root/allium_propagate_rebuild",
+  "baseline_source_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+  "supersedes_file_pin_in": "admission-review-01.json",
+  "reviewed_files": {
+    "native/tests/rebuild_admission.rs": "9f433c2a5e2fa355e3fe06e3a705accad2ec086a92dcc80d716fd1c30464c947"
+  },
+  "checks": [
+    {
+      "name": "lexical_and_resolved_boundaries",
+      "result": "pass",
+      "evidence": "Adds reserved .git/.intent/.allium-loop/.tools symlink spellings pointing outward to a safe valid store, complementing earlier safe spellings pointing into protected directories. Init/load/root selection rejects before writes; exact safe and lexical directory/file/symlink trees remain unchanged. No actual repository refs are used."
+    },
+    {
+      "name": "prior_semantics",
+      "result": "pass",
+      "evidence": "Earlier protected-destination and immutable exact-reference assertions remain. The amendment discriminates whether CLI resolution erases the original protected spelling before Store validation."
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "This covers lexical and resolved alias cases, not adversarial concurrent filesystem mutation schedules.",
+    "Design approval only; observed execution remains separate."
+  ]
+}

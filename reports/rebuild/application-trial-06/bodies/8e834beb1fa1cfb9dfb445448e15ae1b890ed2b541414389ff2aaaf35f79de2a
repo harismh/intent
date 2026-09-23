@@ -1,0 +1,7 @@
+{
+  "error": {
+    "code": "invalid_codex_host",
+    "message": "Attempt IDs are unique in this authority",
+    "source": null
+  }
+}

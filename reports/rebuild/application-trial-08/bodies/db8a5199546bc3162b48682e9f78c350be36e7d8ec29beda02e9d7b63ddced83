@@ -1,0 +1,331 @@
+{
+  "discovery_is_readiness": false,
+  "gate": {
+    "canonical_checks": [
+      {
+        "baselines": [],
+        "decisions": {
+          "trial-currency-policy": "d24b97f481a65a3bfbd5146154cbe127019c34162a12fc0d6e3b597d50503f4a"
+        },
+        "diagnostics": [
+          {
+            "code": "blocking_finding",
+            "finding": {
+              "id": "trial-empty-currency",
+              "revision": "995fe8387aa8dd5b5645f57d0f3b32661a82e215d913fa0be860f4c278edd076"
+            },
+            "message": "Finding trial-empty-currency remains Open: Money.currency is String without a nonempty constraint; empty currency raises.",
+            "next_action": "Resolve the finding with its correcting change and current scoped review evidence, or explicitly retain a permitted disposition",
+            "subject": "money.value",
+            "target": "python"
+          },
+          {
+            "code": "retained_decision_hold",
+            "message": "trial-currency-policy: A retained intent decision remains unresolved: Should empty currency be rejected or retain the current String domain?",
+            "next_action": "Resolve or explicitly defer the decision under its required supplier policy",
+            "record": {
+              "id": "trial-currency-policy",
+              "revision": "d24b97f481a65a3bfbd5146154cbe127019c34162a12fc0d6e3b597d50503f4a"
+            },
+            "subject": "money.value",
+            "target": "python"
+          },
+          {
+            "code": "human_decision_required",
+            "message": "Blocking decision trial-currency-policy needs resolution",
+            "subjects": [
+              "billing.create",
+              "billing.goal.issue",
+              "billing.import.money",
+              "billing.invoice",
+              "billing.issue",
+              "billing.module",
+              "billing.surface",
+              "money.module",
+              "money.value"
+            ],
+            "targets": [
+              "python"
+            ]
+          },
+          {
+            "code": "review_inputs_stale",
+            "message": "Changed complete review dependencies: decisions:trial-currency-policy",
+            "subjects": [
+              "billing.create",
+              "billing.goal.issue",
+              "billing.import.money",
+              "billing.invoice",
+              "billing.issue",
+              "billing.module",
+              "billing.surface",
+              "money.module",
+              "money.value"
+            ],
+            "targets": [
+              "python"
+            ]
+          },
+          {
+            "code": "review_required",
+            "message": "Current approved test designs must cover every behavioral subject and target pair",
+            "subjects": [
+              "billing.create",
+              "billing.goal.issue",
+              "billing.import.money",
+              "billing.invoice",
+              "billing.issue",
+              "billing.module",
+              "billing.surface",
+              "money.module",
+              "money.value"
+            ],
+            "targets": [
+              "python"
+            ]
+          },
+          {
+            "code": "review_stale",
+            "message": "Reviewed inputs changed; stale baselines contribute no coverage",
+            "subjects": [
+              "billing.create",
+              "billing.goal.issue",
+              "billing.import.money",
+              "billing.invoice",
+              "billing.issue",
+              "billing.module",
+              "billing.surface",
+              "money.module",
+              "money.value"
+            ],
+            "targets": [
+              "python"
+            ]
+          }
+        ],
+        "focus": [
+          "money.value"
+        ],
+        "phase": "implementation",
+        "requirements": {
+          "need.work": "bc3f3a1342deebe764a31b3c4b075d14cf950c8388642b769a4fd6516a7094ef"
+        },
+        "reviews": [],
+        "schema": "intent-review-check/1",
+        "scope": {
+          "billing.create": "8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77",
+          "billing.goal.issue": "fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808",
+          "billing.import.money": "c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a",
+          "billing.invoice": "a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4",
+          "billing.issue": "157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede",
+          "billing.module": "7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099",
+          "billing.surface": "8913da1fb6ff86d45fb2990d38779f50d04e6fa9423599349e6a95134053d81c",
+          "money.module": "ab3fc62f8ca33eb24d6d78c4175249c45758cb340e6df9e7fc71c169bcca6016",
+          "money.value": "4246e6708a7a42fb3ee5950a41c1f7ffaab5910922e58369a72bc2293dc7a35b"
+        },
+        "status": "blocked",
+        "targets": [
+          "python"
+        ]
+      }
+    ],
+    "diagnostics": [
+      {
+        "code": "unresolved",
+        "current_digest": null,
+        "expected_digest": null,
+        "explanation": "Finding trial-empty-currency remains Open: Money.currency is String without a nonempty constraint; empty currency raises.",
+        "input": null,
+        "next_action": "Resolve the finding with its correcting change and current scoped review evidence, or explicitly retain a permitted disposition",
+        "record": {
+          "id": "trial-empty-currency",
+          "revision": "995fe8387aa8dd5b5645f57d0f3b32661a82e215d913fa0be860f4c278edd076"
+        },
+        "subject": "money.value",
+        "target": "python"
+      },
+      {
+        "code": "missing",
+        "current_digest": null,
+        "expected_digest": null,
+        "explanation": "blocking_finding: Finding trial-empty-currency remains Open: Money.currency is String without a nonempty constraint; empty currency raises.",
+        "input": null,
+        "next_action": "Inspect the canonical review baseline and its complete selected inputs",
+        "record": null,
+        "subject": "money.value",
+        "target": "python"
+      },
+      {
+        "code": "unresolved",
+        "current_digest": null,
+        "expected_digest": null,
+        "explanation": "retained_decision_hold: trial-currency-policy: A retained intent decision remains unresolved: Should empty currency be rejected or retain the current String domain?",
+        "input": null,
+        "next_action": "Inspect the canonical review baseline and its complete selected inputs",
+        "record": null,
+        "subject": "money.value",
+        "target": "python"
+      },
+      {
+        "code": "unresolved",
+        "current_digest": null,
+        "expected_digest": null,
+        "explanation": "human_decision_required: Blocking decision trial-currency-policy needs resolution",
+        "input": null,
+        "next_action": "Inspect the canonical review baseline and its complete selected inputs",
+        "record": null,
+        "subject": "money.value",
+        "target": "python"
+      },
+      {
+        "code": "stale",
+        "current_digest": null,
+        "expected_digest": null,
+        "explanation": "review_inputs_stale: Changed complete review dependencies: decisions:trial-currency-policy",
+        "input": null,
+        "next_action": "Inspect the canonical review baseline and its complete selected inputs",
+        "record": null,
+        "subject": "money.value",
+        "target": "python"
+      },
+      {
+        "code": "missing",
+        "current_digest": null,
+        "expected_digest": null,
+        "explanation": "review_required: Current approved test designs must cover every behavioral subject and target pair",
+        "input": null,
+        "next_action": "Inspect the canonical review baseline and its complete selected inputs",
+        "record": null,
+        "subject": "money.value",
+        "target": "python"
+      },
+      {
+        "code": "stale",
+        "current_digest": null,
+        "expected_digest": null,
+        "explanation": "review_stale: Reviewed inputs changed; stale baselines contribute no coverage",
+        "input": null,
+        "next_action": "Inspect the canonical review baseline and its complete selected inputs",
+        "record": null,
+        "subject": "money.value",
+        "target": "python"
+      },
+      {
+        "code": "unresolved",
+        "current_digest": null,
+        "expected_digest": null,
+        "explanation": "trial-currency-policy: A retained intent decision remains unresolved: Should empty currency be rejected or retain the current String domain?",
+        "input": null,
+        "next_action": "Resolve or explicitly defer the decision under its required supplier policy",
+        "record": {
+          "id": "trial-currency-policy",
+          "revision": "d24b97f481a65a3bfbd5146154cbe127019c34162a12fc0d6e3b597d50503f4a"
+        },
+        "subject": "money.value",
+        "target": "python"
+      }
+    ],
+    "inputs": [
+      {
+        "digest": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+        "key": "money.value",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      }
+    ],
+    "limits": [
+      "Local records do not authenticate reviewers or prove semantic sufficiency.",
+      "This read does not launch work, complete a task, adopt, merge or deploy."
+    ],
+    "outcome": "blocked",
+    "support": []
+  },
+  "records": [
+    {
+      "current": true,
+      "diagnostics": [],
+      "finding_blocks": [],
+      "next_action": "Use a selected implementation or adoption gate before dependent work",
+      "record": {
+        "id": "currency-before-python",
+        "revision": "32d4573df523a006e36e338521b7dad5a2c23c9ad88124cd2ee9e29efb460f8e"
+      },
+      "state": {
+        "kind": "observation",
+        "outcome": "failed",
+        "tests": {
+          "failed": 1,
+          "passed": 2,
+          "skipped": 0,
+          "total": 3
+        }
+      },
+      "subject": "money.value",
+      "target": "python"
+    },
+    {
+      "current": true,
+      "diagnostics": [],
+      "finding_blocks": [],
+      "next_action": "Use a selected implementation or adoption gate before dependent work",
+      "record": {
+        "id": "trial-currency-policy",
+        "revision": "d24b97f481a65a3bfbd5146154cbe127019c34162a12fc0d6e3b597d50503f4a"
+      },
+      "state": {
+        "kind": "decision",
+        "question": "Should empty currency be rejected or retain the current String domain?",
+        "status": "open"
+      },
+      "subject": "money.value",
+      "target": "python"
+    },
+    {
+      "current": true,
+      "diagnostics": [],
+      "finding_blocks": [
+        {
+          "blocking": true,
+          "diagnostic": {
+            "code": "unresolved",
+            "current_digest": null,
+            "expected_digest": null,
+            "explanation": "Finding trial-empty-currency remains Open: Money.currency is String without a nonempty constraint; empty currency raises.",
+            "input": null,
+            "next_action": "Resolve the finding with its correcting change and current scoped review evidence, or explicitly retain a permitted disposition",
+            "record": {
+              "id": "trial-empty-currency",
+              "revision": "995fe8387aa8dd5b5645f57d0f3b32661a82e215d913fa0be860f4c278edd076"
+            },
+            "subject": "money.value",
+            "target": "python"
+          },
+          "record": {
+            "id": "trial-empty-currency",
+            "revision": "995fe8387aa8dd5b5645f57d0f3b32661a82e215d913fa0be860f4c278edd076"
+          },
+          "status": "open",
+          "subject": "money.value",
+          "target": "python"
+        }
+      ],
+      "next_action": "Inspect current finding support or record an explicit disposition",
+      "record": {
+        "id": "trial-empty-currency",
+        "revision": "995fe8387aa8dd5b5645f57d0f3b32661a82e215d913fa0be860f4c278edd076"
+      },
+      "state": {
+        "blocking": true,
+        "kind": "finding",
+        "status": "open",
+        "summary": "Money.currency is String without a nonempty constraint; empty currency raises."
+      },
+      "subject": "money.value",
+      "target": "python"
+    }
+  ],
+  "remaining_records": 0,
+  "schema": "intent-core-result/1",
+  "store_revision": "87ebec5a4c4f269439d8752d6c1a6e12488bd584c0cab561b8a9b388d619c281"
+}

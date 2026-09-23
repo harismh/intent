@@ -1,0 +1,37 @@
+{
+  "schema": "intent-rebuild-test-review/1",
+  "verdict": "approved",
+  "reviewer": {
+    "kind": "agent",
+    "id": "/root/allium_review_rebuild"
+  },
+  "test_author": "/root/allium_propagate_rebuild",
+  "baseline_source_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+  "scope": "actual-executable-selection-and-current-invocation-context",
+  "supersedes_file_pin_in": "final-boundaries-review-01.json",
+  "reviewed_files": {
+    "native/tests/rebuild_final_boundaries.rs": "aa1a8db8c5e52bb1cade913047eb1bb58bcb74696700f9979c2dc3181659d075"
+  },
+  "checks": [
+    {
+      "name": "previous_two_groups_preserved",
+      "result": "pass",
+      "evidence": "Removing only the appended PATH-control block and its sha2/Command imports restores approved SHA d5dc314b31074c535aeb9ea1688261721c7011daf232f0fc62e3f757dbf0f785."
+    },
+    {
+      "name": "actual_child_selection",
+      "result": "pass",
+      "evidence": "Child-command cwd differs from harness cwd. Relative PATH names a nonexecutable same-name decoy before a real executable; actual retained output and independent digest identify the real selected file using the workspace-relative path profile."
+    },
+    {
+      "name": "selection_currentness",
+      "result": "pass",
+      "evidence": "An unchanged invocation is current. Making the earlier decoy executable changes selection while former executable bytes remain exact; new snapshot evidence must be stale with diagnostics. The selected executable output destination also rejects before successful invocation."
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "The test uses POSIX local executable semantics in the declared platform profile.",
+    "Design approval only; full final source/binary execution remains separate."
+  ]
+}

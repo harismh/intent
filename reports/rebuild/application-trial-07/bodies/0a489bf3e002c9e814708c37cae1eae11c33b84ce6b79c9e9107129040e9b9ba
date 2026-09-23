@@ -1,0 +1,53 @@
+{
+  "record": {
+    "category": "authored",
+    "data": {
+      "cancellation_reason": null,
+      "completion": {
+        "authority": {
+          "byte_length": 731,
+          "digest": "f06264a5bb2bfdbdd5da56be19273b4ac4dee128ea95ecdd9747dc85a1a4385e",
+          "media_type": "application/json"
+        },
+        "deliverable": {
+          "id": "accepted:5e66fad02b8f518068c8fcc8a608264c2ba85b65",
+          "revision": "f06264a5bb2bfdbdd5da56be19273b4ac4dee128ea95ecdd9747dc85a1a4385e"
+        },
+        "kind": "adoption",
+        "limits": [
+          "Disposable scripted trial; no live-agent productivity claim."
+        ]
+      },
+      "dependencies": [],
+      "findings": [
+        {
+          "id": "trial-empty-currency",
+          "revision": "3f3482959d10fc4a323a5a264e6026159deee124b63a67992988a8dd24800f4f"
+        }
+      ],
+      "purpose": "delivery",
+      "requirements": [],
+      "status": "completed",
+      "work_definition": {
+        "byte_length": 891,
+        "digest": "b6971ceb7c8d645eee50f2fc107342fc1489e02f6c6a7fca11628331a3416230",
+        "media_type": "application/json"
+      },
+      "work_id": "delivery"
+    },
+    "evidence": [],
+    "id": "trial-delivery",
+    "inputs": [],
+    "kind": "task",
+    "limits": [
+      "Disposable scripted trial; no live-agent productivity claim."
+    ],
+    "predecessor": "55eec93356c0df20866d7120e1b8a6b7919271217e88f0511a64778634316432",
+    "revision": "6e0499d5f5ba3780e2e60965db50337b464c0a71eb8c9fd53cfe2e519d41a11f",
+    "schema": "intent-core-record/1",
+    "subject": "billing.refinement.issue",
+    "target": "python"
+  },
+  "schema": "intent-core-result/1",
+  "store_revision": "7ce0bb57444d62e138e286274ea69adce418cc8ea2eb90a77e463e65fe23869a"
+}

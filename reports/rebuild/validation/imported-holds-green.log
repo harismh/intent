@@ -1,0 +1,10 @@
+   Compiling intent-harness v0.8.0 (/Users/hareisu/Developer/intent-prototype/native)
+    Finished `test` profile [unoptimized] target(s) in 0.88s
+     Running tests/rebuild_imported_holds.rs (native/target/debug/deps/rebuild_imported_holds-f71c5d4c55ec8aef)
+
+running 2 tests
+test current_imported_blocking_decision_reaches_continuation_without_copying_the_authority_checkout ... ok
+test current_imported_adverse_review_blocks_continuation_while_unrelated_and_approved_heads_do_not ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 39.37s
+

@@ -1,0 +1,38 @@
+{
+  "schema": "intent-rebuild-test-review/1",
+  "verdict": "approved",
+  "reviewer": {
+    "kind": "agent",
+    "id": "/root/allium_review_rebuild"
+  },
+  "test_author": "/root/allium_propagate_rebuild",
+  "baseline_source_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+  "scope": "fresh-reviewed-counterevidence-reopening",
+  "supersedes_file_pin_in": "dispositions-review-01.json",
+  "reviewed_files": {
+    "native/tests/rebuild_dispositions.rs": "f2775cd8ae0dadb124c00d79eec79b56c6639f15a2655994d53e652be23a410c"
+  },
+  "checks": [
+    {
+      "name": "original_expectations_preserved",
+      "result": "pass",
+      "evidence": "Removing only appended fifth group and base64 import restores SHA59cbbd57184ffaf91ae3a74fc2d31b51395614eaf3c86c25133f22b52c5315fc. Existing failed native run and old-evidence negatives remain."
+    },
+    {
+      "name": "real_adverse_review_boundary",
+      "result": "pass",
+      "evidence": "After the original exact correction, a new Unicode discrepancy remains outside the prior two finite passing assertions. A successful exit-status inspection actually returns WRONG and its exact retained stdout is checked. A fresh current same-scope changes-requested implementation review cites that observation and may reopen; stale, wrong-scope and approved review controls reject."
+    },
+    {
+      "name": "source_reconciliation",
+      "result": "pass",
+      "evidence": "FindingsOutliveRuns allows new inspectable counterevidence, not exclusively failed structured native tests. The explicit reviewer decides the semantic discrepancy; the service checks scoped current recorded evidence and does not infer semantic coverage from raw output."
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "The review contributor remains a labeled synthetic local judgment.",
+    "This supplies one additional source-permitted evidence form, not exhaustive support for every conceivable review or observation.",
+    "Design approval only; runtime execution remains separate."
+  ]
+}

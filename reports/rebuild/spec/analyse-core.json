@@ -1,0 +1,6 @@
+{
+  "command": "analyse",
+  "diagnostics": [],
+  "findings": [],
+  "spec_file": "specs/harness/rebuild/core.allium"
+}

@@ -1,0 +1,82 @@
+{
+  "attempts": [
+    {
+      "artifacts": [
+        "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/invocation.json",
+        "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/stdout.jsonl",
+        "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/stderr.log",
+        "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0000-d189212a9038611167109af46d41ebd5.json",
+        "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0001-90adc808198bd57192b54ff6c0184ca0.json",
+        "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0002-306ba5764d2bf8acdcf336987994bc9f.json",
+        "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/request.json",
+        "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0003-5921ebff18c13ad2063d183adf9a4691.json"
+      ],
+      "cancellation_requested": false,
+      "fence": 1,
+      "id": "first",
+      "observation": {
+        "diagnostic": null,
+        "evidence": [],
+        "invocation_id": "first",
+        "outcome": "running",
+        "process_identity": "{\"birth\":\"mach-start:AECED46D-87C1-4A4B-906A-B2D48B6C13D4:3361471167026\",\"descendants\":{\"evidence\":[{\"path\":\"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0003-5921ebff18c13ad2063d183adf9a4691.json\",\"sha256\":\"e73182c39e5d33c7d203552777508514737e4fa2dff67c0a654cd1fd7c0b2021\"}],\"identities\":[],\"incomplete\":false,\"issues\":[],\"observed\":true,\"samples\":1,\"schema\":\"intent-observed-descendants/1\"},\"group\":33675,\"pid\":33675,\"schema\":\"intent-host-process/2\",\"stage\":\"goal\",\"supervisor_birth\":\"mach-start:AECED46D-87C1-4A4B-906A-B2D48B6C13D4:3361136093717\",\"supervisor_pid\":23999}",
+        "quiescent": false,
+        "session_id": null
+      },
+      "parent_attempt": null,
+      "status": "running",
+      "work_id": "interrupted",
+      "workspace": "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.intent/worktrees/interrupted/first"
+    }
+  ],
+  "completion": null,
+  "current_attempt": "first",
+  "definition": {
+    "base_revision": "d5f954f2f4b7aef11e092832956dab90b6cdc174",
+    "dependencies": [],
+    "focus": [
+      "arithmetic.refinement.sum",
+      "billing.refinement.issue"
+    ],
+    "id": "interrupted",
+    "preparation_phase": "implementation",
+    "required_acceptance": {
+      "accepted_ref": "refs/heads/intent-accepted",
+      "authority_fingerprint": "fcef52e246c674a8b3461d2f3e661d4bdd51c58d053c1d2d1d6c9c073ec57b72",
+      "configuration_fingerprint": "87c306fa17b59a39cc512d6e5d9a9116b1d26e1678570b1f0a64b606993747a8",
+      "focus": [
+        "arithmetic.refinement.sum",
+        "billing.refinement.issue"
+      ],
+      "require_loop": false,
+      "require_review": true,
+      "selections": {
+        "arithmetic.goal.exact": "arithmetic.refinement.sum",
+        "billing.goal.issue": "billing.refinement.issue"
+      },
+      "targets": [
+        "javascript",
+        "python"
+      ]
+    },
+    "requirements": [
+      {
+        "id": "need.work",
+        "revision": "bc3f3a1342deebe764a31b3c4b075d14cf950c8388642b769a4fd6516a7094ef"
+      }
+    ],
+    "schema": "intent-work-definition/1",
+    "targets": [
+      "javascript",
+      "python"
+    ]
+  },
+  "diagnostics": [],
+  "fence": 1,
+  "handoff": null,
+  "hold": null,
+  "resolutions": [],
+  "revision": "2894b5fc003bf46fcda6042e52655b748e0d425d",
+  "schema": "intent-work-status/1",
+  "status": "active"
+}

@@ -86,6 +86,7 @@ pub fn commit(repo: &Path, reference: &str) -> Result<String> {
 }
 pub struct Snapshot {
     directory: TempDir,
+    _execution: crate::execution_context::SnapshotAnchor,
     pub source: String,
 }
 impl Snapshot {
@@ -127,7 +128,12 @@ pub fn snapshot(repo: &Path, reference: &str) -> Result<Snapshot> {
             )?;
         }
     }
-    Ok(Snapshot { directory, source })
+    let execution = crate::execution_context::SnapshotAnchor::new(directory.path(), repo)?;
+    Ok(Snapshot {
+        directory,
+        source,
+        _execution: execution,
+    })
 }
 pub fn config_path(repo: &Path) -> Result<PathBuf> {
     Ok(resolve(&repo.join(command_text(repo, &["rev-parse", "--git-common-dir"])?))?.join(CONFIG))
@@ -153,8 +159,11 @@ pub fn configuration(repo: &Path) -> Result<Value> {
     check(
         value.as_object().is_some_and(|m| {
             fields.iter().all(|key| m.contains_key(*key))
-                && m.keys()
-                    .all(|key| fields.contains(&key.as_str()) || key == "require_loop" || key == "require_review")
+                && m.keys().all(|key| {
+                    fields.contains(&key.as_str())
+                        || key == "require_loop"
+                        || key == "require_review"
+                })
         }) && value["schema"] == "intent-git-registry/2",
         "Invalid Git registry configuration",
     )?;
@@ -162,7 +171,10 @@ pub fn configuration(repo: &Path) -> Result<Value> {
         value.get("require_loop").is_none_or(Value::is_boolean),
         "Invalid workflow policy",
     )?;
-    check(value.get("require_review").is_none_or(Value::is_boolean), "Invalid review policy")?;
+    check(
+        value.get("require_review").is_none_or(Value::is_boolean),
+        "Invalid review policy",
+    )?;
     check(
         text(&value["scope"]) && value["authority"] == "local-repository-access",
         "Invalid scope/authority",
@@ -263,7 +275,11 @@ pub fn candidate(repo: &Path, source: &str, config: Option<&Value>) -> Result<Ca
             .to_string_lossy());
         node["document"] = json!(project_root.join(s(&node["document"])).to_string_lossy());
     }
-    let targets = crate::verification::load_manifest(&root.join(s(&config["manifest"])), &graph)?;
+    let targets = crate::verification::load_manifest_context(
+        &root.join(s(&config["manifest"])),
+        &graph,
+        Some((root, repo)),
+    )?;
     for target in a(&targets) {
         for artifact in a(&target["artifacts"]) {
             check(
@@ -439,11 +455,28 @@ pub fn store_commit(
     .to_owned())
 }
 pub fn initialize(
-    repo: &Path, source: &str, project: &str, manifest: &str, scope: &str,
-    required_goals: &Value, required_targets: &Value, accepted_ref: &str,
+    repo: &Path,
+    source: &str,
+    project: &str,
+    manifest: &str,
+    scope: &str,
+    required_goals: &Value,
+    required_targets: &Value,
+    accepted_ref: &str,
     require_loop: bool,
 ) -> Result<Value> {
-    initialize_with_review(repo, source, project, manifest, scope, required_goals, required_targets, accepted_ref, require_loop, false)
+    initialize_with_review(
+        repo,
+        source,
+        project,
+        manifest,
+        scope,
+        required_goals,
+        required_targets,
+        accepted_ref,
+        require_loop,
+        false,
+    )
 }
 pub fn initialize_with_review(
     repo: &Path,
@@ -630,10 +663,35 @@ pub fn evaluated(
             .unwrap()
             .extend(a(&issues).iter().cloned());
     }
-    let candidate_has_review = command(repo, &["cat-file", "-e", &format!("{}:{}", s(&attempt["source_commit"]), crate::review::FILE)]).is_ok();
+    let finding_issues = crate::core::gate::adoption_blockers(
+        repo,
+        s(&attempt["source_commit"]),
+        state,
+        &result["projection"],
+        &attempt["targets"],
+    )?;
+    result["blockers"]
+        .as_array_mut()
+        .unwrap()
+        .extend(finding_issues);
+    let governance_snapshot = snapshot(repo, s(&attempt["source_commit"]))?;
+    // Both native judgments and imported wire metadata use the same gate. An
+    // invalid authority must be assessed as blocked rather than treated absent.
+    let candidate_has_review =
+        crate::review::load(governance_snapshot.path()).map_or(true, |store| store.is_some());
     if review_required(state) || candidate_has_review {
-        let observation = crate::review::adoption(repo, s(&attempt["source_commit"]), state, graph, targets, &result["projection"])?;
-        result["blockers"].as_array_mut().unwrap().extend(a(&observation["diagnostics"]).iter().cloned());
+        let observation = crate::review::adoption(
+            repo,
+            s(&attempt["source_commit"]),
+            state,
+            graph,
+            targets,
+            &result["projection"],
+        )?;
+        result["blockers"]
+            .as_array_mut()
+            .unwrap()
+            .extend(a(&observation["diagnostics"]).iter().cloned());
         result["review_governance"] = observation;
     }
     result["adoption"] = json!(if a(&result["blockers"]).is_empty() {
@@ -709,7 +767,9 @@ pub fn adopt(
     if let Some(workflow) = workflow {
         body["workflow"] = workflow.clone();
     }
-    if let Some(review) = result.get("review_governance") { body["review_governance"] = review.clone(); }
+    if let Some(review) = result.get("review_governance") {
+        body["review_governance"] = review.clone();
+    }
     let identity = store_commit(
         repo,
         &candidate.source,

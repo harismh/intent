@@ -1,0 +1,38 @@
+warning: function `linked_source` is never used
+   --> src/core/authority.rs:159:15
+    |
+159 | pub(crate) fn linked_source(context: &AuthorityContext) -> Result<Value> {
+    |               ^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `intent-harness` (lib) generated 1 warning
+    Finished `test` profile [unoptimized] target(s) in 0.01s
+     Running tests/rebuild_dispositions.rs (/private/tmp/intent-rebuild-core-target/debug/deps/rebuild_dispositions-551851b6650671df)
+
+running 1 test
+test current_adverse_review_can_reopen_from_observed_counterevidence_without_a_failed_native_run ... FAILED
+
+failures:
+
+---- current_adverse_review_can_reopen_from_observed_counterevidence_without_a_failed_native_run stdout ----
+
+thread 'current_adverse_review_can_reopen_from_observed_counterevidence_without_a_failed_native_run' (7497371) panicked at tests/rebuild_support.rs:90:9:
+core finding: stdout= stderr={
+  "error": {
+    "code": "invalid_core",
+    "message": "Reopening requires a fresh counterexample observation",
+    "source": null
+  }
+}
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    current_adverse_review_can_reopen_from_observed_counterevidence_without_a_failed_native_run
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 1.81s
+
+error: test failed, to rerun pass `--test rebuild_dispositions`
+

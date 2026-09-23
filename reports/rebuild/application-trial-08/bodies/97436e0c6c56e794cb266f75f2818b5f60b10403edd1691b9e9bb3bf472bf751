@@ -1,0 +1,30 @@
+{
+  "basis": {
+    "authority_fingerprint": "fcef52e246c674a8b3461d2f3e661d4bdd51c58d053c1d2d1d6c9c073ec57b72",
+    "decision": null,
+    "evidence": null,
+    "graph": null,
+    "kind": "accepted_revision",
+    "parent": null,
+    "projection": {},
+    "revision": 0,
+    "schema": "intent-basis/2",
+    "scope": "billing",
+    "selections": {},
+    "source_commit": "1a8bfd44e4f078ee85ea39c88ad82f1988a0f610",
+    "targets": {}
+  },
+  "edges": [],
+  "head": "99c19500dc91ec86625f0b5f767630496eabe625",
+  "nodes": [
+    {
+      "id": "99c19500dc91ec86625f0b5f767630496eabe625",
+      "kind": "accepted_revision",
+      "revision": 0,
+      "scope": "billing",
+      "selections": {}
+    }
+  ],
+  "schema": "intent-registry-view/1",
+  "scope": "billing"
+}

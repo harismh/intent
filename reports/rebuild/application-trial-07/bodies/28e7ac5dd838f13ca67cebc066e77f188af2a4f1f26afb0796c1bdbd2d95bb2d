@@ -1,0 +1,114 @@
+{
+  "attempts": [
+    {
+      "artifacts": [
+        "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-f4706vc8/repository/.git/intent-work-execution/artifacts/delivery/delivery-first/invocation.json",
+        "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-f4706vc8/repository/.git/intent-work-execution/artifacts/delivery/delivery-first/stdout.jsonl",
+        "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-f4706vc8/repository/.git/intent-work-execution/artifacts/delivery/delivery-first/stderr.log",
+        "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-f4706vc8/repository/.git/intent-work-execution/artifacts/delivery/delivery-first/process-observation-0000-a9dd00b6db60433acb176cd899827709.json",
+        "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-f4706vc8/repository/.git/intent-work-execution/artifacts/delivery/delivery-first/process-observation-0001-a0fdd0910160d4379c12562698c100ae.json",
+        "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-f4706vc8/repository/.git/intent-work-execution/artifacts/delivery/delivery-first/process-observation-0002-2810ea7027c3d9bb0cee6fbf300575de.json",
+        "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-f4706vc8/repository/.git/intent-work-execution/artifacts/delivery/delivery-first/request.json",
+        "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-f4706vc8/repository/.git/intent-work-execution/artifacts/delivery/delivery-first/process-observation-0003-89d560a37482f4f4b05eb6ae9e03b130.json",
+        "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-f4706vc8/repository/.git/intent-work-execution/artifacts/delivery/delivery-first/process-observation-0004-725d67e7e54756142e51649701bf4178.json",
+        "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-f4706vc8/repository/.git/intent-work-execution/artifacts/delivery/delivery-first/process-observation-0005-130c03554961db2e653ac0b1e2741aad.json",
+        "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-f4706vc8/repository/.git/intent-work-execution/artifacts/delivery/delivery-first/exit.json"
+      ],
+      "cancellation_requested": false,
+      "fence": 1,
+      "id": "delivery-first",
+      "observation": {
+        "diagnostic": null,
+        "evidence": [
+          "stdout-sha256:868bc49c9f631dddde31b3f4ac67b436ef2570c46e9a26fae928a6ea8f511b86",
+          "stderr-sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        "invocation_id": "delivery-first",
+        "outcome": "succeeded",
+        "process_identity": "{\"birth\":\"mach-start:AECED46D-87C1-4A4B-906A-B2D48B6C13D4:3367601737625\",\"descendants\":{\"evidence\":[{\"path\":\"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-f4706vc8/repository/.git/intent-work-execution/artifacts/delivery/delivery-first/process-observation-0003-89d560a37482f4f4b05eb6ae9e03b130.json\",\"sha256\":\"cbb69a2de5ed6c3ebf6cae4f4d692470486da23ad99f6f43a44e902ed3363250\"},{\"path\":\"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-f4706vc8/repository/.git/intent-work-execution/artifacts/delivery/delivery-first/process-observation-0004-725d67e7e54756142e51649701bf4178.json\",\"sha256\":\"6c9248d17a37db365615ff41788f024be8a5f943b2f5dec5c30c163cb01e958f\"},{\"path\":\"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-f4706vc8/repository/.git/intent-work-execution/artifacts/delivery/delivery-first/process-observation-0005-130c03554961db2e653ac0b1e2741aad.json\",\"sha256\":\"a6713b6d41cf37a8d1a395fe2e155f7194238af66908342df68d3c5c10bdf50a\"}],\"identities\":[],\"incomplete\":false,\"issues\":[],\"observed\":true,\"samples\":4,\"schema\":\"intent-observed-descendants/1\"},\"group\":82136,\"pid\":82136,\"schema\":\"intent-host-process/2\",\"stage\":\"goal\",\"supervisor_birth\":\"mach-start:AECED46D-87C1-4A4B-906A-B2D48B6C13D4:3367185713174\",\"supervisor_pid\":63292}",
+        "quiescent": true,
+        "session_id": "fixture-session-0001"
+      },
+      "parent_attempt": null,
+      "status": "stopped",
+      "work_id": "delivery",
+      "workspace": "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-f4706vc8/repository/.intent/worktrees/delivery/delivery-first"
+    }
+  ],
+  "completion": {
+    "accepted_basis": "5e66fad02b8f518068c8fcc8a608264c2ba85b65",
+    "attempt_id": "delivery-first",
+    "authority_fingerprint": "fcef52e246c674a8b3461d2f3e661d4bdd51c58d053c1d2d1d6c9c073ec57b72",
+    "configuration_fingerprint": "87c306fa17b59a39cc512d6e5d9a9116b1d26e1678570b1f0a64b606993747a8",
+    "decision_id": "1643233a3988b51425fa6c9deac6e2625bb531495648a9660856bd00fc52c829",
+    "evidence_fingerprint": "ec32313e8b4594d4d59f0af0dc8ebc513551aee768745801b061517c78e3298a",
+    "fence": 1,
+    "focus": [
+      "arithmetic.refinement.sum",
+      "billing.refinement.issue"
+    ],
+    "selections": {
+      "arithmetic.goal.exact": "arithmetic.refinement.sum",
+      "billing.goal.issue": "billing.refinement.issue"
+    },
+    "source_commit": "ca45d2e8f3be98b5ec0c72d4bb2300902168c09d",
+    "targets": [
+      "javascript",
+      "python"
+    ]
+  },
+  "current_attempt": "delivery-first",
+  "definition": {
+    "base_revision": "ca45d2e8f3be98b5ec0c72d4bb2300902168c09d",
+    "dependencies": [],
+    "focus": [
+      "arithmetic.refinement.sum",
+      "billing.refinement.issue"
+    ],
+    "id": "delivery",
+    "preparation_phase": "implementation",
+    "required_acceptance": {
+      "accepted_ref": "refs/heads/intent-accepted",
+      "authority_fingerprint": "fcef52e246c674a8b3461d2f3e661d4bdd51c58d053c1d2d1d6c9c073ec57b72",
+      "configuration_fingerprint": "87c306fa17b59a39cc512d6e5d9a9116b1d26e1678570b1f0a64b606993747a8",
+      "focus": [
+        "arithmetic.refinement.sum",
+        "billing.refinement.issue"
+      ],
+      "require_loop": false,
+      "require_review": true,
+      "selections": {
+        "arithmetic.goal.exact": "arithmetic.refinement.sum",
+        "billing.goal.issue": "billing.refinement.issue"
+      },
+      "targets": [
+        "javascript",
+        "python"
+      ]
+    },
+    "requirements": [
+      {
+        "id": "need.work",
+        "revision": "a156bd08da74c6e7bf7f5d81aad0480b3f42861c3dd2817f50137f4ac2a74241"
+      }
+    ],
+    "schema": "intent-work-definition/1",
+    "targets": [
+      "javascript",
+      "python"
+    ]
+  },
+  "diagnostics": [],
+  "fence": 1,
+  "handoff": {
+    "artifacts": [],
+    "attempt_id": "delivery-first",
+    "candidate_commit": "ca45d2e8f3be98b5ec0c72d4bb2300902168c09d",
+    "fence": 1
+  },
+  "hold": null,
+  "resolutions": [],
+  "revision": "600bc58d3cb1a91e752a889291164fbf58b56a14",
+  "schema": "intent-work-status/1",
+  "status": "completed"
+}

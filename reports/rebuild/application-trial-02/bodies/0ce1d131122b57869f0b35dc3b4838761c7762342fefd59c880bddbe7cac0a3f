@@ -1,0 +1,520 @@
+{
+  "schema": "intent-core-result/1",
+  "snapshot": {
+    "frontier": [],
+    "graph": {
+      "byte_length": 60639,
+      "digest": "130351c77507ec6352d1efe54678845ad49acaa3f8d4d686e9c4475f805f3002",
+      "media_type": "application/json"
+    },
+    "id": "cfaf935ca8b4a992839a0949373bf5ad40933c967bc411f49fb79d6ed7500d99",
+    "inputs": [
+      {
+        "digest": "d95aa50b7f2eaa7cbfe0c3affcce369d49d21a9a1eb5101a6db9b05796468329",
+        "key": "arithmetic.goal.exact",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "50c8dc682ff6e701a8558c9c3d7e024633348bcb3b2d1b1e549be18fb926c4df",
+        "key": "arithmetic.module",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "153484713c5b05c6938adf9d2409279c9115c8c8427d15d71162d299e9d55070",
+        "key": "arithmetic.refinement.sum",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "50c8dc682ff6e701a8558c9c3d7e024633348bcb3b2d1b1e549be18fb926c4df",
+        "key": "arithmetic.sum",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "50c8dc682ff6e701a8558c9c3d7e024633348bcb3b2d1b1e549be18fb926c4df",
+        "key": "arithmetic.surface",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "50c8dc682ff6e701a8558c9c3d7e024633348bcb3b2d1b1e549be18fb926c4df",
+        "key": "arithmetic.total",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+        "key": "billing.create",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "bbe6d61bac4ccdd569565ef65894dfc89a79e3575d55d5dd8f400f551d58b46f",
+        "key": "billing.goal.issue",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+        "key": "billing.import.money",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+        "key": "billing.invoice",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+        "key": "billing.issue",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+        "key": "billing.module",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "38a294c149ecb953bb5a2fa01a2ec2bbe2418f8eb9d86e8af8ebdaff69796d5d",
+        "key": "billing.refinement.issue",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+        "key": "billing.surface",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+        "key": "money.module",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "f08e835191bd805883403ea0d681b3432c8de4724c5335f06a4adc416c36b930",
+        "key": "money.value",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "c897cf537fdb1a91b2c264e62c066e948e98f3bef15a713728b3789ced77e3db",
+        "key": "own:arithmetic.goal.exact",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "7fb3ce051d536ede0edc1736486d30edd7757cda24dbc49f9f863c72e567c348",
+        "key": "own:arithmetic.module",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "09368cffa69f5fa2541e507012c850de1240f709c2cc97b62ce41d9e3c8be243",
+        "key": "own:arithmetic.refinement.sum",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "ea09331e180a8fcad311910d16f532afce1e0f6c74e834e93919059dbfa5b9f6",
+        "key": "own:arithmetic.sum",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "a0a5d20473eb2aa348c89d59168e3bd184e5eb1419070a6f355a51f798b7c5a1",
+        "key": "own:arithmetic.surface",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "c193a829eeafb712fd75b1b167dc994fed8f6c88b1f11c98b5f2ebcc8f0a522b",
+        "key": "own:arithmetic.total",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77",
+        "key": "own:billing.create",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808",
+        "key": "own:billing.goal.issue",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a",
+        "key": "own:billing.import.money",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4",
+        "key": "own:billing.invoice",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede",
+        "key": "own:billing.issue",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099",
+        "key": "own:billing.module",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "cf360a743325efecfb0320a1b247566ef77f553c904a02600c0eb14e274872ed",
+        "key": "own:billing.refinement.issue",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "8913da1fb6ff86d45fb2990d38779f50d04e6fa9423599349e6a95134053d81c",
+        "key": "own:billing.surface",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "ab3fc62f8ca33eb24d6d78c4175249c45758cb340e6df9e7fc71c169bcca6016",
+        "key": "own:money.module",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "4246e6708a7a42fb3ee5950a41c1f7ffaab5910922e58369a72bc2293dc7a35b",
+        "key": "own:money.value",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "154ea45b77e93206291c53902783328a48690974fad3173158bed4c85a2c3062",
+        "key": "own:telemetry.metric",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "97beae69d5ed8367aa3566c376090f618397dea6d6f6abad2fbd247994e624b5",
+        "key": "own:telemetry.module",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "a070ee47f96e83b3bd3c64eba8ad1484fa7a90cc61a5a3eecf208e6bb411112c",
+        "key": "own:telemetry.record",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "af80397d4e82e8b12ff3939d28af74c401a80e5a7304937af60f2ebfbe9d9836",
+        "key": "own:telemetry.surface",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "b68f5eff769cbc38e3d9053055ddacd64a4b34701460970ea4122f5469e7d8ce",
+        "key": "telemetry.metric",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "b68f5eff769cbc38e3d9053055ddacd64a4b34701460970ea4122f5469e7d8ce",
+        "key": "telemetry.module",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "b68f5eff769cbc38e3d9053055ddacd64a4b34701460970ea4122f5469e7d8ce",
+        "key": "telemetry.record",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "b68f5eff769cbc38e3d9053055ddacd64a4b34701460970ea4122f5469e7d8ce",
+        "key": "telemetry.surface",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "280dc9151e9c81958571c1780582c1b2aec08a578d6837bb5260005c31baa9d3",
+        "key": "currency-cases",
+        "kind": "test",
+        "path": ".trial-tests/currency.py",
+        "resolver": "workspace"
+      },
+      {
+        "digest": "b25f4de8f5b893d758947c0532927332682521064eb4a737f0b3d703fe7e70a7",
+        "key": "javascript-currency-cases",
+        "kind": "test",
+        "path": ".trial-tests/currency.mjs",
+        "resolver": "workspace"
+      },
+      {
+        "digest": "b1bbb83ee946247adce81ee8cf3f75643550c1b65cf926a5e6cb3ac94c10a878",
+        "key": "javascript-money",
+        "kind": "implementation",
+        "path": "implementations/javascript/javascript_app.mjs",
+        "resolver": "workspace"
+      },
+      {
+        "digest": "e6ae470552c4f16418bccd6144174bacf3f1cdf0053fc29e3bd1f2ef065f819a",
+        "key": "javascript-money",
+        "kind": "implementation",
+        "path": "implementations/javascript/javascript_app.mjs",
+        "resolver": "workspace"
+      },
+      {
+        "digest": "b1bbb83ee946247adce81ee8cf3f75643550c1b65cf926a5e6cb3ac94c10a878",
+        "key": "javascript:implementations/javascript/javascript_app.mjs",
+        "kind": "implementation",
+        "path": "implementations/javascript/javascript_app.mjs",
+        "resolver": "workspace"
+      },
+      {
+        "digest": "e6ae470552c4f16418bccd6144174bacf3f1cdf0053fc29e3bd1f2ef065f819a",
+        "key": "javascript:implementations/javascript/javascript_app.mjs",
+        "kind": "implementation",
+        "path": "implementations/javascript/javascript_app.mjs",
+        "resolver": "workspace"
+      },
+      {
+        "digest": "4bd5ad1a04b29dcdaf6f8e0a519c22e348b40aa0c016a21e453ee82e929c6577",
+        "key": "javascript:implementations/javascript/javascript_tests.mjs",
+        "kind": "implementation",
+        "path": "implementations/javascript/javascript_tests.mjs",
+        "resolver": "workspace"
+      },
+      {
+        "digest": "17b4536dbfb6c1090b765e09ebd32424570a764e5a92f6d7ddc65d8f9819407f",
+        "key": "python-money",
+        "kind": "implementation",
+        "path": "implementations/python/python_app.py",
+        "resolver": "workspace"
+      },
+      {
+        "digest": "bf207a5b9d9295e14df64c458ee0fc0a9818e3ea7daf43aee434f6ab6f62a808",
+        "key": "python-money",
+        "kind": "implementation",
+        "path": "implementations/python/python_app.py",
+        "resolver": "workspace"
+      },
+      {
+        "digest": "17b4536dbfb6c1090b765e09ebd32424570a764e5a92f6d7ddc65d8f9819407f",
+        "key": "python:implementations/python/python_app.py",
+        "kind": "implementation",
+        "path": "implementations/python/python_app.py",
+        "resolver": "workspace"
+      },
+      {
+        "digest": "bf207a5b9d9295e14df64c458ee0fc0a9818e3ea7daf43aee434f6ab6f62a808",
+        "key": "python:implementations/python/python_app.py",
+        "kind": "implementation",
+        "path": "implementations/python/python_app.py",
+        "resolver": "workspace"
+      },
+      {
+        "digest": "73ce5ef36707f2981ff24a5ebfad6fc856784eee0ff369f332f703756965da45",
+        "key": "python:implementations/python/python_tests.py",
+        "kind": "implementation",
+        "path": "implementations/python/python_tests.py",
+        "resolver": "workspace"
+      },
+      {
+        "digest": "c21557ff0bd50d4844a521c1c4b4152940177e56ddd60ccc4713f353feb81702",
+        "key": "javascript",
+        "kind": "target",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "dca9d9c9e869c88531c016f95076fee23457c9fc909c5c8d022049872ba0b1e3",
+        "key": "javascript",
+        "kind": "target",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "1afeb36c25b65b57db9604560c51da9f4f1b05cf78debaac48aa30353000ea8d",
+        "key": "python",
+        "kind": "target",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "3519dc94d201928702f0f553f0aa7de5c1fffaf2f92ee9ca0030ba67f420caa5",
+        "key": "python",
+        "kind": "target",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "fcf0cb0ef93de1f1aafeb03b2c3b86f116f5e34065c644180c4dd07fc7ccd192",
+        "key": "invocation:currency-after-javascript",
+        "kind": "runner",
+        "path": null,
+        "resolver": "invocation:workspace"
+      },
+      {
+        "digest": "31998c0293f9667af0f02e67c5fd3f8d07acca7852b682bb4ab243567e25baba",
+        "key": "invocation:currency-after-python",
+        "kind": "runner",
+        "path": null,
+        "resolver": "invocation:workspace"
+      },
+      {
+        "digest": "fcf0cb0ef93de1f1aafeb03b2c3b86f116f5e34065c644180c4dd07fc7ccd192",
+        "key": "invocation:currency-before-javascript",
+        "kind": "runner",
+        "path": null,
+        "resolver": "invocation:workspace"
+      },
+      {
+        "digest": "31998c0293f9667af0f02e67c5fd3f8d07acca7852b682bb4ab243567e25baba",
+        "key": "invocation:currency-before-python",
+        "kind": "runner",
+        "path": null,
+        "resolver": "invocation:workspace"
+      },
+      {
+        "digest": "8bebc3d846767864093af8619b1a6dc2ff01dea4f643b8bdb5e8cbd51bf6756d",
+        "key": "executed-tool",
+        "kind": "tool",
+        "path": "/Users/hareisu/.local/share/mise/installs/node/26.9.0/bin/node",
+        "resolver": "external"
+      },
+      {
+        "digest": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634",
+        "key": "executed-tool",
+        "kind": "tool",
+        "path": "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/bin/python3.14",
+        "resolver": "external"
+      },
+      {
+        "digest": "f21d58a313adcbb2c62a2a99f97de0773dd31528fd9fe019aeb16c8733b44b98",
+        "key": "native-harness",
+        "kind": "tool",
+        "path": "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+        "resolver": "external"
+      },
+      {
+        "digest": "9a6c702264266c62796502beff14c1440ba1b88b8110ab0db45482232f5ca8ba",
+        "key": "official-allium",
+        "kind": "tool",
+        "path": "/Users/hareisu/Developer/intent-prototype/.tools/allium/bin/allium",
+        "resolver": "external"
+      },
+      {
+        "digest": "f21d58a313adcbb2c62a2a99f97de0773dd31528fd9fe019aeb16c8733b44b98",
+        "key": "recording-method",
+        "kind": "tool",
+        "path": "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+        "resolver": "external"
+      },
+      {
+        "digest": "2527038f306108f1d80d877f1b6242b86ab0c632f7a788e1e489201e7bb6476e",
+        "key": "catalog.json",
+        "kind": "source",
+        "path": "catalog.json",
+        "resolver": "workspace"
+      },
+      {
+        "digest": "27758f55a2cffa709dd3827aa3fce29eab803d7c8a179cd770185693bca52e9d",
+        "key": "project.json",
+        "kind": "source",
+        "path": "project.json",
+        "resolver": "workspace"
+      },
+      {
+        "digest": "200776f50a44f9baa462f0a8ec437b13f1118d46cbddb88a077af8ec305f3f39",
+        "key": "specs/arithmetic/totals.allium",
+        "kind": "source",
+        "path": "specs/arithmetic/totals.allium",
+        "resolver": "workspace"
+      },
+      {
+        "digest": "1837fb0b2e27ff0c1e194d41463231ad8f0a3740ff1b7bd51c99b434b668cafd",
+        "key": "specs/billing/invoices.allium",
+        "kind": "source",
+        "path": "specs/billing/invoices.allium",
+        "resolver": "workspace"
+      },
+      {
+        "digest": "79be84596ef70b7ca0acb436b222925490314dce8fb754fcf668f4a27a6537b6",
+        "key": "specs/shared/money.allium",
+        "kind": "source",
+        "path": "specs/shared/money.allium",
+        "resolver": "workspace"
+      },
+      {
+        "digest": "fe97c90319f77a4e539e85b7c344bad9e1ee3f023ba8360070cfba37fcb3a686",
+        "key": "specs/telemetry/metrics.allium",
+        "kind": "source",
+        "path": "specs/telemetry/metrics.allium",
+        "resolver": "workspace"
+      },
+      {
+        "digest": "27758f55a2cffa709dd3827aa3fce29eab803d7c8a179cd770185693bca52e9d",
+        "key": "project",
+        "kind": "navigation",
+        "path": "project.json",
+        "resolver": "workspace"
+      }
+    ],
+    "precision": "conservative"
+  },
+  "store_revision": "992c32d9c32a64a766444d14185663466ee23dcddd3a5c485e8c1cc020f95115"
+}

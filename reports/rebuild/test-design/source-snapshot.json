@@ -1,0 +1,9 @@
+{
+  "schema": "intent-rebuild-test-source-snapshot/1",
+  "source_path": "specs/harness/rebuild/core.allium",
+  "sha256": "55d941ecb504639fbf52c44642066db1b926b53f6ee27aaaeae5ba09f46e25d6",
+  "recorded_at": "2026-09-22T02:42:16.187467+00:00",
+  "limits": [
+    "A source snapshot anchors test design; it does not prove implementation conformance."
+  ]
+}

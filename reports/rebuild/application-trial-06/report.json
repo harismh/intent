@@ -1,0 +1,423 @@
+{
+  "schema": "intent-rebuild-application-trial/1",
+  "status": "failed",
+  "baseline_source_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+  "binary_sha256": "d2da6014f8757630c8f82b6832c35ce729e67b4488c464594b5988f0820df21a",
+  "runner_sha256": "8e7560487ac21cacb5156cce00bce349fe7f2bdd256fd26695a47ba1a728cf04",
+  "review": {
+    "schema": "intent-rebuild-trial-review/1",
+    "scope": "disposable-application-trial",
+    "verdict": "approved",
+    "reviewer": {
+      "kind": "agent",
+      "id": "/root/allium_review_rebuild"
+    },
+    "test_author": "/root/allium_propagate_rebuild",
+    "baseline_source_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+    "runner_sha256": "8e7560487ac21cacb5156cce00bce349fe7f2bdd256fd26695a47ba1a728cf04",
+    "input_sha256": {
+      "tests/work_execution_support.py": "e49e51744f93cb3c3220a05d7e1981663a8717907ce16c5ba4e8f3e1caa7d5f8",
+      "tests/work_execution_host_fixture.py": "545700bfcb39e38b307cd9989cd9473f14d66af0134247fdd9f9913bebdadcf3"
+    },
+    "supersedes_runner_pin_in": "application-trial-current-design-amendment-03.json",
+    "checks": [
+      {
+        "name": "bounded_orchestration_readiness",
+        "result": "pass",
+        "evidence": "Only the initial goal-readiness orchestration wait grows from the inherited eight seconds to a bounded 60 seconds. This wait includes Git materialization and preparation, and is not a specified native test or domain execution deadline. It still requires the actual fresh fixture ready marker, rejects an observed early owned-controller exit, and retains outcome and elapsed time."
+      },
+      {
+        "name": "unchanged_behavioral_assertions",
+        "result": "pass",
+        "evidence": "Removing only wait_for_initial_goal and restoring its single call site reproduces approved v3 SHA-256 73acaca6560c0e82988070e929ed06f46619bde76095965451d64237cd662b9a. Session retention, owned supervisor signal, quiescence, resume delivery, changed-requirement rejection, exact acceptance, completion, and all subsequent timeouts remain unchanged. AST parsing succeeded."
+      },
+      {
+        "name": "preserved_failed_observation",
+        "result": "pass",
+        "evidence": "Trial04 remains failed with uncompleted controller, no goal capture and no inferred launch rejection. Its retained milestones show preparation and real version-process observation near the readiness cutoff, which supports a separately declared orchestration budget but proves neither a precise cause nor later success."
+      }
+    ],
+    "findings": [],
+    "limits": [
+      "This design approval does not relabel trial04 or establish application convergence; a fresh actual run is required.",
+      "The deterministic host, locally asserted identity and unknown human/productivity/token measurement limits remain.",
+      "This larger readiness bound does not promise a user-facing latency target."
+    ]
+  },
+  "started_at": "2026-09-23T00:43:51.489265+00:00",
+  "host": "deterministic-codex-protocol-fixture",
+  "limits": [
+    "The scripted host does not perform live model work.",
+    "Fixture contributor identities are asserted locally; this metadata check is not authentication.",
+    "Finite cases do not establish complete semantic coverage.",
+    "No human productivity, model-token, or user-outcome measurement is claimed."
+  ],
+  "source_pins": {
+    "implementations/python/python_app.py": {
+      "baseline_sha256": "17b4536dbfb6c1090b765e09ebd32424570a764e5a92f6d7ddc65d8f9819407f",
+      "candidate_sha256": "bf207a5b9d9295e14df64c458ee0fc0a9818e3ea7daf43aee434f6ab6f62a808"
+    },
+    "implementations/javascript/javascript_app.mjs": {
+      "baseline_sha256": "b1bbb83ee946247adce81ee8cf3f75643550c1b65cf926a5e6cb3ac94c10a878",
+      "candidate_sha256": "e6ae470552c4f16418bccd6144174bacf3f1cdf0053fc29e3bd1f2ef065f819a"
+    },
+    "specs/harness/rebuild/core.allium": "55d941ecb504639fbf52c44642066db1b926b53f6ee27aaaeae5ba09f46e25d6",
+    "REBUILD.md": "f8f729a943877d204b19064702f069f15deba9599d7dff1aae13be4568027e16",
+    "tests/work_execution_support.py": "e49e51744f93cb3c3220a05d7e1981663a8717907ce16c5ba4e8f3e1caa7d5f8",
+    "tests/work_execution_host_fixture.py": "545700bfcb39e38b307cd9989cd9473f14d66af0134247fdd9f9913bebdadcf3"
+  },
+  "checkpoints": [
+    {
+      "name": "known-currency-counterexample",
+      "at": "2026-09-23T00:43:54.921675+00:00",
+      "evidence": {
+        "python": "currency-before-python",
+        "javascript": "currency-before-javascript"
+      }
+    },
+    {
+      "name": "explicit-intent-question-and-decision",
+      "at": "2026-09-23T00:43:56.573879+00:00",
+      "evidence": {
+        "decision": "trial-currency-policy",
+        "revision": "731b7b68a3e67a20253738b41554d55c5efdc5811c7eee15096e61ae428529d2",
+        "blocker_query_wall_ms": 1341.4415840234142
+      }
+    },
+    {
+      "name": "apply-maintained-correction-and-resolve",
+      "at": "2026-09-23T00:43:59.456761+00:00",
+      "evidence": {
+        "correction": "53d61a19e41f6eb344c2187b24b2fb1e40969c4d",
+        "finding_revision": "65e27648a1ed6b79a4f4c8554502811506210e87f3796c687c922baee9bac44a",
+        "runs": {
+          "python": "currency-after-python",
+          "javascript": "currency-after-javascript"
+        }
+      }
+    },
+    {
+      "name": "owned-supervisor-interruption-and-explicit-resume",
+      "at": "2026-09-23T00:44:32.833457+00:00",
+      "evidence": {
+        "work": "interrupted",
+        "first": {
+          "artifacts": [
+            "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/invocation.json",
+            "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/stdout.jsonl",
+            "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/stderr.log",
+            "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0000-d189212a9038611167109af46d41ebd5.json",
+            "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0001-90adc808198bd57192b54ff6c0184ca0.json",
+            "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0002-306ba5764d2bf8acdcf336987994bc9f.json",
+            "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/request.json",
+            "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0003-5921ebff18c13ad2063d183adf9a4691.json",
+            "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0004-f98af38171542096a298f5a2b302c23b.json",
+            "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0005-1c40dd5fc3b592991c4320149f3dacb0.json",
+            "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0006-e87272fc56ddeaaf3f9e111cca493f6e.json",
+            "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/exit.json"
+          ],
+          "cancellation_requested": false,
+          "fence": 1,
+          "id": "first",
+          "observation": {
+            "diagnostic": "supervisor_interrupted",
+            "evidence": [
+              "stdout-sha256:873792bea884a8fe3eff99373eddce380f5352b90fb7580ee802d6bd1dbd75e1",
+              "stderr-sha256:bb9c8bccd4ac84799e8a9232f04a7e5788c925aba09f95177e39f05c57a2acfe"
+            ],
+            "invocation_id": "first",
+            "outcome": "cancelled",
+            "process_identity": "{\"birth\":\"mach-start:AECED46D-87C1-4A4B-906A-B2D48B6C13D4:3361471167026\",\"descendants\":{\"evidence\":[{\"path\":\"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0003-5921ebff18c13ad2063d183adf9a4691.json\",\"sha256\":\"e73182c39e5d33c7d203552777508514737e4fa2dff67c0a654cd1fd7c0b2021\"},{\"path\":\"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0004-f98af38171542096a298f5a2b302c23b.json\",\"sha256\":\"c99c5033c10fe296035d19a0689406499b3581e564e62ddf8119cdf9d69bf99a\"},{\"path\":\"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0005-1c40dd5fc3b592991c4320149f3dacb0.json\",\"sha256\":\"665dee37571093e9f61c6e03cbb956b41ffdcbef2fe67394a1b925b0ce2e6466\"},{\"path\":\"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0006-e87272fc56ddeaaf3f9e111cca493f6e.json\",\"sha256\":\"90ba7255dacbfee5fccb8f2bcad69901297866ab2d6adb20008a6a50c3a42371\"}],\"identities\":[],\"incomplete\":false,\"issues\":[],\"observed\":true,\"samples\":7,\"schema\":\"intent-observed-descendants/1\"},\"group\":33675,\"pid\":33675,\"schema\":\"intent-host-process/2\",\"stage\":\"goal\",\"supervisor_birth\":\"mach-start:AECED46D-87C1-4A4B-906A-B2D48B6C13D4:3361136093717\",\"supervisor_pid\":23999}",
+            "quiescent": true,
+            "session_id": "fixture-session-0001"
+          },
+          "parent_attempt": null,
+          "status": "stopped",
+          "work_id": "interrupted",
+          "workspace": "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.intent/worktrees/interrupted/first"
+        },
+        "continuation": {
+          "artifacts": [
+            "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/invocation.json",
+            "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/stdout.jsonl",
+            "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/stderr.log",
+            "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/process-observation-0000-2866be88d8199aced6601d22369b83f3.json",
+            "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/process-observation-0001-49dd16af1872fb16fe4ec32c432b663e.json",
+            "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/process-observation-0002-511120eae7efdaf4c8dea819d49331ad.json",
+            "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/request.json",
+            "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/process-observation-0003-5f98950483617faa2518c3e90d29c16e.json",
+            "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/process-observation-0004-16255dd92beaafa886cc1f478440101c.json",
+            "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/process-observation-0005-e3a2233256758d96031bb609de971911.json",
+            "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/exit.json"
+          ],
+          "cancellation_requested": false,
+          "fence": 2,
+          "id": "second",
+          "observation": {
+            "diagnostic": null,
+            "evidence": [
+              "stdout-sha256:868bc49c9f631dddde31b3f4ac67b436ef2570c46e9a26fae928a6ea8f511b86",
+              "stderr-sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            ],
+            "invocation_id": "second",
+            "outcome": "succeeded",
+            "process_identity": "{\"birth\":\"mach-start:AECED46D-87C1-4A4B-906A-B2D48B6C13D4:3361850737095\",\"descendants\":{\"evidence\":[{\"path\":\"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/process-observation-0003-5f98950483617faa2518c3e90d29c16e.json\",\"sha256\":\"27b3b514d5df073e4d44f3814f79934c701dc15ab5dff40f054402ad42f7a8b3\"},{\"path\":\"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/process-observation-0004-16255dd92beaafa886cc1f478440101c.json\",\"sha256\":\"0d795e3eae4e3fc04a40cfb9f923f335f4c39a0601984419788ade61264dafee\"},{\"path\":\"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/process-observation-0005-e3a2233256758d96031bb609de971911.json\",\"sha256\":\"a3168d81ee3a4799dee8fb4c049d7fa88a57d374a16ade0eedad6dc72749efa0\"}],\"identities\":[],\"incomplete\":false,\"issues\":[],\"observed\":true,\"samples\":4,\"schema\":\"intent-observed-descendants/1\"},\"group\":52331,\"pid\":52331,\"schema\":\"intent-host-process/2\",\"stage\":\"goal\",\"supervisor_birth\":\"mach-start:AECED46D-87C1-4A4B-906A-B2D48B6C13D4:3361536392434\",\"supervisor_pid\":39143}",
+            "quiescent": true,
+            "session_id": "fixture-session-0001"
+          },
+          "parent_attempt": "first",
+          "status": "stopped",
+          "work_id": "interrupted",
+          "workspace": "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.intent/worktrees/interrupted/first"
+        }
+      }
+    },
+    {
+      "name": "requirement-change-invalidates-continuation",
+      "at": "2026-09-23T00:44:34.453658+00:00",
+      "evidence": {
+        "requirement": {
+          "schema": "intent-requirement-revision/1",
+          "id": "need.work",
+          "revision": 2,
+          "previous": "bc3f3a1342deebe764a31b3c4b075d14cf950c8388642b769a4fd6516a7094ef",
+          "scope": [
+            "arithmetic.refinement.sum",
+            "billing.refinement.issue"
+          ],
+          "definitions": {
+            "billing.invoice": "a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4",
+            "arithmetic.module": "7fb3ce051d536ede0edc1736486d30edd7757cda24dbc49f9f863c72e567c348",
+            "arithmetic.goal.exact": "c897cf537fdb1a91b2c264e62c066e948e98f3bef15a713728b3789ced77e3db",
+            "billing.module": "7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099",
+            "arithmetic.total": "c193a829eeafb712fd75b1b167dc994fed8f6c88b1f11c98b5f2ebcc8f0a522b",
+            "arithmetic.sum": "ea09331e180a8fcad311910d16f532afce1e0f6c74e834e93919059dbfa5b9f6",
+            "billing.surface": "8913da1fb6ff86d45fb2990d38779f50d04e6fa9423599349e6a95134053d81c",
+            "money.module": "ab3fc62f8ca33eb24d6d78c4175249c45758cb340e6df9e7fc71c169bcca6016",
+            "billing.refinement.issue": "cf360a743325efecfb0320a1b247566ef77f553c904a02600c0eb14e274872ed",
+            "arithmetic.surface": "a0a5d20473eb2aa348c89d59168e3bd184e5eb1419070a6f355a51f798b7c5a1",
+            "billing.create": "8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77",
+            "billing.goal.issue": "fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808",
+            "billing.import.money": "c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a",
+            "arithmetic.refinement.sum": "09368cffa69f5fa2541e507012c850de1240f709c2cc97b62ce41d9e3c8be243",
+            "billing.issue": "157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede",
+            "money.value": "4246e6708a7a42fb3ee5950a41c1f7ffaab5910922e58369a72bc2293dc7a35b"
+          },
+          "origin": {
+            "kind": "user",
+            "reference": "fixture:work",
+            "summary": "Synthetic fixture origin, not a real requested product change."
+          },
+          "outcome": "Preserve empty and Unicode currency exactly while retaining billing and exact arithmetic behavior.",
+          "assumptions": [
+            "Synthetic metadata exercises enforcement only."
+          ],
+          "supplied_by": {
+            "kind": "human",
+            "id": "synthetic-requester"
+          },
+          "fingerprint": "a156bd08da74c6e7bf7f5d81aad0480b3f42861c3dd2817f50137f4ac2a74241"
+        },
+        "rejection": {
+          "attempts": [
+            {
+              "artifacts": [
+                "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/invocation.json",
+                "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/stdout.jsonl",
+                "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/stderr.log",
+                "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0000-d189212a9038611167109af46d41ebd5.json",
+                "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0001-90adc808198bd57192b54ff6c0184ca0.json",
+                "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0002-306ba5764d2bf8acdcf336987994bc9f.json",
+                "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/request.json",
+                "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0003-5921ebff18c13ad2063d183adf9a4691.json",
+                "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0004-f98af38171542096a298f5a2b302c23b.json",
+                "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0005-1c40dd5fc3b592991c4320149f3dacb0.json",
+                "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0006-e87272fc56ddeaaf3f9e111cca493f6e.json",
+                "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/exit.json"
+              ],
+              "cancellation_requested": false,
+              "fence": 1,
+              "id": "first",
+              "observation": {
+                "diagnostic": "supervisor_interrupted",
+                "evidence": [
+                  "stdout-sha256:873792bea884a8fe3eff99373eddce380f5352b90fb7580ee802d6bd1dbd75e1",
+                  "stderr-sha256:bb9c8bccd4ac84799e8a9232f04a7e5788c925aba09f95177e39f05c57a2acfe"
+                ],
+                "invocation_id": "first",
+                "outcome": "cancelled",
+                "process_identity": "{\"birth\":\"mach-start:AECED46D-87C1-4A4B-906A-B2D48B6C13D4:3361471167026\",\"descendants\":{\"evidence\":[{\"path\":\"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0003-5921ebff18c13ad2063d183adf9a4691.json\",\"sha256\":\"e73182c39e5d33c7d203552777508514737e4fa2dff67c0a654cd1fd7c0b2021\"},{\"path\":\"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0004-f98af38171542096a298f5a2b302c23b.json\",\"sha256\":\"c99c5033c10fe296035d19a0689406499b3581e564e62ddf8119cdf9d69bf99a\"},{\"path\":\"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0005-1c40dd5fc3b592991c4320149f3dacb0.json\",\"sha256\":\"665dee37571093e9f61c6e03cbb956b41ffdcbef2fe67394a1b925b0ce2e6466\"},{\"path\":\"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/first/process-observation-0006-e87272fc56ddeaaf3f9e111cca493f6e.json\",\"sha256\":\"90ba7255dacbfee5fccb8f2bcad69901297866ab2d6adb20008a6a50c3a42371\"}],\"identities\":[],\"incomplete\":false,\"issues\":[],\"observed\":true,\"samples\":7,\"schema\":\"intent-observed-descendants/1\"},\"group\":33675,\"pid\":33675,\"schema\":\"intent-host-process/2\",\"stage\":\"goal\",\"supervisor_birth\":\"mach-start:AECED46D-87C1-4A4B-906A-B2D48B6C13D4:3361136093717\",\"supervisor_pid\":23999}",
+                "quiescent": true,
+                "session_id": "fixture-session-0001"
+              },
+              "parent_attempt": null,
+              "status": "stopped",
+              "work_id": "interrupted",
+              "workspace": "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.intent/worktrees/interrupted/first"
+            },
+            {
+              "artifacts": [
+                "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/invocation.json",
+                "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/stdout.jsonl",
+                "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/stderr.log",
+                "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/process-observation-0000-2866be88d8199aced6601d22369b83f3.json",
+                "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/process-observation-0001-49dd16af1872fb16fe4ec32c432b663e.json",
+                "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/process-observation-0002-511120eae7efdaf4c8dea819d49331ad.json",
+                "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/request.json",
+                "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/process-observation-0003-5f98950483617faa2518c3e90d29c16e.json",
+                "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/process-observation-0004-16255dd92beaafa886cc1f478440101c.json",
+                "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/process-observation-0005-e3a2233256758d96031bb609de971911.json",
+                "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/exit.json"
+              ],
+              "cancellation_requested": false,
+              "fence": 2,
+              "id": "second",
+              "observation": {
+                "diagnostic": null,
+                "evidence": [
+                  "stdout-sha256:868bc49c9f631dddde31b3f4ac67b436ef2570c46e9a26fae928a6ea8f511b86",
+                  "stderr-sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+                ],
+                "invocation_id": "second",
+                "outcome": "succeeded",
+                "process_identity": "{\"birth\":\"mach-start:AECED46D-87C1-4A4B-906A-B2D48B6C13D4:3361850737095\",\"descendants\":{\"evidence\":[{\"path\":\"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/process-observation-0003-5f98950483617faa2518c3e90d29c16e.json\",\"sha256\":\"27b3b514d5df073e4d44f3814f79934c701dc15ab5dff40f054402ad42f7a8b3\"},{\"path\":\"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/process-observation-0004-16255dd92beaafa886cc1f478440101c.json\",\"sha256\":\"0d795e3eae4e3fc04a40cfb9f923f335f4c39a0601984419788ade61264dafee\"},{\"path\":\"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.git/intent-work-execution/artifacts/interrupted/second/process-observation-0005-e3a2233256758d96031bb609de971911.json\",\"sha256\":\"a3168d81ee3a4799dee8fb4c049d7fa88a57d374a16ade0eedad6dc72749efa0\"}],\"identities\":[],\"incomplete\":false,\"issues\":[],\"observed\":true,\"samples\":4,\"schema\":\"intent-observed-descendants/1\"},\"group\":52331,\"pid\":52331,\"schema\":\"intent-host-process/2\",\"stage\":\"goal\",\"supervisor_birth\":\"mach-start:AECED46D-87C1-4A4B-906A-B2D48B6C13D4:3361536392434\",\"supervisor_pid\":39143}",
+                "quiescent": true,
+                "session_id": "fixture-session-0001"
+              },
+              "parent_attempt": "first",
+              "status": "stopped",
+              "work_id": "interrupted",
+              "workspace": "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-mrq2hqda/repository/.intent/worktrees/interrupted/first"
+            }
+          ],
+          "completion": null,
+          "current_attempt": "second",
+          "definition": {
+            "base_revision": "d5f954f2f4b7aef11e092832956dab90b6cdc174",
+            "dependencies": [],
+            "focus": [
+              "arithmetic.refinement.sum",
+              "billing.refinement.issue"
+            ],
+            "id": "interrupted",
+            "preparation_phase": "implementation",
+            "required_acceptance": {
+              "accepted_ref": "refs/heads/intent-accepted",
+              "authority_fingerprint": "fcef52e246c674a8b3461d2f3e661d4bdd51c58d053c1d2d1d6c9c073ec57b72",
+              "configuration_fingerprint": "87c306fa17b59a39cc512d6e5d9a9116b1d26e1678570b1f0a64b606993747a8",
+              "focus": [
+                "arithmetic.refinement.sum",
+                "billing.refinement.issue"
+              ],
+              "require_loop": false,
+              "require_review": true,
+              "selections": {
+                "arithmetic.goal.exact": "arithmetic.refinement.sum",
+                "billing.goal.issue": "billing.refinement.issue"
+              },
+              "targets": [
+                "javascript",
+                "python"
+              ]
+            },
+            "requirements": [
+              {
+                "id": "need.work",
+                "revision": "bc3f3a1342deebe764a31b3c4b075d14cf950c8388642b769a4fd6516a7094ef"
+              }
+            ],
+            "schema": "intent-work-definition/1",
+            "targets": [
+              "javascript",
+              "python"
+            ]
+          },
+          "diagnostics": [
+            {
+              "attempt_id": "second",
+              "code": "work_blocked",
+              "explanation": "Work requirement need.work changed in authority: expected bc3f3a1342deebe764a31b3c4b075d14cf950c8388642b769a4fd6516a7094ef, current a156bd08da74c6e7bf7f5d81aad0480b3f42861c3dd2817f50137f4ac2a74241. Create a new work definition for the current reviewed requirement basis",
+              "work_id": "interrupted"
+            }
+          ],
+          "fence": 2,
+          "handoff": null,
+          "hold": null,
+          "resolutions": [],
+          "revision": "240ce01c1868757c6a779e99f97f6be04f91a418",
+          "schema": "intent-work-status/1",
+          "status": "pending"
+        }
+      }
+    }
+  ],
+  "scripted_interventions": [
+    {
+      "name": "load-before-fix-targets",
+      "kind": "scripted-fixture-intervention",
+      "at": "2026-09-23T00:43:51.579605+00:00",
+      "details": "Exact ec6625e Git blobs in the disposable application, no manufactured failure"
+    },
+    {
+      "name": "record-intent-decision",
+      "kind": "scripted-fixture-intervention",
+      "at": "2026-09-23T00:43:56.573875+00:00",
+      "details": "Scripted policy choice preserves the already-reviewed canonical String domain"
+    },
+    {
+      "name": "apply-maintained-target-correction",
+      "kind": "scripted-fixture-intervention",
+      "at": "2026-09-23T00:43:56.574153+00:00",
+      "details": "Copy the exact current maintained target files identified in source_pins"
+    },
+    {
+      "name": "refresh-design-after-explicit-policy",
+      "kind": "scripted-fixture-intervention",
+      "at": "2026-09-23T00:43:59.333323+00:00",
+      "details": "The new decision changed the canonical review basis; capture and review its exact current baseline before work."
+    },
+    {
+      "name": "interrupt-owned-supervisor",
+      "kind": "scripted-fixture-intervention",
+      "at": "2026-09-23T00:44:15.777603+00:00",
+      "details": "SIGTERM sent only to the Popen child owned by this script"
+    },
+    {
+      "name": "clarify-requirement",
+      "kind": "scripted-fixture-intervention",
+      "at": "2026-09-23T00:44:34.453654+00:00",
+      "details": "Publish a successor requirement; no existing task requirement or approval is silently rewritten"
+    }
+  ],
+  "readiness_waits": [
+    {
+      "label": "interrupted-first",
+      "started_at": "2026-09-23T00:44:00.892206+00:00",
+      "budget_ms": 60000,
+      "outcome": "ready",
+      "controller_exit_code": null,
+      "ended_at": "2026-09-23T00:44:15.101969+00:00",
+      "wall_ms": 14209.82079100213
+    }
+  ],
+  "failed_step": "review-new-basis-and-adopt-exact-delivery",
+  "error": {
+    "type": "AssertionError",
+    "message": "2 != 0 : work-launch exit 2: {\n  \"error\": {\n    \"code\": \"invalid_codex_host\",\n    \"message\": \"Attempt IDs are unique in this authority\",\n    \"source\": null\n  }\n}\n"
+  },
+  "binary_sha256_after": "d2da6014f8757630c8f82b6832c35ce729e67b4488c464594b5988f0820df21a",
+  "ended_at": "2026-09-23T00:44:38.089304+00:00",
+  "wall_ms": 46600.212292018114,
+  "measurements": {
+    "observed_commands": 80,
+    "stdout_stderr_transport_bytes": 906434,
+    "model_tokens": null,
+    "human_reasoning_latency_ms": null,
+    "human_interventions": null,
+    "scripted_interventions": 6
+  },
+  "retained_workspace": {
+    "path": "disposable-workspace.tar.gz",
+    "sha256": "e87d22d6e47ac00c27d802d5f6e3aaa64590f1e0d62d887a6b7e43a450f4c1a4"
+  }
+}

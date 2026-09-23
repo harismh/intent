@@ -1,0 +1,146 @@
+{
+  "schema": "intent-rebuild-application-trial/1",
+  "status": "failed",
+  "baseline_source_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+  "binary_sha256": "f21d58a313adcbb2c62a2a99f97de0773dd31528fd9fe019aeb16c8733b44b98",
+  "runner_sha256": "25fdb332d4bbfac8dab79fd95589de6f8d55d774d14a1683639ff12b07a400e2",
+  "review": {
+    "schema": "intent-rebuild-trial-review/1",
+    "scope": "disposable-application-trial",
+    "verdict": "approved",
+    "reviewer": {
+      "kind": "agent",
+      "id": "/root/allium_review_rebuild"
+    },
+    "test_author": "/root/allium_propagate_rebuild",
+    "baseline_source_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+    "runner_sha256": "25fdb332d4bbfac8dab79fd95589de6f8d55d774d14a1683639ff12b07a400e2",
+    "input_sha256": {
+      "tests/work_execution_support.py": "e49e51744f93cb3c3220a05d7e1981663a8717907ce16c5ba4e8f3e1caa7d5f8",
+      "tests/work_execution_host_fixture.py": "545700bfcb39e38b307cd9989cd9473f14d66af0134247fdd9f9913bebdadcf3"
+    },
+    "checks": [
+      {
+        "name": "actual_application_boundary",
+        "result": "pass",
+        "evidence": "Disposable billing repository uses exact immutable pre-fix Python/JavaScript Git blobs, actual native commands with retained byte bodies, then exact current maintained corrections. Independent USD/empty/Unicode checks justify the Money String source expectation."
+      },
+      {
+        "name": "durable_findings_and_decision",
+        "result": "pass",
+        "evidence": "Retains explicit initial failure, named open finding, scoped policy question/decision, correcting Git change and exact scoped resolution review. Actual green evidence cannot mutate the finding. Scripted judgments remain explicitly local fixtures."
+      },
+      {
+        "name": "interruption_and_basis_change",
+        "result": "pass",
+        "evidence": "Interrupts only the owned supervisor Popen child; retained session and proven quiescence precede an explicit actual resume. A successor requirement then rejects continuation with no new host capture; renewed review precedes exact Git adoption/work/task completion."
+      },
+      {
+        "name": "provenance_and_limits",
+        "result": "pass",
+        "evidence": "Reviewed helper and host fixture pins checked before import/copy; startup/end binary hashes must match or trial fails. Source, command bodies, timing, explicit scripted interventions and final disposable archive are retained. Unknown human latency/token/outcome measurements remain null."
+      }
+    ],
+    "findings": [],
+    "limits": [
+      "This is a real public-process integration trial using a deterministic host protocol fixture. It does not measure or establish a live coding agent's ability to complete work.",
+      "Review/decision identities are locally asserted metadata and not authenticated human approvals.",
+      "The invocation list captures foreground tool/Git operations and the waited owned background invocation, not every transitive OS/library operation or cleanup process.",
+      "A durable finding and resolution are retained for the Python scope; JavaScript before/after native outcomes are observed separately.",
+      "Design approval only; execution success, source stability and final application report remain to be observed."
+    ]
+  },
+  "started_at": "2026-09-22T03:16:26.339856+00:00",
+  "host": "deterministic-codex-protocol-fixture",
+  "limits": [
+    "The scripted host does not perform live model work.",
+    "Fixture contributor identities are asserted locally; this metadata check is not authentication.",
+    "Finite cases do not establish complete semantic coverage.",
+    "No human productivity, model-token, or user-outcome measurement is claimed."
+  ],
+  "source_pins": {
+    "implementations/python/python_app.py": {
+      "baseline_sha256": "17b4536dbfb6c1090b765e09ebd32424570a764e5a92f6d7ddc65d8f9819407f",
+      "candidate_sha256": "bf207a5b9d9295e14df64c458ee0fc0a9818e3ea7daf43aee434f6ab6f62a808"
+    },
+    "implementations/javascript/javascript_app.mjs": {
+      "baseline_sha256": "b1bbb83ee946247adce81ee8cf3f75643550c1b65cf926a5e6cb3ac94c10a878",
+      "candidate_sha256": "e6ae470552c4f16418bccd6144174bacf3f1cdf0053fc29e3bd1f2ef065f819a"
+    },
+    "specs/harness/rebuild/core.allium": "55d941ecb504639fbf52c44642066db1b926b53f6ee27aaaeae5ba09f46e25d6",
+    "REBUILD.md": "f8f729a943877d204b19064702f069f15deba9599d7dff1aae13be4568027e16",
+    "tests/work_execution_support.py": "e49e51744f93cb3c3220a05d7e1981663a8717907ce16c5ba4e8f3e1caa7d5f8",
+    "tests/work_execution_host_fixture.py": "545700bfcb39e38b307cd9989cd9473f14d66af0134247fdd9f9913bebdadcf3"
+  },
+  "checkpoints": [
+    {
+      "name": "known-currency-counterexample",
+      "at": "2026-09-22T03:16:29.677919+00:00",
+      "evidence": {
+        "python": "currency-before-python",
+        "javascript": "currency-before-javascript"
+      }
+    },
+    {
+      "name": "explicit-intent-question-and-decision",
+      "at": "2026-09-22T03:16:31.444567+00:00",
+      "evidence": {
+        "decision": "trial-currency-policy",
+        "revision": "5b166b642a5de475c1d24015a361375cd49ec00199cbff1d3cd9e4b9f1546e51",
+        "blocker_query_wall_ms": 1422.7736659959191
+      }
+    },
+    {
+      "name": "apply-maintained-correction-and-resolve",
+      "at": "2026-09-22T03:16:33.803827+00:00",
+      "evidence": {
+        "correction": "c4c8243490fec2ea343b98c0caab1728c6f8268c",
+        "finding_revision": "e990b53e491837268f9ee68d0c8c88c590ec89855d6969e94759c32c7c88eac0",
+        "runs": {
+          "python": "currency-after-python",
+          "javascript": "currency-after-javascript"
+        }
+      }
+    }
+  ],
+  "scripted_interventions": [
+    {
+      "name": "load-before-fix-targets",
+      "kind": "scripted-fixture-intervention",
+      "at": "2026-09-22T03:16:26.441017+00:00",
+      "details": "Exact ec6625e Git blobs in the disposable application, no manufactured failure"
+    },
+    {
+      "name": "record-intent-decision",
+      "kind": "scripted-fixture-intervention",
+      "at": "2026-09-22T03:16:31.444562+00:00",
+      "details": "Scripted policy choice preserves the already-reviewed canonical String domain"
+    },
+    {
+      "name": "apply-maintained-target-correction",
+      "kind": "scripted-fixture-intervention",
+      "at": "2026-09-22T03:16:31.444942+00:00",
+      "details": "Copy the exact current maintained target files identified in source_pins"
+    }
+  ],
+  "failed_step": "owned-supervisor-interruption-and-explicit-resume",
+  "error": {
+    "type": "AssertionError",
+    "message": "Timed out waiting for host actually received the goal"
+  },
+  "binary_sha256_after": "f21d58a313adcbb2c62a2a99f97de0773dd31528fd9fe019aeb16c8733b44b98",
+  "ended_at": "2026-09-22T03:16:43.169732+00:00",
+  "wall_ms": 16829.93287499994,
+  "measurements": {
+    "observed_commands": 40,
+    "stdout_stderr_transport_bytes": 599161,
+    "model_tokens": null,
+    "human_reasoning_latency_ms": null,
+    "human_interventions": null,
+    "scripted_interventions": 3
+  },
+  "retained_workspace": {
+    "path": "disposable-workspace.tar.gz",
+    "sha256": "69bff7f4d8d0904de225909beb0602dcdaa983645473645333e338a3d4eeff2c"
+  }
+}

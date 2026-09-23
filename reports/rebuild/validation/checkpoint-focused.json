@@ -1,0 +1,814 @@
+{
+  "schema": "intent-rebuild-legacy-conformance/1",
+  "created_at": "2026-09-22T03:34:52.566639+00:00",
+  "baseline_source_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+  "baseline_inputs": {
+    "examples/billing/catalog.json": {
+      "sha256": "2527038f306108f1d80d877f1b6242b86ab0c632f7a788e1e489201e7bb6476e",
+      "executable": false
+    },
+    "examples/billing/implementations/javascript/javascript_tests.mjs": {
+      "sha256": "4bd5ad1a04b29dcdaf6f8e0a519c22e348b40aa0c016a21e453ee82e929c6577",
+      "executable": false
+    },
+    "examples/billing/implementations/python/python_tests.py": {
+      "sha256": "73ce5ef36707f2981ff24a5ebfad6fc856784eee0ff369f332f703756965da45",
+      "executable": false
+    },
+    "examples/billing/project.json": {
+      "sha256": "27758f55a2cffa709dd3827aa3fce29eab803d7c8a179cd770185693bca52e9d",
+      "executable": false
+    },
+    "examples/billing/specs/arithmetic/totals.allium": {
+      "sha256": "200776f50a44f9baa462f0a8ec437b13f1118d46cbddb88a077af8ec305f3f39",
+      "executable": false
+    },
+    "examples/billing/specs/billing/invoices.allium": {
+      "sha256": "1837fb0b2e27ff0c1e194d41463231ad8f0a3740ff1b7bd51c99b434b668cafd",
+      "executable": false
+    },
+    "examples/billing/specs/shared/money.allium": {
+      "sha256": "79be84596ef70b7ca0acb436b222925490314dce8fb754fcf668f4a27a6537b6",
+      "executable": false
+    },
+    "examples/billing/specs/telemetry/metrics.allium": {
+      "sha256": "fe97c90319f77a4e539e85b7c344bad9e1ee3f023ba8360070cfba37fcb3a686",
+      "executable": false
+    },
+    "examples/billing/targets.json": {
+      "sha256": "bad3a2cf0507e25d2df6e9708bff4242291b9ee029a11e8a46e5e50845d42efe",
+      "executable": false
+    },
+    "reports/rust-only-promotion/propagate-v1/archive-expectations.json": {
+      "sha256": "2cbcd6df6825d71a3de655521ca140768aa9825fd13419b430062058de42eca2",
+      "executable": false
+    },
+    "reports/rust-only-promotion/propagate-v1/preservation-seed.zip": {
+      "sha256": "80f4dacd36fd120a59ecbab92d98034cbae6f83583e5d480fb550dc757651a2d",
+      "executable": false
+    },
+    "tests/rust_facade.py": {
+      "sha256": "2f910b6c8d73a1c1e312d744a2f9cbad3dc7704d13c39e9c5afcce7a7c7e197c",
+      "executable": false
+    },
+    "tests/rust_migration_contract.py": {
+      "sha256": "9b2d2c9af1fefaf99559e411774e026d024de0904a3f67683ff1c3bbc0e5ea35",
+      "executable": false
+    },
+    "tests/support.py": {
+      "sha256": "4a013f60378912ec4b9559e7978ecda7f7eaab9141fd8abd62cbd0cac102e3ee",
+      "executable": false
+    },
+    "tests/test_allium.py": {
+      "sha256": "10e131611f6396afb96e7e3d8535fc775bfef48f0a79f3ced590768407af2c44",
+      "executable": false
+    },
+    "tests/test_graph.py": {
+      "sha256": "5bacdb546276cc13e79779792aac02d0d499327b22d65de1f80f783feeb10f61",
+      "executable": false
+    },
+    "tests/test_help_discovery.py": {
+      "sha256": "398d7cc288f786d9057afb46ccbd87e56f0635b27c9edc33c787136636a8bdba",
+      "executable": false
+    },
+    "tests/test_pipeline.py": {
+      "sha256": "0374922865323250b52152a687fb2de51dbb8682d52210044d79746df6248f2d",
+      "executable": false
+    },
+    "tests/test_readiness.py": {
+      "sha256": "4851ea5dbee7caaaed76e7cc3eb9672653653d343f454f3d6046b5c04d0f1e3f",
+      "executable": false
+    },
+    "tests/test_registry.py": {
+      "sha256": "00c7aa332df7d0eefc5a4fd2b0134e104ecd513902dd67ba49f6043c0b27d7f4",
+      "executable": false
+    },
+    "tests/test_retrieval.py": {
+      "sha256": "fcd7419a49876b5ed9f2948ef06d333acc6ff59252e4b7254ed5394294674ba3",
+      "executable": false
+    },
+    "tests/test_review_governance.py": {
+      "sha256": "87a2a1307142b4f78430bcdbf0d21b9212f1b85bf41e2303057225c4231def4b",
+      "executable": false
+    },
+    "tests/test_rust_only_promotion.py": {
+      "sha256": "c484cf1ca4cffba72c2ebf19c2af8360532c9d16937dd85f99915b109a08d043",
+      "executable": false
+    },
+    "tests/test_work_execution.py": {
+      "sha256": "1fdffb2c8bbdb78bf52f049d1a29f3f0f7169ed10dcc3cf93293dc6612f533e3",
+      "executable": false
+    },
+    "tests/test_work_execution_descendants.py": {
+      "sha256": "3bc40dda80b73e0a8a5faa6c1818d8ff3b1524361a9b8aa3e5c4afda920eda25",
+      "executable": false
+    },
+    "tests/test_work_execution_edges.py": {
+      "sha256": "89cfbc3910502dfa59326b0dc47874efe07080006dc5dd072ab6b076781f4ffa",
+      "executable": false
+    },
+    "tests/test_work_execution_lifecycle.py": {
+      "sha256": "a06050178ac5b3e749931c21b21028106845ebf85bbc474f489a9fdb440ee880",
+      "executable": false
+    },
+    "tests/test_work_execution_owner_identity.py": {
+      "sha256": "1541a1fec937b233605a3a71f618e4ffdba391731947ddf1701140de4cd79a87",
+      "executable": false
+    },
+    "tests/test_work_execution_recovery_shape.py": {
+      "sha256": "4c0c0d10ba8ac1df81fc7412df63c876b88e755f1955998cd6c2f85bb85f9341",
+      "executable": false
+    },
+    "tests/test_workflow.py": {
+      "sha256": "2998dc1395e12143531207a77f400c7c805093ee6a346808bbf9d4767c54ef32",
+      "executable": false
+    },
+    "tests/test_workspace.py": {
+      "sha256": "54e899d933eaabd3ec75fea54832b6cddc0a6e8923599268bd13414ee3646449",
+      "executable": false
+    },
+    "tests/work_execution_descendant_fixture.py": {
+      "sha256": "a99f6f8642f448eef3f095277260a7dd691bb5bd86f79eb86abb08af92801d0e",
+      "executable": false
+    },
+    "tests/work_execution_host_fixture.py": {
+      "sha256": "545700bfcb39e38b307cd9989cd9473f14d66af0134247fdd9f9913bebdadcf3",
+      "executable": false
+    },
+    "tests/work_execution_support.py": {
+      "sha256": "e49e51744f93cb3c3220a05d7e1981663a8717907ce16c5ba4e8f3e1caa7d5f8",
+      "executable": false
+    }
+  },
+  "baseline_inputs_sha256": "cb0a4495baae43e79fe3968d48d26f21a2079434f0a669287377f0fb57567896",
+  "runner_sha256": "b1af0675b10f82d5158a4664b047f4d893853dfb3e778971571f366aa9131e08",
+  "approval_sha256": "b189d3d7ed0cb7f021963a61443ee0d161423b56f15a4e890587f9d3e2ca49e7",
+  "binary": "/Users/hareisu/Developer/intent-prototype/native/target/debug/intent",
+  "binary_sha256": "2b820dc145ac0962d48bd2c0f83c0de07056ae83aa2ad1b8873790e67940f349",
+  "selected_tests": [
+    "test_review_governance.ReviewGovernance.test_broad_target_approval_allows_independently_prepared_narrow_checkpoint"
+  ],
+  "started_tests": [
+    "test_review_governance.ReviewGovernance.test_broad_target_approval_allows_independently_prepared_narrow_checkpoint"
+  ],
+  "passed_tests": [
+    "test_review_governance.ReviewGovernance.test_broad_target_approval_allows_independently_prepared_narrow_checkpoint"
+  ],
+  "tests_run": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": [],
+  "missing_or_unexecuted": [],
+  "unexpected_or_duplicate": [],
+  "source_changes": [],
+  "preservation_passes": true,
+  "selected_conformance_passes": true,
+  "full_original205_conformance_passes": false,
+  "failures_and_errors": [],
+  "state_before": {
+    "head": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+    "refs": "16e415f1dcc7237909f19a41e1e0018ade7688c6 refs/heads/exercise/02-alternative-models\n16e415f1dcc7237909f19a41e1e0018ade7688c6 refs/heads/exercise/05-changing-basis\n16e415f1dcc7237909f19a41e1e0018ade7688c6 refs/heads/exercise/06-disputed-intent\n16e415f1dcc7237909f19a41e1e0018ade7688c6 refs/heads/main\nec6625e0894fa68d95a28b0a792014023d5b5922 refs/heads/rebuild/allium-core\n",
+    "index_sha256": "07f237564d4408a00d19513e55ce0095c06bf28240d92e97cf57c0d2d21677d3",
+    "runtime_inputs": {
+      "/Users/hareisu/.local/bin/node": {
+        "sha256": "2e3f1286a7eb3736346ed1803e458a0ff909e2b2d5bc746144dcb76970e9b99d",
+        "mode": 493
+      },
+      "/Users/hareisu/Developer/intent-prototype/.tools/allium/bin/allium": {
+        "sha256": "9a6c702264266c62796502beff14c1440ba1b88b8110ab0db45482232f5ca8ba",
+        "mode": 493
+      },
+      "/Users/hareisu/Developer/intent-prototype/bin/intent": {
+        "sha256": "88be1c1306683ea3bb359b1ce6e022b4d1c011a4e14bde77a9c727cc90f3c040",
+        "mode": 493
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/.gitignore": {
+        "sha256": "f05a50e7c49a8860c7ca36a67414fe612abbeb2358839fbe5ebad555a78de016",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/README.md": {
+        "sha256": "3c611937de8f14c0edf009ff8b119cfe492875137aa81111ed309eb6747193bb",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/catalog.json": {
+        "sha256": "2527038f306108f1d80d877f1b6242b86ab0c632f7a788e1e489201e7bb6476e",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/decisions/0001-exact-totals.md": {
+        "sha256": "d9d1b83964d41432ae8257ade3b79b2512f47a63e4c1673c21aed95302e20916",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/decisions/README.md": {
+        "sha256": "dc575189cb525d97c150a4f3489a9acc01da135f8af2782db29c4aefad545bc4",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/implementations/README.md": {
+        "sha256": "6edc3a34b6779ac002e1fa7d749947c154a5ff4229b9f6d636a587892d062ec6",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/implementations/javascript/javascript_app.mjs": {
+        "sha256": "e6ae470552c4f16418bccd6144174bacf3f1cdf0053fc29e3bd1f2ef065f819a",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/implementations/javascript/javascript_tests.mjs": {
+        "sha256": "4bd5ad1a04b29dcdaf6f8e0a519c22e348b40aa0c016a21e453ee82e929c6577",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/implementations/python/python_app.py": {
+        "sha256": "bf207a5b9d9295e14df64c458ee0fc0a9818e3ea7daf43aee434f6ab6f62a808",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/implementations/python/python_tests.py": {
+        "sha256": "73ce5ef36707f2981ff24a5ebfad6fc856784eee0ff369f332f703756965da45",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/project.json": {
+        "sha256": "27758f55a2cffa709dd3827aa3fce29eab803d7c8a179cd770185693bca52e9d",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/specs/README.md": {
+        "sha256": "24c6ef954c1279b467a38785edf175ed5a66b371dde612bbb15afc239a97278c",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/specs/arithmetic/README.md": {
+        "sha256": "0a435fddd2206f637886ae31de3b330f48d224a04e8dccc0cbe53c7db2c81782",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/specs/arithmetic/totals.allium": {
+        "sha256": "200776f50a44f9baa462f0a8ec437b13f1118d46cbddb88a077af8ec305f3f39",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/specs/billing/README.md": {
+        "sha256": "c1ffbcbcd7f5f341507cb7e32e1c56399862caf22f837bea463352e6e1d64ca9",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/specs/billing/invoices.allium": {
+        "sha256": "1837fb0b2e27ff0c1e194d41463231ad8f0a3740ff1b7bd51c99b434b668cafd",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/specs/processes/README.md": {
+        "sha256": "f792d99da74ab618c6411a65ab1f0171fdd8876808300e8eb8ef9140af3bfe29",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/specs/shared/README.md": {
+        "sha256": "492918d274ff471ffc6dcbf19dd4c949c1535490f710925be088cf99019aa915",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/specs/shared/money.allium": {
+        "sha256": "79be84596ef70b7ca0acb436b222925490314dce8fb754fcf668f4a27a6537b6",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/specs/telemetry/README.md": {
+        "sha256": "c2a48fbf224ad22d55144c329d9fc762bf2ddc3c3f6761ea8e42436dc3856f3e",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/specs/telemetry/metrics.allium": {
+        "sha256": "fe97c90319f77a4e539e85b7c344bad9e1ee3f023ba8360070cfba37fcb3a686",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/targets.json": {
+        "sha256": "bad3a2cf0507e25d2df6e9708bff4242291b9ee029a11e8a46e5e50845d42efe",
+        "mode": 384
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/Cargo.lock": {
+        "sha256": "0fe3fbb321c9ebb54050afd94d3a25ef45600942ea59f85a9a54448ad972193f",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/Cargo.toml": {
+        "sha256": "db2e41e7bc846182b34e1e93e4597b46b858f39fcc7c38e4968fc9efe43d7ed5",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/build.rs": {
+        "sha256": "3d6cc6eeb1327d0df270441fb44157079d4bc51b6144a8e4f412fe5acc6e60ad",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/allium.rs": {
+        "sha256": "8183f4231d62eba0111237ecf5ff8024689cf85953ce5b8362ade10dea45f3e7",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/authority.rs": {
+        "sha256": "947a5925e14cf660c7efc8da1f9d74944f29607ff6316173d4878c8c21a0d3b9",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/catalog.rs": {
+        "sha256": "4f2fe9ca92452e01be3807fe60b3ad8284cf2b7502f4e77f9e191deb7731a4b1",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/cli.rs": {
+        "sha256": "0ee0fe28949a7f6a0bf7bbc3b849d31343b860edcdb7216dacdd660c445bdd59",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/codex_host.rs": {
+        "sha256": "bf3d52f861e31228b836f75e052d36e899a39438b62ae9db48f29488aa0711dc",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/context_cache.rs": {
+        "sha256": "7d3f10698e8f3e4aa6f4e1d016656287fb9fde17255b100d9dbdcec503a5e9bf",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/context_graph.rs": {
+        "sha256": "c3bf7ae3605f221d28fa6158ad5e7725adcfdfe5a4daeadcf3412060d2a1f19f",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/authority.rs": {
+        "sha256": "1d4bdb0c66745f600ab55d860136a9c32523a35d476a899d19070ed451ba93ad",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/finding.rs": {
+        "sha256": "ad5af20515e8b24bce3a5cdced18ccc36e2494bd7d15024bfd30e14347c3874f",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/gate.rs": {
+        "sha256": "cac426a7281d04c02e6cb8fa2fa9fda733676fb520aa5785b48509a6bb7b8dc9",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/identity.rs": {
+        "sha256": "e6a7d78fe4dbc5b4cf1f2f29d44e73918e0eee9dde9e972ad670b3b966517e25",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/inputs.rs": {
+        "sha256": "1772884f39ec33e8aa5f5ceef6e2da545ef96686cc3b9bc1260690ea461cca4d",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/mod.rs": {
+        "sha256": "5fba7bf7b5d72eeec5acdc2a4fb6e73ce0a426d45730ea6b6310d6fe40c26595",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/phase.rs": {
+        "sha256": "374b99a5b19f304aff42300fe1071dbb141832c56ec7a12583e3e925d3e7f434",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/query.rs": {
+        "sha256": "525c0422155de350ac32c35793dda9f825033533defc897c76748f4222d29f63",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/record.rs": {
+        "sha256": "b7218cff907c4852b99bf684b94dac1fbb3bab61b49fbbe34822ca4dea981a11",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/run.rs": {
+        "sha256": "6f79b0861c660a982c6278a98847f0a9e2d4738fdbd58c1301702ff166ffe7f2",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/store.rs": {
+        "sha256": "a214846c284928eabf1d250724c04c03e27d1b9b21fee2982d9638d2e2cdd8f5",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/task.rs": {
+        "sha256": "a2db1aee65c28bae9dfc7ea9f10062b40fe24419eb197d565eff1c5e4b49bc30",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/types.rs": {
+        "sha256": "c810644d9435c6dd46dc12ccf4e24efa7e2bda178a54e9cd801d0f674af1e784",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/demo.rs": {
+        "sha256": "1c4818fa4fb9740a1932e93d7d686946313da6e187eb2420cbdb313a2865c502",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/dependencies.rs": {
+        "sha256": "43b08f30a6e74c18ea6466efded98f7eb583e0491b5e1d6723d88e34e579f80b",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/execution_context.rs": {
+        "sha256": "a84660ee9294e9129c0a97f8159fac974a3bdf97dbf20b2f07b607ecfeeb7cd1",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/frontend.rs": {
+        "sha256": "b7e9255d490b4386138ff3915bf94c17dd7e5f6d3183ba8c5243a89592883e90",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/git_registry.rs": {
+        "sha256": "83df2b180df43443380e02e941af25b558ef821ef79b5d43dbde2c0f399892aa",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/lib.rs": {
+        "sha256": "7f8e497db1509177b3d9d93481e44eace39a669ba16ae9b3297ec5a05f2b92e9",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/linked.rs": {
+        "sha256": "9fb1b06942e5f8d821c196a45d88591b7aa555d4838d83814e0a314ae6197b2b",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/main.rs": {
+        "sha256": "ebce867a3f9d549d743c6de20241cd3267eb513f0ddf8c5de7255c37b6669f9f",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/query.rs": {
+        "sha256": "65172d7bf44a4e02eccbc1ca681c7304c191ffc6b055502cf89dfc2afb2219fb",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/registry.rs": {
+        "sha256": "967efa5de3a7bdda64760d9db4294c0016e6a554ef652a3bc8ed0f2ebc304210",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/retrieval.rs": {
+        "sha256": "3db88210a7a815931ad081f320502cb7a4f4ab1b73deda78fa3fc394b1ac1dae",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/review.rs": {
+        "sha256": "21dfd05e6b65c4f5d56e9c6d8ba20f6775ea3526ad50eb000da2887252bd69c4",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/rpc.rs": {
+        "sha256": "0f0fa91aa6b7273b7250dd15985bf4dc3aa14cc451cdc2ffd1b6360163239057",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/service.rs": {
+        "sha256": "4ae48aa4772039159ed63e6871bf52af220621263ff64066f31f6d9869d9bb13",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/target_runner.rs": {
+        "sha256": "8a8a3e787cfc24bde922ccfb5550279ff5b7d151ddd189a0ca5006c91a158c36",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/util.rs": {
+        "sha256": "93f6638bff3efec211061980a4d2278f6d23c9247030e00c6c613c4b88dae03d",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/verification.rs": {
+        "sha256": "5d3959355e5578ea0fb039f834e6c27d017d29c826ccb62e49977ef92ab64468",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/work_execution.rs": {
+        "sha256": "608683d4b86d1f70b230552d90ad1d3449c9067c8098c3ff4f18a43f40200a9f",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/workflow.rs": {
+        "sha256": "d4a0ddfe57a9f26e05ef309d6c1d094c9cce6ae4e474e32a83ae6c4e0e887989",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/workspace.rs": {
+        "sha256": "4eade5c54331b6e869387a198d54a8b5e40b719cdcd9e18e82e36681ab3d17b4",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/vendor/allium-tools/crates/allium-parser/src/analysis.rs": {
+        "sha256": "874e67572a70c82c75b5f5247cac1fcb78412acad88fdace9b184328376c9a1b",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/vendor/allium-tools/crates/allium-parser/src/ast.rs": {
+        "sha256": "062311b461a40b94adbbcd8117853f8a3dc25437687ed5c6d7959a5a1df4a2fc",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/vendor/allium-tools/crates/allium-parser/src/diagnostic.rs": {
+        "sha256": "ee2872b9c9f40033a43c04ec3f95a534956b2d984813cb182b4ccee4c447b8e1",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/vendor/allium-tools/crates/allium-parser/src/lexer.rs": {
+        "sha256": "0b9c1d6c307ce6dff6d4d6c0e56f51ee2a71ae603a153f255619fd5dbd2ac1fd",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/vendor/allium-tools/crates/allium-parser/src/lib.rs": {
+        "sha256": "fecd43af09d84b1dedb65ff446bfd769bb808bfc2e1d8e095f34638d83a5683e",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/vendor/allium-tools/crates/allium-parser/src/parser.rs": {
+        "sha256": "0473045706de756eafdf2225b03c61837bd41418cf4961ba4f14b94d1d5fe748",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/vendor/allium-tools/crates/allium-parser/src/span.rs": {
+        "sha256": "3b0f16702ee04d1aed2e5c957feee62a09bc530bc04523cff28a4b2aa81ba1f9",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/trials/portable-retrieval/host_bridge.py": {
+        "sha256": "e1817a27bf8b2517f74e2dc4cae1a769c271a22803888fb808fe4703750d51a4",
+        "mode": 420
+      },
+      "/opt/homebrew/bin/python3": {
+        "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634",
+        "mode": 493
+      },
+      "/opt/homebrew/opt/python@3.14/bin/python3.14": {
+        "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634",
+        "mode": 493
+      }
+    }
+  },
+  "state_after": {
+    "head": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+    "refs": "16e415f1dcc7237909f19a41e1e0018ade7688c6 refs/heads/exercise/02-alternative-models\n16e415f1dcc7237909f19a41e1e0018ade7688c6 refs/heads/exercise/05-changing-basis\n16e415f1dcc7237909f19a41e1e0018ade7688c6 refs/heads/exercise/06-disputed-intent\n16e415f1dcc7237909f19a41e1e0018ade7688c6 refs/heads/main\nec6625e0894fa68d95a28b0a792014023d5b5922 refs/heads/rebuild/allium-core\n",
+    "index_sha256": "07f237564d4408a00d19513e55ce0095c06bf28240d92e97cf57c0d2d21677d3",
+    "runtime_inputs": {
+      "/Users/hareisu/.local/bin/node": {
+        "sha256": "2e3f1286a7eb3736346ed1803e458a0ff909e2b2d5bc746144dcb76970e9b99d",
+        "mode": 493
+      },
+      "/Users/hareisu/Developer/intent-prototype/.tools/allium/bin/allium": {
+        "sha256": "9a6c702264266c62796502beff14c1440ba1b88b8110ab0db45482232f5ca8ba",
+        "mode": 493
+      },
+      "/Users/hareisu/Developer/intent-prototype/bin/intent": {
+        "sha256": "88be1c1306683ea3bb359b1ce6e022b4d1c011a4e14bde77a9c727cc90f3c040",
+        "mode": 493
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/.gitignore": {
+        "sha256": "f05a50e7c49a8860c7ca36a67414fe612abbeb2358839fbe5ebad555a78de016",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/README.md": {
+        "sha256": "3c611937de8f14c0edf009ff8b119cfe492875137aa81111ed309eb6747193bb",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/catalog.json": {
+        "sha256": "2527038f306108f1d80d877f1b6242b86ab0c632f7a788e1e489201e7bb6476e",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/decisions/0001-exact-totals.md": {
+        "sha256": "d9d1b83964d41432ae8257ade3b79b2512f47a63e4c1673c21aed95302e20916",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/decisions/README.md": {
+        "sha256": "dc575189cb525d97c150a4f3489a9acc01da135f8af2782db29c4aefad545bc4",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/implementations/README.md": {
+        "sha256": "6edc3a34b6779ac002e1fa7d749947c154a5ff4229b9f6d636a587892d062ec6",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/implementations/javascript/javascript_app.mjs": {
+        "sha256": "e6ae470552c4f16418bccd6144174bacf3f1cdf0053fc29e3bd1f2ef065f819a",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/implementations/javascript/javascript_tests.mjs": {
+        "sha256": "4bd5ad1a04b29dcdaf6f8e0a519c22e348b40aa0c016a21e453ee82e929c6577",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/implementations/python/python_app.py": {
+        "sha256": "bf207a5b9d9295e14df64c458ee0fc0a9818e3ea7daf43aee434f6ab6f62a808",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/implementations/python/python_tests.py": {
+        "sha256": "73ce5ef36707f2981ff24a5ebfad6fc856784eee0ff369f332f703756965da45",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/project.json": {
+        "sha256": "27758f55a2cffa709dd3827aa3fce29eab803d7c8a179cd770185693bca52e9d",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/specs/README.md": {
+        "sha256": "24c6ef954c1279b467a38785edf175ed5a66b371dde612bbb15afc239a97278c",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/specs/arithmetic/README.md": {
+        "sha256": "0a435fddd2206f637886ae31de3b330f48d224a04e8dccc0cbe53c7db2c81782",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/specs/arithmetic/totals.allium": {
+        "sha256": "200776f50a44f9baa462f0a8ec437b13f1118d46cbddb88a077af8ec305f3f39",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/specs/billing/README.md": {
+        "sha256": "c1ffbcbcd7f5f341507cb7e32e1c56399862caf22f837bea463352e6e1d64ca9",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/specs/billing/invoices.allium": {
+        "sha256": "1837fb0b2e27ff0c1e194d41463231ad8f0a3740ff1b7bd51c99b434b668cafd",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/specs/processes/README.md": {
+        "sha256": "f792d99da74ab618c6411a65ab1f0171fdd8876808300e8eb8ef9140af3bfe29",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/specs/shared/README.md": {
+        "sha256": "492918d274ff471ffc6dcbf19dd4c949c1535490f710925be088cf99019aa915",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/specs/shared/money.allium": {
+        "sha256": "79be84596ef70b7ca0acb436b222925490314dce8fb754fcf668f4a27a6537b6",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/specs/telemetry/README.md": {
+        "sha256": "c2a48fbf224ad22d55144c329d9fc762bf2ddc3c3f6761ea8e42436dc3856f3e",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/specs/telemetry/metrics.allium": {
+        "sha256": "fe97c90319f77a4e539e85b7c344bad9e1ee3f023ba8360070cfba37fcb3a686",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/examples/billing/targets.json": {
+        "sha256": "bad3a2cf0507e25d2df6e9708bff4242291b9ee029a11e8a46e5e50845d42efe",
+        "mode": 384
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/Cargo.lock": {
+        "sha256": "0fe3fbb321c9ebb54050afd94d3a25ef45600942ea59f85a9a54448ad972193f",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/Cargo.toml": {
+        "sha256": "db2e41e7bc846182b34e1e93e4597b46b858f39fcc7c38e4968fc9efe43d7ed5",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/build.rs": {
+        "sha256": "3d6cc6eeb1327d0df270441fb44157079d4bc51b6144a8e4f412fe5acc6e60ad",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/allium.rs": {
+        "sha256": "8183f4231d62eba0111237ecf5ff8024689cf85953ce5b8362ade10dea45f3e7",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/authority.rs": {
+        "sha256": "947a5925e14cf660c7efc8da1f9d74944f29607ff6316173d4878c8c21a0d3b9",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/catalog.rs": {
+        "sha256": "4f2fe9ca92452e01be3807fe60b3ad8284cf2b7502f4e77f9e191deb7731a4b1",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/cli.rs": {
+        "sha256": "0ee0fe28949a7f6a0bf7bbc3b849d31343b860edcdb7216dacdd660c445bdd59",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/codex_host.rs": {
+        "sha256": "bf3d52f861e31228b836f75e052d36e899a39438b62ae9db48f29488aa0711dc",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/context_cache.rs": {
+        "sha256": "7d3f10698e8f3e4aa6f4e1d016656287fb9fde17255b100d9dbdcec503a5e9bf",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/context_graph.rs": {
+        "sha256": "c3bf7ae3605f221d28fa6158ad5e7725adcfdfe5a4daeadcf3412060d2a1f19f",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/authority.rs": {
+        "sha256": "1d4bdb0c66745f600ab55d860136a9c32523a35d476a899d19070ed451ba93ad",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/finding.rs": {
+        "sha256": "ad5af20515e8b24bce3a5cdced18ccc36e2494bd7d15024bfd30e14347c3874f",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/gate.rs": {
+        "sha256": "cac426a7281d04c02e6cb8fa2fa9fda733676fb520aa5785b48509a6bb7b8dc9",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/identity.rs": {
+        "sha256": "e6a7d78fe4dbc5b4cf1f2f29d44e73918e0eee9dde9e972ad670b3b966517e25",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/inputs.rs": {
+        "sha256": "1772884f39ec33e8aa5f5ceef6e2da545ef96686cc3b9bc1260690ea461cca4d",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/mod.rs": {
+        "sha256": "5fba7bf7b5d72eeec5acdc2a4fb6e73ce0a426d45730ea6b6310d6fe40c26595",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/phase.rs": {
+        "sha256": "374b99a5b19f304aff42300fe1071dbb141832c56ec7a12583e3e925d3e7f434",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/query.rs": {
+        "sha256": "525c0422155de350ac32c35793dda9f825033533defc897c76748f4222d29f63",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/record.rs": {
+        "sha256": "b7218cff907c4852b99bf684b94dac1fbb3bab61b49fbbe34822ca4dea981a11",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/run.rs": {
+        "sha256": "6f79b0861c660a982c6278a98847f0a9e2d4738fdbd58c1301702ff166ffe7f2",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/store.rs": {
+        "sha256": "a214846c284928eabf1d250724c04c03e27d1b9b21fee2982d9638d2e2cdd8f5",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/task.rs": {
+        "sha256": "a2db1aee65c28bae9dfc7ea9f10062b40fe24419eb197d565eff1c5e4b49bc30",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/core/types.rs": {
+        "sha256": "c810644d9435c6dd46dc12ccf4e24efa7e2bda178a54e9cd801d0f674af1e784",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/demo.rs": {
+        "sha256": "1c4818fa4fb9740a1932e93d7d686946313da6e187eb2420cbdb313a2865c502",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/dependencies.rs": {
+        "sha256": "43b08f30a6e74c18ea6466efded98f7eb583e0491b5e1d6723d88e34e579f80b",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/execution_context.rs": {
+        "sha256": "a84660ee9294e9129c0a97f8159fac974a3bdf97dbf20b2f07b607ecfeeb7cd1",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/frontend.rs": {
+        "sha256": "b7e9255d490b4386138ff3915bf94c17dd7e5f6d3183ba8c5243a89592883e90",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/git_registry.rs": {
+        "sha256": "83df2b180df43443380e02e941af25b558ef821ef79b5d43dbde2c0f399892aa",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/lib.rs": {
+        "sha256": "7f8e497db1509177b3d9d93481e44eace39a669ba16ae9b3297ec5a05f2b92e9",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/linked.rs": {
+        "sha256": "9fb1b06942e5f8d821c196a45d88591b7aa555d4838d83814e0a314ae6197b2b",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/main.rs": {
+        "sha256": "ebce867a3f9d549d743c6de20241cd3267eb513f0ddf8c5de7255c37b6669f9f",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/query.rs": {
+        "sha256": "65172d7bf44a4e02eccbc1ca681c7304c191ffc6b055502cf89dfc2afb2219fb",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/registry.rs": {
+        "sha256": "967efa5de3a7bdda64760d9db4294c0016e6a554ef652a3bc8ed0f2ebc304210",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/retrieval.rs": {
+        "sha256": "3db88210a7a815931ad081f320502cb7a4f4ab1b73deda78fa3fc394b1ac1dae",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/review.rs": {
+        "sha256": "21dfd05e6b65c4f5d56e9c6d8ba20f6775ea3526ad50eb000da2887252bd69c4",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/rpc.rs": {
+        "sha256": "0f0fa91aa6b7273b7250dd15985bf4dc3aa14cc451cdc2ffd1b6360163239057",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/service.rs": {
+        "sha256": "4ae48aa4772039159ed63e6871bf52af220621263ff64066f31f6d9869d9bb13",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/target_runner.rs": {
+        "sha256": "8a8a3e787cfc24bde922ccfb5550279ff5b7d151ddd189a0ca5006c91a158c36",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/util.rs": {
+        "sha256": "93f6638bff3efec211061980a4d2278f6d23c9247030e00c6c613c4b88dae03d",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/verification.rs": {
+        "sha256": "5d3959355e5578ea0fb039f834e6c27d017d29c826ccb62e49977ef92ab64468",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/work_execution.rs": {
+        "sha256": "608683d4b86d1f70b230552d90ad1d3449c9067c8098c3ff4f18a43f40200a9f",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/workflow.rs": {
+        "sha256": "d4a0ddfe57a9f26e05ef309d6c1d094c9cce6ae4e474e32a83ae6c4e0e887989",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/src/workspace.rs": {
+        "sha256": "4eade5c54331b6e869387a198d54a8b5e40b719cdcd9e18e82e36681ab3d17b4",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/vendor/allium-tools/crates/allium-parser/src/analysis.rs": {
+        "sha256": "874e67572a70c82c75b5f5247cac1fcb78412acad88fdace9b184328376c9a1b",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/vendor/allium-tools/crates/allium-parser/src/ast.rs": {
+        "sha256": "062311b461a40b94adbbcd8117853f8a3dc25437687ed5c6d7959a5a1df4a2fc",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/vendor/allium-tools/crates/allium-parser/src/diagnostic.rs": {
+        "sha256": "ee2872b9c9f40033a43c04ec3f95a534956b2d984813cb182b4ccee4c447b8e1",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/vendor/allium-tools/crates/allium-parser/src/lexer.rs": {
+        "sha256": "0b9c1d6c307ce6dff6d4d6c0e56f51ee2a71ae603a153f255619fd5dbd2ac1fd",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/vendor/allium-tools/crates/allium-parser/src/lib.rs": {
+        "sha256": "fecd43af09d84b1dedb65ff446bfd769bb808bfc2e1d8e095f34638d83a5683e",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/vendor/allium-tools/crates/allium-parser/src/parser.rs": {
+        "sha256": "0473045706de756eafdf2225b03c61837bd41418cf4961ba4f14b94d1d5fe748",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/native/vendor/allium-tools/crates/allium-parser/src/span.rs": {
+        "sha256": "3b0f16702ee04d1aed2e5c957feee62a09bc530bc04523cff28a4b2aa81ba1f9",
+        "mode": 420
+      },
+      "/Users/hareisu/Developer/intent-prototype/trials/portable-retrieval/host_bridge.py": {
+        "sha256": "e1817a27bf8b2517f74e2dc4cae1a769c271a22803888fb808fe4703750d51a4",
+        "mode": 420
+      },
+      "/opt/homebrew/bin/python3": {
+        "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634",
+        "mode": 493
+      },
+      "/opt/homebrew/opt/python@3.14/bin/python3.14": {
+        "sha256": "87d4df53fd91304be5bac391fb204643c36b7df2023c04a0953bcbc7d4fdf634",
+        "mode": 493
+      }
+    }
+  },
+  "legacy_rpc_operations": {},
+  "limits": [
+    "These case identities preserve historical counterexamples, not permanent public wire compatibility.",
+    "Unsupported interfaces and errors remain failures; no oracle or result normalization is added.",
+    "Process census requires host permission; denial is infrastructure evidence, not semantic red.",
+    "Review metadata validates recorded distinct identities but does not authenticate or attest reviewers.",
+    "Runtime source/tool preservation covers recorded paths and resolved local executables, not transitive OS/library attestation."
+  ]
+}

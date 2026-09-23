@@ -1,0 +1,54 @@
+{
+  "schema": "intent-rebuild-test-review/1",
+  "scope": "one-canonical-governance-authority-and-checked-compatibility-projection",
+  "verdict": "approved",
+  "reviewer": {
+    "kind": "agent",
+    "id": "/root/allium_review_rebuild"
+  },
+  "test_author": "/root/allium_propagate_rebuild",
+  "baseline_source_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+  "supersedes_file_pin_in": "dependencies-baseline-shape-amendment-02.json",
+  "reviewed_files": {
+    "native/tests/rebuild_dependencies.rs": "edd73fea2d60e4fcbb29d26f80ae7d4438d9d0ddbd8b79075c6d0d695ac6308a",
+    "native/tests/rebuild_support.rs": "8d2ef3dc72b60979675ff4089fd1011939595791877bcf797772a198b68fd4dc"
+  },
+  "source_pins": {
+    "specs/harness/rebuild/core.allium": "55d941ecb504639fbf52c44642066db1b926b53f6ee27aaaeae5ba09f46e25d6",
+    "REBUILD.md": "f8f729a943877d204b19064702f069f15deba9599d7dff1aae13be4568027e16"
+  },
+  "checks": [
+    {
+      "name": "earlier_four_groups_preserved",
+      "result": "pass",
+      "evidence": "Removing only appended groups five and six, newly used strings import, and public review-init setup prerequisite restores approved SHA 550e657f85d14e918853a7155af59131eaf29e923e95fd51a50aaf9dbb8ca70f. No original205 helper changed."
+    },
+    {
+      "name": "explicit_import_fixture",
+      "result": "pass",
+      "evidence": "The existing helper may directly create a profile when absent. The new setup first invokes review-init so post-core-init mutations enter the documented canonical projection boundary. This repairs fixture admission without relaxing any asserted gate outcome."
+    },
+    {
+      "name": "single_authored_approval",
+      "result": "pass",
+      "evidence": "The fixture proves no legacy approval exists before the only authored approval call. One native current approval permits the core gate, ordinary review-check and loop-prepare. Uncovered scope/target, a negative successor and changed reviewed assertion remain blocked. Absence before publication allows legitimate producer-owned projections afterward."
+    },
+    {
+      "name": "one_logical_owner",
+      "result": "pass",
+      "evidence": "Native shadow of an imported test-review ID and legacy shadow of a native test-review ID reject with structured logical ownership diagnostics. Exact mirror bytes and public store revision remain unchanged. An exact successor through the owning interface is an admitted positive control."
+    },
+    {
+      "name": "checked_exact_mirror",
+      "result": "pass",
+      "evidence": "A whitespace-only edit preserves the JSON value while changing exact retained bytes. Ordinary read and repeated init reject without repair or head advancement. Restoring exact bytes restores the prior permitted state."
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "This seals actual test design, not execution or a complete implementation verdict.",
+    "Group six exercises test-review logical IDs; requirement/decision use the same source-defined ownership seam but are not each duplicated here.",
+    "Concurrency interruption recovery is source-reviewed separately; this fixture does not schedule a crash.",
+    "Reviewer and author identities are locally asserted metadata, not authentication."
+  ]
+}

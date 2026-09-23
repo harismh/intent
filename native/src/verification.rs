@@ -130,12 +130,20 @@ pub fn subjects(graph: &Value) -> Result<Value> {
 }
 
 pub fn load_manifest(path: &Path, graph: &Value) -> Result<Value> {
+    load_manifest_context(path, graph, None)
+}
+pub(crate) fn load_manifest_context(
+    path: &Path,
+    graph: &Value,
+    anchor: Option<(&Path, &Path)>,
+) -> Result<Value> {
     let path = resolve(path)?;
     let parent = path.parent().unwrap();
     let data = read_json(&path)?;
     check(
-        exact_keys(&data, &["schema", "targets"]) && data["schema"] == "intent-targets/2",
-        "Expected intent-targets/2; legacy expression adapters are archived",
+        exact_keys(&data, &["schema", "targets"])
+            && matches!(s(&data["schema"]), "intent-targets/2" | "intent-targets/3"),
+        "Expected intent-targets/2 or intent-targets/3; legacy expression adapters are archived",
     )?;
     check(
         data["targets"].is_array() && !a(&data["targets"]).is_empty(),
@@ -149,13 +157,23 @@ pub fn load_manifest(path: &Path, graph: &Value) -> Result<Value> {
     let mut result = Vec::new();
     let mut ids = BTreeSet::new();
     for source in a(&data["targets"]) {
-        check(
-            exact_keys(
-                source,
-                &["id", "command", "artifacts", "bindings", "checks"],
-            ),
-            "Invalid target fields",
-        )?;
+        let native = data["schema"] == "intent-targets/3";
+        let fields: &[&str] = if native {
+            &["id", "command", "artifacts", "bindings", "checks", "runner"]
+        } else {
+            &["id", "command", "artifacts", "bindings", "checks"]
+        };
+        if native {
+            check(
+                exact_keys(&source["runner"], &["adapter", "timeout_ms"])
+                    && matches!(s(&source["runner"]["adapter"]), "unittest" | "intent_json")
+                    && source["runner"]["timeout_ms"]
+                        .as_u64()
+                        .is_some_and(|n| (1..=86_400_000).contains(&n)),
+                "Unsupported coverage adapter or invalid configured execution limit",
+            )?;
+        }
+        check(exact_keys(source, fields), "Invalid target fields")?;
         check(
             text(&source["id"]) && ids.insert(s(&source["id"]).to_owned()),
             "Target IDs must be unique",
@@ -188,7 +206,22 @@ pub fn load_manifest(path: &Path, graph: &Value) -> Result<Value> {
         check(source["checks"].is_array(), "Checks must be an array")?;
         let mut cases = BTreeSet::new();
         for case in a(&source["checks"]) {
-            check(exact_keys(case, &["id", "intent_id", "covers", "against"]), "A test mapping contains only id, intent_id, covers and against; behavior belongs in Allium")?;
+            let native_cases = native && source["runner"]["adapter"] == "unittest";
+            let fields: &[&str] = if native_cases {
+                &["id", "intent_id", "covers", "against", "cases"]
+            } else {
+                &["id", "intent_id", "covers", "against"]
+            };
+            check(
+                exact_keys(case, fields),
+                "Unexpected test mapping fields; behavior belongs in Allium",
+            )?;
+            if native_cases {
+                check(
+                    strings(&case["cases"], true),
+                    "Required native cases must be nonempty and unique",
+                )?;
+            }
             check(
                 text(&case["id"])
                     && cases.insert(s(&case["id"]).to_owned())
@@ -227,7 +260,11 @@ pub fn load_manifest(path: &Path, graph: &Value) -> Result<Value> {
                 missing.push(name.clone());
             }
         }
-        let fingerprint = digest(&json!({"target":source,"artifact_hashes":hashes}));
+        let execution_context =
+            crate::execution_context::capture(parent, &source["command"], anchor)?;
+        let fingerprint = digest(
+            &json!({"target":source,"artifact_hashes":hashes,"execution_context":execution_context}),
+        );
         let mut value = source.clone();
         value["checks"]
             .as_array_mut()
@@ -237,6 +274,10 @@ pub fn load_manifest(path: &Path, graph: &Value) -> Result<Value> {
         value["artifact_hashes"] = json!(hashes);
         value["missing_artifacts"] = json!(missing);
         value["cwd"] = json!(parent.to_string_lossy());
+        value["execution_context"] = execution_context;
+        if let Some((snapshot, authority)) = anchor {
+            value["execution_anchor"] = json!({"snapshot":snapshot,"authority":authority});
+        }
         result.push(value);
     }
     result.sort_by(|left, right| s(&left["id"]).cmp(s(&right["id"])));
@@ -392,18 +433,64 @@ pub fn fresh(
     required: &Value,
     graph: &Value,
 ) -> Result<bool> {
-    Ok(case["against"] == subject["closure_hash"]
-        && record["subject_id"] == case["intent_id"]
-        && case["intent_id"] == subject["id"]
-        && record["check_id"] == case["id"]
-        && record["obligation_hash"] == subject["closure_hash"]
-        && record["check_fingerprint"] == digest(case)
-        && record["requirements_fingerprint"] == coverage_fingerprint(required)
-        && record["covers"] == case["covers"]
-        && evidence["targets"][s(&target["id"])]["fingerprint"] == target["fingerprint"]
-        && evidence["verifier_fingerprint"] == verifier_hash()?
-        && evidence["frontend_fingerprint"] == frontend_fingerprint(graph)?
-        && subject["meaning"] == "resolved")
+    use crate::core::InputKind;
+    use crate::dependencies::pin;
+    let expected = vec![
+        pin(InputKind::Definition, "closure", &record["obligation_hash"]),
+        pin(InputKind::Definition, "reviewed-closure", &case["against"]),
+        pin(InputKind::Definition, "subject", &record["subject_id"]),
+        pin(InputKind::Definition, "mapped-subject", &case["intent_id"]),
+        pin(InputKind::Test, "check-id", &record["check_id"]),
+        pin(InputKind::Test, "mapping", &record["check_fingerprint"]),
+        pin(
+            InputKind::Test,
+            "requirements",
+            &record["requirements_fingerprint"],
+        ),
+        pin(InputKind::Test, "covers", &record["covers"]),
+        pin(
+            InputKind::Target,
+            s(&target["id"]),
+            &evidence["targets"][s(&target["id"])]["fingerprint"],
+        ),
+        pin(
+            InputKind::Tool,
+            "verifier",
+            &evidence["verifier_fingerprint"],
+        ),
+        pin(
+            InputKind::Tool,
+            "frontend",
+            &evidence["frontend_fingerprint"],
+        ),
+    ];
+    let current = vec![
+        pin(InputKind::Definition, "closure", &subject["closure_hash"]),
+        pin(
+            InputKind::Definition,
+            "reviewed-closure",
+            &subject["closure_hash"],
+        ),
+        pin(InputKind::Definition, "subject", &case["intent_id"]),
+        pin(InputKind::Definition, "mapped-subject", &subject["id"]),
+        pin(InputKind::Test, "check-id", &case["id"]),
+        pin(InputKind::Test, "mapping", &json!(digest(case))),
+        pin(
+            InputKind::Test,
+            "requirements",
+            &json!(coverage_fingerprint(required)),
+        ),
+        pin(InputKind::Test, "covers", &case["covers"]),
+        pin(InputKind::Target, s(&target["id"]), &target["fingerprint"]),
+        pin(InputKind::Tool, "verifier", &json!(verifier_hash()?)),
+        pin(
+            InputKind::Tool,
+            "frontend",
+            &json!(frontend_fingerprint(graph)?),
+        ),
+    ];
+    Ok(subject["meaning"] == "resolved"
+        && crate::core::compare_dependencies(&expected, &current).is_empty())
 }
 
 pub fn verify(graph: &Value, targets: &Value) -> Result<Value> {
@@ -415,7 +502,7 @@ pub fn verify(graph: &Value, targets: &Value) -> Result<Value> {
     let mut records = Vec::new();
     let mut metadata = Map::new();
     for target in a(targets) {
-        metadata.insert(s(&target["id"]).to_owned(),json!({"fingerprint":target["fingerprint"],"command":target["command"],"assurance":"unsigned-local-target-tests"}));
+        metadata.insert(s(&target["id"]).to_owned(),json!({"fingerprint":target["fingerprint"],"command":target["command"],"assurance":"unsigned-local-target-tests","execution_context":target["execution_context"]}));
         let mapped: BTreeSet<_> = a(&target["checks"])
             .iter()
             .map(|case| s(&case["intent_id"]))
@@ -452,24 +539,42 @@ pub fn verify(graph: &Value, targets: &Value) -> Result<Value> {
         };
         if error.is_none() && !a(&target["checks"]).is_empty() {
             let execution = (|| -> Result<()> {
+                check(
+                    target["execution_context"] == crate::execution_context::current(target)?,
+                    "Runner working directory or executable changed before execution",
+                )?;
                 let input = util::canonical(&request);
                 let command: Vec<_> = a(&target["command"])
                     .iter()
                     .map(|value| s(value).to_owned())
                     .collect();
-                let completed = if let Some(result) = callback(
-                    "verification.subprocess.run",
-                    json!([target["command"]]),
-                    json!({"input":input,"cwd":target["cwd"],"capture_output":true,"text":true,"timeout":10}),
-                ) {
-                    util::ProcessResult::from_value(&result?)?
+                let (completed, native_response) = if target.get("runner").is_some() {
+                    let executed = crate::target_runner::execute(target, &request)?;
+                    metadata.get_mut(s(&target["id"])).unwrap()["execution"] = executed.observation;
+                    let response = executed.result?;
+                    let output = util::canonical(&response);
+                    (
+                        util::ProcessResult::from_value(
+                            &json!({"returncode":executed.exit_code,"stdout":output,"stderr":""}),
+                        )?,
+                        Some(response),
+                    )
                 } else {
-                    util::run(
-                        &command,
-                        Some(Path::new(s(&target["cwd"]))),
-                        Some(input.as_bytes()),
-                        10,
-                    )?
+                    let completed = if let Some(result) = callback(
+                        "verification.subprocess.run",
+                        json!([target["command"]]),
+                        json!({"input":input,"cwd":target["cwd"],"capture_output":true,"text":true,"timeout":10}),
+                    ) {
+                        util::ProcessResult::from_value(&result?)?
+                    } else {
+                        util::run(
+                            &command,
+                            Some(Path::new(s(&target["cwd"]))),
+                            Some(input.as_bytes()),
+                            10,
+                        )?
+                    };
+                    (completed, None)
                 };
                 let stdout = std::str::from_utf8(&completed.stdout_bytes).map_err(|error| {
                     IntentError::new(
@@ -483,7 +588,11 @@ pub fn verify(graph: &Value, targets: &Value) -> Result<Value> {
                         format!("Runner stderr is not valid UTF-8: {error}"),
                     )
                 })?;
-                let response = util::parse_json(stdout)?;
+                let response = if let Some(response) = native_response {
+                    response
+                } else {
+                    util::parse_json(stdout)?
+                };
                 check(
                     exact_keys(&response, &["schema", "request_id", "results"])
                         && response["schema"] == "intent-test-results/1"
@@ -523,6 +632,10 @@ pub fn verify(graph: &Value, targets: &Value) -> Result<Value> {
                                 .values()
                                 .all(|result| result["outcome"] == "passed")),
                     "Test process exited unsuccessfully",
+                )?;
+                check(
+                    target["execution_context"] == crate::execution_context::current(target)?,
+                    "Runner working directory or executable changed during execution",
                 )?;
                 let hashes = target["artifact_hashes"].as_object().ok_or_else(|| {
                     IntentError::new("invalid_verification", "Missing artifact hashes")

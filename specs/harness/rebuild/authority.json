@@ -1,0 +1,87 @@
+{
+  "schema": "intent-authority-inventory/1",
+  "scope": "Rebuilt core and its explicitly retained review/work boundaries. The service/runtime inventory is maintained by the root rebuild integration.",
+  "baseline_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+  "entries": [
+    {
+      "area": "findings_and_completion",
+      "source": "specs/harness/rebuild/core.allium",
+      "contracts": [
+        "DurableFindingsAndCompletion"
+      ]
+    },
+    {
+      "area": "deterministic_recording",
+      "source": "specs/harness/rebuild/core.allium",
+      "contracts": [
+        "DeterministicRecording"
+      ]
+    },
+    {
+      "area": "dependencies_and_gates",
+      "source": "specs/harness/rebuild/core.allium",
+      "contracts": [
+        "SharedDependenciesAndGates"
+      ]
+    },
+    {
+      "area": "immutable_question_queries",
+      "source": "specs/harness/rebuild/core.allium",
+      "contracts": [
+        "ImmutableQuestionFocusedQueries"
+      ]
+    },
+    {
+      "area": "typed_native_host",
+      "source": "specs/harness/rebuild/core.allium",
+      "contracts": [
+        "TypedDurableRecords",
+        "NativeWorkflowAndRetainedBoundaries"
+      ]
+    },
+    {
+      "area": "ordinary_workflow",
+      "source": "specs/harness/rebuild/core.allium",
+      "contracts": [
+        "DurableFindingsAndCompletion",
+        "DeterministicRecording",
+        "NativeWorkflowAndRetainedBoundaries"
+      ]
+    },
+    {
+      "area": "authority_inventory",
+      "source": "specs/harness/rebuild/core.allium",
+      "contracts": [
+        "CanonicalAuthorityAndTrial"
+      ]
+    },
+    {
+      "area": "application_trial",
+      "source": "specs/harness/rebuild/core.allium",
+      "contracts": [
+        "CanonicalAuthorityAndTrial"
+      ]
+    },
+    {
+      "area": "retained_review_policy",
+      "source": "specs/harness/review-governance.allium",
+      "contracts": [
+        "ReviewGovernanceInputs",
+        "DurableGovernanceRecords"
+      ]
+    },
+    {
+      "area": "retained_git_and_host_effects",
+      "source": "specs/harness/work-execution.allium",
+      "contracts": [
+        "DurableWorkAuthority",
+        "ReferenceAgentHost",
+        "AcceptedWorkOutcome"
+      ]
+    }
+  ],
+  "limits": [
+    "Canonical annotations are reviewed prose obligations; Allium check/analyse does not evaluate their prose.",
+    "Historical reports are observations, not current behavioral authority."
+  ]
+}

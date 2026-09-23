@@ -44,9 +44,22 @@ fn slug(value: &str) -> bool {
 }
 pub fn validate_request(value: &Value) -> Result<()> {
     integrity(value, "intent-loop-request/1")?;
+    let mut legacy = value.clone();
+    let object = legacy
+        .as_object_mut()
+        .ok_or_else(|| IntentError::new("invalid_allium_workflow", "Expected request object"))?;
+    object.remove("cache");
+    let phase = object.remove("phase");
+    let preparatory = phase
+        .as_ref()
+        .is_some_and(|p| matches!(s(p), "elicit" | "propagate" | "review"));
+    check(
+        phase.is_none() || preparatory || phase.as_ref().is_some_and(|p| p == "implementation"),
+        "Invalid request phase",
+    )?;
     check(
         exact_keys(
-            value,
+            &legacy,
             &[
                 "schema",
                 "goal",
@@ -67,13 +80,16 @@ pub fn validate_request(value: &Value) -> Result<()> {
             ],
         ) && text(&value["goal"])
             && strings(&value["focus"], true)
-            && strings(&value["targets"], true),
+            && strings(&value["targets"], !preparatory),
         "Invalid host request fields",
     )?;
     check(
         ["project", "manifest", "ledger", "witness"]
             .iter()
-            .all(|key| path_string(&value[*key])),
+            .all(|key| {
+                (*key == "manifest" && preparatory && value[*key].is_null())
+                    || path_string(&value[*key])
+            }),
         "Invalid host request paths",
     )?;
     check(
@@ -613,37 +629,76 @@ pub fn prepare(
     context_format: &str,
     max_bytes: usize,
 ) -> Result<Value> {
-    prepare_for_phase(root, goal, slug_value, focus, target_ids, binary, context_format, max_bytes, None)
+    prepare_for_phase(
+        root,
+        goal,
+        slug_value,
+        focus,
+        target_ids,
+        binary,
+        context_format,
+        max_bytes,
+        None,
+    )
 }
 pub fn prepare_for_phase(
-    root: &Path, goal: &str, slug_value: &str, focus: &Value,
-    target_ids: &Value, binary: Option<&Path>, context_format: &str,
-    max_bytes: usize, phase: Option<&str>,
+    root: &Path,
+    goal: &str,
+    slug_value: &str,
+    focus: &Value,
+    target_ids: &Value,
+    binary: Option<&Path>,
+    context_format: &str,
+    max_bytes: usize,
+    phase: Option<&str>,
 ) -> Result<Value> {
-    prepare_selected(root, goal, slug_value, focus, target_ids, binary, context_format,
-        max_bytes, phase, None, None, false)
+    prepare_selected(
+        root,
+        goal,
+        slug_value,
+        focus,
+        target_ids,
+        binary,
+        context_format,
+        max_bytes,
+        phase,
+        None,
+        None,
+        false,
+    )
 }
 
 /// Preparation for a registered authority. The legacy discovery wrapper above
 /// keeps its existing behavior; a host must retain the authority's selections
 /// and inherited review floor even when the selected source predates adoption.
 pub fn prepare_selected(
-    root: &Path, goal: &str, slug_value: &str, focus: &Value,
-    target_ids: &Value, binary: Option<&Path>, context_format: &str,
-    max_bytes: usize, phase: Option<&str>, project: Option<&str>,
-    manifest: Option<&str>, require_review: bool,
+    root: &Path,
+    goal: &str,
+    slug_value: &str,
+    focus: &Value,
+    target_ids: &Value,
+    binary: Option<&Path>,
+    context_format: &str,
+    max_bytes: usize,
+    phase: Option<&str>,
+    project: Option<&str>,
+    manifest: Option<&str>,
+    require_review: bool,
 ) -> Result<Value> {
     let root = resolve(root)?;
     let phase = phase.unwrap_or("implementation");
-    require(["elicit", "propagate", "review", "implementation"].contains(&phase), "Unsupported preparation phase", "invalid_input")?;
+    require(
+        ["elicit", "propagate", "review", "implementation"].contains(&phase),
+        "Unsupported preparation phase",
+        "invalid_input",
+    )?;
     check(
         !goal.trim().is_empty() && slug(slug_value),
         "Goal and lowercase goal slug required",
     )?;
     let (workspace, module, linked, targets) = workspace::load(&root, project, manifest, binary)?;
-    drop(module);
     check(
-        strings(target_ids, true)
+        strings(target_ids, phase == "implementation")
             && a(target_ids)
                 .iter()
                 .all(|id| a(&targets).iter().any(|t| t["id"] == *id)),
@@ -653,23 +708,57 @@ pub fn prepare_selected(
         .iter()
         .filter(|t| a(target_ids).contains(&t["id"]))
         .collect::<Vec<_>>());
-    if require_review || crate::review::required(&root)? {
-        let review = crate::review::assess(&root, &linked, &targets, focus, target_ids, phase, true)?;
-        if review["status"] == "blocked" { return Ok(review); }
+    if phase == "implementation" || require_review || crate::review::required(&root)? {
+        let review = crate::review::assess(
+            &root,
+            &linked,
+            &targets,
+            focus,
+            target_ids,
+            phase,
+            require_review || crate::review::required(&root)?,
+        )?;
+        if review["status"] == "blocked" {
+            return Ok(review);
+        }
     }
-    let packet = if phase == "implementation" { ready_context(
-        &root,
-        &workspace,
-        &linked,
-        &selected,
-        focus,
-        context_format,
-        max_bytes,
-    )? } else {
-        check(matches!(context_format, "full" | "compact"), "Unknown context format")?;
-        let graph = crate::context_graph::rpc("build", &[linked.clone(), selected.clone()], &json!({"workspace":[workspace,root]}))?;
-        if context_format == "compact" { crate::retrieval::compact(&graph, focus, "design", None, max_bytes)? }
-        else { crate::query::context(&graph, focus, "design", None)? }
+    let packet = if phase == "implementation" {
+        ready_context(
+            &root,
+            &workspace,
+            &linked,
+            &selected,
+            focus,
+            context_format,
+            max_bytes,
+        )?
+    } else {
+        check(
+            matches!(context_format, "full" | "compact"),
+            "Unknown context format",
+        )?;
+        let graph = crate::context_graph::rpc(
+            "build",
+            &[linked.clone(), selected.clone()],
+            &json!({"workspace":[workspace,root]}),
+        )?;
+        if context_format == "compact" {
+            crate::retrieval::compact(&graph, focus, "design", None, max_bytes)?
+        } else {
+            crate::query::context(&graph, focus, "design", None)?
+        }
+    };
+    let cache = if context_format == "compact" {
+        let graph = crate::context_graph::rpc(
+            "build",
+            &[linked.clone(), selected.clone()],
+            &json!({"workspace":[workspace,root]}),
+        )?;
+        Some(crate::context_cache::prepare(
+            &root, &workspace, &module, &selected, &graph, &packet, binary,
+        )?)
+    } else {
+        None
     };
     let (base, workflow) = runtime()?;
     let harness = root_path()?;
@@ -682,8 +771,7 @@ pub fn prepare_selected(
         let cwd=if cwd.as_os_str().is_empty(){".".into()}else{cwd.to_string_lossy().into_owned()};
         Ok(json!({"target":t["id"],"cwd":cwd,"argv":t["command"],"protocol":"intent-test-request/1; use intent verify, not a bare invocation"}))
     }).collect::<Result<Vec<_>>>()?;
-    Ok(sealed(
-        json!({"schema":"intent-loop-request/1","goal":goal,"slug":slug_value,"focus":focus,"targets":ids,"project":workspace["project"],"manifest":workspace["manifest"],"workflow":workflow,"context":packet,"entrypoint":base.join("skills/allium/SKILL.md"),"ledger":format!(".allium-loop/{slug_value}.json"),"witness":format!(".allium-loop/{slug_value}.witness.json"),"commands":commands,
+    let mut request = json!({"schema":"intent-loop-request/1","goal":goal,"slug":slug_value,"focus":focus,"targets":ids,"project":workspace["project"],"manifest":workspace["manifest"],"workflow":workflow,"context":packet,"entrypoint":base.join("skills/allium/SKILL.md"),"ledger":format!(".allium-loop/{slug_value}.json"),"witness":format!(".allium-loop/{slug_value}.witness.json"),"commands":commands,
         "host_contract":[
             "Run the pinned upstream Allium skill for this goal in the selected workspace/worktree.",
             "Use its native routing, phase schemas, ledger, trace, caps and witness; the harness does not replace them.",
@@ -692,8 +780,14 @@ pub fn prepare_selected(
             "Before the final witness, commit candidate inputs if Git adoption is intended, remove any previous witness artifact, and run intent loop-checkpoint.",
             "Freeze spec/code/tests/ledger/trace while the witness runs. Then run intent loop-ingest.",
             "Readiness or witness PASS does not grant Git adoption, merge or deployment authority."],
-        "authority":{"adopt":false,"merge":false,"deploy":false}}),
-    ))
+        "authority":{"adopt":false,"merge":false,"deploy":false}});
+    if let Some(cache) = cache {
+        request["cache"] = cache;
+    }
+    if phase != "implementation" {
+        request["phase"] = json!(phase);
+    }
+    Ok(sealed(request))
 }
 fn selected(targets: &Value, ids: &Value) -> Value {
     json!(a(targets)
@@ -711,6 +805,9 @@ pub fn read_context(
 ) -> Result<Value> {
     let root = resolve(root)?;
     validate_request(request)?;
+    if request.get("cache").is_some() {
+        return crate::context_cache::read(&root, request, resource, cursor, max_bytes, binary);
+    }
     let (workspace, _, linked, targets) = workspace::load(
         &root,
         Some(s(&request["project"])),
@@ -733,6 +830,10 @@ pub fn checkpoint(root: &Path, request: &Value, binary: Option<&Path>) -> Result
     let root = resolve(root)?;
     validate_request(request)?;
     check(
+        path_string(&request["manifest"]) && strings(&request["targets"], true),
+        "Checkpoint requires a target manifest and nonempty target scope",
+    )?;
+    check(
         request["workflow"] == runtime()?.1,
         "Workflow changed since request",
     )?;
@@ -748,9 +849,23 @@ pub fn checkpoint(root: &Path, request: &Value, binary: Option<&Path>) -> Result
         a(&targets).len() == a(&request["targets"]).len(),
         "Requested target removed",
     )?;
-    if crate::review::required(&root)? {
-        let review = crate::review::assess(&root, &linked, &all_targets, &request["focus"], &request["targets"], "implementation", true)?;
-        check(review["status"] == "permitted", &format!("Implementation review required at checkpoint: {}", canonical(&review["diagnostics"])))?;
+    {
+        let review = crate::review::assess(
+            &root,
+            &linked,
+            &all_targets,
+            &request["focus"],
+            &request["targets"],
+            "implementation",
+            crate::review::required(&root)?,
+        )?;
+        check(
+            review["status"] == "permitted",
+            &format!(
+                "Implementation review required at checkpoint: {}",
+                canonical(&review["diagnostics"])
+            ),
+        )?;
     }
     let nodes: BTreeMap<_, _> = a(&linked["nodes"])
         .iter()
@@ -805,7 +920,27 @@ pub fn current(root: &Path, point: &Value, binary: Option<&Path>) -> Result<(boo
     )?;
     let targets = selected(&targets, &point["targets"]);
     let actual = pins(&root, &workspace, &module, &linked, &targets)?;
-    Ok((actual == point["inputs"], linked, targets))
+    let holds = crate::core::gate::scope_blockers(
+        &root,
+        &a(&point["scope"])
+            .iter()
+            .map(|v| s(v).to_owned())
+            .collect::<Vec<_>>(),
+        &a(&point["targets"])
+            .iter()
+            .map(|v| s(v).to_owned())
+            .collect::<Vec<_>>(),
+    )?;
+    Ok((
+        holds.is_empty()
+            && crate::core::compare_dependencies(
+                &crate::dependencies::reading(&point["inputs"]),
+                &crate::dependencies::reading(&actual),
+            )
+            .is_empty(),
+        linked,
+        targets,
+    ))
 }
 pub fn consistency(point: &Value, witness: &Value) -> Vec<String> {
     let mut blockers = BTreeSet::new();

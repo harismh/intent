@@ -1,0 +1,37 @@
+{
+  "record": {
+    "category": "authored",
+    "data": {
+      "cancellation_reason": null,
+      "completion": null,
+      "dependencies": [],
+      "findings": [
+        {
+          "id": "trial-empty-currency",
+          "revision": "65e27648a1ed6b79a4f4c8554502811506210e87f3796c687c922baee9bac44a"
+        }
+      ],
+      "purpose": "delivery",
+      "requirements": [],
+      "status": "open",
+      "work_definition": {
+        "byte_length": 891,
+        "digest": "d3584a32d50e2cf4aec07ae271bb49f1241706f6f5ef07c1260f3f20842309c5",
+        "media_type": "application/json"
+      },
+      "work_id": "delivery"
+    },
+    "evidence": [],
+    "id": "trial-delivery",
+    "inputs": [],
+    "kind": "task",
+    "limits": [],
+    "predecessor": null,
+    "revision": "0bbd0ff18eb0ae61c3b728a4a729f7cf809769d734ee93877f36107acaf58d73",
+    "schema": "intent-core-record/1",
+    "subject": "billing.refinement.issue",
+    "target": "python"
+  },
+  "schema": "intent-core-result/1",
+  "store_revision": "b3ac0cf774ec859ba2b66f7b2eb658901fa9ee84b7ab1a447bc3629d3443b665"
+}

@@ -1,0 +1,41 @@
+--- approved-v3
++++ proposed-readiness
+@@ -134,6 +134,29 @@
+             self.unreported_background = None
+             assert child.returncode in allowed, (child.returncode, result.stdout, result.stderr)
+             return result
++
++        def wait_for_initial_goal(self, invocation, label):
++            # This includes Git materialization and preparation, not a domain
++            # execution deadline. Keep every later process assertion unchanged.
++            child, _ = invocation
++            begin = time.monotonic()
++            observed = {"label": label, "started_at": utc(), "budget_ms": 60000,
++                        "outcome": "waiting", "controller_exit_code": None}
++            report.setdefault("readiness_waits", []).append(observed)
++            try:
++                while time.monotonic() - begin < 60:
++                    if (self.path / (label + "-ready.json")).exists():
++                        observed["outcome"] = "ready"
++                        return
++                    code = child.poll()
++                    if code is not None:
++                        observed.update(outcome="controller_exited", controller_exit_code=code)
++                        self.fail("Owned controller exited before the host received the goal")
++                    time.sleep(0.01)
++                observed["outcome"] = "readiness_timeout"
++                self.fail("Timed out waiting for host actually received the goal")
++            finally:
++                observed.update(ended_at=utc(), wall_ms=(time.monotonic()-begin)*1000)
+ 
+     trial = Trial()
+     serial = 0
+@@ -272,7 +295,7 @@
+         barrier = trial.path / "interrupted-go"
+         trial.configure_host(label="interrupted-first", gate=str(barrier), authority_repo=str(trial.repo))
+         invocation = trial.background(*trial.launch_args("interrupted", "first"))
+-        trial.wait_for(lambda: (trial.path / "interrupted-first-ready.json").exists(), "host actually received the goal")
++        trial.wait_for_initial_goal(invocation, "interrupted-first")
+         trial.await_host_observation("interrupted", "first")
+         trial.wait_for(lambda: trial.current(trial.show("interrupted"))["observation"]["session_id"] == "fixture-session-0001", "retained session")
+         initial = trial.current(trial.show("interrupted"))

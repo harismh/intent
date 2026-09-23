@@ -1,0 +1,42 @@
+{
+  "schema": "intent-rebuild-loop-schema-validation/1",
+  "recorded_at": "2026-09-23T01:30:34.702387+00:00",
+  "validator": "Rust workflow.validate_schema via contributor RPC; supports every keyword in these pinned schemas",
+  "binary_sha256": "461456a9a80dd07fd1d381d4bfb71c2ff72d7932ebfe070a67bd626e5e5b1b2a",
+  "checks": [
+    {
+      "artifact": "reports/rebuild/loop/ledger.json",
+      "sha256": "925e7b90f101cfe2af74915fbd7b7d497503daab6afb21e170f09429a923c891",
+      "schema": "vendor/allium/skills/allium/references/schemas/ledger.schema.json",
+      "schema_sha256": "ec714ab15da38edad55c5e220c5da8f434551d3480257b45e9c800be822cf0d0",
+      "exit_code": 0,
+      "response": {
+        "ok": true,
+        "result": null
+      }
+    },
+    {
+      "artifact": "reports/rebuild/loop/witness.json",
+      "sha256": "80811a443a9fe28b98cd9378abda715fa812f3ef7e63d23adfccffe9aa31d82d",
+      "schema": "vendor/allium/skills/allium/references/schemas/witness-result.schema.json",
+      "schema_sha256": "ea03ee7c93c7d668a42a8aaa51f79eadd9536886373b404df24e6dff81159f8c",
+      "exit_code": 0,
+      "response": {
+        "ok": true,
+        "result": null
+      }
+    },
+    {
+      "artifact": "reports/rebuild/loop/trace.jsonl",
+      "sha256": "6fea128c03624bb2e0acb7b22fd00e7f5f243d4a68a1ea8502bfad024bffe973",
+      "schema": "vendor/allium/skills/allium/references/schemas/trace-entry.schema.json",
+      "schema_sha256": "037853ee1a9b932a62a5f4c4a65e7a69cb000c0102346dcf7c94d350d28b7475",
+      "exit_code": 0,
+      "response": {
+        "ok": true,
+        "result": null
+      }
+    }
+  ],
+  "status": "passed"
+}

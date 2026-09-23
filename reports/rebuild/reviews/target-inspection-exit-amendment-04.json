@@ -1,0 +1,31 @@
+{
+  "schema": "intent-rebuild-test-review/1",
+  "verdict": "approved",
+  "reviewer": {
+    "kind": "agent",
+    "id": "/root/allium_review_rebuild"
+  },
+  "test_author": "/root/allium_propagate_rebuild",
+  "baseline_source_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+  "scope": "read-only-inspection-exit-contract",
+  "supersedes_target_file_pin_in": "target-given-fixture-amendment-03.json",
+  "reviewed_files": {
+    "native/tests/rebuild_targets.rs": "15fc1f01b064b9b2fb25f9e86c8598a7a7629336bf3724153b75e59019ffd48a"
+  },
+  "checks": [
+    {
+      "name": "exact_diff",
+      "result": "pass",
+      "evidence": "Reverting only the expected exit of the read-only check command from 0 to 1 reproduces prior approved SHA f788613c77567221581b98bdacd3239ac07be79438073e42593c22c97064dd1c. Exact stale Money row assertion remains unchanged."
+    },
+    {
+      "name": "contract_classification",
+      "result": "pass",
+      "evidence": "check reports evidence assessment without treating stale evidence as an execution failure; verify and required gate exits remain distinct. This corrects the inspector expectation, not domain semantics or runner freshness."
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "No claim of a product semantic red from the previous mistaken inspector exit expectation. All prior target review limits remain."
+  ]
+}

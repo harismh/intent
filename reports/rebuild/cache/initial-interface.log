@@ -1,0 +1,29 @@
+   Compiling intent-harness v0.8.0 (/Users/hareisu/Developer/intent-prototype/native)
+    Finished `test` profile [unoptimized] target(s) in 0.72s
+     Running tests/rebuild_cache.rs (native/target/debug/deps/rebuild_cache-fd2fbb7b31195f97)
+
+running 2 tests
+test ordinary_cached_pages_are_exact_scoped_bounded_and_do_not_reinvoke_allium_lowering ... FAILED
+test ordinary_cache_rejects_body_manifest_and_current_input_tampering ... FAILED
+
+failures:
+
+---- ordinary_cached_pages_are_exact_scoped_bounded_and_do_not_reinvoke_allium_lowering stdout ----
+
+thread 'ordinary_cached_pages_are_exact_scoped_bounded_and_do_not_reinvoke_allium_lowering' (7365258) panicked at tests/rebuild_cache.rs:53:10:
+ordinary preparation must return its immutable cache identity
+
+---- ordinary_cache_rejects_body_manifest_and_current_input_tampering stdout ----
+
+thread 'ordinary_cache_rejects_body_manifest_and_current_input_tampering' (7365257) panicked at tests/rebuild_cache.rs:53:10:
+ordinary preparation must return its immutable cache identity
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    ordinary_cache_rejects_body_manifest_and_current_input_tampering
+    ordinary_cached_pages_are_exact_scoped_bounded_and_do_not_reinvoke_allium_lowering
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.71s
+
+error: test failed, to rerun pass `--test rebuild_cache`

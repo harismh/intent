@@ -1,0 +1,27 @@
+{
+  "schema": "intent-rebuild-supplementary-counterexample-run/1",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-I",
+    "-B",
+    "/Users/hareisu/Developer/intent-prototype/reports/test-review/trial-results/replay_counterexamples.py"
+  ],
+  "cwd": "/Users/hareisu/Developer/intent-prototype",
+  "exit_code": 0,
+  "wall_seconds": 0.03517883300082758,
+  "input_sha256": {
+    "reports/test-review/trial-results/replay_counterexamples.py": "5d9e5e4b53317756c09bfdc3449a7dde7cd49172d5b969e6e8147731b78bb887",
+    "reports/test-review/trial-results/draft-tests.py": "9d6394bcbf358f93eaa5f028d3b30fb663c3ffb469cc80dbf2708d1979fce685",
+    "reports/test-review/trial-results/draft-baseline.json": "832b7391f168ef665d00014001be861527894bea7dccec8ea1d17cf9ce59af14",
+    "reports/test-review/trial-results/reviewed-baseline.json": "1a5ca2f4206d1ebfe0bbe6b2f9618b990ad6760bc5e0f19fe7823f4ab0bbcc3a",
+    "reports/test-review/trial/implementations/python/tests.py": "b1470fbd3f0435952c290221cf484dadac64e3868aa3204dada047215db3635f",
+    "reports/test-review/trial/specs/hold.allium": "8aaa88c2d98c630ed2f73b22a62a0483798e7f0646d964d291bac0a43f0a2b4c"
+  },
+  "unchanged": true,
+  "stdout_sha256": "2b1d88315719703a558fad700bf945e24cf196111f549b3354dcf19dc7afdc39",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "limits": [
+    "Runs retained deadline test-design controls against explicitly hypothetical implementations. This is not native target implementation evidence.",
+    "This supplementary replay is separate from the original205 harness case inventory."
+  ]
+}

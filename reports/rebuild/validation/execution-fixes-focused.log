@@ -1,0 +1,21 @@
+   Compiling intent-harness v0.8.0 (/Users/hareisu/Developer/intent-prototype/native)
+    Finished `test` profile [unoptimized] target(s) in 1.67s
+     Running tests/rebuild_final_boundaries.rs (native/target/debug/deps/rebuild_final_boundaries-f23d75acf217c511)
+
+running 2 tests
+test alternate_store_output_protects_its_configured_authority_and_selected_executor_before_effects ... ok
+test native_governance_without_a_legacy_file_still_requires_design_review_at_git_boundaries ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 42.55s
+
+     Running tests/rebuild_recording.rs (native/target/debug/deps/rebuild_recording-f7f273c5654bdc86)
+
+running 5 tests
+test native_unittest_success_captures_actual_command_inputs_counts_and_exact_output ... ok
+test execution_facts_cannot_be_submitted_as_judgment_or_forged_input_digest ... ok
+test exit_status_command_success_keeps_counts_unknown_and_spawn_failure_distinct ... ok
+test native_failures_zero_tests_skips_and_malformed_summaries_do_not_become_success ... ok
+test configurable_process_timeout_keeps_partial_evidence_and_cannot_relabel_history ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.59s
+

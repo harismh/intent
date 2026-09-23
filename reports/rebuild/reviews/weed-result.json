@@ -1,0 +1,9 @@
+{
+  "phase": "weed",
+  "mode": "check",
+  "verdict": "clean",
+  "divergences": [],
+  "open_questions": [],
+  "artefacts": [],
+  "summary": "No unresolved source divergence in the reviewed rebuilt core and retained boundaries; final execution and application convergence remain separate witness checks."
+}

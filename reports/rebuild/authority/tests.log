@@ -1,0 +1,10 @@
+   Compiling intent-harness v0.8.0 (/Users/hareisu/Developer/intent-prototype/native)
+    Finished `test` profile [unoptimized] target(s) in 0.62s
+     Running tests/rebuild_authority.rs (native/target/debug/deps/rebuild_authority-1ecd923061c4c455)
+
+running 2 tests
+test source_inventory_accepts_exact_projection_and_detects_drift_without_rewriting ... ok
+test authority_rejects_missing_sources_duplicate_ownership_and_escaping_paths ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+

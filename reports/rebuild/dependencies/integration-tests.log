@@ -1,0 +1,74 @@
+warning: function `linked_source` is never used
+   --> src/core/authority.rs:134:15
+    |
+134 | pub(crate) fn linked_source(context: &AuthorityContext) -> Result<Value> {
+    |               ^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `intent-harness` (lib) generated 1 warning
+   Compiling intent-harness v0.8.0 (/Users/hareisu/Developer/intent-prototype/native)
+    Finished `test` profile [unoptimized] target(s) in 0.19s
+     Running tests/rebuild_dependencies.rs (native/target/debug/deps/rebuild_dependencies-729d5bb08f7d7670)
+
+running 3 tests
+test canonical_review_captures_mandatory_dependencies_and_ignores_unrelated_guide_and_implementation_edits ... ok
+test common_gate_combines_exact_subject_target_pairs_without_inventing_cross_product_support ... ok
+test stale_broad_review_cannot_supply_narrow_coverage_but_independent_current_narrow_review_can ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.21s
+
+     Running tests/rebuild_targets.rs (native/target/debug/deps/rebuild_targets-23de56a67969c187)
+
+running 3 tests
+test ordinary_target_verification_maps_each_real_native_case_and_retains_source_coverage ... FAILED
+test aggregate_success_missing_duplicate_skipped_malformed_or_failed_native_cases_cannot_fill_mapped_coverage ... ok
+test target_execution_limits_are_real_inputs_and_noncoverage_adapters_are_rejected ... FAILED
+
+failures:
+
+---- ordinary_target_verification_maps_each_real_native_case_and_retains_source_coverage stdout ----
+
+thread 'ordinary_target_verification_maps_each_real_native_case_and_retains_source_coverage' (7415650) panicked at tests/rebuild_support.rs:57:9:
+assertion `left == right` failed: argv=["verify", "--project", "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-rebuild-native-target-positive-85269-1790043199315192000-0/project.json", "--manifest", "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-rebuild-native-target-positive-85269-1790043199315192000-0/targets.json", "--output", "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-rebuild-native-target-positive-85269-1790043199315192000-0/observations/positive.json"]
+stdout={
+  "exit_code": 1,
+  "output": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-rebuild-native-target-positive-85269-1790043199315192000-0/observations/positive.json",
+  "summary": {
+    "blocked": 0,
+    "failing": 0,
+    "passing-tests": 1
+  }
+}
+
+stderr=
+  left: Some(1)
+ right: Some(0)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- target_execution_limits_are_real_inputs_and_noncoverage_adapters_are_rejected stdout ----
+
+thread 'target_execution_limits_are_real_inputs_and_noncoverage_adapters_are_rejected' (7415651) panicked at tests/rebuild_support.rs:57:9:
+assertion `left == right` failed: argv=["verify", "--project", "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-rebuild-target-timeout-85269-1790043199315215000-1/project.json", "--manifest", "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-rebuild-target-timeout-85269-1790043199315215000-1/targets.json", "--output", "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-rebuild-target-timeout-85269-1790043199315215000-1/observations/completed.json"]
+stdout={
+  "exit_code": 1,
+  "output": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-rebuild-target-timeout-85269-1790043199315215000-1/observations/completed.json",
+  "summary": {
+    "blocked": 0,
+    "failing": 0,
+    "passing-tests": 1
+  }
+}
+
+stderr=
+  left: Some(1)
+ right: Some(0)
+
+
+failures:
+    ordinary_target_verification_maps_each_real_native_case_and_retains_source_coverage
+    target_execution_limits_are_real_inputs_and_noncoverage_adapters_are_rejected
+
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.90s
+
+error: test failed, to rerun pass `--test rebuild_targets`

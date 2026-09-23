@@ -1,0 +1,7 @@
+test_broad_target_approval_allows_independently_prepared_narrow_checkpoint (test_review_governance.ReviewGovernance.test_broad_target_approval_allows_independently_prepared_narrow_checkpoint)
+RG-21 RG-24 ComposableApprovalCoverage: checkpoint rechecks the whole broad baseline, then pins requested targets. ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 10.247s
+
+OK

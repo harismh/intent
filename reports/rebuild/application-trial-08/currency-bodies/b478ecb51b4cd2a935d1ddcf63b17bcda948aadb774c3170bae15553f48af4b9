@@ -1,0 +1,12 @@
+file:///private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7malx57d/repository/implementations/javascript/javascript_app.mjs:12
+  if (decimal(amount).integer < 0n || !currency) throw Error('Invalid money');
+                                                       ^
+
+Error: Invalid money
+    at money (file:///private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7malx57d/repository/implementations/javascript/javascript_app.mjs:12:56)
+    at file:///private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-7malx57d/repository/.trial-tests/currency.mjs:3:57
+    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
+    at async node:internal/modules/esm/loader:650:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)
+
+Node.js v26.10.0

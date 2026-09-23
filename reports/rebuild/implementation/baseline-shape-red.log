@@ -1,0 +1,194 @@
+   Compiling intent-harness v0.8.0 (/Users/hareisu/Developer/intent-prototype/native)
+    Finished `test` profile [unoptimized] target(s) in 0.20s
+     Running tests/rebuild_dependencies.rs (/private/tmp/intent-rebuild-core-target/debug/deps/rebuild_dependencies-729d5bb08f7d7670)
+
+running 1 test
+test canonical_baseline_reference_is_a_validated_id_string_and_never_an_ignored_exact_object ... Warning: truncated output (original token count: 2454)
+Total output lines: 243
+
+FAILED
+
+failures:
+
+---- canonical_baseline_reference_is_a_validated_id_string_and_never_an_ignored_exact_object stdout ----
+
+thread 'canonical_baseline_reference_is_a_validated_id_string_and_never_an_ignored_exact_object' (7504174) panicked at tests/rebuild_support.rs:100:9:
+core record wrongly accepted: {
+  "record": {
+    "category": "decided",
+    "data": {
+      "author": {
+        "id": "fixture-test-author",
+        "kind": "agent"
+      },
+      "baseline": {
+        "id": "baaf2c97713495ae83d9005b0cd524170471672885b9c91cb141572fc242df20",
+        "revision": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "criteria": [
+        {
+          "evidence": "Synthetic fixture: declared source and existing target assertions.",
+          "name": "coverage",
+          "result": "pass"
+        },
+        {
+          "evidence": "Synthetic fixture: declared source and existing target assertions.",
+          "name": "expectations",
+          "result": "pass"
+        },
+        {
+          "evidence": "Synthetic fixture: declared source and existing target assertions.",
+          "name": "judgment",
+          "result": "pass"
+        },
+        {
+          "evidence": "Synthetic fixture: declared source and existing target assertions.",
+          "name": "observation",
+          "result": "pass"
+        }
+      ],
+      "reviewer": {
+        "id": "fixture-independent-reviewer",
+        "kind": "agent"
+      },
+      "summary": "Exact existing canonical review baseline",
+      "verdict": "approved"
+    },
+    "evidence": [],
+    "id": "unsupported-exact-baseline",
+    "inputs": [
+      {
+        "digest": "8589f549bcf218f9a9dcdcc7f459776e7ba73e69919a9b770d076df9d954be77",
+        "key": "review:baaf2c97713495ae83d9005b0cd524170471672885b9c91cb141572fc242df20:scope:billing.create",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "fe7d8b4dfc791abb0627c944fe4adc02e6b9c4dd6858c721b19b54e3dc39d808",
+        "key": "review:baaf2c97713495ae83d9005b0cd524170471672885b9c91cb141572fc242df20:scope:billing.goal.issue",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "c4ae5b9b634cae17d989a2dd91807488efb582e2a7a6fe06ddd1a4231a51b42a",
+        "key": "review:baaf2c97713495ae83d9005b0cd524170471672885b9c91cb141572fc242df20:scope:billing.import.money",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "a2b8f737c569a97b5a0da6e32165f2e1f0d0e060f596f3d60cab2ee773b464f4",
+        "key": "review:baaf2c97713495ae83d9005b0cd524170471672885b9c91cb141572fc242df20:scope:billing.invoice",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "157b1fa1110331d23375b4c3a766f4444e0515bb69e467e8464c4e6123fbbede",
+        "key": "review:baaf2c97713495ae83d9005b0cd524170471672885b9c91cb141572fc242df20:scope:billing.issue",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "7e8c74d63ae18caf081bf05fff76516dd7eeb35efda866c8f8be84b28e73b099",
+        "key": "review:baaf2c97713495ae83d9005b0cd524170471672885b9c91cb141572fc242df20:scope:billing.module",
+        "kind": "definition",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "cf360a743325efecfb0320a1b247566ef77f553c904a02600c0eb14e274872ed",
+        "key"…654 tokens truncated…"path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "772b57a0d5ca87e9c93d22cbebc10e1d3261d75f2c6b0926807d32658078b3fa",
+        "key": "review:baaf2c97713495ae83d9005b0cd524170471672885b9c91cb141572fc242df20:python:command",
+        "kind": "runner",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "7299b59de0b5dad3b622afc3bdf57544e505249c77a6d4254bd14b1fc9a4ade8",
+        "key": "review:baaf2c97713495ae83d9005b0cd524170471672885b9c91cb141572fc242df20:python:cwd",
+        "kind": "runner",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "a3763e5ba81493e0c8cd1807efce38f8128724c19b8013bcb964e305999a9d08",
+        "key": "review:baaf2c97713495ae83d9005b0cd524170471672885b9c91cb141572fc242df20:focus",
+        "kind": "configuration",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "6b1d6097593e127fd892d99e7c837fd592717de9e2b03070423faa4539ecfc36",
+        "key": "review:baaf2c97713495ae83d9005b0cd524170471672885b9c91cb141572fc242df20:helper_files",
+        "kind": "configuration",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "f7bbb086d742655e6c10f5288af5cccba802cd639e2befba5c1c7935c70e7f69",
+        "key": "review:baaf2c97713495ae83d9005b0cd524170471672885b9c91cb141572fc242df20:reconciliation",
+        "kind": "configuration",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "bf6c2da8a9931df7a5ff2c99c22416aa3a251134cc94cb807f61d47d249ae5d6",
+        "key": "review:baaf2c97713495ae83d9005b0cd524170471672885b9c91cb141572fc242df20:review-fixture-reconciliation.json",
+        "kind": "configuration",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "e8fbf90524d30f7360d702ed7be2b4ba2497b96799231d590dbdf4b6ce588105",
+        "key": "review:baaf2c97713495ae83d9005b0cd524170471672885b9c91cb141572fc242df20:test_author",
+        "kind": "configuration",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "5ef2c225cec705e0d7a3f96a78d07fd2a42b5572c53e64b53275c76f85a999ce",
+        "key": "review:baaf2c97713495ae83d9005b0cd524170471672885b9c91cb141572fc242df20:test_files",
+        "kind": "configuration",
+        "path": null,
+        "resolver": "canonical:workspace"
+      },
+      {
+        "digest": "c6b54b48f011fff01e123c50334114bc131a7c2078e3fcd46f5c3aeaff12813f",
+        "key": "review:baaf2c97713495ae83d9005b0cd524170471672885b9c91cb141572fc242df20:requirements:need.valid-baseline-string",
+        "kind": "requirement",
+        "path": null,
+        "resolver": "canonical:workspace"
+      }
+    ],
+    "kind": "test_review",
+    "limits": [
+      "Typed request shape negative"
+    ],
+    "predecessor": null,
+    "revision": "02e683e2b98d5a3b5f3745e527ba073f00d8a54d8a7494d369a28ec6fd9e9571",
+    "schema": "intent-core-record/1",
+    "subject": "billing.refinement.issue",
+    "target": "python"
+  },
+  "schema": "intent-core-result/1",
+  "store_revision": "fee4e1d320fddde37c0e79efd9bdccb26e0a2177434913ac316101ce1f03c35f"
+}
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    canonical_baseline_reference_is_a_validated_id_string_and_never_an_ignored_exact_object
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 6.28s
+
+error: test failed, to rerun pass `--test rebuild_dependencies`
+

@@ -1,0 +1,265 @@
+{
+  "root": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-cwd-r6pn4see",
+  "binary": "/tmp/intent-rebuild-core-target/debug/intent",
+  "binary_sha256": "66aba4bb2a246d45ecace84919402a4b32dce60540006d494a09d727659c7688",
+  "commands": [
+    {
+      "argv": [
+        "verify",
+        "--project",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-cwd-r6pn4see/project.json",
+        "--manifest",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-cwd-r6pn4see/first/targets.json",
+        "--output",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-cwd-r6pn4see/evidence-authorized.json"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"exit_code\": 0,\n  \"output\": \"/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-cwd-r6pn4see/evidence-authorized.json\",\n  \"summary\": {\n    \"blocked\": 0,\n    \"failing\": 0,\n    \"passing-tests\": 1\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "check",
+        "--project",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-cwd-r6pn4see/project.json",
+        "--manifest",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-cwd-r6pn4see/first/targets.json",
+        "--evidence",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-cwd-r6pn4see/evidence-authorized.json"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"choices\": [],\n  \"diagnostics\": [],\n  \"graph_fingerprint\": \"44afb7ad48bb77b8cc26a40bdecbb270fbdc9c81817952ed2c9a25f493d561a1\",\n  \"rows\": [\n    {\n      \"binding\": \"bound\",\n      \"check_ids\": [\n        \"money.value\"\n      ],\n      \"evidence\": \"passing-tests\",\n      \"fingerprint\": \"44afb7ad48bb77b8cc26a40bdecbb270fbdc9c81817952ed2c9a25f493d561a1\",\n      \"freshness\": \"current\",\n      \"implementation\": {\n        \"claim\": \"declared binding; not proof of conformance\",\n        \"status\": \"bound\"\n      },\n      \"intent_id\": \"money.value\",\n      \"kind\": \"value-type\",\n      \"meaning\": \"resolved\",\n      \"missing_artifacts\": [],\n      \"missing_evidence\": [],\n      \"name\": \"Money\",\n      \"reasons\": [],\n      \"required_coverage\": [\n        \"behavior\",\n        \"value-equality.Money\",\n        \"entity-fields.Money\"\n      ],\n      \"source\": {\n        \"ast_spans\": {\n          \"/Block/items/0/kind/Assignment/name/span\": {\n            \"end\": 33,\n            \"start\": 27\n          },\n          \"/Block/items/0/kind/Assignment/value/Ident/span\": {\n            \"end\": 42,\n            \"start\": 35\n          },\n          \"/Block/items/0/span\": {\n            \"end\": 42,\n            \"start\": 27\n          },\n          \"/Block/items/1/kind/Assignment/name/span\": {\n            \"end\": 51,\n            \"start\": 43\n          },\n          \"/Block/items/1/kind/Assignment/value/Ident/span\": {\n            \"end\": 59,\n            \"start\": 53\n          },\n          \"/Block/items/1/span\": {\n            \"end\": 59,\n            \"start\": 43\n          },\n          \"/Block/items/2/kind/InvariantBlock/body/Comparison/left/MemberAccess/field/span\": {\n            \"end\": 95,\n            \"start\": 89\n          },\n          \"/Block/items/2/kind/InvariantBlock/body/Comparison/left/MemberAccess/object/This/span\": {\n            \"end\": 88,\n            \"start\": 84\n          },\n          \"/Block/items/2/kind/InvariantBlock/body/Comparison/left/MemberAccess/span\": {\n            \"end\": 95,\n            \"start\": 84\n          },\n          \"/Block/items/2/kind/InvariantBlock/body/Comparison/right/NumberLiteral/span\": {\n            \"end\": 100,\n            \"start\": 99\n          },\n          \"/Block/items/2/kind/InvariantBlock/body/Comparison/span\": {\n            \"end\": 100,\n            \"start\": 84\n          },\n          \"/Block/items/2/kind/InvariantBlock/name/span\": {\n            \"end\": 81,\n            \"start\": 70\n          },\n          \"/Block/items/2/span\": {\n            \"end\": 102,\n            \"start\": 60\n          },\n          \"/Block/name/span\": {\n            \"end\": 24,\n            \"start\": 19\n          },\n          \"/Block/span\": {\n            \"end\": 104,\n            \"start\": 13\n          }\n        },\n        \"byte_end\": 104,\n        \"byte_start\": 13,\n        \"column\": 1,\n        \"file\": \"specs/money.allium\",\n        \"line\": 2,\n        \"selector\": \"Value:Money\"\n      },\n      \"specified\": \"resolved\",\n      \"stale_checks\": [],\n      \"target_id\": \"native-python\",\n      \"uncovered\": [],\n      \"verification\": {\n        \"freshness\": \"current\",\n        \"method\": \"target-tests\",\n        \"scope\": \"declared tests and coverage against this Allium revision; not a proof of completeness\",\n        \"status\": \"passing-tests\"\n      }\n    }\n  ],\n  \"schema\": \"intent-status/2\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "check",
+        "--project",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-cwd-r6pn4see/project.json",
+        "--manifest",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-cwd-r6pn4see/second/targets.json",
+        "--evidence",
+        "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-cwd-r6pn4see/evidence-authorized.json"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"choices\": [],\n  \"diagnostics\": [],\n  \"graph_fingerprint\": \"44afb7ad48bb77b8cc26a40bdecbb270fbdc9c81817952ed2c9a25f493d561a1\",\n  \"rows\": [\n    {\n      \"binding\": \"bound\",\n      \"check_ids\": [\n        \"money.value\"\n      ],\n      \"evidence\": \"passing-tests\",\n      \"fingerprint\": \"44afb7ad48bb77b8cc26a40bdecbb270fbdc9c81817952ed2c9a25f493d561a1\",\n      \"freshness\": \"current\",\n      \"implementation\": {\n        \"claim\": \"declared binding; not proof of conformance\",\n        \"status\": \"bound\"\n      },\n      \"intent_id\": \"money.value\",\n      \"kind\": \"value-type\",\n      \"meaning\": \"resolved\",\n      \"missing_artifacts\": [],\n      \"missing_evidence\": [],\n      \"name\": \"Money\",\n      \"reasons\": [],\n      \"required_coverage\": [\n        \"behavior\",\n        \"value-equality.Money\",\n        \"entity-fields.Money\"\n      ],\n      \"source\": {\n        \"ast_spans\": {\n          \"/Block/items/0/kind/Assignment/name/span\": {\n            \"end\": 33,\n            \"start\": 27\n          },\n          \"/Block/items/0/kind/Assignment/value/Ident/span\": {\n            \"end\": 42,\n            \"start\": 35\n          },\n          \"/Block/items/0/span\": {\n            \"end\": 42,\n            \"start\": 27\n          },\n          \"/Block/items/1/kind/Assignment/name/span\": {\n            \"end\": 51,\n            \"start\": 43\n          },\n          \"/Block/items/1/kind/Assignment/value/Ident/span\": {\n            \"end\": 59,\n            \"start\": 53\n          },\n          \"/Block/items/1/span\": {\n            \"end\": 59,\n            \"start\": 43\n          },\n          \"/Block/items/2/kind/InvariantBlock/body/Comparison/left/MemberAccess/field/span\": {\n            \"end\": 95,\n            \"start\": 89\n          },\n          \"/Block/items/2/kind/InvariantBlock/body/Comparison/left/MemberAccess/object/This/span\": {\n            \"end\": 88,\n            \"start\": 84\n          },\n          \"/Block/items/2/kind/InvariantBlock/body/Comparison/left/MemberAccess/span\": {\n            \"end\": 95,\n            \"start\": 84\n          },\n          \"/Block/items/2/kind/InvariantBlock/body/Comparison/right/NumberLiteral/span\": {\n            \"end\": 100,\n            \"start\": 99\n          },\n          \"/Block/items/2/kind/InvariantBlock/body/Comparison/span\": {\n            \"end\": 100,\n            \"start\": 84\n          },\n          \"/Block/items/2/kind/InvariantBlock/name/span\": {\n            \"end\": 81,\n            \"start\": 70\n          },\n          \"/Block/items/2/span\": {\n            \"end\": 102,\n            \"start\": 60\n          },\n          \"/Block/name/span\": {\n            \"end\": 24,\n            \"start\": 19\n          },\n          \"/Block/span\": {\n            \"end\": 104,\n            \"start\": 13\n          }\n        },\n        \"byte_end\": 104,\n        \"byte_start\": 13,\n        \"column\": 1,\n        \"file\": \"specs/money.allium\",\n        \"line\": 2,\n        \"selector\": \"Value:Money\"\n      },\n      \"specified\": \"resolved\",\n      \"stale_checks\": [],\n      \"target_id\": \"native-python\",\n      \"uncovered\": [],\n      \"verification\": {\n        \"freshness\": \"current\",\n        \"method\": \"target-tests\",\n        \"scope\": \"declared tests and coverage against this Allium revision; not a proof of completeness\",\n        \"status\": \"passing-tests\"\n      }\n    }\n  ],\n  \"schema\": \"intent-status/2\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "before_rows": [
+    {
+      "binding": "bound",
+      "check_ids": [
+        "money.value"
+      ],
+      "evidence": "passing-tests",
+      "fingerprint": "44afb7ad48bb77b8cc26a40bdecbb270fbdc9c81817952ed2c9a25f493d561a1",
+      "freshness": "current",
+      "implementation": {
+        "claim": "declared binding; not proof of conformance",
+        "status": "bound"
+      },
+      "intent_id": "money.value",
+      "kind": "value-type",
+      "meaning": "resolved",
+      "missing_artifacts": [],
+      "missing_evidence": [],
+      "name": "Money",
+      "reasons": [],
+      "required_coverage": [
+        "behavior",
+        "value-equality.Money",
+        "entity-fields.Money"
+      ],
+      "source": {
+        "ast_spans": {
+          "/Block/items/0/kind/Assignment/name/span": {
+            "end": 33,
+            "start": 27
+          },
+          "/Block/items/0/kind/Assignment/value/Ident/span": {
+            "end": 42,
+            "start": 35
+          },
+          "/Block/items/0/span": {
+            "end": 42,
+            "start": 27
+          },
+          "/Block/items/1/kind/Assignment/name/span": {
+            "end": 51,
+            "start": 43
+          },
+          "/Block/items/1/kind/Assignment/value/Ident/span": {
+            "end": 59,
+            "start": 53
+          },
+          "/Block/items/1/span": {
+            "end": 59,
+            "start": 43
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/left/MemberAccess/field/span": {
+            "end": 95,
+            "start": 89
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/left/MemberAccess/object/This/span": {
+            "end": 88,
+            "start": 84
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/left/MemberAccess/span": {
+            "end": 95,
+            "start": 84
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/right/NumberLiteral/span": {
+            "end": 100,
+            "start": 99
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/span": {
+            "end": 100,
+            "start": 84
+          },
+          "/Block/items/2/kind/InvariantBlock/name/span": {
+            "end": 81,
+            "start": 70
+          },
+          "/Block/items/2/span": {
+            "end": 102,
+            "start": 60
+          },
+          "/Block/name/span": {
+            "end": 24,
+            "start": 19
+          },
+          "/Block/span": {
+            "end": 104,
+            "start": 13
+          }
+        },
+        "byte_end": 104,
+        "byte_start": 13,
+        "column": 1,
+        "file": "specs/money.allium",
+        "line": 2,
+        "selector": "Value:Money"
+      },
+      "specified": "resolved",
+      "stale_checks": [],
+      "target_id": "native-python",
+      "uncovered": [],
+      "verification": {
+        "freshness": "current",
+        "method": "target-tests",
+        "scope": "declared tests and coverage against this Allium revision; not a proof of completeness",
+        "status": "passing-tests"
+      }
+    }
+  ],
+  "after_rows": [
+    {
+      "binding": "bound",
+      "check_ids": [
+        "money.value"
+      ],
+      "evidence": "passing-tests",
+      "fingerprint": "44afb7ad48bb77b8cc26a40bdecbb270fbdc9c81817952ed2c9a25f493d561a1",
+      "freshness": "current",
+      "implementation": {
+        "claim": "declared binding; not proof of conformance",
+        "status": "bound"
+      },
+      "intent_id": "money.value",
+      "kind": "value-type",
+      "meaning": "resolved",
+      "missing_artifacts": [],
+      "missing_evidence": [],
+      "name": "Money",
+      "reasons": [],
+      "required_coverage": [
+        "behavior",
+        "value-equality.Money",
+        "entity-fields.Money"
+      ],
+      "source": {
+        "ast_spans": {
+          "/Block/items/0/kind/Assignment/name/span": {
+            "end": 33,
+            "start": 27
+          },
+          "/Block/items/0/kind/Assignment/value/Ident/span": {
+            "end": 42,
+            "start": 35
+          },
+          "/Block/items/0/span": {
+            "end": 42,
+            "start": 27
+          },
+          "/Block/items/1/kind/Assignment/name/span": {
+            "end": 51,
+            "start": 43
+          },
+          "/Block/items/1/kind/Assignment/value/Ident/span": {
+            "end": 59,
+            "start": 53
+          },
+          "/Block/items/1/span": {
+            "end": 59,
+            "start": 43
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/left/MemberAccess/field/span": {
+            "end": 95,
+            "start": 89
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/left/MemberAccess/object/This/span": {
+            "end": 88,
+            "start": 84
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/left/MemberAccess/span": {
+            "end": 95,
+            "start": 84
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/right/NumberLiteral/span": {
+            "end": 100,
+            "start": 99
+          },
+          "/Block/items/2/kind/InvariantBlock/body/Comparison/span": {
+            "end": 100,
+            "start": 84
+          },
+          "/Block/items/2/kind/InvariantBlock/name/span": {
+            "end": 81,
+            "start": 70
+          },
+          "/Block/items/2/span": {
+            "end": 102,
+            "start": 60
+          },
+          "/Block/name/span": {
+            "end": 24,
+            "start": 19
+          },
+          "/Block/span": {
+            "end": 104,
+            "start": 13
+          }
+        },
+        "byte_end": 104,
+        "byte_start": 13,
+        "column": 1,
+        "file": "specs/money.allium",
+        "line": 2,
+        "selector": "Value:Money"
+      },
+      "specified": "resolved",
+      "stale_checks": [],
+      "target_id": "native-python",
+      "uncovered": [],
+      "verification": {
+        "freshness": "current",
+        "method": "target-tests",
+        "scope": "declared tests and coverage against this Allium revision; not a proof of completeness",
+        "status": "passing-tests"
+      }
+    }
+  ],
+  "observation": "Same reviewed runner and artifact bytes, different resolved working directory. Arithmetic fixture controls actual execution only, not Money coverage.",
+  "binary_sha256_after": "66aba4bb2a246d45ecace84919402a4b32dce60540006d494a09d727659c7688"
+}

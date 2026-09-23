@@ -103,6 +103,8 @@ pub struct Store {
     pub value: Value,
     heads: BTreeMap<(String, String), Value>,
     baselines: BTreeMap<String, Value>,
+    native: BTreeMap<(String, String), crate::core::Record>,
+    authority_revision: Option<String>,
 }
 impl Store {
     fn parse(value: Value) -> Result<Self> {
@@ -121,6 +123,8 @@ impl Store {
             value: value.clone(),
             heads: BTreeMap::new(),
             baselines: BTreeMap::new(),
+            native: BTreeMap::new(),
+            authority_revision: None,
         };
         for record in a(&value["records"]) {
             store.accept(record)?;
@@ -369,7 +373,18 @@ fn validate_inputs(i: &Value) -> Result<()> {
     for (id, t) in i["targets"].as_object().unwrap() {
         check(
             !id.trim().is_empty()
-                && exact_keys(t, &["cwd", "command", "artifacts", "bindings", "checks"])
+                && (exact_keys(t, &["cwd", "command", "artifacts", "bindings", "checks"])
+                    || exact_keys(
+                        t,
+                        &[
+                            "cwd",
+                            "command",
+                            "artifacts",
+                            "bindings",
+                            "checks",
+                            "runner",
+                        ],
+                    ))
                 && normalized_cwd(s(&t["cwd"]))
                 && t["command"].is_array()
                 && !a(&t["command"]).is_empty()
@@ -382,13 +397,257 @@ fn validate_inputs(i: &Value) -> Result<()> {
     }
     Ok(())
 }
+const PROJECTION_ID: &str = "@review-governance";
+
+fn projection_body(authority: &crate::core::store::Store) -> Result<Option<Value>> {
+    match authority.head_record(PROJECTION_ID)? {
+        None => Ok(None),
+        Some(record) => match record.content.payload {
+            crate::core::RecordData::GovernanceProjection(data) => {
+                let value: Value = serde_json::from_slice(&authority.body(&data.body)?)?;
+                Store::parse(value.clone())?;
+                let context = authority.context()?;
+                check(
+                    fs::read(path(&context.root, FILE, true)?)? == authority.body(&data.body)?,
+                    "Governance projection bytes diverged from canonical record authority",
+                )?;
+                Ok(Some(value))
+            }
+            _ => Err(invalid(IntentError::new(
+                "invalid_core",
+                "Reserved governance projection has another producer",
+            ))),
+        },
+    }
+}
+
+fn publish_projection(
+    authority: &crate::core::store::Store,
+    value: &Value,
+    update: bool,
+) -> Result<()> {
+    use crate::core::{Category, GovernanceProjectionData, RecordContent, RecordData};
+    Store::parse(value.clone())?;
+    let root = authority.context()?.root;
+    let destination = path(&root, FILE, true)?;
+    let bytes = if update {
+        (serde_json::to_string_pretty(value)? + "\n").into_bytes()
+    } else {
+        fs::read(&destination)?
+    };
+    let previous = authority.head_record(PROJECTION_ID)?;
+    let content = RecordContent {
+        schema:crate::core::store::RECORD_SCHEMA.into(), id:PROJECTION_ID.into(),
+        predecessor:previous.map(|r|r.revision), category:Category::Derived,
+        subject:PROJECTION_ID.into(),target:None,inputs:vec![],evidence:vec![],
+        limits:vec!["Compatibility history is a checked projection of this core authority; identities remain locally asserted".into()],
+        payload:RecordData::GovernanceProjection(GovernanceProjectionData{body:authority.put_body(&bytes,"application/json")?}),
+    };
+    let change = if update {
+        Some(crate::core::store::FileChange {
+            path: destination.clone(),
+            before: fs::read(destination)?,
+            after: bytes,
+        })
+    } else {
+        None
+    };
+    authority.publish_with_file(content, change)?;
+    Ok(())
+}
+
+/// Explicit initialization is the only import boundary. Reads never import or
+/// repair divergent files, and replay cannot replace an existing authority.
+pub(crate) fn import_projection(authority: &crate::core::store::Store) -> Result<()> {
+    let context = authority.context()?;
+    if authority.path != context.root.join("intent-records") {
+        return Ok(());
+    }
+    let p = path(&context.root, FILE, false)?;
+    if let Some(retained) = projection_body(authority)? {
+        check(
+            p.is_file() && read_json(&p)? == retained,
+            "Governance projection diverged from canonical record authority",
+        )?;
+    } else if p.exists() {
+        let value = read_json(&p)?;
+        publish_projection(authority, &value, false)?;
+    }
+    Ok(())
+}
+
+pub(crate) fn native_id_available(
+    authority: &crate::core::store::Store,
+    id: &str,
+    kind: &str,
+) -> Result<()> {
+    check(
+        id != PROJECTION_ID,
+        "Reserved governance projection is producer-owned",
+    )?;
+    let schema = match kind {
+        "requirement" => REQUIREMENT,
+        "decision" => DECISION,
+        "test_review" => REVIEW,
+        _ => return Ok(()),
+    };
+    if let Some(value) = projection_body(authority)? {
+        let store = Store::parse(value)?;
+        check(!store.heads.contains_key(&(schema.into(),id.into())),
+            "This logical judgment belongs to imported history; use review-record to append its exact retained successor")?;
+    }
+    Ok(())
+}
+
+pub(crate) fn validate_native_author(
+    root: &Path,
+    baseline: &str,
+    author: &crate::core::Contributor,
+) -> Result<()> {
+    let store = load(root)?.ok_or_else(|| {
+        invalid(IntentError::new(
+            "invalid_core",
+            "Canonical review baseline missing",
+        ))
+    })?;
+    let basis = store.baselines.get(baseline).ok_or_else(|| {
+        invalid(IntentError::new(
+            "invalid_core",
+            "Canonical review baseline missing",
+        ))
+    })?;
+    check(
+        serde_json::to_value(author)? == basis["inputs"]["test_author"],
+        "Review author must match the exact retained baseline author",
+    )
+}
+
+fn native_projection(record: &crate::core::Record) -> Option<(String, Value)> {
+    use crate::core::{DecisionStatus, InputKind, RecordData};
+    let definitions: Map<String, Value> = record
+        .content
+        .inputs
+        .iter()
+        .filter(|i| i.kind == InputKind::Definition)
+        .filter_map(|i| {
+            i.key
+                .strip_prefix("own:")
+                .map(|id| (id.into(), json!(i.digest)))
+        })
+        .collect();
+    let base = json!({"id":record.content.id,"fingerprint":record.revision,"scope":[record.content.subject],"definitions":definitions,"target":record.content.target});
+    let (schema, mut value) = match &record.content.payload {
+        RecordData::Requirement(data) => (REQUIREMENT, json!({"outcome":data.summary})),
+        RecordData::Decision(data) => (
+            DECISION,
+            json!({"question":data.question,"status":data.status,
+            "blocking":data.status==DecisionStatus::Open||data.human_required,"requires_human":data.human_required,
+            "resolution":{"choice":data.choice,"rationale":data.rationale,"supplied_by":data.supplier}}),
+        ),
+        RecordData::TestReview(data) => (
+            REVIEW,
+            json!({"baseline":data.baseline,"verdict":serde_json::to_value(&data.verdict).ok()?.as_str()?.replace('_',"-"),
+            "reviewer":data.reviewer,"checks":data.criteria,"summary":data.summary}),
+        ),
+        _ => return None,
+    };
+    value.as_object_mut()?.extend(base.as_object()?.clone());
+    value["schema"] = json!(schema);
+    Some((schema.into(), value))
+}
+
 pub fn load(root: &Path) -> Result<Option<Store>> {
     let p = path(root, FILE, false)?;
-    if !p.exists() {
+    if !root.join("intent-records/HEAD").is_file() {
+        return if p.exists() {
+            Store::parse(read_json(&p).map_err(invalid)?).map(Some)
+        } else {
+            Ok(None)
+        };
+    }
+    let authority = crate::core::store::Store::load(&root.join("intent-records"))?;
+    check(
+        authority.context()?.root == fs::canonicalize(root)?,
+        "Canonical review authority cannot redirect this workspace",
+    )?;
+    let retained = projection_body(&authority)?;
+    check(
+        !p.exists() || retained.is_some(),
+        "Initialize the canonical governance import before relying on its projection",
+    )?;
+    if let Some(value) = &retained {
+        check(
+            p.is_file() && read_json(&p)? == *value,
+            "Governance projection diverged from canonical record authority",
+        )?;
+    }
+    let has_projection = retained.is_some();
+    let mut store = Store::parse(retained.unwrap_or_else(|| {
+        seal(
+            json!({"schema":"intent-review-governance/1","profile":"review-enforced","records":[]}),
+        )
+    }))?;
+    store.authority_revision = Some(authority.revision.clone());
+    for record in authority.records()? {
+        if let Some((schema, value)) = native_projection(&record) {
+            let key = (schema, record.content.id.clone());
+            check(
+                !store.heads.contains_key(&key),
+                "Canonical and compatibility histories conflict on one logical judgment ID",
+            )?;
+            store.heads.insert(key.clone(), value);
+            store.native.insert(key, record);
+        }
+    }
+    if !has_projection && store.native.is_empty() {
         return Ok(None);
-    };
-    Store::parse(read_json(&p).map_err(invalid)?).map(Some)
+    }
+    Ok(Some(store))
 }
+
+pub(crate) fn current_record(root: &Path, schema: &str, id: &str) -> Result<Value> {
+    load(root)?
+        .and_then(|store| store.heads.get(&(schema.into(), id.into())).cloned())
+        .ok_or_else(|| {
+            IntentError::new(
+                "invalid_review_governance",
+                format!("Unknown canonical record {id}"),
+            )
+        })
+}
+
+pub(crate) fn requirement_revision(root: &Path, id: &str, revision: &str) -> Result<bool> {
+    if let Some(store) = load(root)? {
+        if a(&store.value["records"])
+            .iter()
+            .any(|r| r["schema"] == REQUIREMENT && r["id"] == id && r["fingerprint"] == revision)
+        {
+            return Ok(true);
+        }
+    }
+    if root.join("intent-records/HEAD").is_file() {
+        let authority = crate::core::store::Store::load(&root.join("intent-records"))?;
+        if let Some(mut head) = authority.head_record(id)? {
+            loop {
+                if head.revision == revision {
+                    return Ok(matches!(
+                        head.content.payload,
+                        crate::core::RecordData::Requirement(_)
+                    ));
+                }
+                let Some(previous) = head.content.predecessor else {
+                    break;
+                };
+                head = authority.record(&crate::core::RecordReference {
+                    id: id.into(),
+                    revision: previous,
+                })?;
+            }
+        }
+    }
+    Ok(false)
+}
+
 pub fn required(root: &Path) -> Result<bool> {
     if root.join(FILE).exists() {
         load(root)?;
@@ -456,12 +715,23 @@ fn relevant(record: &Value, scope: &Value, graph: &Value) -> bool {
     }
     !effective.is_disjoint(&keys(scope))
 }
-fn selected_records(store: &Store, scope: &Value, graph: &Value, schema: &str) -> Value {
+fn target_applies(record: &Value, targets: &Value) -> bool {
+    record["target"].is_null() || a(targets).contains(&record["target"])
+}
+fn selected_records(
+    store: &Store,
+    scope: &Value,
+    graph: &Value,
+    targets: &Value,
+    schema: &str,
+) -> Value {
     Value::Object(
         store
             .heads
             .values()
-            .filter(|r| r["schema"] == schema && relevant(r, scope, graph))
+            .filter(|r| {
+                r["schema"] == schema && relevant(r, scope, graph) && target_applies(r, targets)
+            })
             .map(|r| (s(&r["id"]).into(), r["fingerprint"].clone()))
             .collect(),
     )
@@ -505,7 +775,11 @@ fn inputs(
             .collect::<Vec<_>>();
         let mut artifacts = a(&t["artifacts"]).to_vec();
         artifacts.sort_by(|x, y| s(x).cmp(s(y)));
-        ts.insert(s(&t["id"]).into(),json!({"cwd":target_cwd(root, t)?,"command":t["command"],"artifacts":artifacts,"bindings":bindings,"checks":checks}));
+        let mut declaration = json!({"cwd":target_cwd(root, t)?,"command":t["command"],"artifacts":artifacts,"bindings":bindings,"checks":checks});
+        if let Some(runner) = t.get("runner") {
+            declaration["runner"] = runner.clone();
+        }
+        ts.insert(s(&t["id"]).into(), declaration);
     }
     let mut files = Map::new();
     for file in a(tests)
@@ -521,21 +795,27 @@ fn inputs(
             json!(sha256(&fs::read(p).map_err(IntentError::from)?)),
         );
     }
-    let value = json!({"focus":names(focus),"scope":scope,"targets":ts,"requirements":selected_records(store,&scope,graph,REQUIREMENT),"decisions":selected_records(store,&scope,graph,DECISION),"files":files,"test_files":names(tests),"helper_files":names(helpers),"test_author":author,"reconciliation":reconciliation});
+    let value = json!({"focus":names(focus),"scope":scope,"targets":ts,"requirements":selected_records(store,&scope,graph,target_ids,REQUIREMENT),"decisions":selected_records(store,&scope,graph,target_ids,DECISION),"files":files,"test_files":names(tests),"helper_files":names(helpers),"test_author":author,"reconciliation":reconciliation});
     validate_inputs(&value)?;
     Ok(value)
 }
-fn requirements_covered(store: &Store, graph: &Value, scope: &Value) -> bool {
-    let covered: BTreeSet<_> = store
-        .heads
-        .values()
-        .filter(|r| r["schema"] == REQUIREMENT && relevant(r, scope, graph))
-        .flat_map(|r| keys(&r["definitions"]))
-        .collect();
-    a(&graph["nodes"])
-        .iter()
-        .filter(|n| scope.get(s(&n["id"])).is_some() && crate::linked::is_obligation(n))
-        .all(|n| covered.contains(s(&n["id"])))
+fn requirements_covered(store: &Store, graph: &Value, scope: &Value, targets: &Value) -> bool {
+    a(targets).iter().all(|target| {
+        let covered: BTreeSet<_> = store
+            .heads
+            .values()
+            .filter(|r| {
+                r["schema"] == REQUIREMENT
+                    && relevant(r, scope, graph)
+                    && target_applies(r, &json!([target]))
+            })
+            .flat_map(|r| keys(&r["definitions"]))
+            .collect();
+        a(&graph["nodes"])
+            .iter()
+            .filter(|n| scope.get(s(&n["id"])).is_some() && crate::linked::is_obligation(n))
+            .all(|n| covered.contains(s(&n["id"])))
+    })
 }
 fn mapping_complete(graph: &Value, i: &Value) -> Result<bool> {
     let requirements = crate::verification::requirements(graph)?;
@@ -575,8 +855,59 @@ fn baseline_current(root: &Path, store: &Store, graph: &Value, targets: &Value, 
         s(&i["reconciliation"]),
         &i["test_author"],
     )
-    .is_ok_and(|current| current == *i)
+    .is_ok_and(|current| {
+        crate::core::compare_dependencies(
+            &crate::dependencies::review(i),
+            &crate::dependencies::review(&current),
+        )
+        .is_empty()
+    })
 }
+/// Full producing review basis, before any requested pair is projected from it.
+pub(crate) fn baseline_inputs(
+    root: &Path,
+    graph: &Value,
+    targets: &Value,
+    id: &str,
+    current: bool,
+) -> Result<Value> {
+    let store = load(root)?
+        .ok_or_else(|| IntentError::new("invalid_review_governance", "Review authority missing"))?;
+    let b = store
+        .baselines
+        .get(id)
+        .ok_or_else(|| IntentError::new("invalid_review_governance", "Review baseline missing"))?;
+    let i = &b["inputs"];
+    if !current {
+        return Ok(i.clone());
+    }
+    inputs(
+        root,
+        &store,
+        graph,
+        targets,
+        &i["focus"],
+        &json!(keys(&i["targets"])),
+        &i["test_files"],
+        &i["helper_files"],
+        s(&i["reconciliation"]),
+        &i["test_author"],
+    )
+}
+fn baseline_changes(root: &Path, graph: &Value, targets: &Value, baseline: &Value) -> String {
+    match baseline_inputs(root, graph, targets, s(&baseline["id"]), true) {
+        Ok(current) => crate::core::compare_dependencies(
+            &crate::dependencies::review(&baseline["inputs"]),
+            &crate::dependencies::review(&current),
+        )
+        .iter()
+        .map(|change| change.key.clone())
+        .collect::<Vec<_>>()
+        .join(", "),
+        Err(error) => error.to_string(),
+    }
+}
+
 pub fn capture(
     root: &Path,
     focus: &Value,
@@ -608,7 +939,8 @@ pub fn capture(
         author,
     )?;
     check(
-        requirements_covered(&store, &graph, &value["scope"]) && mapping_complete(&graph, &value)?,
+        requirements_covered(&store, &graph, &value["scope"], target_ids)
+            && mapping_complete(&graph, &value)?,
         "Baseline requires complete requirement linkage and mapped test obligations",
     )?;
     let commit = crate::git_registry::commit(&root, "HEAD").ok();
@@ -619,6 +951,88 @@ pub fn capture(
 fn diagnostic(code: &str, scope: &Value, targets: &Value, message: &str) -> Value {
     json!({"code":code,"subjects":keys(scope),"targets":names(targets),"message":message})
 }
+/// A worktree keeps its own source, tests and positive approvals, but cannot
+/// bypass an applicable adverse judgment published by its owning authority.
+/// Imported records and native records share `load`; native holds already use
+/// the typed core path, so this projection handles only retained wire heads.
+pub(crate) fn authority_holds(
+    authority: &Path,
+    candidate: &Path,
+    graph: &Value,
+    targets: &Value,
+    focus: &Value,
+    target_ids: &Value,
+) -> Result<Vec<Value>> {
+    let Some(store) = load(authority)? else {
+        return Ok(vec![]);
+    };
+    let scope = projection(graph, focus)?;
+    let mut holds = Vec::new();
+    for (key, record) in &store.heads {
+        if store.native.contains_key(key) {
+            continue;
+        }
+        let mut hold = if record["schema"] == DECISION
+            && relevant(record, &scope, graph)
+            && target_applies(record, target_ids)
+        {
+            let fresh =
+                projection(graph, &record["scope"]).is_ok_and(|p| p == record["definitions"]);
+            if !fresh {
+                diagnostic(
+                    "decision_stale",
+                    &scope,
+                    target_ids,
+                    "The current authority decision has a different definition basis",
+                )
+            } else if record["blocking"] == true && record["status"] != "resolved" {
+                diagnostic(
+                    "human_decision_required",
+                    &scope,
+                    target_ids,
+                    "The current authority decision requires resolution",
+                )
+            } else {
+                continue;
+            }
+        } else if record["schema"] == REVIEW && record["verdict"] != "approved" {
+            let Some(baseline) = store.baselines.get(s(&record["baseline"])) else {
+                continue;
+            };
+            let subjects: BTreeSet<_> = a(&graph["nodes"])
+                .iter()
+                .filter(|node| {
+                    crate::linked::is_obligation(node)
+                        && scope.get(s(&node["id"])).is_some()
+                        && baseline["inputs"]["scope"].get(s(&node["id"])).is_some()
+                })
+                .map(|node| s(&node["id"]).to_owned())
+                .collect();
+            let selected_targets: Vec<_> = a(target_ids)
+                .iter()
+                .filter(|id| baseline["inputs"]["targets"].get(s(id)).is_some())
+                .cloned()
+                .collect();
+            if subjects.is_empty()
+                || selected_targets.is_empty()
+                || !baseline_current(candidate, &store, graph, targets, baseline)
+            {
+                continue;
+            }
+            json!({"code":"review_not_approved", "subjects":subjects,
+                "targets":selected_targets, "baseline":record["baseline"],
+                "message":"The current authority review requires changes or human judgment"})
+        } else {
+            continue;
+        };
+        hold["governance_record"] = json!({"schema":record["schema"],
+            "id":record["id"],"revision":record["fingerprint"]});
+        hold["next_action"] = json!("Resolve the current scoped authority judgment and prepare work against its reviewed basis");
+        holds.push(hold);
+    }
+    Ok(holds)
+}
+
 pub fn assess(
     root: &Path,
     graph: &Value,
@@ -640,13 +1054,26 @@ pub fn assess(
     let mut result = json!({"schema":"intent-review-check/1","status":"permitted","phase":phase,"focus":names(focus),"scope":scope,"targets":names(target_ids),"requirements":{},"decisions":{},"baselines":[],"reviews":[],"diagnostics":[]});
     let mut diagnostics = Vec::new();
     let protected = phase == "implementation" || phase == "adoption";
+    if protected {
+        diagnostics.extend(authority_holds(
+            root, root, graph, targets, focus, target_ids,
+        )?);
+        diagnostics.extend(crate::core::gate::scope_blockers(
+            root,
+            &keys(&scope).into_iter().collect::<Vec<_>>(),
+            &a(target_ids)
+                .iter()
+                .map(|v| s(v).to_owned())
+                .collect::<Vec<_>>(),
+        )?);
+    }
     if let Some(store) = store {
-        result["requirements"] = selected_records(&store, &scope, graph, REQUIREMENT);
-        result["decisions"] = selected_records(&store, &scope, graph, DECISION);
+        result["requirements"] = selected_records(&store, &scope, graph, target_ids, REQUIREMENT);
+        result["decisions"] = selected_records(&store, &scope, graph, target_ids, DECISION);
         if !protected {
             return Ok(result);
         }
-        if !requirements_covered(&store, graph, &scope) {
+        if !requirements_covered(&store, graph, &scope, target_ids) {
             diagnostics.push(diagnostic(
                 "requirement_missing",
                 &scope,
@@ -655,10 +1082,21 @@ pub fn assess(
             ));
         }
         for record in store.heads.values().filter(|r| {
-            (r["schema"] == REQUIREMENT || r["schema"] == DECISION) && relevant(r, &scope, graph)
+            (r["schema"] == REQUIREMENT || r["schema"] == DECISION)
+                && relevant(r, &scope, graph)
+                && target_applies(r, target_ids)
         }) {
-            let fresh =
-                projection(graph, &record["scope"]).is_ok_and(|p| p == record["definitions"]);
+            let retained_current = if let Some(native) = store
+                .native
+                .get(&(s(&record["schema"]).into(), s(&record["id"]).into()))
+            {
+                let authority = crate::core::store::Store::load(&root.join("intent-records"))?;
+                crate::core::inputs::record_diagnostics(&authority, native)?.is_empty()
+            } else {
+                true
+            };
+            let fresh = retained_current
+                && projection(graph, &record["scope"]).is_ok_and(|p| p == record["definitions"]);
             if !fresh {
                 diagnostics.push(diagnostic(
                     if record["schema"] == REQUIREMENT {
@@ -668,7 +1106,10 @@ pub fn assess(
                     },
                     &scope,
                     target_ids,
-                    &format!("Definition basis changed for {}", s(&record["id"])),
+                    &format!(
+                        "Definition or retained input basis changed for {}",
+                        s(&record["id"])
+                    ),
                 ));
             }
             if record["schema"] == DECISION
@@ -709,6 +1150,7 @@ pub fn assess(
             .collect();
         let mut covered = BTreeSet::new();
         let mut stale = BTreeSet::new();
+        let mut stale_inputs = BTreeSet::new();
         let mut rejected = BTreeSet::new();
         let mut baseline_refs = Vec::new();
         let mut review_refs = BTreeSet::new();
@@ -725,29 +1167,74 @@ pub fn assess(
                 continue;
             }
             if !baseline_current(root, &store, graph, targets, b) {
+                stale_inputs.insert(baseline_changes(root, graph, targets, b));
                 stale.extend(pairs);
-                continue;
-            }
-            let reviews: Vec<_> = store
-                .heads
-                .values()
-                .filter(|r| r["schema"] == REVIEW && r["baseline"] == b["id"])
-                .collect();
-            if reviews.is_empty() {
-                continue;
-            }
-            if reviews.iter().any(|r| r["verdict"] != "approved") {
-                rejected.extend(pairs);
                 continue;
             }
             if !mapping_complete(graph, &b["inputs"])? {
                 continue;
             }
-            covered.extend(pairs);
-            baseline_refs.push(b["id"].clone());
-            review_refs.extend(reviews.iter().map(|r| s(&r["fingerprint"]).to_owned()));
+            let mut approved_here = BTreeSet::new();
+            let mut rejected_here = BTreeSet::new();
+            for review in store
+                .heads
+                .values()
+                .filter(|r| r["schema"] == REVIEW && r["baseline"] == b["id"])
+            {
+                let mut eligible = pairs.clone();
+                if let Some(native) = store.native.get(&(REVIEW.into(), s(&review["id"]).into())) {
+                    // Capture the whole baseline before projecting this judgment's
+                    // declared subject closure and exact implementation target.
+                    let selected = projection(graph, &json!([native.content.subject]))?;
+                    eligible.retain(|(id, target)| {
+                        selected.get(id).is_some()
+                            && native.content.target.as_deref() == Some(target.as_str())
+                    });
+                    if eligible.is_empty() {
+                        continue;
+                    }
+                    let authority = crate::core::store::Store::load(&root.join("intent-records"))?;
+                    let expected =
+                        crate::core::authority::review_inputs(&authority.context()?, s(&b["id"]))?;
+                    if !expected
+                        .iter()
+                        .all(|input| native.content.inputs.contains(input))
+                    {
+                        stale.extend(eligible);
+                        continue;
+                    }
+                    let changes = crate::core::inputs::record_diagnostics(&authority, native)?;
+                    if !changes.is_empty() {
+                        stale_inputs.extend(changes.iter().map(|d| d.explanation.clone()));
+                        stale.extend(eligible);
+                        continue;
+                    }
+                }
+                if review["verdict"] == "approved" {
+                    approved_here.extend(eligible);
+                    review_refs.insert(s(&review["fingerprint"]).to_owned());
+                } else {
+                    rejected_here.extend(eligible);
+                }
+            }
+            covered.extend(approved_here.difference(&rejected_here).cloned());
+            rejected.extend(rejected_here);
+            if !approved_here.is_empty() {
+                baseline_refs.push(b["id"].clone());
+            }
         }
         let missing: BTreeSet<_> = required.difference(&covered).cloned().collect();
+        if !missing.is_disjoint(&stale) {
+            diagnostics.push(diagnostic(
+                "review_inputs_stale",
+                &scope,
+                target_ids,
+                &format!(
+                    "Changed complete review dependencies: {}",
+                    stale_inputs.into_iter().collect::<Vec<_>>().join("; ")
+                ),
+            ));
+        }
         if required.is_empty() || !missing.is_empty() {
             diagnostics.push(diagnostic(
                 "review_required",
@@ -881,6 +1368,11 @@ pub fn initialize(root: &Path) -> Result<Value> {
         json!({"schema":"intent-review-governance/1","profile":"review-enforced","records":[]}),
     );
     publish(&root, &value)?;
+    if root.join("intent-records/HEAD").is_file() {
+        import_projection(&crate::core::store::Store::load(
+            &root.join("intent-records"),
+        )?)?;
+    }
     Ok(value)
 }
 pub fn append(root: &Path, record: &Value, expected: &str, binary: Option<&Path>) -> Result<Value> {
@@ -898,6 +1390,12 @@ pub fn append(root: &Path, record: &Value, expected: &str, binary: Option<&Path>
         "Review store changed; reread before appending",
         "review_conflict",
     )?;
+    check(
+        !store
+            .native
+            .contains_key(&(s(&record["schema"]).into(), s(&record["id"]).into())),
+        "This logical judgment has a canonical native head; append its exact core successor",
+    )?;
     let record = if record.get("fingerprint").is_some() {
         record.clone()
     } else {
@@ -912,7 +1410,12 @@ pub fn append(root: &Path, record: &Value, expected: &str, binary: Option<&Path>
         )?,
         BASELINE => check(
             baseline_current(&root, &store, &graph, &targets, &record)
-                && requirements_covered(&store, &graph, &record["inputs"]["scope"])
+                && requirements_covered(
+                    &store,
+                    &graph,
+                    &record["inputs"]["scope"],
+                    &json!(keys(&record["inputs"]["targets"])),
+                )
                 && mapping_complete(&graph, &record["inputs"])?,
             "Submitted baseline omits or changes current reviewed inputs",
         )?,
@@ -924,7 +1427,9 @@ pub fn append(root: &Path, record: &Value, expected: &str, binary: Option<&Path>
                     "Cannot approve stale reviewed inputs",
                 )?;
                 for d in store.heads.values().filter(|r| {
-                    r["schema"] == DECISION && relevant(r, &b["inputs"]["scope"], &graph)
+                    r["schema"] == DECISION
+                        && relevant(r, &b["inputs"]["scope"], &graph)
+                        && target_applies(r, &json!(keys(&b["inputs"]["targets"])))
                 }) {
                     check(
                         d["blocking"] != true
@@ -938,8 +1443,19 @@ pub fn append(root: &Path, record: &Value, expected: &str, binary: Option<&Path>
         _ => unreachable!(),
     }
     store.value["records"].as_array_mut().unwrap().push(record);
+    let authority_revision = store.authority_revision.clone();
     let value = seal(store.value);
-    publish(&root, &value)?;
+    if root.join("intent-records/HEAD").is_file() {
+        let authority = crate::core::store::Store::load(&root.join("intent-records"))?;
+        require(
+            Some(authority.revision.as_str()) == authority_revision.as_deref(),
+            "Canonical review store changed; reread before appending",
+            "review_conflict",
+        )?;
+        publish_projection(&authority, &value, true)?;
+    } else {
+        publish(&root, &value)?;
+    }
     Ok(value)
 }
 

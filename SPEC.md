@@ -1,6 +1,8 @@
+<!-- Generated from specs/harness/service.allium; edit the Allium source. -->
+
 # Allium-driven Intent Service Specification
 
-Status: draft 0.7 service semantics with the Rust native runtime.
+Status: preserved service semantics, with current extensions in the rebuild contracts.
 Current entry-point contract: [Rust-only promotion](specs/harness/rust-only-promotion.allium).
 The earlier Python implementation is a historical reference, outside the active runtime.
 
@@ -15,9 +17,11 @@ Allium is the sole behavioral authoring language. The service does not define an
 expression language or compile Allium into an executable runtime. Target implementations
 and their ordinary tests may use any language that implements the runner protocol below.
 
-MUST, MUST NOT, and SHOULD state normative requirements. Bracketed identifiers connect
-requirements to the executable conformance matrix. The detailed Allium and graph documents
-are implementation appendices to this specification.
+This document is generated from `specs/harness/service.allium`. Its contract annotations
+retain the service requirements and their established conformance identifiers. Allium
+modules listed by `authority.json` own behavior; Markdown describes interfaces and usage.
+The rebuild modules explicitly extend task completion, recording, freshness and delivery.
+Annotations require source review: a parsed invariant is not an executed proof.
 
 ## 2. System model
 
@@ -216,7 +220,8 @@ not evaluate Allium expressions.
 **[TEST-05]** Invalid manifests, missing artifacts/bindings, unresolved mapped subjects,
 malformed output, mismatched nonces, missing/extra/duplicate results, timeouts, unexpected
 exit status, or artifact mutation during execution MUST NOT produce passing evidence.
-Skipped tests MUST be blocked. The prototype timeout is 10 seconds per target. Exit 0 or 1
+Skipped tests MUST be blocked. The compatibility runner defaults to 10 seconds per target; the current runner profile
+allows an explicitly configured timeout. Exit 0 or 1
 is accepted only with valid results; a nonzero exit with all passing results is blocked.
 A suite-level preflight failure blocks all mapped checks in that target.
 

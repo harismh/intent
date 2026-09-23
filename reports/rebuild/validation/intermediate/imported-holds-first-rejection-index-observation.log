@@ -1,0 +1,61 @@
+   Compiling intent-harness v0.8.0 (/Users/hareisu/Developer/intent-prototype/native)
+    Finished `test` profile [unoptimized] target(s) in 1.46s
+     Running tests/rebuild_imported_holds.rs (native/target/debug/deps/rebuild_imported_holds-f71c5d4c55ec8aef)
+
+running 2 tests
+test current_imported_blocking_decision_reaches_continuation_without_copying_the_authority_checkout ... FAILED
+test current_imported_adverse_review_blocks_continuation_while_unrelated_and_approved_heads_do_not ... FAILED
+
+failures:
+
+---- current_imported_blocking_decision_reaches_continuation_without_copying_the_authority_checkout stdout ----
+
+thread 'current_imported_blocking_decision_reaches_continuation_without_copying_the_authority_checkout' (10773356) panicked at tests/rebuild_imported_holds.rs:135:5:
+decision: stdout= stderr=Traceback (most recent call last):
+  File "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-rebuild-decision-53083-1790125409003198000-1/imported-holds.py", line 106, in <module>
+    rejected=c.reject(c.launch_args(attempt='blocked-negative',previous='scoped-positive'))
+  File "/Users/hareisu/Developer/intent-prototype/tests/work_execution_support.py", line 432, in reject
+    self.assertEqual(self.preserved(), before, "Rejected operation changed authority or checkout")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/case.py", line 925, in assertEqual
+    assertion_func(first, second, msg=msg)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/case.py", line 1224, in assertDictEqual
+    self.fail(self._formatMessage(msg, standardMsg))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/case.py", line 750, in fail
+    raise self.failureException(msg)
+AssertionError: {'hea[53 chars]x': '2224a46a22823f64fb910f676ccd390a0bbf09aa8[6665 chars]d9'}} != {'hea[53 chars]x': '7aa3585e74aa9821534bd1ab9ec0fdbb0906cc962[6665 chars]d9'}}
+Diff is 8088 characters long. Set self.maxDiff to None to see it. : Rejected operation changed authority or checkout
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- current_imported_adverse_review_blocks_continuation_while_unrelated_and_approved_heads_do_not stdout ----
+
+thread 'current_imported_adverse_review_blocks_continuation_while_unrelated_and_approved_heads_do_not' (10773355) panicked at tests/rebuild_imported_holds.rs:135:5:
+review: stdout= stderr=Traceback (most recent call last):
+  File "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-rebuild-review-53083-1790125409003177000-0/imported-holds.py", line 106, in <module>
+    rejected=c.reject(c.launch_args(attempt='blocked-negative',previous='scoped-positive'))
+  File "/Users/hareisu/Developer/intent-prototype/tests/work_execution_support.py", line 432, in reject
+    self.assertEqual(self.preserved(), before, "Rejected operation changed authority or checkout")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/case.py", line 925, in assertEqual
+    assertion_func(first, second, msg=msg)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/case.py", line 1224, in assertDictEqual
+    self.fail(self._formatMessage(msg, standardMsg))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/case.py", line 750, in fail
+    raise self.failureException(msg)
+AssertionError: {'hea[53 chars]x': 'af3ad0d14334b4a1d0ab6b920656e68df29fac4f7[9733 chars]d9'}} != {'hea[53 chars]x': 'd41f409a0594f243da6c8d2b6d01067316c5eb166[9733 chars]d9'}}
+Diff is 11804 characters long. Set self.maxDiff to None to see it. : Rejected operation changed authority or checkout
+
+
+
+failures:
+    current_imported_adverse_review_blocks_continuation_while_unrelated_and_approved_heads_do_not
+    current_imported_blocking_decision_reaches_continuation_without_copying_the_authority_checkout
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 38.84s
+
+error: test failed, to rerun pass `--test rebuild_imported_holds`

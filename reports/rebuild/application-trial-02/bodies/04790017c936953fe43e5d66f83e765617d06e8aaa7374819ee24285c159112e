@@ -1,0 +1,53 @@
+{
+  "attempts": [],
+  "completion": null,
+  "current_attempt": null,
+  "definition": {
+    "base_revision": "03f7159b70f4988d4d6bc20ae76994024e5d824d",
+    "dependencies": [],
+    "focus": [
+      "arithmetic.refinement.sum",
+      "billing.refinement.issue"
+    ],
+    "id": "interrupted",
+    "preparation_phase": "implementation",
+    "required_acceptance": {
+      "accepted_ref": "refs/heads/intent-accepted",
+      "authority_fingerprint": "fcef52e246c674a8b3461d2f3e661d4bdd51c58d053c1d2d1d6c9c073ec57b72",
+      "configuration_fingerprint": "87c306fa17b59a39cc512d6e5d9a9116b1d26e1678570b1f0a64b606993747a8",
+      "focus": [
+        "arithmetic.refinement.sum",
+        "billing.refinement.issue"
+      ],
+      "require_loop": false,
+      "require_review": true,
+      "selections": {
+        "arithmetic.goal.exact": "arithmetic.refinement.sum",
+        "billing.goal.issue": "billing.refinement.issue"
+      },
+      "targets": [
+        "javascript",
+        "python"
+      ]
+    },
+    "requirements": [
+      {
+        "id": "need.work",
+        "revision": "bc3f3a1342deebe764a31b3c4b075d14cf950c8388642b769a4fd6516a7094ef"
+      }
+    ],
+    "schema": "intent-work-definition/1",
+    "targets": [
+      "javascript",
+      "python"
+    ]
+  },
+  "diagnostics": [],
+  "fence": 0,
+  "handoff": null,
+  "hold": null,
+  "resolutions": [],
+  "revision": "600bc36ca216b1456cb09f4c9d1d8909ea1148c4",
+  "schema": "intent-work-status/1",
+  "status": "pending"
+}

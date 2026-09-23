@@ -1,0 +1,46 @@
+{
+  "schema": "intent-rebuild-test-review/1",
+  "scope": "standalone-native-recording-and-finding-lifecycle",
+  "verdict": "approved",
+  "reviewer": {"kind": "agent", "id": "/root/allium_review_rebuild"},
+  "test_author": "/root/allium_propagate_rebuild",
+  "baseline_source_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+  "reviewed_files": {
+    "native/tests/rebuild_recording.rs": "c2d174e704933ccf74f1505c321bc20b28c3443fd490fd31746a8a8fbbf28c88",
+    "native/tests/rebuild_findings.rs": "2f58ba73b8e894ad55ba578ff2da55d0e603d79968ee2df1a29d37df7e99a59d",
+    "native/tests/rebuild_support.rs": "8d2ef3dc72b60979675ff4089fd1011939595791877bcf797772a198b68fd4dc",
+    "REBUILD.md": "600118f4c155e051f1f660ac1e7c7a2516cba00c67e5a049138a2e45d442f936",
+    "specs/harness/rebuild/core.allium": "55d941ecb504639fbf52c44642066db1b926b53f6ee27aaaeae5ba09f46e25d6"
+  },
+  "test_cases": [
+    "native_unittest_success_captures_actual_command_inputs_counts_and_exact_output",
+    "native_failures_zero_tests_skips_and_malformed_summaries_do_not_become_success",
+    "configurable_process_timeout_keeps_partial_evidence_and_cannot_relabel_history",
+    "execution_facts_cannot_be_submitted_as_judgment_or_forged_input_digest",
+    "exit_status_command_success_keeps_counts_unknown_and_spawn_failure_distinct",
+    "findings_survive_restart_green_runs_and_explicit_blocking_deferral",
+    "resolving_requires_the_correction_and_current_counterexample_review_then_reopening_requires_new_evidence"
+  ],
+  "source_to_test": [
+    {"source": "DeterministicRecording.CaptureAtExecutionBoundary; TypedDurableRecords.DistinctKindsOfKnowledge", "tests": "native success and forgery groups", "assertions": "Actual argv/canonical cwd/timeout/adapter/tool input, exact declared input digest, observed result/counts/output, immutable body digest/length, caller-supplied observation or digest rejection, no launch marker from rejected forged outcome."},
+    {"source": "DeterministicRecording.NativeTestBoundary", "tests": "native failures and exit-status groups", "assertions": "Real unittest passing/failing/zero/skipped results, malformed summary, successful ordinary command with unknown counts, distinct spawn failure with null exit."},
+    {"source": "DeterministicRecording.ConfigurableBoundedExecution; ThinRelationsExactBodies", "tests": "timeout group", "assertions": "1000ms configured timeout versus a two-second fixture, retained actual partial output and proven owned cessation, unchanged old body after the same source succeeds under5000ms, rejected zero limit."},
+    {"source": "DurableFindingsAndCompletion.FindingsOutliveRuns; DeferFindingExplicitly", "tests": "finding persistence group", "assertions": "Actual USD positive and empty-string negative native controls; public subprocess restart persistence; unchanged tests go green after code-only fix without clearing finding; otherwise-valid open-to-deferred request cannot self-declare nonblocking; explicit blocking deferral persists."},
+    {"source": "ResolutionHasSupport; ResolveSupportedFinding; ReopenOnNewEvidence; ImmutableAtomicHistory", "tests": "resolution/reopening group", "assertions": "Generic current green is insufficient; missing correction is insufficient; exact correction plus scoped explicit implementation review and run resolves; old red cannot reopen even when original implementation bytes are current again; new failing observation can reopen; stale finding revision cannot replace it."}
+  ],
+  "checks": [
+    {"name": "expectations", "result": "pass", "evidence": "Expectations come from the canonical contracts and REBUILD wire. The Currency fixture authors a String with no nonempty constraint; amount1 is valid. USD and empty-string assertions remain unchanged while the deliberately wrong implementation is corrected and regressed. Expected content hashes use independent sha2 over fixture bytes, not candidate answers."},
+    {"name": "coverage", "result": "pass", "evidence": "Seven focused groups pair accepted capture/resolution with real failure, zero-tests, skip, malformed, unknown-count, spawn-failure, timeout, forged-input, unsupported-resolution, replay and stale-writer negatives. Confounded deferral and old-evidence negatives were moved to otherwise-valid/current situations."},
+    {"name": "observation", "result": "pass", "evidence": "Tests invoke the actual compiled Rust binary in fresh temporary stores and real Python unittest subprocesses. They inspect counts, output, effects and public snapshot queries. Shared rejection helper now requires a structured error object with nonempty code/message and rejects panic output. No helper restores erroneous effects or fabricates success."},
+    {"name": "judgment", "result": "pass", "evidence": "Fixture reviewer identities and interpretation are explicitly synthetic. Software checks scope/currentness/explicit reviewed linkage, not semantic truth of review prose. Failed observations are retained as valid experiment evidence. No human judgment is required for the synthetic String domain, and no product adoption or external outcome is claimed."}
+  ],
+  "findings": [],
+  "human_judgments": [],
+  "limits": [
+    "This is approval of the seven named public test groups, not all recording, finding or rebuild behavior.",
+    "Project-bound mandatory-input completeness, input mutation during execution, run-identity concurrency, phase recording/projection, host descendant uncertainty, purpose-specific completion, finding intent-change/nonblocking/supersession controls, and integration into real Git/work gates still require their dedicated reviewed evidence.",
+    "The synthetic currency fixture does not replace durable tracking and correction of the maintained billing example's actual Python and JavaScript defect.",
+    "The timeout probe has a generous practical Python startup allowance, not a scheduler-independent real-time guarantee. Slow fixture startup must be reported as an infrastructure limitation, not a currency or domain counterexample.",
+    "These tests were source-reviewed but not compiled/executed by this reviewer. Missing core commands are interface absence, not semantic red."
+  ]
+}

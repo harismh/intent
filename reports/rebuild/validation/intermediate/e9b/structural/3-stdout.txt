@@ -1,0 +1,4 @@
+Allium-driven development with explicit evidence and Git adoption.
+Everyday: init, status, run, query, complete. Use --root DIR and --input JSON where needed.
+Authority: authority --root DIR --check. Advanced records: core OP --store DIR --input JSON.
+Advanced commands: authority, allium-lower, lower, module-check, module-graph, graph, graph-check, trace, context, context-read, context-check, workspace-init, discover, workspace-view, workspace-graph, loop-prepare, loop-read, loop-checkpoint, loop-ingest, loop-check, requirements, verify, check, plan, review-init, review-record, review-baseline, review-check, git-init, git-show, git-propose, git-verify, git-review, git-adopt, git-graph, work-create, work-show, work-status, work-launch, work-resume, work-cancel, work-hold, work-release, work-recover, work-candidate, work-complete, demo.

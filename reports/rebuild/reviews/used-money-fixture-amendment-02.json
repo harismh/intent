@@ -1,0 +1,23 @@
+{
+  "schema": "intent-rebuild-test-review/1",
+  "scope": "resolved-source-prerequisite-for-native-target-and-identity-tests",
+  "verdict": "approved",
+  "reviewer": {"kind": "agent", "id": "/root/allium_review_rebuild"},
+  "test_author": "/root/allium_propagate_rebuild",
+  "baseline_source_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+  "supersedes_file_pins_in": ["targets-review-01.json", "identity-review-01.json"],
+  "reviewed_files": {
+    "native/tests/rebuild_targets.rs": "27a6bab1bbc3dbdad965018c00a1e2503240f066a5c0126743ae5ef3c9f6f86e",
+    "native/tests/rebuild_identity.rs": "80e2d0e2f12e94c30b6ca97b1023e41a48ed1fc2a5c3d90fc18fef5c383f737c",
+    "reports/rebuild/test-design/target-fixture-check/money.allium": "719abc9f7d278785b63991c2198751f3951ff144a15a5e2a534c575f589009d5"
+  },
+  "checks": [
+    {"name": "actual_failure_classification", "result": "pass", "evidence": "Independently inspected the retained public graph at /tmp/intent-native-diagnosis/graph.json. The original isolated Money declaration produced allium.definition.unused and unresolved closure before runner execution/context-current checks. This was a source fixture prerequisite error, not native runner or identity semantic red."},
+    {"name": "exact_source_only_diff", "result": "pass", "evidence": "Both embedded Allium strings exactly equal the reviewed standalone fixture. Reverting only that string produces original approved targets SHA31c45a60522fb64e137916257f5f365c712e41a8a8cae4667eb99d680c6905db and identity SHA509b3ac102aee1efbf94a3503e7bbc3a6faa80384541c173c6952ba125efd1a7. All assertions, case mappings and negatives are unchanged."},
+    {"name": "source_expectation", "result": "pass", "evidence": "Money's fields and NonNegative invariant are unchanged. A Receipt amount, creation rule and Accounting surface use the declared type, satisfying the existing unresolved-source gate without weakening diagnostics or the behavioral oracle."},
+    {"name": "independent_official_check", "result": "pass", "evidence": "Ran the pinned .tools/allium/bin/allium check money.allium from the exact fixture directory: exit0, diagnostics[], findings[]."},
+    {"name": "independent_official_analyse", "result": "pass", "evidence": "Ran the pinned .tools/allium/bin/allium analyse money.allium from the exact fixture directory: exit0, diagnostics[], findings[]."}
+  ],
+  "findings": [],
+  "limits": ["All earlier target and identity test approval scopes/limitations remain. Structural fixture validation is not source completeness or product execution evidence."]
+}

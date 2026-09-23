@@ -1,0 +1,36 @@
+{
+  "schema": "intent-rebuild-trial-review/1",
+  "scope": "disposable-application-trial",
+  "verdict": "approved",
+  "reviewer": {"kind": "agent", "id": "/root/allium_review_rebuild"},
+  "test_author": "/root/allium_propagate_rebuild",
+  "baseline_source_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+  "runner_sha256": "250dcf1cff872a77103da76bd575ecf18dbd54417e6980c5381961b2ad785e26",
+  "input_sha256": {
+    "tests/work_execution_support.py": "e49e51744f93cb3c3220a05d7e1981663a8717907ce16c5ba4e8f3e1caa7d5f8",
+    "tests/work_execution_host_fixture.py": "545700bfcb39e38b307cd9989cd9473f14d66af0134247fdd9f9913bebdadcf3"
+  },
+  "supersedes_runner_pin_in": "application-trial-readiness-amendment-04.json",
+  "checks": [
+    {
+      "name": "source_required_fresh_attempt",
+      "result": "pass",
+      "evidence": "ClaimFirstInvocation in canonical work-execution.allium requires fresh_attempt_id(attempt_id, authority). Trial06 correctly rejected reusing first, already consumed by the interrupted work, before the intended delivery positive could run. Changing only delivery's attempt ID to delivery-first supplies the required distinct fixture identity."
+    },
+    {
+      "name": "exact_single_line_prerequisite_change",
+      "result": "pass",
+      "evidence": "Reversing the one trial.launch delivery argument restores approved runner SHA-256 8e7560487ac21cacb5156cce00bce349fe7f2bdd256fd26695a47ba1a728cf04. Later handoff/completion obtain the actual current attempt through unchanged helpers; all interruption, staleness, source, review, acceptance and task-completion assertions remain identical. AST parsing succeeded."
+    },
+    {
+      "name": "failed_attempts_retained",
+      "result": "pass",
+      "evidence": "Trial05 retains its actual stale-continuation runtime failure. Trial06 retains passing interruption/resume and changed-requirement rejection, but remains an overall failure at the duplicate-attempt setup prerequisite. Neither is relabeled converged."
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "Design approval only. A fresh complete run against preserved inputs is required for application convergence.",
+    "Deterministic host, locally asserted judgment identities and unknown human/productivity/token outcomes remain explicit limits."
+  ]
+}

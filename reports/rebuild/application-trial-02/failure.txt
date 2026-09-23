@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/rebuild-2026-09-22/propagate/reports/rebuild/test-design/run_application_trial.py", line 259, in main
+    trial.wait_for(lambda: (trial.path / "interrupted-first-ready.json").exists(), "host actually received the goal")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hareisu/Developer/intent-prototype/tests/work_execution_support.py", line 158, in wait_for
+    self.fail("Timed out waiting for " + description)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/case.py", line 750, in fail
+    raise self.failureException(msg)
+AssertionError: Timed out waiting for host actually received the goal

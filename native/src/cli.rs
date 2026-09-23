@@ -55,42 +55,103 @@ fn parse(argv: &[String]) -> Result<Arguments> {
     let mut flags = BTreeSet::new();
     let mut defaults = Vec::new();
     match command.as_str() {
+        "core" => {
+            allowed.extend(["operation", "store", "input"]);
+            required.extend(["operation", "store", "input"]);
+        }
+        "init" | "status" | "run" | "query" | "complete" => {
+            allowed.extend(["root", "input", "project"]);
+            defaults.push(("root", "."));
+            if matches!(command.as_str(), "run" | "query" | "complete") {
+                required.push("input");
+            }
+        }
+        "authority" => {
+            allowed.extend(["root", "check"]);
+            defaults.push(("root", "."));
+            flags.insert("check");
+        }
         "work-create" | "work-show" | "work-status" | "work-launch" | "work-resume"
-        | "work-cancel" | "work-hold" | "work-release" | "work-recover"
-        | "work-candidate" | "work-complete" => {
+        | "work-cancel" | "work-hold" | "work-release" | "work-recover" | "work-candidate"
+        | "work-complete" => {
             allowed.insert("repository");
             defaults.push(("repository", "."));
-            if command == "work-create" { allowed.insert("definition"); required.push("definition"); }
-            else { allowed.insert("work"); required.push("work"); }
+            if command == "work-create" {
+                allowed.insert("definition");
+                required.push("definition");
+            } else {
+                allowed.insert("work");
+                required.push("work");
+            }
             if !matches!(command.as_str(), "work-show" | "work-status") {
-                allowed.insert("expected-revision"); required.push("expected-revision");
+                allowed.insert("expected-revision");
+                required.push("expected-revision");
             }
-            if matches!(command.as_str(), "work-launch" | "work-resume" | "work-candidate" | "work-complete") {
-                allowed.insert("attempt"); required.push("attempt");
+            if matches!(
+                command.as_str(),
+                "work-launch" | "work-resume" | "work-candidate" | "work-complete"
+            ) {
+                allowed.insert("attempt");
+                required.push("attempt");
             }
-            if matches!(command.as_str(), "work-launch" | "work-resume") { allowed.insert("host-executable"); }
-            if !matches!(command.as_str(), "work-create" | "work-show" | "work-status" | "work-launch" | "work-resume") {
-                allowed.insert("fence"); required.push("fence");
+            if matches!(command.as_str(), "work-launch" | "work-resume") {
+                allowed.insert("host-executable");
+            }
+            if !matches!(
+                command.as_str(),
+                "work-create" | "work-show" | "work-status" | "work-launch" | "work-resume"
+            ) {
+                allowed.insert("fence");
+                required.push("fence");
             }
             let extra = match command.as_str() {
-                "work-resume" => Some("from-attempt"), "work-hold" => Some("hold"),
-                "work-release" => Some("resolution"), "work-candidate" => Some("candidate"),
-                "work-complete" => Some("accepted-basis"), _ => None,
+                "work-resume" => Some("from-attempt"),
+                "work-hold" => Some("hold"),
+                "work-release" => Some("resolution"),
+                "work-candidate" => Some("candidate"),
+                "work-complete" => Some("accepted-basis"),
+                _ => None,
             };
-            if let Some(key) = extra { allowed.insert(key); required.push(key); }
-            if command == "work-candidate" { allowed.insert("artifact"); repeated.insert("artifact"); }
+            if let Some(key) = extra {
+                allowed.insert(key);
+                required.push(key);
+            }
+            if command == "work-candidate" {
+                allowed.insert("artifact");
+                repeated.insert("artifact");
+            }
         }
         "review-init" | "review-record" | "review-baseline" | "review-check" => {
             allowed.extend(["root", "allium"]);
             defaults.push(("root", "."));
             match command.as_str() {
-                "review-record" => { allowed.extend(["record", "expected"]); required.extend(["record", "expected"]); }
+                "review-record" => {
+                    allowed.extend(["record", "expected"]);
+                    required.extend(["record", "expected"]);
+                }
                 "review-baseline" | "review-check" => {
-                    allowed.extend(["focus", "target"]); required.extend(["focus", "target"]); repeated.extend(["focus", "target"]);
+                    allowed.extend(["focus", "target"]);
+                    required.extend(["focus", "target"]);
+                    repeated.extend(["focus", "target"]);
                     if command == "review-baseline" {
-                        allowed.extend(["test", "helper", "reconciliation", "test-author", "test-author-kind"]);
-                        required.extend(["test", "reconciliation", "test-author", "test-author-kind"]); repeated.extend(["test", "helper"]);
-                    } else { allowed.insert("phase"); defaults.push(("phase", "implementation")); }
+                        allowed.extend([
+                            "test",
+                            "helper",
+                            "reconciliation",
+                            "test-author",
+                            "test-author-kind",
+                        ]);
+                        required.extend([
+                            "test",
+                            "reconciliation",
+                            "test-author",
+                            "test-author-kind",
+                        ]);
+                        repeated.extend(["test", "helper"]);
+                    } else {
+                        allowed.insert("phase");
+                        defaults.push(("phase", "implementation"));
+                    }
                 }
                 _ => {}
             }
@@ -124,7 +185,7 @@ fn parse(argv: &[String]) -> Result<Arguments> {
                         "max-bytes",
                         "phase",
                     ]);
-                    required.extend(["goal", "slug", "focus", "target"]);
+                    required.extend(["goal", "slug", "focus"]);
                     repeated.extend(["focus", "target"]);
                     defaults.extend([("context-format", "compact"), ("max-bytes", "16384")]);
                 }
@@ -470,8 +531,11 @@ pub fn protect(
         return Ok(());
     };
     let path = resolve(Path::new(output))?;
-    if inputs.iter().any(|input| path == *input || same_file(&path, input))
-        || path.components().any(|part| part.as_os_str() == ".git") {
+    if inputs
+        .iter()
+        .any(|input| path == *input || same_file(&path, input))
+        || path.components().any(|part| part.as_os_str() == ".git")
+    {
         return Err(IntentError::new(
             "invalid_input",
             "Output would overwrite an input or Git metadata",
@@ -491,24 +555,42 @@ pub fn protect(
 
 fn protect_artifacts(inputs: &mut BTreeSet<PathBuf>, targets: &Value) -> Result<()> {
     for target in a(targets) {
+        if let Some(executable) = crate::execution_context::tool_path(target) {
+            inputs.insert(executable);
+        }
         for name in a(&target["artifacts"]) {
             inputs.insert(resolve(&Path::new(s(&target["cwd"])).join(s(name)))?);
         }
     }
     Ok(())
 }
-fn protect_workspace_inputs(root: &Path, binary: Option<&Path>, inputs: &mut BTreeSet<PathBuf>) -> Result<()> {
+fn protect_workspace_inputs(
+    root: &Path,
+    binary: Option<&Path>,
+    inputs: &mut BTreeSet<PathBuf>,
+) -> Result<()> {
     let (workspace, module, _, targets) = workspace::load(root, None, None, binary)?;
     inputs.insert(resolve(&root.join(workspace::CONFIG))?);
     for key in ["project", "manifest"] {
-        if let Some(name) = workspace[key].as_str() { inputs.insert(resolve(&root.join(name))?); }
+        if let Some(name) = workspace[key].as_str() {
+            inputs.insert(resolve(&root.join(name))?);
+        }
     }
-    inputs.extend(allium::protected_paths(&root.join(s(&workspace["project"])), &module)?);
+    inputs.extend(allium::protected_paths(
+        &root.join(s(&workspace["project"])),
+        &module,
+    )?);
     protect_artifacts(inputs, &targets)
 }
-fn protect_snapshot_review(repo: &Path, snapshot: &Path, inputs: &mut BTreeSet<PathBuf>) -> Result<()> {
+fn protect_snapshot_review(
+    repo: &Path,
+    snapshot: &Path,
+    inputs: &mut BTreeSet<PathBuf>,
+) -> Result<()> {
     for path in crate::review::protected_paths(snapshot, None)? {
-        let relative = path.strip_prefix(snapshot).map_err(|_| IntentError::new("invalid_input", "Review input leaves committed snapshot"))?;
+        let relative = path.strip_prefix(snapshot).map_err(|_| {
+            IntentError::new("invalid_input", "Review input leaves committed snapshot")
+        })?;
         inputs.insert(resolve(&repo.join(relative))?);
     }
     Ok(())
@@ -615,6 +697,7 @@ fn run(args: &Arguments) -> Result<(i32, Value)> {
         "loop-receipt",
         "record",
         "definition",
+        "input",
         "hold",
         "resolution",
     ] {
@@ -635,24 +718,167 @@ fn run(args: &Arguments) -> Result<(i32, Value)> {
         protect_runtime(args.get("root"), allium_binary)?;
     }
     match command {
+        "core" | "init" | "status" | "run" | "query" | "complete" => {
+            let (store, operation, input) = if command == "core" {
+                crate::core::store::unprotected_authority_path(Path::new(args.required("store")?))?;
+                (
+                    resolve(Path::new(args.required("store")?))?,
+                    args.required("operation")?,
+                    read_json(Path::new(args.required("input")?))?,
+                )
+            } else {
+                crate::core::store::unprotected_authority_path(Path::new(args.required("root")?))?;
+                let root = resolve(Path::new(args.required("root")?))?;
+                let input = if command == "init" {
+                    json!({"root":root,"project":args.get("project")})
+                } else if let Some(path) = args.get("input") {
+                    read_json(Path::new(path))?
+                } else {
+                    json!({"boundary":"discovery"})
+                };
+                (root.join("intent-records"), command, input)
+            };
+            if let Some(path) = output {
+                let destination = resolve(Path::new(path))?;
+                if destination.starts_with(&store) {
+                    return Err(IntentError::new(
+                        "invalid_input",
+                        "Output cannot overwrite the record authority",
+                    ));
+                }
+                let context = if operation == "init" {
+                    let root = resolve(Path::new(input["root"].as_str().ok_or_else(|| {
+                        IntentError::new("invalid_input", "Initialization needs an authority root")
+                    })?))?;
+                    let project = input["project"]
+                        .as_str()
+                        .map(|name| resolve(&root.join(name)))
+                        .transpose()?;
+                    crate::core::AuthorityContext { root, project }
+                } else {
+                    crate::core::store::Store::read_context(&store)?
+                };
+                let root = &context.root;
+                inputs.extend(
+                    workspace::inventory(root, &[])?
+                        .iter()
+                        .map(|p| resolve(&root.join(p)))
+                        .collect::<Result<BTreeSet<_>>>()?,
+                );
+                inputs.extend(crate::review::protected_paths(root, None)?);
+                for dependency in a(&input["inputs"]) {
+                    if let Some(name) = dependency["path"].as_str() {
+                        inputs.insert(resolve(&root.join(name))?);
+                    }
+                }
+                for key in ["result_path"] {
+                    if let Some(name) = input[key].as_str() {
+                        inputs.insert(resolve(&root.join(name))?);
+                    }
+                }
+                if matches!(operation, "query" | "body") {
+                    let authority = crate::core::store::Store::load(&store)?;
+                    let mut retained: Vec<crate::core::RetainedInput> = authority
+                        .records()?
+                        .into_iter()
+                        .flat_map(|record| record.content.inputs)
+                        .collect();
+                    if let Some(snapshot) = input["snapshot"].as_str() {
+                        let snapshot: Value =
+                            serde_json::from_slice(&authority.snapshot_bytes(snapshot)?)?;
+                        retained.extend(serde_json::from_value::<Vec<crate::core::RetainedInput>>(
+                            snapshot["inputs"].clone(),
+                        )?);
+                    }
+                    for input in retained {
+                        if let Some(path) = input.path {
+                            inputs.insert(resolve(&root.join(path))?);
+                        }
+                    }
+                } else if let Some(project) = crate::core::authority::project(&context)? {
+                    let (_, module, _, targets) =
+                        workspace::load(root, Some(&project), None, allium_binary)?;
+                    inputs.extend(allium::protected_paths(&root.join(project), &module)?);
+                    protect_artifacts(&mut inputs, &targets)?;
+                }
+                if operation == "run" {
+                    let cwd = resolve(&root.join(input["cwd"].as_str().unwrap_or(".")))?;
+                    protect_artifacts(
+                        &mut inputs,
+                        &json!([{"cwd":cwd,"command":input["argv"],"artifacts":[]}]),
+                    )?;
+                    if let Some(executable) = input["argv"][0].as_str().filter(|v| v.contains('/'))
+                    {
+                        inputs.insert(resolve(&cwd.join(executable))?);
+                    }
+                }
+            }
+            protect(output, &inputs, None)?;
+            Ok((0, crate::core::execute(&store, operation, &input)?))
+        }
+        "authority" => {
+            let root = resolve(Path::new(args.required("root")?))?;
+            inputs.extend(crate::authority::protected_paths(&root)?);
+            protect(output, &inputs, None)?;
+            let result = crate::authority::inspect(&root)?;
+            Ok((
+                i32::from(args.get("check").is_some() && result["status"] == "drift"),
+                result,
+            ))
+        }
         command if command.starts_with("work-") => {
             crate::work_execution::execute(command, &args.values, &inputs)
         }
         "review-init" | "review-record" | "review-baseline" | "review-check" => {
             let root = resolve(Path::new(args.required("root")?))?;
-            let incoming = args.get("record").map(|file| read_json(Path::new(file))).transpose()?;
+            let incoming = args
+                .get("record")
+                .map(|file| read_json(Path::new(file)))
+                .transpose()?;
             inputs.extend(crate::review::protected_paths(&root, incoming.as_ref())?);
-            for file in workspace::inventory(&root, &[])? { inputs.insert(resolve(&root.join(file))?); }
-            for file in args.many("test").into_iter().chain(args.many("helper")).chain(args.get("reconciliation").map(str::to_owned)) { inputs.insert(resolve(&root.join(file))?); }
-            if output.is_some() && (command != "review-init" || !workspace::discover(&root, None, None)?["project"].is_null()) {
+            for file in workspace::inventory(&root, &[])? {
+                inputs.insert(resolve(&root.join(file))?);
+            }
+            for file in args
+                .many("test")
+                .into_iter()
+                .chain(args.many("helper"))
+                .chain(args.get("reconciliation").map(str::to_owned))
+            {
+                inputs.insert(resolve(&root.join(file))?);
+            }
+            if output.is_some()
+                && (command != "review-init"
+                    || !workspace::discover(&root, None, None)?["project"].is_null())
+            {
                 protect_workspace_inputs(&root, allium_binary, &mut inputs)?;
             }
             protect(output, &inputs, None)?;
             let result = match command {
                 "review-init" => crate::review::initialize(&root)?,
-                "review-record" => crate::review::append(&root, incoming.as_ref().unwrap(), args.required("expected")?, allium_binary)?,
-                "review-baseline" => crate::review::capture(&root, &json!(args.many("focus")), &json!(args.many("target")), &json!(args.many("test")), &json!(args.many("helper")), args.required("reconciliation")?, &json!({"id":args.required("test-author")?,"kind":args.required("test-author-kind")?}), allium_binary)?,
-                _ => crate::review::inspect(&root, &json!(args.many("focus")), &json!(args.many("target")), args.required("phase")?, allium_binary)?,
+                "review-record" => crate::review::append(
+                    &root,
+                    incoming.as_ref().unwrap(),
+                    args.required("expected")?,
+                    allium_binary,
+                )?,
+                "review-baseline" => crate::review::capture(
+                    &root,
+                    &json!(args.many("focus")),
+                    &json!(args.many("target")),
+                    &json!(args.many("test")),
+                    &json!(args.many("helper")),
+                    args.required("reconciliation")?,
+                    &json!({"id":args.required("test-author")?,"kind":args.required("test-author-kind")?}),
+                    allium_binary,
+                )?,
+                _ => crate::review::inspect(
+                    &root,
+                    &json!(args.many("focus")),
+                    &json!(args.many("target")),
+                    args.required("phase")?,
+                    allium_binary,
+                )?,
             };
             Ok((i32::from(result["status"] == "blocked"), result))
         }
@@ -704,7 +930,9 @@ fn run(args: &Arguments) -> Result<(i32, Value)> {
                 return Ok((0, result));
             }
             if command.starts_with("loop-") {
-                if output.is_some() { protect_workspace_inputs(&root, allium_binary, &mut inputs)?; }
+                if output.is_some() && command != "loop-read" {
+                    protect_workspace_inputs(&root, allium_binary, &mut inputs)?;
+                }
                 let binary = json!(args.get("allium"));
                 let root_value = json!(root.to_string_lossy());
                 if command == "loop-prepare" {
@@ -723,7 +951,9 @@ fn run(args: &Arguments) -> Result<(i32, Value)> {
                         ],
                         &json!({"phase":args.get("phase")}),
                     )?;
-                    if result["schema"] == "intent-review-check/1" { return Ok((1, result)); }
+                    if result["schema"] == "intent-review-check/1" {
+                        return Ok((1, result));
+                    }
                     protect_request(&root, &result, &mut inputs)?;
                     protect(output, &inputs, None)?;
                     return Ok((0, result));
@@ -731,6 +961,13 @@ fn run(args: &Arguments) -> Result<(i32, Value)> {
                 if matches!(command, "loop-checkpoint" | "loop-read") {
                     let request = read_json(Path::new(args.required("request")?))?;
                     crate::workflow::validate_request(&request)?;
+                    if command == "loop-read" && output.is_some() {
+                        if request.get("cache").is_some() {
+                            inputs.extend(crate::context_cache::protected_paths(&root, &request)?);
+                        } else {
+                            protect_workspace_inputs(&root, allium_binary, &mut inputs)?;
+                        }
+                    }
                     protect_request(&root, &request, &mut inputs)?;
                     protect(output, &inputs, None)?;
                     let result = if command == "loop-checkpoint" {
@@ -1073,7 +1310,9 @@ fn run(args: &Arguments) -> Result<(i32, Value)> {
                 inputs.insert(resolve(&repo.join(s(&configuration["manifest"])))?);
                 inputs.insert(resolve(&repo.join(crate::git_registry::MARKER))?);
                 inputs.insert(resolve(&repo.join(crate::review::FILE))?);
-                if output.is_some() { protect_snapshot_review(&repo, candidate.snapshot.path(), &mut inputs)?; }
+                if output.is_some() {
+                    protect_snapshot_review(&repo, candidate.snapshot.path(), &mut inputs)?;
+                }
                 for target in a(&candidate.targets) {
                     for artifact in a(&target["artifacts"]) {
                         let path = Path::new(s(&target["cwd"])).join(s(artifact));
@@ -1091,7 +1330,8 @@ fn run(args: &Arguments) -> Result<(i32, Value)> {
             if output.is_some() {
                 inputs.extend(crate::review::protected_paths(&repo, None)?);
                 if command != "git-init" {
-                    let accepted = crate::git_registry::snapshot(&repo, s(&configuration["accepted_ref"]))?;
+                    let accepted =
+                        crate::git_registry::snapshot(&repo, s(&configuration["accepted_ref"]))?;
                     protect_snapshot_review(&repo, accepted.path(), &mut inputs)?;
                 }
             }
@@ -1217,8 +1457,25 @@ pub fn execute(argv: &[String]) -> (i32, String, String) {
         .iter()
         .any(|arg| matches!(arg.as_str(), "--help" | "-h"))
     {
-        return (0, "Allium-only authoring, native graph queries, workspace discovery and Git adoption.\nCommands: allium-lower, lower, module-check, module-graph, graph, graph-check, trace, context, context-read, context-check, workspace-init, discover, workspace-view, workspace-graph, loop-prepare, loop-read, loop-checkpoint, loop-ingest, loop-check, requirements, verify, check, plan, review-init, review-record, review-baseline, review-check, git-init, git-show, git-propose, git-verify, git-review, git-adopt, git-graph, work-create, work-show, work-status, work-launch, work-resume, work-cancel, work-hold, work-release, work-recover, work-candidate, work-complete, demo.\n".to_string(), String::new());
+        return (0, "Allium-driven development with explicit evidence and Git adoption.\nEveryday: init, status, run, query, complete. Use --root DIR and --input JSON where needed.\nAuthority: authority --root DIR --check. Advanced records: core OP --store DIR --input JSON.\nAdvanced commands: authority, allium-lower, lower, module-check, module-graph, graph, graph-check, trace, context, context-read, context-check, workspace-init, discover, workspace-view, workspace-graph, loop-prepare, loop-read, loop-checkpoint, loop-ingest, loop-check, requirements, verify, check, plan, review-init, review-record, review-baseline, review-check, git-init, git-show, git-propose, git-verify, git-review, git-adopt, git-graph, work-create, work-show, work-status, work-launch, work-resume, work-cancel, work-hold, work-release, work-recover, work-candidate, work-complete, demo.\n".to_string(), String::new());
     }
+    let normalized;
+    let argv = if argv.first().is_some_and(|v| v == "core")
+        && argv.get(1).is_some_and(|v| !v.starts_with('-'))
+    {
+        normalized = [
+            vec![
+                "core".to_string(),
+                "--operation".to_string(),
+                argv[1].clone(),
+            ],
+            argv[2..].to_vec(),
+        ]
+        .concat();
+        normalized.as_slice()
+    } else {
+        argv
+    };
     match parse(argv).and_then(|args| {
         let (code, result) = run(&args)?;
         if let Some(output) = args.get("output").filter(|_| args.command != "demo") {

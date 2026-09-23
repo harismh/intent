@@ -6,8 +6,8 @@ from decimal import Decimal, localcontext
 
 def money(amount, currency='USD'):
     value = Decimal(amount)
-    if not value.is_finite() or value < 0 or not currency:
-        raise ValueError('Money requires a finite nonnegative amount and currency')
+    if not value.is_finite() or value < 0 or not isinstance(currency, str):
+        raise ValueError('Money requires a finite nonnegative amount and a string currency')
     return {'amount': str(value), 'currency': currency}
 
 

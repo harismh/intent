@@ -1,0 +1,35 @@
+{
+  "schema": "intent-rebuild-trial-review/1",
+  "scope": "disposable-application-trial",
+  "verdict": "approved",
+  "reviewer": {
+    "kind": "agent",
+    "id": "/root/allium_review_rebuild"
+  },
+  "test_author": "/root/allium_propagate_rebuild",
+  "baseline_source_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+  "runner_sha256": "e742e94426f5de808a8483ae7b6090a576fa0396492c8136fce768e9b95bf3d4",
+  "input_sha256": {
+    "tests/work_execution_support.py": "e49e51744f93cb3c3220a05d7e1981663a8717907ce16c5ba4e8f3e1caa7d5f8",
+    "tests/work_execution_host_fixture.py": "545700bfcb39e38b307cd9989cd9473f14d66af0134247fdd9f9913bebdadcf3"
+  },
+  "supersedes_runner_pin_in": "application-trial-review-01.json",
+  "checks": [
+    {
+      "name": "behavioral_assertions_preserved",
+      "result": "pass",
+      "evidence": "Direct diff against retained exact v1 SHA25fdb332d4bbfac8dab79fd95589de6f8d55d774d14a1683639ff12b07a400e2 changes only owned-background bookkeeping and failure-path diagnostic capture. No assertion, timing threshold for product behavior, setup, source, or expected result changes."
+    },
+    {
+      "name": "bounded_actual_failed_launch_capture",
+      "result": "pass",
+      "evidence": "The single unreported owned Popen invocation is cleared after actual result recording. Failure cleanup captures only an already-exited child with a2-second pipe collection bound, preserving actual return code and bytes. Still-running or uncollectable completion is explicitly unknown/error, without a new signal or inferred result."
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "The original trial design review's application, identity, host and measurement limits still apply.",
+    "Trial01/02 remain failed historical observations and are not relabelled by improved diagnostics.",
+    "Approval of the runner is distinct from execution and convergence."
+  ]
+}

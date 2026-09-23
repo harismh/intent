@@ -1,0 +1,40 @@
+{
+  "schema": "intent-rebuild-trial-review/1",
+  "scope": "disposable-application-trial",
+  "verdict": "approved",
+  "reviewer": {
+    "kind": "agent",
+    "id": "/root/allium_review_rebuild"
+  },
+  "test_author": "/root/allium_propagate_rebuild",
+  "baseline_source_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+  "runner_sha256": "73acaca6560c0e82988070e929ed06f46619bde76095965451d64237cd662b9a",
+  "input_sha256": {
+    "tests/work_execution_support.py": "e49e51744f93cb3c3220a05d7e1981663a8717907ce16c5ba4e8f3e1caa7d5f8",
+    "tests/work_execution_host_fixture.py": "545700bfcb39e38b307cd9989cd9473f14d66af0134247fdd9f9913bebdadcf3"
+  },
+  "supersedes_runner_pin_in": "application-trial-diagnostics-amendment-02.json",
+  "checks": [
+    {
+      "name": "current_design_prerequisite",
+      "result": "pass",
+      "evidence": "The explicit new currency decision changes the canonical baseline. Before the intended valid first work launch, the trial now captures and reviews that current basis including both actual currency assertion files. The original trial03 report independently retains the legitimate decisions:trial-currency-policy stale diagnostic; this setup repair does not relabel it a runtime defect."
+    },
+    {
+      "name": "prior_behavior_preserved",
+      "result": "pass",
+      "evidence": "The existing final baseline+exact review-successor sequence is extracted unchanged into refresh_design(summary), called once additionally before first work. Direct diff changes no product assertion, readiness threshold, process signal, requirement-change stale-continuation check or exact final adoption/completion expectation."
+    },
+    {
+      "name": "honest_intervention",
+      "result": "pass",
+      "evidence": "The extra explicit review is recorded as a scripted intervention. The unrelated false correcting-commit staleness remains an implementation finding; this setup change cannot satisfy or mask it."
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "The original trial design's deterministic-host, locally asserted identity and unknown human/token measurement limits remain.",
+    "Trial03 remains failed; a fresh unchanged-binary run must establish the repaired full sequence.",
+    "Design approval only; it does not declare application convergence."
+  ]
+}

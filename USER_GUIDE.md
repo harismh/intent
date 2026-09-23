@@ -49,6 +49,110 @@ test runners still invoke Rust, and example targets may use any language.
 A missing native executable produces a setup error. The launcher does not build,
 download, or switch engines automatically.
 
+## The everyday evidence workflow
+
+Use `workspace-init` for new Allium folders, then `init` once to add a tracked
+local evidence store. Existing projects keep their native folder layout.
+
+```sh
+bin/intent init --root /path/to/project --project project.json
+bin/intent status --root /path/to/project
+```
+
+Commit `intent-records/` with the source it describes. Its records, captured command
+output and history are immutable; an explicit successor changes the current state.
+`.intent/cache/` is disposable derived reading data. Recreate a stale context with
+`loop-prepare`; do not edit cached bodies. See [the transport guide](REBUILD.md) for
+complete request shapes and [authority ownership](AUTHORITY.md) for source owners.
+
+| Everyday command | Purpose |
+| --- | --- |
+| `init --root DIR [--project FILE]` | Establish the local record authority, including before targets exist. |
+| `status --root DIR [--input JSON]` | Inspect current records or explain a selected implementation gate. |
+| `run --root DIR --input JSON` | Retain a real command invocation, output, exit, timing and supported native counts. |
+| `query --root DIR --input JSON` | Read a bounded question against an immutable retained snapshot. |
+| `complete --root DIR --input JSON` | Validate the deliverable required by the task's declared purpose. |
+
+For example, save a run request inside your project:
+
+```json
+{
+  "id": "money-tests-1",
+  "subject": "money.value",
+  "target": "python",
+  "argv": ["python3", "-B", "-m", "unittest", "-v"],
+  "cwd": ".",
+  "timeout_ms": 30000,
+  "adapter": "unittest",
+  "inputs": [{"kind": "test", "key": "money-tests", "path": "test_money.py"}]
+}
+```
+
+Run it with `bin/intent run --root /path/to/project --input /path/to/run.json`.
+Choose IDs, paths and the adapter for your actual project. A retained failed run
+is a successful recording operation, so inspect `record.data.outcome`; the core
+command's exit status alone does not mean the tests passed. Unknown counts remain
+unknown. `exit_status` captures arbitrary commands but cannot supply mapped test
+coverage. The native Cargo count/case adapter is deferred; capture Cargo commands
+with `exit_status`. Core `run` supports only `unittest` and `exit_status`; use
+`verify` with a target manifest for the `intent_json` request/response protocol.
+
+For mapped application verification, use `intent-targets/3` with
+`runner: {"adapter":"unittest","timeout_ms":30000}` and explicit native `cases`
+on each reviewed check. `verify` matches the actual verbose unittest identities
+to those cases. Missing, duplicate or skipped required cases block coverage even
+when aggregate counts or process exit appear successful. `intent_json` retains
+the established request/response adapter; version-two manifests retain their
+original ten-second limit. Execution configuration is part of evidence freshness.
+
+Record requirements, questions, decisions and reviews with `core record`; open
+or dispose of findings with `core finding`. These use `--store
+/path/to/project/intent-records --input JSON`. A green rerun never closes a finding.
+Resolution needs a correcting change, current scoped command evidence and an
+implementation review naming that finding. An intentional behavior change also
+needs an explicit intent decision. Normal loop entry, managed continuation and
+Git adoption consume the same durable findings. Deleting their store cannot clear
+a hold already retained by the Git authority.
+
+Tasks refer to requirements, findings and dependencies without copying their prose.
+Elicitation completes with its decision or retained question, review with its review, and experiment
+with its observed run. Delivery binds an immutable work definition and completes
+only against the matching `accepted:<basis-id>` after explicit Git adoption.
+`core task-cancel` records cancellation without certifying completion or stopping
+an agent process; use `work-cancel` for host cancellation.
+
+To query, first retain a snapshot with `core snapshot --input JSON` (an empty
+object selects the initialized authority). Use the returned snapshot ID in
+`query` with a question kind (`findings`, `blockers`, `evidence` or `changes`),
+scope and byte budget. Follow its cursor until complete. An old snapshot remains
+historically repeatable; inspect the separately reported currentness before acting.
+
+## Agent sequence with the rebuilt core
+
+1. Discover the relevant Allium closure. Before targets exist, use
+   `loop-prepare --phase elicit` with a goal, slug and focus; omit `--target`.
+2. Run the pinned Allium skill's routing and phases. Retain questions and decisions
+   when requirements need judgment. The harness does not add a second phase router.
+3. Propagate tests and have a distinct reviewer inspect expected values, coverage,
+   observations and unresolved judgment. Capture the complete canonical baseline.
+4. Implement the reviewed slice. Capture actual runs and open durable findings for
+   counterexamples. Test-design freshness excludes implementation bodies; final
+   behavioral evidence includes them. A broad review must be wholly current before
+   any narrower part is reused.
+5. Submit validated phase artifacts with `core phase`, linked to their actual run.
+   `core projection` generates retained ledger, trace and report bodies. The records
+   distinguish submitted results from evidence that a particular agent ran.
+6. Complete weed and independent witness, then use the existing exact Git
+   review/adoption commands. Continue an interrupted host only after process
+   cessation is established; an uncertain observation keeps the fence closed.
+
+When relocating source, move it and update imports/project entries first. Then
+`core identity` validates the retained definition basis and repairs the explicit
+identity mapping. Changed meaning, collisions and stale old locators are rejected.
+It does not infer equivalence from similar names. Reading contexts become stale
+when source navigation changes even when the behavioral identity is preserved.
+
+
 ## First run: inspect the billing specification
 
 Run these from the repository root. Keep the same shell so `RUN_DIR` is available
@@ -113,7 +217,7 @@ not adopt anything in your current checkout. Choose a fresh output directory.
 | `implementations/` or your existing source layout | Target code and ordinary tests in their own languages. |
 | `targets.json` | Runner commands, declared artifacts, bindings and reviewed test mappings. |
 | `decisions/` | Explanations and decisions useful to people finding their way around. |
-| `review-governance.json` | Durable requirements, decisions, baselines and reviews when enabled. |
+| `review-governance.json` | Checked compatibility projection after `intent init`; use review commands rather than editing it. |
 | `.allium-loop/` | The agent loop's local ledger, trace and witness artifacts. |
 
 Generated modules, graphs, context packets and evidence are outputs. Change the
@@ -255,7 +359,9 @@ immediately after preparation is not a shortcut to a PASS. See
 
 ### Enforce requirements and test review
 
-Opt in with `review-init --root WORKSPACE`. This creates the governance store;
+Opt in with `review-init --root WORKSPACE`. After `intent init`, these commands
+write through the canonical record authority and maintain a checked compatibility
+projection. One core test review can satisfy the same implementation gate;
 it does not approve tests. Use `review-record` to append requirement, decision,
 baseline and review records with the store's current `--expected` fingerprint.
 
@@ -292,7 +398,17 @@ bin/intent work-resume --repository REPO --work WORK_ID --from-attempt STOPPED_I
 `work-launch` supervises in the foreground. Inspect from another terminal.
 `work-resume` reuses the exact saved session and worktree after the predecessor
 is proven stopped. `work-recover` reconciles observations without launching.
-Live or uncertain attempts block another invocation.
+Live or uncertain attempts block another invocation. Attempt IDs are unique across
+the entire authority, including different work items. Implementation launch and
+resume also compare the work's requirement revisions with the current heads in
+both the owning repository and its worktree. If a requirement advances, create
+a new work definition on the reviewed current basis; keep the old work as history.
+
+Current applicable adverse reviews and blocking decisions in the owning authority
+also stop implementation continuation. The diagnostic identifies the record that
+needs resolution. Their applicability uses the worktree's own scope and inputs;
+an unrelated judgment or a test edit confined to the owning checkout does not
+replace the worktree's reviewed basis.
 
 Use `work-hold` for work awaiting an explicit human resolution; `work-release`
 records that resolution without launching. `work-cancel` is terminal for the
@@ -331,6 +447,8 @@ new attempt; an old attempt cannot be replayed.
 
 | Job | Commands |
 | --- | --- |
+| Retain everyday evidence | `init`, `status`, `run`, `query`, `complete`, `core` |
+| Check canonical ownership | `authority --root DIR --check` |
 | Set up and find a workspace | `workspace-init`, `discover`, `workspace-view` |
 | Read Allium as structured data | `lower` / `allium-lower`, `module-check`, `module-graph`, `requirements` |
 | Run checks and find remaining work | `verify`, `check`, `plan` |
@@ -357,11 +475,14 @@ or control artifacts is rejected.
 | Uncovered obligations or stale test mappings | Review the source-to-test reconciliation and update the approved mappings. |
 | Stale evidence, packet or receipt | Regenerate it against the current inputs; retain the old observation as history. |
 | Implementation review gate blocked | Resolve scoped decisions and retain a current independent baseline approval. |
+| Work requirement changed | Create a new work definition for the current reviewed requirement revisions. |
+| Work authority judgment blocks continuation | Resolve the identified applicable review or decision through its owning record interface. |
 | Stale expected revision or fence | Read current state before deciding whether the operation still applies. |
 | Host status uncertain | Inspect retained logs and use recovery; establish cessation before attempting resume. |
 | Tests pass but choices remain unselected | Review alternatives and make an explicit adoption decision. |
 
-Exit **0** means the requested operation completed; inspection may still show
+Core recording uses exit **0** for a retained observation even when its run failed; inspect the recorded outcome.
+Exit **0** otherwise means the requested operation completed; inspection may still show
 remaining work. Exit **1** means an observed incomplete, stale, failed or blocked
 operation. Exit **2** means invalid input, setup/tooling failure or an unsafe
 output path. Read the JSON diagnostic as well as the exit status.
@@ -376,18 +497,18 @@ need Python 3.11+ and Node.js 18+ for the existing harness suite and its fixture
 These are development dependencies. Use a fresh output filename:
 
 ```sh
-python3 tests/run_rust_only_promotion.py \
-  --manifest reports/bootstrap-cleanup/profile-v1/conformance.json \
-  --binary .tools/intent/bin/intent --scope full \
-  --output "$RUN_DIR/harness-conformance.json"
+cargo test --locked --manifest-path native/Cargo.toml
+python3 reports/rebuild/test-design/run_legacy.py \
+  --binary native/target/debug/intent \
+  --approval reports/rebuild/reviews/legacy-runner-review-02.json \
+  --output "$RUN_DIR/original205.json"
 ```
 
-Python orchestrates these tests; the harness operations execute in Rust. The
-reviewed current profile preserves all 205 native cases and records the setup
-and guide evolution. Use `--scope prior` or `--scope promotion` to run a focused subset, and
-`--list` to inspect the inventory without claiming a test pass. Earlier frozen
-runners remain historical profiles, with their original paths and assumptions;
-use the current runner for this distribution.
+The native tests cover the rebuilt core. Python is only a contributor runner for
+the unchanged 205 historical counterexamples. The reviewed runner pins their
+test inputs to the Git checkpoint and requires every selected test to execute;
+old document freeze chains remain historical evidence. Use `--list` to inspect
+the preserved inventory and `--test FULL_TEST_ID` for an explicit subset.
 
 The bootstrap's separate Rust boundary tests need no Python:
 

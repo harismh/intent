@@ -1,0 +1,38 @@
+{
+  "schema": "intent-rebuild-test-review/1",
+  "scope": "canonical-review-dependencies-and-exact-pair-gates",
+  "verdict": "approved",
+  "reviewer": {"kind": "agent", "id": "/root/allium_review_rebuild"},
+  "test_author": "/root/allium_propagate_rebuild",
+  "baseline_source_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+  "reviewed_files": {
+    "native/tests/rebuild_dependencies.rs": "262b5ab470686f3e7419afd10eec0e087da4acf44eb2b51a9ce2ca5ea5271903",
+    "native/tests/rebuild_support.rs": "8d2ef3dc72b60979675ff4089fd1011939595791877bcf797772a198b68fd4dc",
+    "tests/test_review_governance.py": "87a2a1307142b4f78430bcdbf0d21b9212f1b85bf41e2303057225c4231def4b",
+    "REBUILD.md": "a9e60e465af251da8fc8cfa01d159305f48a4763440d1306609a2acdafb6a00d",
+    "specs/harness/rebuild/core.allium": "55d941ecb504639fbf52c44642066db1b926b53f6ee27aaaeae5ba09f46e25d6"
+  },
+  "test_cases": [
+    "canonical_review_captures_mandatory_dependencies_and_ignores_unrelated_guide_and_implementation_edits",
+    "stale_broad_review_cannot_supply_narrow_coverage_but_independent_current_narrow_review_can",
+    "common_gate_combines_exact_subject_target_pairs_without_inventing_cross_product_support"
+  ],
+  "source_to_test": [
+    {"source": "MethodOwnsMandatoryInputs; ThreeFreshnessBoundaries", "assertions": "An empty caller input list still captures canonical definition, test and runner inputs from the real retained review baseline. Normal gate access remains permitted after unrelated guide and implementation edits but is blocked with the actual assertion-file diagnostic after a reviewed test change."},
+    {"source": "SpecificClaimPolicies", "assertions": "A current broad Python/JavaScript review supports Python. Changing its JavaScript test input prevents narrow reuse and identifies that stale file. A fresh independently scoped Python baseline then supplies valid support despite the retained stale broad review."},
+    {"source": "SpecificClaimPolicies; GateRequest.scope", "assertions": "Two current disjoint subject-target pairs compose positively. Crossing their subjects and targets cannot fabricate support for either missing pair and yields diagnostics."}
+  ],
+  "checks": [
+    {"name": "expectations", "result": "pass", "evidence": "The distinctions are explicit canonical prose, including whole-broad-claim currentness before narrow reuse and implementation exclusion from test-design inputs."},
+    {"name": "coverage", "result": "pass", "evidence": "Mandatory capture, retained current approval, irrelevant edit, relevant assertion edit, broad current/stale/narrow replacement and exact-pair positive/negative controls discriminate the named policies."},
+    {"name": "observation", "result": "pass", "evidence": "The unchanged public-process review helper creates canonical requirements/baselines/reviews; new core record and gate operations are actual Rust subprocesses. A caught fixture bug was corrected to baseline.inputs.test_author, matching existing authoritative transport. No product result was weakened or synthesized."},
+    {"name": "judgment", "result": "pass", "evidence": "The fixture explicitly labels review identities and source-to-assertion metadata synthetic. It tests enforcement, not independent review authenticity or domain coverage completeness."}
+  ],
+  "findings": [],
+  "limits": [
+    "The native implementation must still be reviewed for a shared typed evaluator rather than fabricated input tags plus an unrelated legacy gate. These black-box assertions alone cannot establish internal architecture.",
+    "The tests sample definition/test/runner mandatory inputs and use complete real baselines; they do not enumerate all requirement/decision/configuration/tool/cwd mutation cases or prove arbitrary external dependency completeness.",
+    "Accepted policy floors, later nonapproved heads, candidate record deletion, alternate stores and work continuation remain retained-test or dedicated integration obligations.",
+    "Source-reviewed only; no execution result is asserted here."
+  ]
+}

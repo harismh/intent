@@ -367,7 +367,6 @@ pub fn read(
         "Compact packet differs from its pinned graph query",
     )?;
     check(!resource.trim().is_empty(), "Expected a retrieval resource")?;
-    let mut characters = None;
     let data = match resource {
         "index" => index_for(&sliced),
         "scope" | "edges" | "frontier" => sliced[resource].clone(),
@@ -379,15 +378,36 @@ pub fn read(
                 .ok_or_else(|| {
                     IntentError::new("invalid_retrieval", "Node is outside the selected context")
                 })?;
-            characters = Some(literal_json(node).chars().collect::<Vec<_>>());
-            Value::Null
+            node.clone()
         }
     };
-    let total = characters.as_ref().map_or_else(|| a(&data).len(), Vec::len);
+    read_data(
+        packet,
+        resource,
+        cursor,
+        max_bytes,
+        &data,
+        resource.starts_with("node:"),
+    )
+}
+
+/// Page one exact selected resource after its producing authority validated it.
+pub(crate) fn read_data(
+    packet: &Value,
+    resource: &str,
+    cursor: Option<&str>,
+    max_bytes: usize,
+    data: &Value,
+    is_node: bool,
+) -> Result<Value> {
+    budget(&json!(max_bytes))?;
+    validate_packet(packet)?;
+    let characters = is_node.then(|| literal_json(data).chars().collect::<Vec<_>>());
+    let total = characters.as_ref().map_or_else(|| a(data).len(), Vec::len);
     let start = position(cursor, &packet["query_id"], resource, total)?;
     fit(
         |end| {
-            let mut page = json!({"schema":"intent-context-page/1","packet_id":packet["id"],"query_id":packet["query_id"],"graph_fingerprint":graph["fingerprint"],"resource":resource,"max_bytes":max_bytes,
+            let mut page = json!({"schema":"intent-context-page/1","packet_id":packet["id"],"query_id":packet["query_id"],"graph_fingerprint":packet["graph_fingerprint"],"resource":resource,"max_bytes":max_bytes,
             "encoding":if characters.is_some(){"json-text"}else{"json-items"},"offset":start,"total":total,"next_cursor":if end<total{json!(cursor_for(&packet["query_id"],resource,end))}else{Value::Null}});
             if let Some(chars) = &characters {
                 page["text"] = json!(chars[start..end].iter().collect::<String>());

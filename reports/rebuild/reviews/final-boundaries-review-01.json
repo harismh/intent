@@ -1,0 +1,38 @@
+{
+  "schema": "intent-rebuild-test-review/1",
+  "scope": "alternate-store-output-and-native-governance-git-entry",
+  "verdict": "approved",
+  "reviewer": {
+    "kind": "agent",
+    "id": "/root/allium_review_rebuild"
+  },
+  "test_author": "/root/allium_propagate_rebuild",
+  "baseline_source_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+  "reviewed_files": {
+    "native/tests/rebuild_final_boundaries.rs": "d5dc314b31074c535aeb9ea1688261721c7011daf232f0fc62e3f757dbf0f785",
+    "native/tests/rebuild_support.rs": "8d2ef3dc72b60979675ff4089fd1011939595791877bcf797772a198b68fd4dc"
+  },
+  "checks": [
+    {
+      "name": "authority_root_output_protection",
+      "result": "pass",
+      "evidence": "External store names the actual billing root; genuine outside status output succeeds. Source, project, target manifest, tests and implementation output destinations reject with exact original bytes preserved."
+    },
+    {
+      "name": "selected_executor_before_effects",
+      "result": "pass",
+      "evidence": "A controlled executable and its symlink cannot be the run output; both reject with structured diagnostics before the real marker side effect. An independent output file succeeds and records the actual command result."
+    },
+    {
+      "name": "native_only_git_governance",
+      "result": "pass",
+      "evidence": "No-core/no-file candidate reaches ready-for-decision. Native source-linked requirements without the legacy file then require a design review, despite actual unchanged22 passing mapped tests. Both Git review and adoption must name review_required, retain exact refs and create no compatibility file."
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "Design approval does not assert execution or re-observe the implementation repairs.",
+    "Selected-executor PATH resolution is not covered by this version; a separate narrow amendment is in preparation.",
+    "The first negative's body preservation and marker prove the relevant before-effect boundary; the suite does not enumerate every possible filesystem alias."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "intent-rebuild-test-review/1",
+  "scope": "exact-delivery-completion-and-authority-finding-continuation",
+  "verdict": "approved",
+  "reviewer": {"kind": "agent", "id": "/root/allium_review_rebuild"},
+  "test_author": "/root/allium_propagate_rebuild",
+  "baseline_source_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+  "reviewed_files": {
+    "native/tests/rebuild_delivery.rs": "c389ba732cb2eb037b41a7c581c47b35a763e5da4d7354ccafd98ac6fcd5fe42",
+    "native/tests/rebuild_support.rs": "8d2ef3dc72b60979675ff4089fd1011939595791877bcf797772a198b68fd4dc",
+    "tests/work_execution_support.py": "e49e51744f93cb3c3220a05d7e1981663a8717907ce16c5ba4e8f3e1caa7d5f8",
+    "tests/work_execution_host_fixture.py": "545700bfcb39e38b307cd9989cd9473f14d66af0134247fdd9f9913bebdadcf3",
+    "REBUILD.md": "007e79b4c2d0841641376786e231a94b328f06e411a5505d5edc1f9a62823150",
+    "specs/harness/rebuild/core.allium": "55d941ecb504639fbf52c44642066db1b926b53f6ee27aaaeae5ba09f46e25d6"
+  },
+  "test_cases": [
+    "delivery_task_requires_the_actual_matching_git_acceptance_for_its_bound_work",
+    "existing_work_continuation_rechecks_durable_authority_findings_before_host_delivery"
+  ],
+  "source_to_test": [
+    {"source": "CompletionMatchesPurpose; PreserveExactGitAdoption", "assertions": "A real work definition and candidate are bound to a core delivery task. Two actual accepted decisions have the same behavior/scope but distinct source candidates. The earlier acceptance is rejected; the matching later decision completes the task. Task completion does not advance accepted authority and cannot repeat."},
+    {"source": "ExistingWorkflowUsesTheSameCore; PreserveHostFencing; FindingsOutliveRuns", "assertions": "Actual first and resumed host processes receive nonempty goal input, and the second receives the exact recorded session. An actual scoped empty-currency failure is then retained in authority despite green existing target checks. Third continuation is blocked by the named finding before host input delivery, current attempt and workspace head remain unchanged, and existing rejection-preservation checks retain authority/control artifacts."}
+  ],
+  "checks": [
+    {"name": "expectations", "result": "pass", "evidence": "Exact candidate acceptance, purpose completion and current continuation gates follow explicit canonical prose. Currency discrepancy is intentionally injected into a temporary application fixture and independently exercised with a USD control; current maintained code is not required to retain the bug."},
+    {"name": "coverage", "result": "pass", "evidence": "Real matching delivery plus valid first/resumed host controls distinguish specific acceptance/finding blockers from rejecting all operations. Same-scope wrong acceptance is stronger than a random missing ID. The no-third-capture negative has actual first/second capture positives."},
+    {"name": "observation", "result": "pass", "evidence": "Inspected new scenario code and unchanged PublicWorkFixture/host helpers. They use actual binary/Git/process boundaries and retained files, not private implementation imports or successful-output substitution. Existing reject helper compares authority/ref/index/checkout/control observations; cleanup affects only owned temporary fixture children after assertions."},
+    {"name": "judgment", "result": "pass", "evidence": "Review identities, adopted decision reasons and host protocol behavior are explicitly synthetic local fixtures. A real process exercises the host protocol; it is not an actual model invocation or autonomous product delivery trial."}
+  ],
+  "findings": [],
+  "limits": [
+    "Requires local process census/ownership observation and Git/worktree capability. Permission denial or unsupported host observation is an environment limit, not semantic red.",
+    "The ordinary work prerequisite is independently completed through its retained boundary before core task completion. Reuse of its exact predicate is valid, but this slice does not establish all delivery scope/configuration/fence/lineage variants without the original retained tests.",
+    "Accepted-hold deletion/alternate-store attempts, supported finding resolution followed by successful continuation, cancellation during a live host and abrupt-loss uncertainty remain separate retained/dedicated evidence.",
+    "This synthetic injected currency discrepancy does not replace the maintained assessment defect's actual correction/resolution record or the independent application/operator release trial.",
+    "Source-reviewed only; product execution remains separate evidence."
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "accepted_ref": "refs/heads/intent-accepted",
+  "backend": "git",
+  "basis_id": "e036b42cb719653062ce6526375ff033343bde55",
+  "repository": "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-work-conformance-26yguf_z/repository",
+  "source_commit": "34fa0cdfe43d1d6de256bdace422076897b5f1c7"
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "intent-rebuild-test-review/1",
+  "scope": "core-snapshot-query-and-declared-input-currentness",
+  "verdict": "approved",
+  "reviewer": {"kind": "agent", "id": "/root/allium_review_rebuild"},
+  "test_author": "/root/allium_propagate_rebuild",
+  "baseline_source_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+  "reviewed_files": {
+    "native/tests/rebuild_queries.rs": "fadf9fd1f37c9fb942fad13dc05a12e59d1164b4b8be807c905372bb30b0bbe3",
+    "native/tests/rebuild_support.rs": "8d2ef3dc72b60979675ff4089fd1011939595791877bcf797772a198b68fd4dc",
+    "REBUILD.md": "a9e60e465af251da8fc8cfa01d159305f48a4763440d1306609a2acdafb6a00d",
+    "specs/harness/rebuild/core.allium": "55d941ecb504639fbf52c44642066db1b926b53f6ee27aaaeae5ba09f46e25d6"
+  },
+  "test_cases": [
+    "evidence_currentness_is_scoped_and_historical_snapshot_queries_repeat_after_live_edits",
+    "finding_queries_preserve_exact_scope_bounded_progress_and_cursor_identity"
+  ],
+  "source_to_test": [
+    {"source": "ThreeFreshnessBoundaries; ValidatedSnapshotCache", "assertions": "A real native observation is current initially and after an unrelated guide edit. Changed implementation or assertion inputs stale the observation in a fresh snapshot. Historical query bytes remain unchanged, and the original observation record is not rewritten. Identical inputs reuse snapshot identity."},
+    {"source": "QuestionsAndDeliveryFrontier", "assertions": "Twelve exact retained finding records are delivered once each through bounded advancing pages; counts and terminal state agree with the independently retained fixture set. Selection excludes unrelated scope. Foreign, malformed and different-snapshot cursors fail with structured errors; too-small budget fails. Changes identify the exact newly authored successor revision."},
+    {"source": "FindingReport.observed_inputs; FindingsOutliveRuns", "assertions": "The standalone finding fixture pins an exact test input from the same observed command. Canonical observed revisions are InputReferences, not exclusively Allium definition hashes. Full observed evidence inputs remain retained."}
+  ],
+  "checks": [
+    {"name": "expectations", "result": "pass", "evidence": "Historical-versus-current behavior, exact finding items and cursor/byte semantics follow explicit canonical prose and the fixed query wire. No candidate helper computes expected currentness."},
+    {"name": "coverage", "result": "pass", "evidence": "Real positive current evidence, unrelated-edit control, separate implementation/assertion invalidation, complete independently enumerated pagination and meaningful structured cursor negatives cover the named boundaries."},
+    {"name": "observation", "result": "pass", "evidence": "Public Rust binary subprocesses retain actual command output, record bytes and complete serialized page lengths. The paging fixture compares each returned finding against its exact opening response, not only IDs or self-reported totals."},
+    {"name": "judgment", "result": "pass", "evidence": "The deliberate 2+3=6 failing assertion merely generates a synthetic failure for pagination and is not a source-conformance oracle. Retaining a finding never certifies the merits of its prose. A standalone observed test digest does not let a project-bound producer omit mandatory definitions."}
+  ],
+  "findings": [],
+  "limits": [
+    "This slice tests declared standalone dependencies; it does not establish the completeness of method-owned project dependencies, broad-claim/pair composition, canonical policy changes, or review judgment currentness.",
+    "No claim is made that successful paging proves semantic understanding, or that trusted-store exact body lookup is scope-based access control.",
+    "Blocker query equivalence to ordinary gates, snapshot storage corruption and complete source/navigation freshness require other tests or implementation review.",
+    "Source-reviewed only; implementation execution remains separate evidence."
+  ]
+}

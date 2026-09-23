@@ -8,8 +8,9 @@ The service preserves its AST in a generated graph, tracks multiple implementati
 and records accepted revisions in Git. There is no second behavioral DSL or expression runtime.
 
 [The user's guide](USER_GUIDE.md) covers common commands and day-to-day agentic workflows.
+[Rebuild release notes](RELEASE_NOTES.md) describe the evidence core, migration, fixes, and validation.
 
-[The specification](SPEC.md) is the service contract. [Allium integration](ALLIUM_SPEC.md)
+[The specification](SPEC.md) is a generated view of the [canonical Allium service](specs/harness/service.allium). The [authority inventory](AUTHORITY.md) identifies behavioral owners and interfaces. The [rebuilt evidence core](REBUILD.md) adds durable findings, purpose-specific tasks, deterministic recording and shared currentness; its behavior is in [core.allium](specs/harness/rebuild/core.allium). [Allium integration](ALLIUM_SPEC.md)
 and [graph interfaces](GRAPH_SPEC.md) describe its implementation boundaries.
 The [Racket DSL exploration](DSL_EXPLORATION.md) compares optional organizational
 authoring, graph queries, and implementation generation against this design.
@@ -22,8 +23,9 @@ The [readiness and review trial](reports/test-review/README.md) retains independ
 counterexamples and red/green evidence.
 
 The optional [requirements and review governance profile](REVIEW_GOVERNANCE.md) retains
-requirement revisions, scoped decisions, test baselines and review records in
-`review-governance.json`. Its canonical behavior is specified in
+requirement revisions, scoped decisions, test baselines and review records. After
+`intent init`, `intent-records` owns these judgments and `review-governance.json`
+is its checked compatibility projection; core reviews need no duplicate approval. Its canonical behavior is specified in
 [review-governance.allium](specs/harness/review-governance.allium). Enabling the profile adds
 implementation-entry, witness-checkpoint and committed-adoption checks; preparatory
 elicitation, propagation and review remain available. Existing projects without the profile
@@ -44,6 +46,8 @@ adoption remain separate gates; host success alone does not complete work.
 | `catalog.json` | Organizational goals, alternative refinements, references to Allium behavior |
 | Target source and ordinary tests | Independent implementations and checks of the Allium specification |
 | `targets.json` | Commands, artifact fingerprints, bindings, and reviewed test-to-Allium mappings |
+| `intent-records/` | Tracked requirements, decisions, findings, command observations, task and phase history |
+| `.intent/cache/` | Disposable immutable context manifests and shared bodies for bounded reads |
 | Git adoption decisions | Which candidate interpretation and implementation revision is accepted |
 
 Catalogs and manifests contain no executable expectations. The graph, test plans, evidence,
@@ -190,13 +194,12 @@ bin/intent check --project examples/billing/project.json --manifest examples/bil
 bin/intent demo --output /tmp/intent-allium-demo
 ```
 
-The [current conformance profile](reports/bootstrap-cleanup/profile-v1/conformance.json)
-preserves the 205 cases from the [Rust-only promotion](reports/rust-only-promotion/),
-including all 196 earlier case bodies and identities. Pass it with the runner's `--manifest`
-option; the [user guide](USER_GUIDE.md#check-changes-to-the-harness-itself) gives the command.
-Python runners and the test-only
-RPC facade execute the native engine. Earlier runners and frozen manifests retain their
-original scope and hashes; they are historical evidence, not interchangeable current baselines.
+The native rebuild tests run with `cargo test --locked --manifest-path native/Cargo.toml`.
+The independently reviewed [regression runner](reports/rebuild/test-design/run_legacy.py)
+preserves all 205 original counterexamples against a narrow Git-pinned input inventory.
+Use the command in the [user guide](USER_GUIDE.md#check-changes-to-the-harness-itself).
+Python is contributor tooling for those tests; the installed product and setup remain Rust-only.
+Older conformance manifests retain their original scope and document hashes as historical evidence.
 
 The [migration report](reports/rust-migration/README.md) retains the reviewed baseline,
 staged native conformance and independent review. Its 102 cases include all 93 original

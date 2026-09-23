@@ -1,5 +1,20 @@
 # Harness contracts
 
+## Current behavioral authority
+
+[service.allium](service.allium) owns the service requirements;
+[SPEC.md](../../SPEC.md) is its generated reading view. The root
+[authority inventory](../../AUTHORITY.md) maps every active behavioral owner and
+its wire guides. [rebuild/core.allium](rebuild/core.allium) owns the shared evidence
+authority, findings, purpose-specific completion, recording, cached question
+queries and integration gates. [REBUILD.md](../../REBUILD.md) documents those
+interfaces and the checked legacy-governance projection.
+
+The [rebuild report](../../reports/rebuild/README.md) records current validation.
+Older migration freezes and case totals below remain historical evidence.
+The new contributor runner preserves the original205 case bodies without making
+historical migration manifests the ordinary authoring workflow.
+
 ## Current Rust-only runtime
 
 [rust-only-promotion.allium](rust-only-promotion.allium) is the current runtime and
@@ -49,7 +64,7 @@ migration scope and remain historical acceptance evidence.
 It is a process contract, not a second expression language or replacement service spec.
 It has no executable migration controller in the service; its gates are host review duties.
 
-The unchanged normative service requirements are in [SPEC.md](../../SPEC.md), with detail
+At that migration, normative service requirements were in [SPEC.md](../../SPEC.md), with detail
 in [ALLIUM_SPEC.md](../../ALLIUM_SPEC.md), [GRAPH_SPEC.md](../../GRAPH_SPEC.md),
 [RETRIEVAL_SPEC.md](../../RETRIEVAL_SPEC.md), [WORKSPACE_SPEC.md](../../WORKSPACE_SPEC.md)
 and [WORKFLOW_SPEC.md](../../WORKFLOW_SPEC.md). That migration's authorized source change permitted

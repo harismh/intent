@@ -1,0 +1,34 @@
+   Compiling intent-harness v0.8.0 (/Users/hareisu/Developer/intent-prototype/native)
+    Finished `test` profile [unoptimized] target(s) in 1.56s
+     Running tests/rebuild_authority.rs (native/target/debug/deps/rebuild_authority-1ecd923061c4c455)
+
+running 2 tests
+test source_inventory_accepts_exact_projection_and_detects_drift_without_rewriting ... FAILED
+test authority_rejects_missing_sources_duplicate_ownership_and_escaping_paths ... ok
+
+failures:
+
+---- source_inventory_accepts_exact_projection_and_detects_drift_without_rewriting stdout ----
+
+thread 'source_inventory_accepts_exact_projection_and_detects_drift_without_rewriting' (7346025) panicked at tests/rebuild_support.rs:57:9:
+assertion `left == right` failed: argv=["authority", "--root", "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-rebuild-authority-74209-1790040513147486000-1", "--check"]
+stdout=
+stderr={
+  "error": {
+    "code": "invalid_input",
+    "message": "Unknown command: authority",
+    "source": null
+  }
+}
+
+  left: Some(2)
+ right: Some(0)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    source_inventory_accepts_exact_projection_and_detects_drift_without_rewriting
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+error: test failed, to rerun pass `--test rebuild_authority`

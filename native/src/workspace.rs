@@ -16,6 +16,7 @@ const IGNORED: &[&str] = &[
     ".git",
     ".tools",
     ".intent",
+    "intent-records",
     ".allium-loop",
     ".venv",
     "venv",

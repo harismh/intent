@@ -753,26 +753,97 @@ fn validate_definition(authority: &Authority, store: &Store, d: &Value) -> Resul
                 .all(|id| a(&candidate.targets).iter().any(|t| t["id"] == *id)),
         "Unknown or unselected canonical focus/target",
     )?;
-    let reviews = crate::review::load(candidate.path())?.ok_or_else(|| {
-        IntentError::new(
-            "invalid_work_execution",
-            "Canonical requirement revisions are absent at the pinned base",
-        )
-    })?;
     for link in a(&d["requirements"]) {
         check(
-            a(&reviews.value["records"]).iter().any(|r| {
-                r["schema"] == "intent-requirement-revision/1"
-                    && r["id"] == link["id"]
-                    && r["fingerprint"] == link["revision"]
-            }),
+            crate::review::requirement_revision(
+                candidate.path(),
+                s(&link["id"]),
+                s(&link["revision"]),
+            )?,
             "Canonical requirement revision does not resolve at the pinned base",
         )?;
     }
     Ok(())
 }
 pub fn prepare(authority: &Authority, definition: &Value, root: &Path) -> Result<Value> {
+    let _execution = crate::execution_context::SnapshotAnchor::new(root, &authority.repo)?;
     let state = policy(authority, definition)?;
+    if definition["preparation_phase"] == "implementation" {
+        // An immutable work definition retains its original requirement basis.
+        // History remains valid, but a new launch cannot reuse it after either
+        // the owning authority or the actual workspace advances that head.
+        for (location, source) in [("authority", authority.repo.as_path()), ("workspace", root)] {
+            for link in a(&definition["requirements"]) {
+                let current = crate::review::current_record(
+                    source,
+                    "intent-requirement-revision/1",
+                    s(&link["id"]),
+                )?;
+                permitted(
+                    current["fingerprint"] == link["revision"],
+                    &format!(
+                        "Work requirement {} changed in {}: expected {}, current {}. Create a new work definition for the current reviewed requirement basis",
+                        s(&link["id"]), location, s(&link["revision"]), s(&current["fingerprint"])
+                    ),
+                )?;
+            }
+        }
+        let (_, _, graph, available_targets) = crate::workspace::load(
+            root,
+            Some(s(&state["configuration"]["project"])),
+            Some(s(&state["configuration"]["manifest"])),
+            None,
+        )?;
+        let mut subjects = BTreeSet::new();
+        for subject in a(&definition["focus"]) {
+            let node = a(&graph["nodes"])
+                .iter()
+                .find(|n| n["id"] == *subject)
+                .ok_or_else(|| {
+                    IntentError::new(
+                        "invalid_work_execution",
+                        "Work subject is absent from the selected canonical project",
+                    )
+                })?;
+            subjects.insert(s(subject).to_owned());
+            subjects.extend(a(&node["closure"]).iter().map(|v| s(v).to_owned()));
+        }
+        let subjects: Vec<_> = subjects.into_iter().collect();
+        let targets: Vec<_> = a(&definition["targets"])
+            .iter()
+            .map(|v| s(v).to_owned())
+            .collect();
+        let mut holds = crate::core::gate::scope_blockers(&authority.repo, &subjects, &targets)?;
+        holds.extend(crate::review::authority_holds(
+            &authority.repo,
+            root,
+            &graph,
+            &available_targets,
+            &definition["focus"],
+            &definition["targets"],
+        )?);
+        holds.extend(crate::core::gate::inherit_findings(
+            &authority.repo,
+            root,
+            &subjects,
+            &targets,
+        )?);
+        holds.extend(crate::core::gate::accepted_holds(
+            &authority.repo,
+            root,
+            &state,
+            &subjects,
+            &targets,
+        )?);
+        permitted(
+            holds.is_empty(),
+            &format!(
+                "Work authority findings or judgments block continuation: {}",
+                canonical(&json!(holds))
+            ),
+        )?;
+    }
+
     let goal=format!("Fulfil work {} using canonical requirement revisions {} and the declared acceptance in its immutable work definition. Follow the pinned Allium workflow.", s(&definition["id"]),canonical(&definition["requirements"]));
     let slug = format!("work-{}", &digest(&definition["id"])[..24]);
     let result = crate::workflow::prepare_selected(
@@ -796,7 +867,7 @@ pub fn prepare(authority: &Authority, definition: &Value, root: &Path) -> Result
     Ok(result)
 }
 
-fn completion(authority: &Authority, work: &Value, basis_id: &str) -> Result<Value> {
+pub(crate) fn completion(authority: &Authority, work: &Value, basis_id: &str) -> Result<Value> {
     let state = policy(authority, &work["definition"])?;
     full_commit(&authority.repo, basis_id)?;
     let mut cursor = s(&state["basis_id"]).to_string();

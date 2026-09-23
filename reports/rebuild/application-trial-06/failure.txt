@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/rebuild-2026-09-22/propagate/reports/rebuild/test-design/run_application_trial.py", line 336, in main
+    trial.launch("delivery", "first")
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hareisu/Developer/intent-prototype/tests/work_execution_support.py", line 415, in launch
+    return self.cli(*self.launch_args(identity, attempt, previous), code=code)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hareisu/Developer/intent-prototype/tests/work_execution_support.py", line 124, in cli
+    self.assertEqual(result.returncode, code,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+                     f"{args[0]} exit {result.returncode}: {result.stderr}{result.stdout}")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/case.py", line 925, in assertEqual
+    assertion_func(first, second, msg=msg)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/case.py", line 918, in _baseAssertEqual
+    raise self.failureException(msg)
+AssertionError: 2 != 0 : work-launch exit 2: {
+  "error": {
+    "code": "invalid_codex_host",
+    "message": "Attempt IDs are unique in this authority",
+    "source": null
+  }
+}
+

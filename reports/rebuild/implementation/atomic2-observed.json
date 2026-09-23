@@ -1,0 +1,23 @@
+{
+  "schema": "intent-rebuild-observed-tests/1",
+  "observed_at": "2026-09-22T02:35:27.562813+00:00",
+  "command": "cargo test --offline --target-dir /private/tmp/intent-rebuild-core-target --test rebuild_atomic -- --test-threads=1",
+  "working_directory": "/Users/hareisu/Developer/intent-prototype/native",
+  "execution_environment": "approved host execution with real process census",
+  "command_session": 93139,
+  "exit_code": 0,
+  "total_passed": 2,
+  "total_failed": 0,
+  "suites": [
+    {
+      "file": "native/tests/rebuild_atomic.rs",
+      "sha256": "590d8b169282d22ba2d760a012bf79f55f8d0a7c29aebbe411249c0daa6e1e36",
+      "passed": 2,
+      "failed": 0
+    }
+  ],
+  "review": "work/rebuild-2026-09-22/reviews/atomic-review-01.json",
+  "limits": [
+    "Bounded two-process CAS observation does not exhaust schedules or prove crash recovery."
+  ]
+}

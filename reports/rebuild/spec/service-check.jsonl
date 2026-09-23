@@ -1,0 +1,12 @@
+{
+  "command": "check",
+  "diagnostics": [],
+  "findings": [],
+  "spec_file": "work/rebuild-2026-09-22/authority/specs/harness/service.allium"
+}
+{
+  "command": "check",
+  "diagnostics": [],
+  "findings": [],
+  "spec_file": "work/rebuild-2026-09-22/authority/specs/harness/rust-only-promotion.allium"
+}

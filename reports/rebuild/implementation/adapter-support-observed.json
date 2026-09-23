@@ -1,0 +1,30 @@
+{
+  "schema": "intent-rebuild-manual-observation/1",
+  "purpose": "Verify explicit parent-requested supported adapter restriction before launch; not counted as an independently reviewed native test group.",
+  "results": [
+    {
+      "adapter": "intent_json",
+      "exit_code": 2,
+      "error": {
+        "error": {
+          "code": "invalid_core",
+          "message": "core run does not generate the intent_json request protocol; use verify with a target manifest",
+          "source": null
+        }
+      },
+      "command_launched": false
+    },
+    {
+      "adapter": "cargo",
+      "exit_code": 2,
+      "error": {
+        "error": {
+          "code": "invalid_core",
+          "message": "Cargo mapped/count adapter is not yet supported; use exit_status for command-only capture",
+          "source": null
+        }
+      },
+      "command_launched": false
+    }
+  ]
+}

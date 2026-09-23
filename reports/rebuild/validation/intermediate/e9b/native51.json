@@ -1,0 +1,25 @@
+{
+  "schema": "intent-rebuild-native-conformance/1",
+  "recorded_at": "2026-09-22T03:40:58.010802+00:00",
+  "argv": [
+    "cargo",
+    "test",
+    "--offline",
+    "--locked",
+    "--manifest-path",
+    "native/Cargo.toml",
+    "--no-fail-fast"
+  ],
+  "test_groups": 51,
+  "passed": 51,
+  "failed": 0,
+  "ignored": 0,
+  "log": "native51.log",
+  "log_sha256": "f3341db04a6e9894f4ed24f61ab57839e7cce20d7ac5f83dce6d2351842f4452",
+  "inputs": "final-inputs.json",
+  "input_changes": [],
+  "limits": [
+    "Rust executable test groups are distinct from planner rows and lexical assertion counts. Raw Cargo output retained."
+  ],
+  "exit_code": 0
+}

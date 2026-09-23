@@ -1,0 +1,32 @@
+   Compiling intent-harness v0.8.0 (/Users/hareisu/Developer/intent-prototype/native)
+    Finished `test` profile [unoptimized] target(s) in 1.54s
+     Running tests/rebuild_admission.rs (/private/tmp/intent-rebuild-core-target/debug/deps/rebuild_admission-b51fc32b57f07629)
+
+running 2 tests
+test core_init_and_load_reject_fake_control_directories_and_aliases_without_any_tree_changes ... FAILED
+test requirement_references_pin_the_selected_revision_and_reject_dangling_or_false_exact_revisions ... FAILED
+
+failures:
+
+---- core_init_and_load_reject_fake_control_directories_and_aliases_without_any_tree_changes stdout ----
+
+thread 'core_init_and_load_reject_fake_control_directories_and_aliases_without_any_tree_changes' (7503763) panicked at tests/rebuild_admission.rs:51:5:
+Protected control path was admitted
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- requirement_references_pin_the_selected_revision_and_reject_dangling_or_false_exact_revisions stdout ----
+
+thread 'requirement_references_pin_the_selected_revision_and_reject_dangling_or_false_exact_revisions' (7503769) panicked at tests/rebuild_admission.rs:162:5:
+assertion `left == right` failed: String input selects and pins the current record revision at publication
+  left: Array [String("currency-question")]
+ right: Array [Object {"id": String("currency-question"), "revision": String("4836b3d56d4bc009ad6889dca7f9ffa0a2d43e94ea6d83e2043add3bd7b1a671")}]
+
+
+failures:
+    core_init_and_load_reject_fake_control_directories_and_aliases_without_any_tree_changes
+    requirement_references_pin_the_selected_revision_and_reject_dangling_or_false_exact_revisions
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+
+error: test failed, to rerun pass `--test rebuild_admission`
+

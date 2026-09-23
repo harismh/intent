@@ -1,0 +1,83 @@
+{
+  "schema": "intent-rebuild-observed-tests/1",
+  "observed_at": "2026-09-22T02:30:48.991437+00:00",
+  "baseline": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+  "command": "cargo test --offline --target-dir /private/tmp/intent-rebuild-core-target --test rebuild_dispositions --test rebuild_recording --test rebuild_findings --test rebuild_tasks --test rebuild_queries --test rebuild_phases --test rebuild_identity -- --test-threads=1",
+  "working_directory": "/Users/hareisu/Developer/intent-prototype/native",
+  "execution_environment": "approved host execution with real process census",
+  "exit_code": 0,
+  "total_passed": 21,
+  "total_failed": 0,
+  "evidence": "Observed actual Cargo output in command session 45662; counts are native executed Rust test groups, not Allium coverage obligations.",
+  "suites": [
+    {
+      "file": "native/tests/rebuild_recording.rs",
+      "sha256": "8bba318a11b86bda7aa428ea561c5fab7a3086aa6cad09b4198d790597692f93",
+      "passed": 5,
+      "failed": 0
+    },
+    {
+      "file": "native/tests/rebuild_findings.rs",
+      "sha256": "2f58ba73b8e894ad55ba578ff2da55d0e603d79968ee2df1a29d37df7e99a59d",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "file": "native/tests/rebuild_tasks.rs",
+      "sha256": "3f91cd7609acdc54e4335a4144bd0086c5044c965bf40b576d75980ca55741e7",
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "file": "native/tests/rebuild_queries.rs",
+      "sha256": "fadf9fd1f37c9fb942fad13dc05a12e59d1164b4b8be807c905372bb30b0bbe3",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "file": "native/tests/rebuild_phases.rs",
+      "sha256": "03dfab6cc4864969bf81385c01fbccaaf4ccbdfa2946f67a09cd6afd15819d73",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "file": "native/tests/rebuild_identity.rs",
+      "sha256": "80e2d0e2f12e94c30b6ca97b1023e41a48ed1fc2a5c3d90fc18fef5c383f737c",
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "file": "native/tests/rebuild_dispositions.rs",
+      "sha256": "59cbbd57184ffaf91ae3a74fc2d31b51395614eaf3c86c25133f22b52c5315fc",
+      "passed": 4,
+      "failed": 0
+    }
+  ],
+  "sources": {
+    "native/src/core/authority.rs": "4dd4bb3cf728ba30d1d7ce05b3f9f3b018da1290878ecf62594e19b663148a0f",
+    "native/src/core/finding.rs": "f18923dc5126a6b1f8eb01b7454c6d4e5f286d03eb4606c713a8b305d8fe2749",
+    "native/src/core/gate.rs": "739bd2052636322d6052a3875fe5f8151da3734300144914c39a174a536e79ca",
+    "native/src/core/identity.rs": "e6a7d78fe4dbc5b4cf1f2f29d44e73918e0eee9dde9e972ad670b3b966517e25",
+    "native/src/core/inputs.rs": "a0f6d63e98c5e938660913f9f51b4894815dc09abff4c0f97373983084982638",
+    "native/src/core/mod.rs": "2d15a30a5927ce282a8288f8feb274a0fc04448127c2fe7059e314ebddbd3e6e",
+    "native/src/core/phase.rs": "374b99a5b19f304aff42300fe1071dbb141832c56ec7a12583e3e925d3e7f434",
+    "native/src/core/query.rs": "3cd654531d106bc8efa602d8192fee3d30384831ae368b7279f041bcc216fc4e",
+    "native/src/core/record.rs": "00b9d255f62d8c69dad9282c92d7bf41b5357e6aa0fdd8833b014b8065a82045",
+    "native/src/core/run.rs": "8e3e818eb6aa539527c76d710ff887f2e68eaebf0dd51dc4e6e1f2b79207e013",
+    "native/src/core/store.rs": "134bf296d8155f1a551a592b9465136fb51274b857bc303c4bdfa4370a980d4f",
+    "native/src/core/task.rs": "a2db1aee65c28bae9dfc7ea9f10062b40fe24419eb197d565eff1c5e4b49bc30",
+    "native/src/core/types.rs": "748892270c56b40c828c71ea630ef17f8220da9488739dc89e413a1f89b4abbe"
+  },
+  "additional_boundary_sources": {
+    "native/src/codex_host.rs": "4096ef94fe5b9c5ed151ab30a9456d63d85727ca7fa6d80142ceb503aa60952e",
+    "native/src/cli.rs": "40d0023d2e7f38af53bacb6d577b8429fa7b3ff0d724ab852af103fcb79476b8",
+    "native/src/lib.rs": "ada3894208227a1fb2d3cb07534ee3d73fd601684cc53942740fcce26a4c6c89"
+  },
+  "limits": [
+    "This observes the scoped approved core21 suites; it does not replace the original205 regression run or application trials.",
+    "Initial identity relocation has two approved cases. Later independently captured definition revisions and project snapshot metadata need their own discriminator evidence.",
+    "Ordinary verify supplies intent_json stdin through the common command boundary; core run currently supplies no generated protocol stdin.",
+    "Cargo adapter has no dedicated reviewed native-case suite in these21 tests.",
+    "The source identity transaction has recoverable journaling but no interruption fault-injection case in these21 tests."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "intent-rebuild-final-validation/1",
+  "recorded_at": "2026-09-23T01:23:30.268598+00:00",
+  "branch": "rebuild/allium-core",
+  "baseline_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+  "inputs": "final-inputs.json",
+  "binary_sha256": "461456a9a80dd07fd1d381d4bfb71c2ff72d7932ebfe070a67bd626e5e5b1b2a",
+  "native": {
+    "path": "native53.json",
+    "passed": 53,
+    "failed": 0
+  },
+  "original": {
+    "path": "original205.json",
+    "passed": 205,
+    "failed": 0,
+    "preservation_passes": true
+  },
+  "application": {
+    "path": "../application-trial-08/report.json",
+    "status": "passed",
+    "host": "deterministic-codex-protocol-fixture"
+  },
+  "official_structure": "final-structural/report.json",
+  "independent_witness": {
+    "path": "../loop/witness.json",
+    "sha256": "80811a443a9fe28b98cd9378abda715fa812f3ef7e63d23adfccffe9aa31d82d",
+    "verdict": "PASS",
+    "limits": [
+      "Complete red-before-green history is not available for every new test group; known semantic reds and fixture/environment failures remain separately retained."
+    ]
+  },
+  "status": "complete"
+}

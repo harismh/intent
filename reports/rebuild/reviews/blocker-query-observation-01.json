@@ -1,0 +1,94 @@
+{
+  "root": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-blockers-mhp4m1eb",
+  "binary_sha256": "d837f0537166312fd354453e4116f97c7350bf55d7c88fb58f2460d889268b89",
+  "observations": {
+    "init": {
+      "record": null,
+      "root": "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-review-blockers-mhp4m1eb",
+      "schema": "intent-core-result/1",
+      "store_revision": "a67c2cd10798b40a653d3b72d9f19a60b03afe71a4d655ba1e46bd5c1deafcf1"
+    },
+    "record": {
+      "record": {
+        "category": "authored",
+        "data": {
+          "blocking": true,
+          "question": "Which currency domain is intended?"
+        },
+        "evidence": [],
+        "id": "intended-currency-policy",
+        "inputs": [],
+        "kind": "question",
+        "limits": [],
+        "predecessor": null,
+        "revision": "834ae4f88729ac8bd0d43930fac66aea055d84a8799d18f04acd48641d1fd530",
+        "schema": "intent-core-record/1",
+        "subject": "future-money",
+        "target": null
+      },
+      "schema": "intent-core-result/1",
+      "store_revision": "f21fbf9ae8d8decedb4a6cb7b6d76fa3a4f9b1a761db04bd822e7c33b826ddb3"
+    },
+    "snapshot": {
+      "schema": "intent-core-result/1",
+      "snapshot": {
+        "frontier": [
+          "Standalone retained records do not establish a complete semantic graph"
+        ],
+        "graph": {
+          "byte_length": 703,
+          "digest": "411697c600b6e86538c02d6e7433178419afc7a65e259e19d7855c1efcf4116b",
+          "media_type": "application/json"
+        },
+        "id": "411697c600b6e86538c02d6e7433178419afc7a65e259e19d7855c1efcf4116b",
+        "inputs": [],
+        "precision": "unresolved"
+      },
+      "store_revision": "f21fbf9ae8d8decedb4a6cb7b6d76fa3a4f9b1a761db04bd822e7c33b826ddb3"
+    },
+    "query": {
+      "complete": true,
+      "dependency_precision": "unresolved",
+      "frontier": [
+        "Standalone retained records do not establish a complete semantic graph"
+      ],
+      "items": [],
+      "next_cursor": null,
+      "query_identity": "6055a08aa3b6df177849efc8182b765746f73cd1c16d4cf24aae4b2a01db0e24",
+      "remaining_items": 0,
+      "schema": "intent-core-query/1",
+      "snapshot": "411697c600b6e86538c02d6e7433178419afc7a65e259e19d7855c1efcf4116b"
+    },
+    "gate": {
+      "discovery_is_readiness": false,
+      "gate": {
+        "canonical_checks": [],
+        "diagnostics": [
+          {
+            "code": "missing",
+            "current_digest": null,
+            "expected_digest": null,
+            "explanation": "Canonical input requires a selected Allium project",
+            "input": null,
+            "next_action": "Discover or select canonical Allium source and target mappings",
+            "record": null,
+            "subject": "future-money",
+            "target": "future-python"
+          }
+        ],
+        "inputs": [],
+        "limits": [
+          "Local records do not authenticate reviewers or prove semantic sufficiency.",
+          "This read does not launch work, complete a task, adopt, merge or deploy."
+        ],
+        "outcome": "blocked",
+        "support": []
+      },
+      "records": [],
+      "remaining_records": 0,
+      "schema": "intent-core-result/1",
+      "store_revision": "f21fbf9ae8d8decedb4a6cb7b6d76fa3a4f9b1a761db04bd822e7c33b826ddb3"
+    }
+  },
+  "binary_sha256_after": "d837f0537166312fd354453e4116f97c7350bf55d7c88fb58f2460d889268b89"
+}

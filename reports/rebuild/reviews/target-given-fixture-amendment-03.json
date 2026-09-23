@@ -1,0 +1,24 @@
+{
+  "schema": "intent-rebuild-test-review/1",
+  "scope": "single-mapped-target-source-prerequisite",
+  "verdict": "approved",
+  "reviewer": {"kind": "agent", "id": "/root/allium_review_rebuild"},
+  "test_author": "/root/allium_propagate_rebuild",
+  "baseline_source_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+  "supersedes_target_file_pin_in": "used-money-fixture-amendment-02.json",
+  "reviewed_files": {
+    "native/tests/rebuild_targets.rs": "f788613c77567221581b98bdacd3239ac07be79438073e42593c22c97064dd1c",
+    "reports/rebuild/test-design/target-fixture-check/money-given.allium": "e952ee70a19fd3931e26107a0c02278473c7a297707ca7bba39781f7c5f7dbd0"
+  },
+  "observed_inputs": {
+    "reports/rebuild/test-design/target-fixture-check/requirements-given.json": "ac6de81ef4f09cc8c91fdd46f86936fe2f882a2e429f188c30470b70a8bd9fe5"
+  },
+  "checks": [
+    {"name": "source_context_correction", "result": "pass", "evidence": "The first valid Receipt context introduced additional eligible declarations not mapped by this deliberately single-check runner fixture. New surrounding context is given { sample:Money }; Money fields/invariant, actual native assertions, mappings and expected outcomes remain unchanged. A source prerequisite error is not runner semantic red."},
+    {"name": "exact_diff", "result": "pass", "evidence": "Reverting only the embedded source string to the previous Receipt fixture reproduces SHA27a6bab1bbc3dbdad965018c00a1e2503240f066a5c0126743ae5ef3c9f6f86e. Embedded source exactly matches the retained money-given.allium fixture."},
+    {"name": "independent_structural_validation", "result": "pass", "evidence": "Independently ran pinned official check and analyse on money-given.allium: both exit0 with diagnostics[] and findings[]."},
+    {"name": "native_requirement_observation", "result": "pass", "evidence": "Inspected retained public requirements-given.json. Its sole required/mapped subject is money.value; the given declaration is explicitly target_binding:false. This verifies the fixture's one-check prerequisite, not behavioral completeness."}
+  ],
+  "findings": [],
+  "limits": ["Identity retains its separately approved Receipt fixture and hash80e2d0e2f12e94c30b6ca97b1023e41a48ed1fc2a5c3d90fc18fef5c383f737c. Other target approval limits remain."]
+}

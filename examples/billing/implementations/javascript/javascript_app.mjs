@@ -9,7 +9,7 @@ export function equalDecimal(a, b) {
   return x.integer * 10n ** BigInt(scale-x.scale) === y.integer * 10n ** BigInt(scale-y.scale);
 }
 export function money(amount, currency='USD') {
-  if (decimal(amount).integer < 0n || !currency) throw Error('Invalid money');
+  if (decimal(amount).integer < 0n || typeof currency !== 'string') throw Error('Invalid money');
   return {amount,currency};
 }
 export function createInvoice(amount) { return {amount:money(amount.amount,amount.currency),status:'draft'}; }

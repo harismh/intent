@@ -511,6 +511,55 @@ fn observe_tree(owned: &mut Value) -> TreeRead {
         quiet,
     }
 }
+
+/// The native command adapter uses the same birth/ancestry observations as the
+/// work supervisor. A tracker can only be created from a live owned Child; saved
+/// process identities cannot enter this interface or authorize signals.
+pub(crate) struct CommandProcessTracker {
+    identity: Value,
+    last_sample: Option<Instant>,
+    quiet: bool,
+    observation: Value,
+}
+
+impl CommandProcessTracker {
+    pub(crate) fn new(child: &Child) -> Self {
+        Self {
+            identity: identity(child.id(), "native-command"),
+            last_sample: None,
+            quiet: false,
+            observation: Value::Null,
+        }
+    }
+
+    pub(crate) fn sample(&mut self, force: bool) -> bool {
+        if !force
+            && self
+                .last_sample
+                .is_some_and(|t| t.elapsed() < Duration::from_millis(250))
+        {
+            return self.quiet;
+        }
+        let observed = observe_tree(&mut self.identity);
+        self.last_sample = Some(Instant::now());
+        self.quiet = observed.quiet;
+        self.observation = observed.raw;
+        self.quiet
+    }
+
+    pub(crate) fn verified(&self, child: &Child) -> bool {
+        self.identity["pid"] == child.id() && matches_process(&self.identity)
+    }
+
+    pub(crate) fn bytes(&self) -> Vec<u8> {
+        canonical(
+            &json!({"schema":"intent-command-process-observation/1", "process":self.identity,
+            "observation":self.observation,"quiescent":self.quiet}),
+        )
+        .into_bytes()
+    }
+}
+
 fn group_alive(group: u32) -> Result<bool> {
     Ok(census()?
         .rows

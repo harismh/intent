@@ -1,0 +1,37 @@
+{
+  "schema": "intent-rebuild-test-review/1",
+  "verdict": "approved",
+  "reviewer": {
+    "kind": "agent",
+    "id": "/root/allium_review_rebuild"
+  },
+  "test_author": "/root/allium_propagate_rebuild",
+  "baseline_source_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+  "scope": "atomic-publication-and-execution-capture-two-groups",
+  "reviewed_files": {
+    "native/tests/rebuild_atomic.rs": "590d8b169282d22ba2d760a012bf79f55f8d0a7c29aebbe411249c0daa6e1e36",
+    "native/tests/rebuild_support.rs": "8d2ef3dc72b60979675ff4089fd1011939595791877bcf797772a198b68fd4dc"
+  },
+  "source_contracts": [
+    "TypedDurableRecords.ImmutableAtomicHistory",
+    "DeterministicRecording.CaptureAtExecutionBoundary"
+  ],
+  "checks": [
+    {
+      "name": "same_expected_revision",
+      "result": "pass",
+      "evidence": "Two distinct subprocess record proposals share one explicit store revision. Exactly one succeeds, the loser emits a nonempty typed error, exact public changes contain only the winner, and a fresh process observes its publication."
+    },
+    {
+      "name": "prelaunch_and_initial_inputs",
+      "result": "pass",
+      "evidence": "A duplicate run identity is rejected before its marker side effect. An actual exit0 command mutates a declared input; retained digest equals independently calculated initial bytes, then public evidence reports stale. An unchanged command supplies a current positive control."
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "Bounded two-process observation does not exhaust schedules or prove crash-recovery behavior.",
+    "No new implementation-mirroring private calls or fabricated execution outcomes are used.",
+    "Approval concerns test design; actual runtime outcomes require separate execution evidence."
+  ]
+}

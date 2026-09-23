@@ -1,0 +1,131 @@
+{
+  "schema": "intent-rebuild-core-handoff/2",
+  "captured_at": "2026-09-22T02:53:48.446682+00:00",
+  "source_status": "Core runtime implementation frozen; parent owns authority/gate/store/types/mod/CLI and remaining governance integration.",
+  "owned_runtime_sha256": {
+    "native/src/core/finding.rs": "1c08138c0d02d26942cbb09c74861c09a727c1feec205e23c1ed9cea1891c199",
+    "native/src/core/identity.rs": "e6a7d78fe4dbc5b4cf1f2f29d44e73918e0eee9dde9e972ad670b3b966517e25",
+    "native/src/core/inputs.rs": "a0f6d63e98c5e938660913f9f51b4894815dc09abff4c0f97373983084982638",
+    "native/src/core/phase.rs": "374b99a5b19f304aff42300fe1071dbb141832c56ec7a12583e3e925d3e7f434",
+    "native/src/core/query.rs": "525c0422155de350ac32c35793dda9f825033533defc897c76748f4222d29f63",
+    "native/src/core/record.rs": "b7218cff907c4852b99bf684b94dac1fbb3bab61b49fbbe34822ca4dea981a11",
+    "native/src/core/run.rs": "2b397284dde238a5e6b35b73e365cc75695f5b783f3016493543fa86851ca36b",
+    "native/src/core/task.rs": "a2db1aee65c28bae9dfc7ea9f10062b40fe24419eb197d565eff1c5e4b49bc30"
+  },
+  "returned_gate_sha256": "cac426a7281d04c02e6cb8fa2fa9fda733676fb520aa5785b48509a6bb7b8dc9",
+  "cumulative_approved_cases_observed_green": 31,
+  "last_affected_run": {
+    "command": "cargo test --offline --target-dir /private/tmp/intent-rebuild-core-target --test rebuild_queries --test rebuild_dispositions --test rebuild_tasks -- --test-threads=1",
+    "session": 24896,
+    "passed": 12,
+    "failed": 0,
+    "exit_code": 0,
+    "raw_log": "query-holds-dispositions-tasks-green.log"
+  },
+  "suite_pins": [
+    {
+      "file": "native/tests/rebuild_recording.rs",
+      "sha256": "8bba318a11b86bda7aa428ea561c5fab7a3086aa6cad09b4198d790597692f93",
+      "observed_passed_cases": 5
+    },
+    {
+      "file": "native/tests/rebuild_findings.rs",
+      "sha256": "2f58ba73b8e894ad55ba578ff2da55d0e603d79968ee2df1a29d37df7e99a59d",
+      "observed_passed_cases": 2
+    },
+    {
+      "file": "native/tests/rebuild_tasks.rs",
+      "sha256": "3f91cd7609acdc54e4335a4144bd0086c5044c965bf40b576d75980ca55741e7",
+      "observed_passed_cases": 4
+    },
+    {
+      "file": "native/tests/rebuild_queries.rs",
+      "sha256": "31de0389037a0eadd4f0adf03a38edb13e5edd2c148bd0db4c7bb6e4d518507a",
+      "observed_passed_cases": 3
+    },
+    {
+      "file": "native/tests/rebuild_phases.rs",
+      "sha256": "03dfab6cc4864969bf81385c01fbccaaf4ccbdfa2946f67a09cd6afd15819d73",
+      "observed_passed_cases": 2
+    },
+    {
+      "file": "native/tests/rebuild_identity.rs",
+      "sha256": "80e2d0e2f12e94c30b6ca97b1023e41a48ed1fc2a5c3d90fc18fef5c383f737c",
+      "observed_passed_cases": 2
+    },
+    {
+      "file": "native/tests/rebuild_dispositions.rs",
+      "sha256": "f2775cd8ae0dadb124c00d79eec79b56c6639f15a2655994d53e652be23a410c",
+      "observed_passed_cases": 5
+    },
+    {
+      "file": "native/tests/rebuild_atomic.rs",
+      "sha256": "590d8b169282d22ba2d760a012bf79f55f8d0a7c29aebbe411249c0daa6e1e36",
+      "observed_passed_cases": 2
+    },
+    {
+      "file": "native/tests/rebuild_admission.rs",
+      "sha256": "e5bd4607e48f0616950dca887ea98ac6a71058d4bd1e762a799c134cdd91ee55",
+      "observed_passed_cases": 2
+    },
+    {
+      "file": "native/tests/rebuild_dependencies.rs",
+      "sha256": "550e657f85d14e918853a7155af59131eaf29e923e95fd51a50aaf9dbb8ca70f",
+      "observed_passed_cases": 4
+    }
+  ],
+  "meaningful_reds": [
+    {
+      "case": "fresh adverse-review reopening",
+      "log": "reopen-red.log",
+      "cause": "Only failed native observations were accepted despite fresh current reviewed counterevidence."
+    },
+    {
+      "case": "protected control paths",
+      "log": "admission-red.log",
+      "cause": "Explicit fake control-directory store was admitted."
+    },
+    {
+      "case": "exact requirement references",
+      "log": "admission-red.log",
+      "cause": "Retained requirement stored string current-head selector instead of exact revision."
+    },
+    {
+      "case": "canonical baseline input shape",
+      "log": "baseline-shape-red.log",
+      "cause": "Unsupported object baseline was accepted while ignoring supplied revision; log is captured tool output and may include truncation."
+    },
+    {
+      "case": "shared blocker queries",
+      "log": "query-holds-red.log",
+      "cause": "Current blocking question omitted from immutable blocker query."
+    }
+  ],
+  "green_evidence": [
+    "core21-observed.json",
+    "atomic2-observed.json",
+    "dispositions5-green.log",
+    "admission-dependencies-green.log",
+    "query-holds-dispositions-tasks-green.log"
+  ],
+  "api": [
+    "core::execute(store,operation,request)",
+    "core::compare_dependencies(expected,current)",
+    "core::capture_command(argv,cwd,timeout_ms,stdin)",
+    "core::blocking_findings_for_pairs(root,pairs)",
+    "core::finding::blocks_in_store(store,pairs)",
+    "core::gate::record_hold_diagnostic(record,current)"
+  ],
+  "supported_core_run_adapters": [
+    "unittest",
+    "exit_status"
+  ],
+  "compatibility": "intent_json request/response remains supported through ordinary verify with a target manifest; core run rejects intent_json/cargo before launch. Cargo count/case support is deferred.",
+  "limits": [
+    "Green case totals are cumulative observed scoped runs, not a final original205/full-rebuild suite on one global source pin. Parent owns that final verification.",
+    "Initial identity relocation is independently discriminated. Later producer-captured revision bases and project snapshot metadata lack separate new discriminator groups.",
+    "Identity mapping publication has recoverable journaling; no interruption fault-injection case was observed.",
+    "The newly identified lexical reserved alias pointing out to safe storage needs the parent CLI raw-path guard and reviewed amendment; resolved/direct control-path cases passed.",
+    "No root Git refs, commits, historical tests/reports or vendored Allium files were changed by this implementation agent."
+  ]
+}

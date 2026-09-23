@@ -1,0 +1,36 @@
+{
+  "schema": "intent-rebuild-propagate-counting-context/1",
+  "result_sha256": "d9f8b19ee32b3befd0722701420c6e9c2d7da39e627bcf87f9f09f3924e875ed",
+  "declared_counting_unit": "Manually reconciled public contract anchors with finite discriminating executable routes; coverage here means a test was authored, not implementation convergence or exhaustive proof.",
+  "manual_contract_anchors": 31,
+  "separately_reconciled_rules": 17,
+  "official_planner_occurrences": 171,
+  "official_planner_unique_ids": 171,
+  "native_test_groups": 53,
+  "native_test_files": 19,
+  "shared_helper_files": 1,
+  "rust_assertion_macro_occurrences": 443,
+  "source_reconciliation": {
+    "path": "reports/rebuild/test-design/SOURCE_RECONCILIATION.json",
+    "sha256": "f122a8d25cfdb84ee0a69080e4b0b41b46373289cf3c268d3e0f9797fa4422b3"
+  },
+  "source_sha256": "55d941ecb504639fbf52c44642066db1b926b53f6ee27aaaeae5ba09f46e25d6",
+  "limits": [
+    "Planner structural/equality/enum/predicate rows are related or partially mapped; 171 is not claimed as independently tested behavior count.",
+    "443 is a lexical macro count including helpers and loop bodies, not executed assertions; embedded native-framework assertions have separate units.",
+    "Independent design approval and compilation do not establish passing runtime behavior; stable execution reports and witness decide convergence.",
+    "The reviewed deterministic-host application trial passed the finite scenario in attempt08 on the final binary; successful07 and failed attempts01\u201306 remain unchanged and separately classified.",
+    "Native test files and shared helper are pinned here; independently reviewed preservation/application runners retain their own review pins.",
+    "Internal exhaustive properties, live-model performance, model tokens, human latency and organizational outcomes remain unmeasured."
+  ],
+  "application_trial": {
+    "status": "passed-finite-scenario",
+    "path": "reports/rebuild/application-trial-08/report.json",
+    "sha256": "2aabc8d74ef7cda8af03b374bb0bf29c5200938908bb65f10f9cb034715c15fe",
+    "binary_sha256": "461456a9a80dd07fd1d381d4bfb71c2ff72d7932ebfe070a67bd626e5e5b1b2a",
+    "runner_sha256": "250dcf1cff872a77103da76bd575ecf18dbd54417e6980c5381961b2ad785e26",
+    "prior_failed_attempts_preserved": 6,
+    "prior_successful_attempt_preserved": "07"
+  },
+  "pending_final_execution": "The two imported-judgment regressions have a reviewed preservation-observer setup amendment; their final execution and the complete regression runs are retained by the parent validation workflow."
+}

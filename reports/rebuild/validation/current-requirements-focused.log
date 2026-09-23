@@ -1,0 +1,17 @@
+   Compiling intent-harness v0.8.0 (/Users/hareisu/Developer/intent-prototype/native)
+    Finished `test` profile [unoptimized] target(s) in 2.01s
+     Running tests/rebuild_delivery.rs (native/target/debug/deps/rebuild_delivery-1a0bbb6b4bc7dcd9)
+
+running 2 tests
+test existing_work_continuation_rechecks_durable_authority_findings_before_host_delivery ... ok
+test delivery_task_requires_the_actual_matching_git_acceptance_for_its_bound_work ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 46.49s
+
+     Running tests/rebuild_inherited.rs (native/target/debug/deps/rebuild_inherited-97f18dceb2eba5b4)
+
+running 1 test
+test omitted_local_records_cannot_erase_an_inherited_finding_or_deliver_a_host_goal ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 26.48s
+

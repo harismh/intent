@@ -1,0 +1,35 @@
+Traceback (most recent call last):
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/rebuild-2026-09-22/propagate/reports/rebuild/test-design/run_application_trial.py", line 209, in main
+    before = {target: run_currency("before", target) for target in ("python", "javascript")}
+                      ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/rebuild-2026-09-22/propagate/reports/rebuild/test-design/run_application_trial.py", line 201, in run_currency
+    return core("run", {"id": f"currency-{label}-{target}", "subject": "money.value", "target": target,
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "argv": ["python3", "-B", str(probe)] if target == "python" else ["node", str(js_probe)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+            {"kind": "test", "key": "javascript-currency-cases", "path": str(js_probe)},
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            {"kind": "implementation", "key": "javascript-money", "path": str(trial.repo / JAVASCRIPT_APP)}]})["record"]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/rebuild-2026-09-22/propagate/reports/rebuild/test-design/run_application_trial.py", line 146, in core
+    return trial.cli(*argv)
+           ~~~~~~~~~^^^^^^^
+  File "/Users/hareisu/Developer/intent-prototype/tests/work_execution_support.py", line 124, in cli
+    self.assertEqual(result.returncode, code,
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+                     f"{args[0]} exit {result.returncode}: {result.stderr}{result.stdout}")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/case.py", line 925, in assertEqual
+    assertion_func(first, second, msg=msg)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/case.py", line 918, in _baseAssertEqual
+    raise self.failureException(msg)
+AssertionError: 2 != 0 : core exit 2: {
+  "error": {
+    "code": "invalid_core",
+    "message": "A previous command has uncertain cessation; independently establish quiescence before reusing this execution authority",
+    "source": null
+  }
+}
+

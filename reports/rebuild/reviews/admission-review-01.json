@@ -1,0 +1,33 @@
+{
+  "schema": "intent-rebuild-test-review/1",
+  "verdict": "approved",
+  "reviewer": {
+    "kind": "agent",
+    "id": "/root/allium_review_rebuild"
+  },
+  "test_author": "/root/allium_propagate_rebuild",
+  "baseline_source_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+  "scope": "protected-store-paths-and-exact-references",
+  "reviewed_files": {
+    "native/tests/rebuild_admission.rs": "e5bd4607e48f0616950dca887ea98ac6a71058d4bd1e762a799c134cdd91ee55",
+    "native/tests/rebuild_support.rs": "8d2ef3dc72b60979675ff4089fd1011939595791877bcf797772a198b68fd4dc"
+  },
+  "checks": [
+    {
+      "name": "protected_paths_before_effect",
+      "result": "pass",
+      "evidence": "Uses inert temporary sentinel trees named .git/.intent/.allium-loop/.tools, not actual Git control state. Direct/aliased store and root initialization and loading copied otherwise-valid store bytes must reject with a protected/control explanation; exact directory/file/symlink snapshots remain unchanged. Safe store discovery supplies a positive control."
+    },
+    {
+      "name": "exact_reference_history",
+      "result": "pass",
+      "evidence": "A requirement accepting an ID must retain the selected exact revision. Advancing the referenced head cannot rewrite the requirement. Explicit old revision remains addressable, new ID selection pins the new head, and unknown ID/false revision reject."
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "These bounded path cases do not exhaust every concurrent filesystem alias race.",
+    "Immutable reference assertions distinguish stable record provenance from any separate requirement that a claim's support remain current.",
+    "Design approval only; execution and resulting source patch review remain separate."
+  ]
+}

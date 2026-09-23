@@ -1,0 +1,301 @@
+{
+  "goal": "Implement every nondeferred rebuild recommendation on rebuild/allium-core, retain established behavioral counterexamples, and validate through an existing application change.",
+  "mode": "spec-first",
+  "tick": 2,
+  "active_inner_loop": "complete",
+  "completed_sub_goals": [
+    "Canonical Allium behavioral ownership and checked documentation inventory",
+    "Typed records, deterministic command and phase observations",
+    "Durable findings and task completion by purpose",
+    "Shared dependencies and currentness at existing review/work/Git gates",
+    "Immutable cached contexts and scoped record queries",
+    "Everyday commands, pretarget discovery, native adapters and identity relocation",
+    "Preserved local host fencing and exact Git acceptance",
+    "Independent application trial with real currency defect, policy change, interruption, review and exact adoption"
+  ],
+  "open_questions": [],
+  "generated_test_hashes": {
+    "native/tests/rebuild_admission.rs": "sha256:9f433c2a5e2fa355e3fe06e3a705accad2ec086a92dcc80d716fd1c30464c947",
+    "native/tests/rebuild_atomic.rs": "sha256:590d8b169282d22ba2d760a012bf79f55f8d0a7c29aebbe411249c0daa6e1e36",
+    "native/tests/rebuild_authority.rs": "sha256:53fd07a3a6bfceea6fb746f2c7950379e696f8c28192597a6ced2d9838aa3871",
+    "native/tests/rebuild_cache.rs": "sha256:fad3776dcdb80299596a53817077452d2735fb7bf070ed4391ac37d4c449e256",
+    "native/tests/rebuild_currency.rs": "sha256:db6e1e105e5fe46b5df26fae8a1389454db94c8c1927fe88de2f77ef474a35ec",
+    "native/tests/rebuild_delivery.rs": "sha256:c389ba732cb2eb037b41a7c581c47b35a763e5da4d7354ccafd98ac6fcd5fe42",
+    "native/tests/rebuild_dependencies.rs": "sha256:edd73fea2d60e4fcbb29d26f80ae7d4438d9d0ddbd8b79075c6d0d695ac6308a",
+    "native/tests/rebuild_dispositions.rs": "sha256:74c605cd40f38aa12c1314386d67243a5444566dea77a09c4106acd10ff0cbc0",
+    "native/tests/rebuild_final_boundaries.rs": "sha256:aa1a8db8c5e52bb1cade913047eb1bb58bcb74696700f9979c2dc3181659d075",
+    "native/tests/rebuild_findings.rs": "sha256:2f58ba73b8e894ad55ba578ff2da55d0e603d79968ee2df1a29d37df7e99a59d",
+    "native/tests/rebuild_identity.rs": "sha256:80e2d0e2f12e94c30b6ca97b1023e41a48ed1fc2a5c3d90fc18fef5c383f737c",
+    "native/tests/rebuild_imported_holds.rs": "sha256:b1ffaa18a5151aa2aaff078ae10e4801777a0e0f76bee3663e9c00de6b2baa7e",
+    "native/tests/rebuild_inherited.rs": "sha256:08aa365bb74dfb98b1c864578143291885eb5491248793dc0ce4c302f13fc8c6",
+    "native/tests/rebuild_phases.rs": "sha256:03dfab6cc4864969bf81385c01fbccaaf4ccbdfa2946f67a09cd6afd15819d73",
+    "native/tests/rebuild_queries.rs": "sha256:31de0389037a0eadd4f0adf03a38edb13e5edd2c148bd0db4c7bb6e4d518507a",
+    "native/tests/rebuild_recording.rs": "sha256:8bba318a11b86bda7aa428ea561c5fab7a3086aa6cad09b4198d790597692f93",
+    "native/tests/rebuild_support.rs": "sha256:8d2ef3dc72b60979675ff4089fd1011939595791877bcf797772a198b68fd4dc",
+    "native/tests/rebuild_targets.rs": "sha256:8022dd6ecf6e9ae3406a25727526251eccc3644c5421f2ed0eda13834a28a625",
+    "native/tests/rebuild_tasks.rs": "sha256:c2443d617529091608ed1f2202737ec246c773f476531040fa6a8e05aca1f7ed",
+    "native/tests/rebuild_workflow.rs": "sha256:e052284fc5e4f637f6387fd57b8aa3e2eeb035144069a02135b9de6e54b6fb88"
+  },
+  "last_results": {
+    "tend": {
+      "phase": "tend",
+      "spec_path": "specs/harness/rebuild/core.allium",
+      "changes": [
+        "Added canonical behavioral contracts for all eight rebuild areas, with durable findings and purpose-specific task completion.",
+        "Unified typed dependency, recording, gate and query boundaries with explicit existing workflow integration.",
+        "Preserved official Allium routing, conservative import closure, Rust runtime, exact Git acceptance and host fencing.",
+        "Published REBUILD.md wire contract and specs/harness/rebuild/authority.json declaration inventory.",
+        "Retained raw check/analyse results and source identities in reports/rebuild/spec/validation.json."
+      ],
+      "open_questions": [],
+      "summary": "Specified the rebuilt core and retained boundaries; core check/analyse and assembled harness analysis are clean."
+    },
+    "propagate": {
+      "phase": "propagate",
+      "obligations": {
+        "total": 31,
+        "covered": 31,
+        "uncovered": 0
+      },
+      "uncovered_obligations": [],
+      "generated_tests": [
+        {
+          "path": "native/tests/rebuild_admission.rs",
+          "hash": "sha256:9f433c2a5e2fa355e3fe06e3a705accad2ec086a92dcc80d716fd1c30464c947"
+        },
+        {
+          "path": "native/tests/rebuild_atomic.rs",
+          "hash": "sha256:590d8b169282d22ba2d760a012bf79f55f8d0a7c29aebbe411249c0daa6e1e36"
+        },
+        {
+          "path": "native/tests/rebuild_authority.rs",
+          "hash": "sha256:53fd07a3a6bfceea6fb746f2c7950379e696f8c28192597a6ced2d9838aa3871"
+        },
+        {
+          "path": "native/tests/rebuild_cache.rs",
+          "hash": "sha256:fad3776dcdb80299596a53817077452d2735fb7bf070ed4391ac37d4c449e256"
+        },
+        {
+          "path": "native/tests/rebuild_currency.rs",
+          "hash": "sha256:db6e1e105e5fe46b5df26fae8a1389454db94c8c1927fe88de2f77ef474a35ec"
+        },
+        {
+          "path": "native/tests/rebuild_delivery.rs",
+          "hash": "sha256:c389ba732cb2eb037b41a7c581c47b35a763e5da4d7354ccafd98ac6fcd5fe42"
+        },
+        {
+          "path": "native/tests/rebuild_dependencies.rs",
+          "hash": "sha256:edd73fea2d60e4fcbb29d26f80ae7d4438d9d0ddbd8b79075c6d0d695ac6308a"
+        },
+        {
+          "path": "native/tests/rebuild_dispositions.rs",
+          "hash": "sha256:74c605cd40f38aa12c1314386d67243a5444566dea77a09c4106acd10ff0cbc0"
+        },
+        {
+          "path": "native/tests/rebuild_final_boundaries.rs",
+          "hash": "sha256:aa1a8db8c5e52bb1cade913047eb1bb58bcb74696700f9979c2dc3181659d075"
+        },
+        {
+          "path": "native/tests/rebuild_findings.rs",
+          "hash": "sha256:2f58ba73b8e894ad55ba578ff2da55d0e603d79968ee2df1a29d37df7e99a59d"
+        },
+        {
+          "path": "native/tests/rebuild_identity.rs",
+          "hash": "sha256:80e2d0e2f12e94c30b6ca97b1023e41a48ed1fc2a5c3d90fc18fef5c383f737c"
+        },
+        {
+          "path": "native/tests/rebuild_imported_holds.rs",
+          "hash": "sha256:b1ffaa18a5151aa2aaff078ae10e4801777a0e0f76bee3663e9c00de6b2baa7e"
+        },
+        {
+          "path": "native/tests/rebuild_inherited.rs",
+          "hash": "sha256:08aa365bb74dfb98b1c864578143291885eb5491248793dc0ce4c302f13fc8c6"
+        },
+        {
+          "path": "native/tests/rebuild_phases.rs",
+          "hash": "sha256:03dfab6cc4864969bf81385c01fbccaaf4ccbdfa2946f67a09cd6afd15819d73"
+        },
+        {
+          "path": "native/tests/rebuild_queries.rs",
+          "hash": "sha256:31de0389037a0eadd4f0adf03a38edb13e5edd2c148bd0db4c7bb6e4d518507a"
+        },
+        {
+          "path": "native/tests/rebuild_recording.rs",
+          "hash": "sha256:8bba318a11b86bda7aa428ea561c5fab7a3086aa6cad09b4198d790597692f93"
+        },
+        {
+          "path": "native/tests/rebuild_support.rs",
+          "hash": "sha256:8d2ef3dc72b60979675ff4089fd1011939595791877bcf797772a198b68fd4dc"
+        },
+        {
+          "path": "native/tests/rebuild_targets.rs",
+          "hash": "sha256:8022dd6ecf6e9ae3406a25727526251eccc3644c5421f2ed0eda13834a28a625"
+        },
+        {
+          "path": "native/tests/rebuild_tasks.rs",
+          "hash": "sha256:c2443d617529091608ed1f2202737ec246c773f476531040fa6a8e05aca1f7ed"
+        },
+        {
+          "path": "native/tests/rebuild_workflow.rs",
+          "hash": "sha256:e052284fc5e4f637f6387fd57b8aa3e2eeb035144069a02135b9de6e54b6fb88"
+        }
+      ],
+      "test_paths": [
+        "native/tests/rebuild_admission.rs",
+        "native/tests/rebuild_atomic.rs",
+        "native/tests/rebuild_authority.rs",
+        "native/tests/rebuild_cache.rs",
+        "native/tests/rebuild_currency.rs",
+        "native/tests/rebuild_delivery.rs",
+        "native/tests/rebuild_dependencies.rs",
+        "native/tests/rebuild_dispositions.rs",
+        "native/tests/rebuild_final_boundaries.rs",
+        "native/tests/rebuild_findings.rs",
+        "native/tests/rebuild_identity.rs",
+        "native/tests/rebuild_imported_holds.rs",
+        "native/tests/rebuild_inherited.rs",
+        "native/tests/rebuild_phases.rs",
+        "native/tests/rebuild_queries.rs",
+        "native/tests/rebuild_recording.rs",
+        "native/tests/rebuild_targets.rs",
+        "native/tests/rebuild_tasks.rs",
+        "native/tests/rebuild_workflow.rs"
+      ],
+      "open_questions": [],
+      "summary": "31 obligations, 31 covered, 0 uncovered"
+    },
+    "weed": {
+      "phase": "weed",
+      "mode": "check",
+      "verdict": "clean",
+      "divergences": [],
+      "open_questions": [],
+      "artefacts": [],
+      "summary": "No unresolved source divergence in final candidate b0e7a153, including current requirement and imported judgment continuation gates; full execution and ledger convergence remain separate witness checks."
+    },
+    "witness": {
+      "phase": "witness",
+      "verdict": "PASS",
+      "checks": [
+        {
+          "name": "tests-pass",
+          "result": "pass",
+          "ground_truth": "Final Cargo receipt reports exit 0 and the raw runner log contains exactly the 53 independently approved unique native group names, all ok, with no missing, duplicate or ignored group. native53.json SHA-256 43d148c1d12f19f65558a3a1914e64673c28064eb0234eddca591b400cfe3755; native53.log 1ff12becdc5fe2dac8198f6585c0e513c049734763b0a7753fa1a08fe0780288. Original205 selected, started and passed identity lists independently equal all 205 identities read from immutable Git ec6625e0894fa68d95a28b0a792014023d5b5922. Its raw unittest output ends Ran 205 tests in 1008.180s / OK; failures, errors, skips, missing and duplicate lists are empty. original205.json 24a837b0c18e7c73185b68712560b18f516f82230024c3734cf6daa5e12fd9c6; original205.log 2b03f829cdf4b4c101c6d2fb295392080068842a049ad7752cba90602a7feafa. Saved runner outputs were read directly; the expensive completed suites were not repeated. Paths are under reports/rebuild/validation/."
+        },
+        {
+          "name": "no-test-weakened",
+          "result": "pass",
+          "ground_truth": "Recomputed all 20 live and staged native test/helper hashes, all 53 test names and 36 exact independent approval-file links; they match the final inventory, propagate result and ledger. FINAL_TEST_INVENTORY.json SHA-256 4821f7404eda6cf6c4dda83423da9c8a4052d88660b388a6639b7d181afaddc9; propagate-result.json d9f8b19ee32b3befd0722701420c6e9c2d7da39e627bcf87f9f09f3924e875ed. Independently compared all 34 original test/helper/direct-fixture input hashes and executable flags to immutable Git and live files; aggregate cb0a4495baae43e79fe3968d48d26f21a2079434f0a669287377f0fb57567896. Approved amendments preserve discriminating assertions; the last imported-hold amendment only settles the fixture's own restored-file stat cache before the unchanged preservation observer. No unreviewed hash change remains. Exact reviewer metadata is not identity authentication."
+        },
+        {
+          "name": "coverage",
+          "result": "pass",
+          "ground_truth": "The exact propagate result declares 31 manually reconciled public contract anchors, 31 with finite authored executable routes, 0 uncovered, and no open questions. SOURCE_RECONCILIATION.json SHA-256 f122a8d25cfdb84ee0a69080e4b0b41b46373289cf3c268d3e0f9797fa4422b3 resolves all 31 anchors in canonical core source 55d941ecb504639fbf52c44642066db1b926b53f6ee27aaaeae5ba09f46e25d6. Its 171 planner rows, 17 rule bridges, 53 native groups and 443 lexical Rust assertion macros remain distinct units. Mapping and property-completeness limits are explicit. The two application routes have actual trial08 execution. This checks the declared bounded reconciliation, not exhaustive semantic or generic internal property coverage."
+        },
+        {
+          "name": "weed-verdict",
+          "result": "pass",
+          "ground_truth": "The ledger's weed result is exactly reports/rebuild/reviews/weed-result-final.json, SHA-256 9e8651847bd107d7467250e439d3cd9568fa539ac432a78128bc89859ad16127: clean, no divergences, no open questions. Independent source report weed-final-source-06.md, 79b7d9b6d5289eb27deb873ba8d1059e8eb33ac652495c89f7f82cd77e893ef0, binds that verdict to the final manifest and closes the observed requirement-head and imported adverse-judgment continuation defects. The earlier clean candidate conclusion is explicitly superseded. Final witness did not repeat the model-heavy source review."
+        },
+        {
+          "name": "open-questions",
+          "result": "pass",
+          "ground_truth": "Canonical harness sources contain no open-question declarations; actual tend, propagate and final weed results each have an empty open_questions list. Tick2 ledger and trace record zero blocking and zero parked questions. Explicit deferrals and unmeasured formal, distributed, identity-attestation, live-model and organizational outcomes remain declared limits; no blocking source question was silently relabeled parked."
+        },
+        {
+          "name": "source-and-execution-inputs",
+          "result": "pass",
+          "ground_truth": "Independently recomputed all 72 files and three binaries in reports/rebuild/validation/final-inputs.json, SHA-256 b0e7a153a0b0208b0dc9098893b6663cbf18a2f063db6cb4ecd9e8e9c5cb46dc, with no mismatch or unlisted native Rust source. Release executable 461456a9a80dd07fd1d381d4bfb71c2ff72d7932ebfe070a67bd626e5e5b1b2a; debug c6157cad25f13aa6e93b4d200a9645dbdea4f1164e5f39207c68119b7518a586. Native receipt input_changes is empty. Original205 before/after states are exactly equal, including all 78 recorded runtime inputs, refs, HEAD and index; preservation_passes is true. Trial08 records the unchanged release before and after. This is local byte/mode evidence, not transitive OS/library or cryptographic attestation."
+        },
+        {
+          "name": "official-structure-and-ownership",
+          "result": "pass",
+          "ground_truth": "Independent final check and analyse runs each returned exit 0 for all seven harness modules with empty diagnostics and findings; native authority --check returned exit 0, current ownership/projection and no diagnostics. Retained final-structural/report.json SHA-256 cd93bd641a4a89a007c76149d6df2d1d12abbf3f392e96a0600555d0be51d976 has matching raw stream hashes and all four command exits 0. Official Allium executable is pinned to 9a6c702264266c62796502beff14c1440ba1b88b8110ab0db45482232f5ca8ba. Structural analysis and annotation projection do not execute or prove prose contracts."
+        },
+        {
+          "name": "application-and-durable-currency-resolution",
+          "result": "pass",
+          "ground_truth": "Independently verified trial08 report SHA-256 2aabc8d74ef7cda8af03b374bb0bf29c5200938908bb65f10f9cb034715c15fe, all 93 sequential invocations and 186 stream hashes/lengths totaling 1024834 bytes, and archive e9c6964e1f660c7338cacdb8c373928ae1e182d7d4b60a9925e523389f267266. Approved runner 250dcf1cff872a77103da76bd575ecf18dbd54417e6980c5381961b2ad785e26 ran against unchanged final release. Actual first, saved-session resume and delivery captures contain stdin; changed-requirement receipt63 rejects with prior attempt/fence unchanged and no third capture. Accepted basis 6355678c43f6fd8d99707e5c8bdb86aa2668759f and source 2ba30a5dee033b193e519439dc63f3f31445b24b match Git, work and task completion. Currency before/after observations retain the real defect, explicit decision and correcting commit 8113d3a2f5401f0556245c886acb3a6629b14378; the Python-scoped finding is open then explicitly resolved with current run/review support. JavaScript exit-status evidence retains unknown case counts. CURRENCY_TRACE.json 005379593f8973f11aeda5ca145ee8f4e7c78bfcf31740330ca7cb08246dd4eb has 26 verified references and eight exact archive stream copies; current native currency regressions remain pinned. Deterministic host/judgment fixtures establish this finite boundary exercise, not live-model work, authenticated judgment, human productivity or model-token outcomes."
+        },
+        {
+          "name": "convergence",
+          "result": "pass",
+          "ground_truth": "Rebuild tick2 is spec-first. Immutable pre-witness ledger reports/rebuild/loop/ledger-before-witness.json SHA-256 a29f2d942f7cd6dc5cb20171aaabf91bd483a1497dabbd8eefdb66661a3bfd2a and trace-before-witness.jsonl 6fea128c03624bb2e0acb7b22fd00e7f5f243d4a68a1ea8502bfad024bffe973 exactly match the current .allium-loop copies. Ledger phase payloads equal actual retained tend/propagate/final-weed outputs; all generated-test hashes and test receipts agree. The trace's 258 passing runner entries equal 53 native groups plus 205 original tests, with zero failures; semantic coverage units remain separate. Tests pass, weed is clean and no blocking question remains. Code-first distill is not applicable. Tick2 explicitly consolidates actual outputs without inventing missing intermediate phase executions. Final assembly may append this witness reference/status while preserving these source, test, phase and runner facts."
+        },
+        {
+          "name": "red-before-green-complete-history-best-effort",
+          "result": "inconclusive",
+          "ground_truth": "Complete per-group preimplementation red provenance for every new test was not retained, so that universal optional claim is not certified. Verified concrete semantic reds include historical empty-currency observations, trial05's stale requirement continuation and both pre-fix imported-hold unexpected-success failures (retained log e110043e565193fb29e3380a05b36d4c214d8c72f110c78f0261f2d065d4f1e1). Final unchanged discriminators pass. Missing-interface, compiler, permission, readiness and fixture-prerequisite failures remain separately classified and were not relabeled semantic red or successful trial execution. The required convergence checks above have direct passing evidence; this best-effort history limitation remains explicit."
+        }
+      ],
+      "violations": [],
+      "record_path": ".allium-loop/rebuild.witness.json",
+      "summary": "PASS for rebuild tick2: 53 native groups, 205 preserved tests and the finite application trial; exact approved inputs, clean weed and no blocking questions. Universal per-group red history remains unverified."
+    }
+  },
+  "witness_records": [
+    "reports/rebuild/loop/witness.json"
+  ],
+  "source_basis": {
+    "branch": "rebuild/allium-core",
+    "baseline_commit": "ec6625e0894fa68d95a28b0a792014023d5b5922",
+    "assessment": "reports/rebuild/assessment/REVIEW.md"
+  },
+  "slices": [
+    {
+      "id": "records",
+      "scope": "Typed claims, durable findings, purpose-specific work, deterministic recording",
+      "status": "implemented; final execution and independent witness passed"
+    },
+    {
+      "id": "dependencies",
+      "scope": "Shared currentness explanations and existing gate integration",
+      "status": "implemented; final execution and independent witness passed"
+    },
+    {
+      "id": "delivery",
+      "scope": "Immutable cached snapshots, scoped queries, content-addressed bodies",
+      "status": "implemented; final execution and independent witness passed"
+    },
+    {
+      "id": "workflow",
+      "scope": "Small everyday CLI, pretarget phases, native test adapters, identity maintenance, host boundary",
+      "status": "implemented; final execution and independent witness passed"
+    },
+    {
+      "id": "authority",
+      "scope": "Allium canonical inventory, documentation ownership, native conformance",
+      "status": "implemented; final execution and independent witness passed"
+    },
+    {
+      "id": "application",
+      "scope": "Real currency defect and changed-requirement trial with interruption and explicit disposable adoption",
+      "status": "implemented; final execution and independent witness passed"
+    }
+  ],
+  "deferred": [
+    "formal-proof research",
+    "distributed scheduler and remote identity attestation",
+    "simulation and organizational outcome proof",
+    "registry service"
+  ],
+  "status": "complete",
+  "tests": {
+    "native_groups": 53,
+    "original_counterexamples": 205,
+    "failed": 0,
+    "native_receipt": "reports/rebuild/validation/native53.json",
+    "original_receipt": "reports/rebuild/validation/original205.json",
+    "application_trial": "reports/rebuild/application-trial-08/report.json"
+  },
+  "reconciliation": "31 obligations, 31 covered, 0 uncovered",
+  "recording_limits": [
+    "This tick consolidates actual retained phase outputs and final execution receipts. It does not reconstruct unrecorded intermediate ticks.",
+    "31 counts manually reconciled public contract anchors with finite authored routes; it is distinct from 171 planner occurrences,17 rules,53 Rust test groups and443 lexical Rust assertion macros.",
+    "The application host and judgments are explicit deterministic fixtures; no live-model delivery or organizational-outcome claim."
+  ],
+  "phase_evidence": {
+    "propagate": "reports/rebuild/test-design/propagate-result-context.json",
+    "weed": "reports/rebuild/reviews/weed-final-source-06.md"
+  }
+}
