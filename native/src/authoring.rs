@@ -18,6 +18,34 @@ const CATALOG: &str = ".intent/authoring/catalog.json";
 const GOAL: &str = "author.goal:";
 const REFINEMENT: &str = "author.refinement:";
 const CHOICE: &str = "author.choice:";
+const AUTHOR_HELP: &str = r#"Allium-first authoring
+
+Usage: intent author ACTION [options]
+
+Actions:
+  setup          Discover Allium sources and configure a workspace or target
+  alternatives   Relate candidate behaviors to an intent
+  choose         Record the selected interpretation
+  tests          Map real tests and expected cases to a candidate and target
+  review         Inspect tests and record an independent verdict
+  prepare        Prepare a pinned Allium handoff for an agent host
+  run            Execute a target and retain its observation
+  status         Show choices, evidence, currentness, and next actions
+  accept         Explicitly adopt a reviewed Git commit
+
+Common options:
+  --root DIR      Workspace root (default: current directory)
+  --json          Emit the result as JSON
+  --output FILE   Also write the JSON result to a file
+
+Examples:
+  intent author setup --root DIR
+  intent author status --root DIR
+  intent author prepare --root DIR --goal "Implement invoice totals"
+
+Review actual tests before approving them. Choosing an interpretation and
+accepting a committed implementation are separate decisions.
+"#;
 
 #[derive(Default)]
 struct Args {
@@ -2076,7 +2104,7 @@ fn render(v: &Value) -> String {
 }
 pub fn execute(argv: &[String]) -> (i32, String, String) {
     if argv.is_empty() || argv.iter().any(|a| a == "--help" || a == "-h") {
-        return(0,"Allium-first authoring: intent author ACTION --root DIR [--json]\nActions: setup, alternatives, choose, tests, review, prepare, run, status, accept.\nPrepare a pinned Allium handoff with --goal and optional --focus file#Contract:Name, --target ID, --phase, --slug. Review actual tests before approving; choose an interpretation separately from accepting a committed implementation.\n".into(),String::new());
+        return (0, AUTHOR_HELP.into(), String::new());
     }
     match parse(argv).and_then(|args| {
         let root = resolve(Path::new(args.get("root").unwrap_or(".")))?;

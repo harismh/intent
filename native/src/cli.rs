@@ -1453,6 +1453,50 @@ fn run(args: &Arguments) -> Result<(i32, Value)> {
 
 /// Returns captured output for both the actual CLI and the direct test boundary.
 pub fn execute(argv: &[String]) -> (i32, String, String) {
+    const TOP_HELP: &str = r#"Intent — Allium-driven development with evidence and Git adoption.
+
+Usage:
+  intent author ACTION [options]       Routine authoring workflow
+  intent advanced COMMAND [options]    Lower-level interfaces
+
+Start here:
+  intent author setup --root DIR
+  intent author status --root DIR
+  intent author prepare --root DIR --goal "Implement invoice totals"
+
+Run `intent author --help` for actions and `intent advanced --help` for command groups.
+Legacy direct command spellings remain compatibility aliases during migration.
+"#;
+    const ADVANCED_HELP: &str = r#"Lower-level Intent interfaces
+
+Usage: intent advanced COMMAND [options]
+
+Workspace and discovery:
+  workspace-init, discover, workspace-view, workspace-graph
+Evidence and governance:
+  init, status, run, query, complete, core, authority
+  review-init, review-record, review-baseline, review-check
+Allium and context:
+  allium-lower, lower, module-check, module-graph, requirements
+  verify, check, plan, graph, graph-check, trace
+  context, context-read, context-check
+Agent loop:
+  loop-prepare, loop-read, loop-checkpoint, loop-ingest, loop-check
+Git adoption:
+  git-init, git-show, git-propose, git-verify, git-review
+  git-adopt, git-graph
+Local work:
+  work-create, work-show, work-status, work-launch, work-resume
+  work-cancel, work-hold, work-release, work-recover
+  work-candidate, work-complete
+Example: demo
+
+Use `intent author --help` for routine work. Direct command spellings remain
+compatibility aliases during migration.
+"#;
+    if argv.is_empty() {
+        return (0, TOP_HELP.to_string(), String::new());
+    }
     if argv.first().is_some_and(|arg| arg == "author") {
         return crate::authoring::execute(&argv[1..]);
     }
@@ -1462,7 +1506,7 @@ pub fn execute(argv: &[String]) -> (i32, String, String) {
                 .iter()
                 .any(|arg| matches!(arg.as_str(), "--help" | "-h"))
         {
-            return (0, "Advanced Intent commands (use: intent advanced COMMAND [flags]):\nWorkspace: workspace-init, discover, workspace-view, workspace-graph.\nEvidence: init, status, run, query, complete, core, authority, review-init, review-record, review-baseline, review-check.\nAllium and context: lower, allium-lower, module-check, module-graph, requirements, verify, check, plan, graph, graph-check, trace, context, context-read, context-check.\nAgent loop: loop-prepare, loop-read, loop-checkpoint, loop-ingest, loop-check.\nGit: git-init, git-show, git-propose, git-verify, git-review, git-adopt, git-graph.\nLocal work: work-create, work-show, work-status, work-launch, work-resume, work-cancel, work-hold, work-release, work-recover, work-candidate, work-complete.\nExample: demo.\nDirect command spellings remain compatibility aliases during migration. Use intent author for routine authoring.\n".to_string(), String::new());
+            return (0, ADVANCED_HELP.to_string(), String::new());
         }
         if matches!(argv[1].as_str(), "author" | "advanced") {
             let error = IntentError::new(
@@ -1481,7 +1525,7 @@ pub fn execute(argv: &[String]) -> (i32, String, String) {
         .iter()
         .any(|arg| matches!(arg.as_str(), "--help" | "-h"))
     {
-        return (0, "Allium-driven development with explicit evidence and Git adoption.\nRoutine work: intent author {setup|alternatives|choose|tests|review|prepare|run|status|accept}. Use intent author --help for flags.\nLower-level interfaces: intent advanced COMMAND. Use intent advanced --help for the command groups.\nLegacy direct command spellings remain compatibility aliases during migration.\n".to_string(), String::new());
+        return (0, TOP_HELP.to_string(), String::new());
     }
     let normalized;
     let argv = if argv.first().is_some_and(|v| v == "core")
