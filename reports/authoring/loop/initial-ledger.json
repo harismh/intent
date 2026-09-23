@@ -1,0 +1,28 @@
+{
+  "goal": "Implement an Allium-first authoring path and exercise two competing invoice-rounding interpretations through independent test design, selection, implementation, evidence, explicit adoption and a changed choice, including a live-agent usability trial.",
+  "mode": "spec-first",
+  "tick": 0,
+  "active_inner_loop": "tend",
+  "completed_sub_goals": [],
+  "open_questions": [],
+  "generated_test_hashes": {},
+  "last_results": {},
+  "witness_records": [],
+  "base_commit": "4e25cb3",
+  "scope": {
+    "spec": "design/authoring/authoring.allium",
+    "experience": "design/authoring/README.md",
+    "reports": "reports/authoring",
+    "workflow": "vendor/allium/skills/allium/SKILL.md"
+  },
+  "phase_events": [
+    {"phase": "tend", "status": "started", "reason": "Refine the approved authoring proposal into a bounded public behavior contract before independent tests and implementation."},
+    {"phase": "integration-audit", "status": "started", "reason": "Identify reusable authority paths and live-agent trial constraints without changing source."}
+  ],
+  "user_constraints": [
+    "Ordinary engineer work is Allium authoring and semantic test-design review; manual machinery edits target zero.",
+    "Reuse current core and Git adoption authority; implementation choice and adoption remain distinct.",
+    "Retain both interpretations, exact observations and historical decisions when the selected policy changes.",
+    "Use official Allium syntax and tools; introduce no second behavioral DSL."
+  ]
+}

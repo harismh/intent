@@ -1,0 +1,48 @@
+{
+  "command": "analyse",
+  "diagnostics": [],
+  "findings": [],
+  "spec_file": "specs/harness/rust-only-promotion.allium"
+}
+{
+  "command": "analyse",
+  "diagnostics": [],
+  "findings": [],
+  "spec_file": "specs/harness/rust-migration.allium"
+}
+{
+  "command": "analyse",
+  "diagnostics": [],
+  "findings": [],
+  "spec_file": "specs/harness/service.allium"
+}
+{
+  "command": "analyse",
+  "diagnostics": [],
+  "findings": [],
+  "spec_file": "specs/harness/work-execution.allium"
+}
+{
+  "command": "analyse",
+  "diagnostics": [],
+  "findings": [],
+  "spec_file": "specs/harness/bootstrap.allium"
+}
+{
+  "command": "analyse",
+  "diagnostics": [],
+  "findings": [],
+  "spec_file": "specs/harness/authoring.allium"
+}
+{
+  "command": "analyse",
+  "diagnostics": [],
+  "findings": [],
+  "spec_file": "specs/harness/rebuild/core.allium"
+}
+{
+  "command": "analyse",
+  "diagnostics": [],
+  "findings": [],
+  "spec_file": "specs/harness/review-governance.allium"
+}

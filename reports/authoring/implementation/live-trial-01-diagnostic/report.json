@@ -1,0 +1,104 @@
+{
+  "schema": "intent-authoring-live-fence-diagnostic/1",
+  "diagnosed_at": "2026-09-23T03:32:15.168900+00:00",
+  "trial_root": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-authoring-live-01-0ubszxqn/project",
+  "runtime": "immutable snapshot01",
+  "binary_sha256": "3b4363bd60492855e085b4155687be71df891f69ad47f2a09cf325f79d496e66",
+  "observation": {
+    "id": "author.observation:b8e313ba3241ef90f67c3faed0d78664",
+    "revision": "586eb492ab4368b3045ca597905e06394e2c5f09c1026c5cfc0955c522443002",
+    "exit_code": 1,
+    "outcome": "failed",
+    "tests": {
+      "failed": 3,
+      "passed": 2,
+      "skipped": 0,
+      "total": 5
+    },
+    "cessation": "unknown",
+    "started_at": "2026-09-23T03:27:37.132617+00:00",
+    "ended_at": "2026-09-23T03:27:37.826096+00:00"
+  },
+  "cause": {
+    "recorded_error": "Operation not permitted (os error 1)",
+    "process_tracking": {
+      "birth": null,
+      "descendants": {
+        "evidence": [],
+        "identities": [],
+        "incomplete": true,
+        "issues": [
+          "process_census_failed"
+        ],
+        "observed": false,
+        "samples": 167,
+        "schema": "intent-observed-descendants/1"
+      },
+      "group": 96069,
+      "pid": 96069,
+      "schema": "intent-host-process/2",
+      "stage": "native-command",
+      "supervisor_birth": null,
+      "supervisor_pid": 95519
+    },
+    "quiescent": false,
+    "source_route": "core::capture_command -> codex_host::CommandProcessTracker -> observe_tree -> census uses /bin/ps -axo pid=,ppid=,pgid=,stat=",
+    "reproduction": {
+      "default_sandbox": {
+        "argv": [
+          "/bin/ps",
+          "-p",
+          "96069,95519",
+          "-o",
+          "pid=,ppid=,pgid=,lstart=,command="
+        ],
+        "exit_code": 127,
+        "output": "zsh:1: operation not permitted: /bin/ps\n"
+      },
+      "elevated_read_only_census": {
+        "observed_at": "2026-09-23T03:31:04.290430+00:00",
+        "argv": [
+          "/bin/ps",
+          "-axo",
+          "pid=,ppid=,pgid=,stat="
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout_sha256": "603c3b0907227daf082ff84ce43987e4e432aa51ca65da13d4c12f8d660fe5e3",
+        "filter": "pid, ppid or pgid equals retained target96069 or supervisor95519",
+        "matched_rows": []
+      }
+    }
+  },
+  "recovery_assessment": {
+    "public_core_recovery": false,
+    "existing_work_recover_applies": false,
+    "reason": "Core operation dispatch exposes no command-observation cessation successor. work-recover requires a canonical work ID, fence and current work-host attempt; this authoring observation is not one. The guard rejects any current test_observation with cessation unknown.",
+    "historical_fence_preserved": true,
+    "recommendation": "Preserve failed trial01 and its unresolved process-tracking fence. A separate fresh isolated trial with verified process-observation permissions may establish new evidence; do not copy/clear/replace this observation to claim recovery."
+  },
+  "limits": [
+    "Target and supervisor process/group absence is observed now; no process was signaled.",
+    "A later process table cannot reconstruct escaped descendants that were never observed, or recover absent birth identities. Therefore this report does not change historical cessation to proven or establish general descendant quiescence.",
+    "The process census permission failure is separate from the three real test assertion failures.",
+    "Status recommending acceptance despite current failed evidence is a separate independently reviewed UI bug; adoption was not performed."
+  ],
+  "evidence": {
+    "original_observer_path": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-authoring-live-01-0ubszxqn/observations/commands.jsonl",
+    "original_observer_sha256": "d2f49dc4e83548fb9cf3cee05251548d93886c97c5b2df5125c068acdae35d82",
+    "observation-record.json": "586eb492ab4368b3045ca597905e06394e2c5f09c1026c5cfc0955c522443002",
+    "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr.log": "10667171be30b99f87f0532e886c23281a118efd72647f46c33d919ac8731a82",
+    "process.json": "51cb7caf7c4f715c687f49733a2c4ffb09467a7188bb47168b358174e91989f7",
+    "observer-12-14.jsonl": "faedd47fb39ec8ec08e429d0a1b1ce9e813b73ec654077030af949cbe7365489",
+    "observer-summary.json": "57091da5f271582b74bc3b33edd4d76437d3881e29bffd38aa380442d8e17753",
+    "authority_head": "075ac1565396071a1b571db12fc81c8538de4dd8ef347df6ca1f12d1481813dd"
+  },
+  "effects": {
+    "runtime_edits": false,
+    "trial_authority_edits": false,
+    "target_reexecution": false,
+    "signals_or_kills": false,
+    "adoption": false
+  }
+}

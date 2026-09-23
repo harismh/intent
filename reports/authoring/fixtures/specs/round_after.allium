@@ -1,0 +1,12 @@
+-- allium: 3
+
+contract RoundAfterSum {
+    @invariant SumThenRound
+        -- Sum the exact billable line amounts, then round the sum to two decimal
+        -- places using decimal half-up rounding. Return zero for no lines.
+        -- The result is independent of the input order and includes every line.
+        -- Two lines of 0.005 have total 0.01. Lines of 1.004 and 2.004 have total
+        -- 3.01. Lines of 1.20 and 2.30 have total 3.50. No lines have total 0.00.
+        -- One hundred lines of 999999.999 have total 99999999.90.
+        -- This contract applies within the finite InvoiceTotals input scope.
+}

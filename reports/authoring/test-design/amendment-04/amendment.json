@@ -1,0 +1,61 @@
+{
+  "schema": "intent-authoring-test-amendment/1",
+  "reason": "An independently confirmed live02 repair sequence leaves old failed/stale history alongside current passing support, but status still requests rerun solely for that history.",
+  "behavior_changed": false,
+  "runtime_changed": false,
+  "existing_test_inputs_changed": false,
+  "new_test_path": "native/tests/authoring_feedback.rs",
+  "new_test_sha256": "361306987b0453ec141535363126b9f58c3d181e7474c6122c26082b9e0b95a6",
+  "new_cli_groups": 1,
+  "total_cli_groups": 22,
+  "native_fixture_case_count": 10,
+  "prior_baseline": "reports/authoring/test-design/baseline-v5.json",
+  "pending_baseline": "reports/authoring/test-design/baseline-v6.json",
+  "mappings": [
+    {
+      "test_group": "historical_stale_failure_does_not_require_rerun_when_current_passing_support_exists",
+      "source_obligations": [
+        "EverydayAuthoring.MeaningfulSelectionImpact",
+        "EverydayAuthoring.CurrentExecutionWithoutAutomaticAdoption",
+        "EverydayAuthoring.OrdinaryOutputAndDiagnosticAccess"
+      ],
+      "expectation": "Status retains actual old failed evidence and current passing support for the same candidate/target without inventing a rerun; when implementation-only changes remove all applicable current support it still requests execution."
+    }
+  ],
+  "source_finding": {
+    "path": "reports/authoring/weed/findings-06.json",
+    "sha256": "a84f278a2d408fbe64ff4d3c0071ab69f8a4173ea1d9062969f689050590d321"
+  },
+  "observations": {
+    "final-candidate-01.run.json": {
+      "passed": 0,
+      "failed": 1,
+      "classification": "semantic-red-invented-rerun",
+      "binary_sha256": "c4a7fb99a574e54db700d0dadb91d5b940f0b56c715115f8be4b345302a707e9",
+      "reached_controls": [
+        "actual fixed five-case failure",
+        "repaired source with no current observation requests execution",
+        "actual repaired five-case pass",
+        "failed and passed events keep distinct exact provenance",
+        "later implementation-only invalidation removes current pass and requests execution",
+        "source/test/helper bytes unchanged and synthetic review/choice current"
+      ],
+      "failed_assertion": "Current passing support must not generate execution guidance solely from retained stale history."
+    }
+  },
+  "prior_draft_observation": {
+    "test_path": "reports/authoring/test-design/amendment-04/before-guidance-refinement.rs",
+    "test_sha256": "e3ff8c181d9acc04a865bc9af84ceeb572145e029e68d3b6089d1fa57636e3ae",
+    "observation": "candidate-01.run.json",
+    "refinement": "Avoid interpreting a noun mention such as review the passing run as an execution directive; prior actual red retained under its original test hash."
+  },
+  "limits": [
+    "This adds one combination to the same10named source invariants, not a new policy or universal completeness claim.",
+    "The two actual native executions reuse the approved five per-line cases; no new semantic monetary cases are counted.",
+    "The one target and candidate control does not prove concurrent scheduling, multi-target history, cessation recovery or adoption.",
+    "Synthetic identities exercise independence semantics, not contributor authentication.",
+    "Next-action assertions recognize finite imperative/required execution language without requiring exact prose or normal display layout. Normal status text is retained for inspection; its complete natural-language equivalence is not mechanically proven.",
+    "Real red reached every evidence/history/currentness and invalidation assertion before the final invented-rerun failure. No repaired green is claimed in this handoff.",
+    "Direct rustc reused existing dependency artifacts and generated only a new isolated test executable; Cargo/build.rs/main Git/runtime were not changed."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "intent-authoring-live-checkpoint/1",
+  "phase": "first-test-review",
+  "agent": "/root/authoring_live_trial",
+  "candidate": "specs/round_each.allium#Contract:RoundEachLine",
+  "target": "python",
+  "author": "/root/authoring_propagate",
+  "review_state": "pending",
+  "observer_sequence": 8,
+  "operations_completed": [
+    "setup",
+    "open alternatives",
+    "status",
+    "explicit synthetic policy choice",
+    "target configuration",
+    "prepare actual test baseline",
+    "status history"
+  ],
+  "agent_reported_manual_support_edits": 0,
+  "review_and_execution_not_yet_completed": true,
+  "usability_findings": [
+    {
+      "finding": "Initial target configuration requires extensive explicit argv, artifacts and case names.",
+      "classification": "usability observation; no automatic execution guessing requested"
+    },
+    {
+      "finding": "Setup success output does not display target details.",
+      "classification": "usability observation"
+    },
+    {
+      "finding": "Human-readable status --history omits earlier events.",
+      "classification": "pending public-contract source assessment"
+    }
+  ]
+}

@@ -1,11 +1,14 @@
 # Allium-first authoring trial
 
 This records the requested engineering experience for the next design exercise.
-The proposed behavioral contract is [authoring.allium](authoring.allium). It uses
-the official language; implementation and independent test-design review are
-pending. Structural validation of this proposal does not establish runtime support.
-This directory is a stable design area outside the released harness's active
-behavior inventory.
+The broader experience proposal is [authoring.allium](authoring.allium). The
+bounded authoring path is now specified by the canonical
+[EverydayAuthoring contract](../../specs/harness/authoring.allium), with an exact
+[public command contract](COMMANDS.md). Both use the official Allium language.
+Implementation and independent tests are assessed by the
+[authoring trial reports](../../reports/authoring/); structural validation alone
+does not establish runtime support. The broader eleven-invariant proposal stays
+outside the active authority inventory; the bounded contract has its own owner.
 
 The engineer's routine work is to edit Allium and review what the tests mean.
 Policy choices and explicit acceptance remain visible when needed. The harness
@@ -34,7 +37,9 @@ Allium contracts: round each line then sum, and sum then round. With half-up
 rounding to two decimal places, two lines of 0.005 distinguish them: 0.02 versus
 0.01. Both candidates can have correct implementations and passing tests.
 
-These are proposed trial cases to review before implementing the authoring flow:
+These are experience-level trial cases. The bounded command contract specifies
+which observable path is exercised now; the report must name any larger
+capability that remains unproven:
 
 | Case | Observable success criterion |
 | --- | --- |
@@ -60,8 +65,13 @@ selected interpretations. The rebuilt core retains judgments and observed eviden
 See [graph interfaces](../../GRAPH_SPEC.md), [the rebuilt core](../../REBUILD.md),
 and [workspace discovery](../../WORKSPACE_SPEC.md).
 
-The current user guide still exposes request JSON and separate configuration and
-review steps. Its everyday command aliases are useful lower-level operations;
-they do not yet meet this proposed experience. The next trial should connect those
-existing operations through an Allium-centered interaction before introducing
-additional public concepts or a new command vocabulary.
+The lower-level interfaces expose request JSON and separate configuration and
+review steps. The bounded path connects them through `intent author`: setup,
+source-anchored alternatives, explicit choice, actual-test preparation and
+independent review, execution, readable status, and explicit Git acceptance. It
+reuses existing authorities rather than creating another permission store.
+
+This slice supports contract declarations and the existing unittest/intent_json
+target adapters. General-purpose semantic equivalence, arbitrary review editing,
+new target adapters and autonomous host scheduling are outside it. The trial must
+separate those limits from any failure of the path it actually exercises.

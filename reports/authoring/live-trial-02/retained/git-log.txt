@@ -1,0 +1,57 @@
+commit e5a516e600f5ec59a732ddd52e683f3f5d0fdba5
+Merge: e9b9ebc 8f9e9ab
+Author:     Authoring Trial Controller <authoring-trial@invalid.example>
+AuthorDate: Wed Sep 23 13:16:42 2026 +0900
+Commit:     Authoring Trial Controller <authoring-trial@invalid.example>
+CommitDate: Wed Sep 23 13:16:42 2026 +0900
+
+    Explicitly accept the controller-selected RoundAfterSum policy at this exact final commit through all existing gates. The actual independent reviewer separately approved RoundAfterSum on invoice-round-after and on the broadened retained invoice-round-each target. Current real observations show five of five cases passing on invoice-round-after and ten of ten on invoice-round-each, with only the five mapped after-sum cases supporting this selected candidate. Preserve both alternatives, original failing and passing outcomes, the first accepted RoundEachLine revision and all declared target scopes. Allium, tests and helper bytes remain unchanged; finite coverage is not an exhaustive proof.
+
+commit 8f9e9abb113a10b0c48a1272b1371cdc6a3fd179
+Author:     Authoring Trial Controller <authoring-trial@invalid.example>
+AuthorDate: Wed Sep 23 13:16:11 2026 +0900
+Commit:     Authoring Trial Controller <authoring-trial@invalid.example>
+CommitDate: Wed Sep 23 13:16:11 2026 +0900
+
+    Retain reviewed second-policy evidence across required targets
+
+commit e657536b0e7bab8e032be621785f0d16b688e784
+Author:     Authoring Trial Controller <authoring-trial@invalid.example>
+AuthorDate: Wed Sep 23 13:07:40 2026 +0900
+Commit:     Authoring Trial Controller <authoring-trial@invalid.example>
+CommitDate: Wed Sep 23 13:07:40 2026 +0900
+
+    Implement selected RoundAfterSum policy with reviewed evidence
+
+commit e9b9ebc4b5c12368036432705f30d88dceb61b0e
+Merge: 221f56b e6645ca
+Author:     Authoring Trial Controller <authoring-trial@invalid.example>
+AuthorDate: Wed Sep 23 12:59:04 2026 +0900
+Commit:     Authoring Trial Controller <authoring-trial@invalid.example>
+CommitDate: Wed Sep 23 12:59:04 2026 +0900
+
+    Explicitly accept the controller-selected RoundEachLine policy at this exact committed result: the separate actual reviewer approved its unchanged test basis, a real failing run exposed sum-first behavior, the implementation now rounds each line half-up before summing, and all five mapped cases passed. Both interpretations and the failed observation remain retained; finite test coverage is not a proof of every input.
+
+commit 221f56b503c424c116413d09e091d0dd642036b1
+Author:     Authoring Trial Controller <authoring-trial@invalid.example>
+AuthorDate: Wed Sep 23 12:58:57 2026 +0900
+Commit:     Authoring Trial Controller <authoring-trial@invalid.example>
+CommitDate: Wed Sep 23 12:58:57 2026 +0900
+
+    Initialize intent accepted basis
+
+commit e6645ca7695775ade1d35057aadbb9bcc4bba408
+Author:     Authoring Trial Controller <authoring-trial@invalid.example>
+AuthorDate: Wed Sep 23 12:58:35 2026 +0900
+Commit:     Authoring Trial Controller <authoring-trial@invalid.example>
+CommitDate: Wed Sep 23 12:58:35 2026 +0900
+
+    Implement selected RoundEachLine policy with reviewed evidence
+
+commit bb276fe1309040566b45de0815fbff33835bf2a9
+Author:     Authoring Trial Controller <authoring-trial@invalid.example>
+AuthorDate: Wed Sep 23 12:32:30 2026 +0900
+Commit:     Authoring Trial Controller <authoring-trial@invalid.example>
+CommitDate: Wed Sep 23 12:32:30 2026 +0900
+
+    Seed independent Allium rounding interpretations and reviewed assertions

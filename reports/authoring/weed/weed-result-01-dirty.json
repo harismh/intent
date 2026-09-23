@@ -1,0 +1,22 @@
+{
+  "phase": "weed",
+  "mode": "check",
+  "verdict": "dirty",
+  "divergences": [
+    {
+      "subject": "EverydayAuthoring.InspectBeforeIndependentVerdict / ResumableMechanicalRecording",
+      "classification": "code-bug",
+      "spec": "specs/harness/authoring.allium:41-63 requires the exact retained test baseline to be inspected before approval; supporting navigation cannot become independent permission (lines98-102).",
+      "code": "native/src/authoring.rs:1036-1161 checks freshness of canonical baseline but derives displayed tests/helpers/cases/mappings from mutable support plan. A changed plan before inspection can present unrelated assertions while later approving the original canonical baseline; the saved details digest is not compared. Reconstruct or validate review-significant fields from canonical baseline."
+    },
+    {
+      "subject": "EverydayAuthoring.SourceAnchoredOnboarding",
+      "classification": "code-bug",
+      "spec": "specs/harness/authoring.allium:7-16 and design/authoring/COMMANDS.md Setup require preserving existing native layouts; existing project/manifest declarations keep their owning-directory semantics. Newly generated manifest parent is limited to workspace root.",
+      "code": "native/src/authoring.rs:334-345 and358-676 always lower temporary project/manifest at workspace root and validate inherited file/catalog/artifact declarations there. Canonical allium::lower and verification::load_manifest resolve relative to each config parent. Existing nested configurations can reject or resolve wrong inputs; new nested manifests also lack the required prepublication rejection."
+    }
+  ],
+  "open_questions": [],
+  "artefacts": [],
+  "summary": "2 confirmed code divergences: mutable review-display support can detach inspection from canonical approval; setup misresolves native nested configuration paths."
+}

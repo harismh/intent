@@ -1,0 +1,93 @@
+{
+  "observed_at": "2026-09-23T03:52:40.890204+00:00",
+  "phase": "final-source-review-after",
+  "files": {
+    "design/authoring/COMMANDS.md": "2412a2e6edb34b4d886247b8facc375b906c60e5372b4c845cbc9e3b7094b542",
+    "native/Cargo.lock": "0fe3fbb321c9ebb54050afd94d3a25ef45600942ea59f85a9a54448ad972193f",
+    "native/Cargo.toml": "db2e41e7bc846182b34e1e93e4597b46b858f39fcc7c38e4968fc9efe43d7ed5",
+    "native/src/allium.rs": "8183f4231d62eba0111237ecf5ff8024689cf85953ce5b8362ade10dea45f3e7",
+    "native/src/authoring.rs": "2dbda0194710695aac949ec24244e60022a980fcc7056936aa06b8cfdc6eebf8",
+    "native/src/authority.rs": "947a5925e14cf660c7efc8da1f9d74944f29607ff6316173d4878c8c21a0d3b9",
+    "native/src/catalog.rs": "4f2fe9ca92452e01be3807fe60b3ad8284cf2b7502f4e77f9e191deb7731a4b1",
+    "native/src/cli.rs": "66d11f644e85ddd9d455da507c41eefd96629759d1e10bed9639779e12226ce4",
+    "native/src/codex_host.rs": "bf3d52f861e31228b836f75e052d36e899a39438b62ae9db48f29488aa0711dc",
+    "native/src/context_cache.rs": "7d3f10698e8f3e4aa6f4e1d016656287fb9fde17255b100d9dbdcec503a5e9bf",
+    "native/src/context_graph.rs": "c3bf7ae3605f221d28fa6158ad5e7725adcfdfe5a4daeadcf3412060d2a1f19f",
+    "native/src/core/authority.rs": "1d4bdb0c66745f600ab55d860136a9c32523a35d476a899d19070ed451ba93ad",
+    "native/src/core/finding.rs": "ad5af20515e8b24bce3a5cdced18ccc36e2494bd7d15024bfd30e14347c3874f",
+    "native/src/core/gate.rs": "cac426a7281d04c02e6cb8fa2fa9fda733676fb520aa5785b48509a6bb7b8dc9",
+    "native/src/core/identity.rs": "a7b512b54a5952e21a328b92af673d7625cc4ad7810d2be89be3915f8f84e1d2",
+    "native/src/core/inputs.rs": "1772884f39ec33e8aa5f5ceef6e2da545ef96686cc3b9bc1260690ea461cca4d",
+    "native/src/core/mod.rs": "7bba6e9744bf7d9d011fd0ded21a16c7b1c03a3829a7516bc69baab64f7b15fa",
+    "native/src/core/phase.rs": "374b99a5b19f304aff42300fe1071dbb141832c56ec7a12583e3e925d3e7f434",
+    "native/src/core/query.rs": "525c0422155de350ac32c35793dda9f825033533defc897c76748f4222d29f63",
+    "native/src/core/record.rs": "b7218cff907c4852b99bf684b94dac1fbb3bab61b49fbbe34822ca4dea981a11",
+    "native/src/core/run.rs": "6f79b0861c660a982c6278a98847f0a9e2d4738fdbd58c1301702ff166ffe7f2",
+    "native/src/core/store.rs": "a214846c284928eabf1d250724c04c03e27d1b9b21fee2982d9638d2e2cdd8f5",
+    "native/src/core/target.rs": "9b1c182ed7ba41470d2d881dd8a5716b53fae6759526922b0a811875f46184b9",
+    "native/src/core/task.rs": "a2db1aee65c28bae9dfc7ea9f10062b40fe24419eb197d565eff1c5e4b49bc30",
+    "native/src/core/types.rs": "c810644d9435c6dd46dc12ccf4e24efa7e2bda178a54e9cd801d0f674af1e784",
+    "native/src/demo.rs": "1c4818fa4fb9740a1932e93d7d686946313da6e187eb2420cbdb313a2865c502",
+    "native/src/dependencies.rs": "43b08f30a6e74c18ea6466efded98f7eb583e0491b5e1d6723d88e34e579f80b",
+    "native/src/execution_context.rs": "a84660ee9294e9129c0a97f8159fac974a3bdf97dbf20b2f07b607ecfeeb7cd1",
+    "native/src/frontend.rs": "b7e9255d490b4386138ff3915bf94c17dd7e5f6d3183ba8c5243a89592883e90",
+    "native/src/git_registry.rs": "83df2b180df43443380e02e941af25b558ef821ef79b5d43dbde2c0f399892aa",
+    "native/src/lib.rs": "69a1c183a2aa32c49d957650e53d7706b3ea8fa0010dab5568c4c9b1a53e2aa4",
+    "native/src/linked.rs": "9fb1b06942e5f8d821c196a45d88591b7aa555d4838d83814e0a314ae6197b2b",
+    "native/src/main.rs": "ebce867a3f9d549d743c6de20241cd3267eb513f0ddf8c5de7255c37b6669f9f",
+    "native/src/query.rs": "65172d7bf44a4e02eccbc1ca681c7304c191ffc6b055502cf89dfc2afb2219fb",
+    "native/src/registry.rs": "967efa5de3a7bdda64760d9db4294c0016e6a554ef652a3bc8ed0f2ebc304210",
+    "native/src/retrieval.rs": "3db88210a7a815931ad081f320502cb7a4f4ab1b73deda78fa3fc394b1ac1dae",
+    "native/src/review.rs": "5b0e71303cd7da7d1fdc4d1851b6958eae09e3c6884c1bb5f0290fffc405ecdc",
+    "native/src/rpc.rs": "0f0fa91aa6b7273b7250dd15985bf4dc3aa14cc451cdc2ffd1b6360163239057",
+    "native/src/service.rs": "4ae48aa4772039159ed63e6871bf52af220621263ff64066f31f6d9869d9bb13",
+    "native/src/target_runner.rs": "8a8a3e787cfc24bde922ccfb5550279ff5b7d151ddd189a0ca5006c91a158c36",
+    "native/src/util.rs": "93f6638bff3efec211061980a4d2278f6d23c9247030e00c6c613c4b88dae03d",
+    "native/src/verification.rs": "5d3959355e5578ea0fb039f834e6c27d017d29c826ccb62e49977ef92ab64468",
+    "native/src/work_execution.rs": "bdf84b734037ba1eca0e36f9428b3f419b1eed343cb89dc623fda291a494e771",
+    "native/src/workflow.rs": "d4a0ddfe57a9f26e05ef309d6c1d094c9cce6ae4e474e32a83ae6c4e0e887989",
+    "native/src/workspace.rs": "4eade5c54331b6e869387a198d54a8b5e40b719cdcd9e18e82e36681ab3d17b4",
+    "specs/harness/authoring.allium": "ee5a72a15fd233404f7cd325cde1221533820c1965026b2b9644bd2c04e6bcd8"
+  },
+  "identical_to_before": true,
+  "release_receipt": {
+    "path": "reports/authoring/implementation/release-candidate-01.json",
+    "sha256": "38ec94d435dbb0647abf063ad958df40e9fcf3e26bde183222e52bce6603ec3a"
+  },
+  "build_inputs_verified": {
+    "native/Cargo.toml": "db2e41e7bc846182b34e1e93e4597b46b858f39fcc7c38e4968fc9efe43d7ed5",
+    "native/Cargo.lock": "0fe3fbb321c9ebb54050afd94d3a25ef45600942ea59f85a9a54448ad972193f",
+    "native/build.rs": "3d6cc6eeb1327d0df270441fb44157079d4bc51b6144a8e4f412fe5acc6e60ad",
+    "native/vendor/allium-tools.source.json": "33cd30c8f5ffa4046042e10b573b025d6c935a906231d7a49837076f63d868c5",
+    "allium-tools.lock.json": "7bbdbb15470c86bc90d127378a1b44df3ce5dcbf541b0897dd2de882d61c5b7e"
+  },
+  "binaries_verified": {
+    "release": {
+      "path": "native/target/release/intent",
+      "sha256": "c4a7fb99a574e54db700d0dadb91d5b940f0b56c715115f8be4b345302a707e9",
+      "built": true,
+      "help_executed": true,
+      "full_suite_execution": "pending parent verification"
+    },
+    "debug": {
+      "path": "native/target/debug/intent",
+      "sha256": "3331b413259dbe9cfd59a24016bb95e00e9407661142bd6bbd5fe39b2e933d10",
+      "approved_authoring_groups_passed": 21
+    }
+  },
+  "approved_test_pins_verified": {
+    "specs/harness/authoring.allium": "ee5a72a15fd233404f7cd325cde1221533820c1965026b2b9644bd2c04e6bcd8",
+    "design/authoring/COMMANDS.md": "2412a2e6edb34b4d886247b8facc375b906c60e5372b4c845cbc9e3b7094b542",
+    "native/tests/authoring_path.rs": "0e5af1b4284e91e1ddfe9aa4c6ab93f3913a6328b1621a4b4c2b2f461e89ca2c",
+    "native/tests/authoring_support.rs": "d3e193a2de409cb67f3f4889c1c082269dd83979c6fd40a4611c21504a413a16",
+    "reports/authoring/test-design/observe_cli.py": "71c3b0a9ccde40c6c5ad493d8f38e87c40887672b62e310fcdc5ebf14a5acece",
+    "reports/authoring/fixtures/implementations/assertion_support.py": "eb55ab4a053155c8d00c93ca46db42365ad770abcdd04496bea755f59f7eeed4",
+    "reports/authoring/fixtures/implementations/invoice.py": "6529965d00289bceac453e2455ae9a239dbd8e2d0fced5dfc39dab5fc574207c",
+    "reports/authoring/fixtures/implementations/test_after_sum.py": "15c296f115e82b44afaefdcf9a02315a9af43c53d6090038ca012f6d1b630543",
+    "reports/authoring/fixtures/implementations/test_round_each.py": "aa3437af8f49a5efb0c20871ad5d7e6389714f41911b77013752feb5419a51d6",
+    "reports/authoring/fixtures/specs/invoice.allium": "d57551d552ee0ada9ad10cdbadfa14d548806f1e2dfdabb6819cbe54e83d9375",
+    "reports/authoring/fixtures/specs/round_after.allium": "34147100509566895261e99ae61fabda7e3258140c55fdf98fadce146bfb42a0",
+    "reports/authoring/fixtures/specs/round_each.allium": "563d7342b2175dcb083d5b0d1ec76e88480d06d6c0330a32cfb5480689ce8a74",
+    "native/tests/authoring_boundaries.rs": "8d4de227b7f39fa3ea653f6e7ed3086689941ae48ecb3622148030dc16062047"
+  }
+}

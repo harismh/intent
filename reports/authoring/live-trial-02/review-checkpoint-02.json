@@ -1,0 +1,90 @@
+{
+  "schema": "intent-authoring-live-review-checkpoint/1",
+  "recorded_at": "2026-09-23T04:06:00.238868+00:00",
+  "trial": 2,
+  "checkpoint": 2,
+  "verdict": "approved",
+  "reviewer": {
+    "id": "/root/authoring_test_review",
+    "kind": "agent"
+  },
+  "test_author": {
+    "id": "/root/authoring_propagate",
+    "kind": "agent"
+  },
+  "live_engineer": {
+    "id": "/root/authoring_live_trial_02",
+    "kind": "agent"
+  },
+  "live_root": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-authoring-live-02-uepz3e0c/project",
+  "binary_sha256": "c4a7fb99a574e54db700d0dadb91d5b940f0b56c715115f8be4b345302a707e9",
+  "candidate": "specs/round_after.allium#Contract:RoundAfterSum",
+  "target": "invoice-round-after",
+  "baseline": "71c91bdced3fb97e8df27aa17012ac4993a7d75c39a133af9b7544c86dbf2268",
+  "observer_sequences": {
+    "inspection": 20,
+    "referenced_intent_scope": 21,
+    "verdict": 22
+  },
+  "retained_raw": {
+    "path": "reports/authoring/live-trial-02/review-checkpoint-02-observations.jsonl",
+    "sha256": "9eb5bad681f08217f0635c68e9d318a0af06a8491c851fa64b935b9f3646a1bc"
+  },
+  "inspection": {
+    "stdout_sha256": "00d482efd70750d728fa422f1f3c66070bf461b3847d8d0fcdc14364bd8ca2a7",
+    "details_canonical_json_sha256": "dbf1b12abc186cac5478dc7574c5a7f365bc7f0d3a0435dc40d30823eb15c384",
+    "displayed_files_sha256": {
+      "specs/round_after.allium": "34147100509566895261e99ae61fabda7e3258140c55fdf98fadce146bfb42a0",
+      "implementations/test_after_sum.py": "15c296f115e82b44afaefdcf9a02315a9af43c53d6090038ca012f6d1b630543",
+      "implementations/assertion_support.py": "eb55ab4a053155c8d00c93ca46db42365ad770abcdd04496bea755f59f7eeed4"
+    },
+    "match_frozen_fixture_approval05": true,
+    "runner": {
+      "adapter": "unittest",
+      "argv": [
+        "/opt/homebrew/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "implementations",
+        "-p",
+        "test_after_sum.py",
+        "-v"
+      ],
+      "cwd": "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-authoring-live-02-uepz3e0c/project",
+      "timeout_ms": 10000
+    },
+    "case_ids": [
+      "test_after_sum.RoundAfterSumTests.test_below_half_cents_sum_exactly_first",
+      "test_after_sum.RoundAfterSumTests.test_empty_lines",
+      "test_after_sum.RoundAfterSumTests.test_every_line_and_input_order",
+      "test_after_sum.RoundAfterSumTests.test_largest_fixture_precision",
+      "test_after_sum.RoundAfterSumTests.test_two_half_cents_sum_exactly_first"
+    ]
+  },
+  "criteria": {
+    "expectations": "The displayed SumThenRound contract requires exact summation before decimal half-up rounding. Fixed totals 0.005 + 0.005 -> 0.01 and 1.004 + 2.004 -> 3.01 discriminate per-line rounding. Single 0.005 -> 0.01 and 0.002 + 0.003 -> 0.01 exercise exact aggregate half-cent ties and distinguish half-up from half-even. Ordinary 3.50, duplicate 4.70, empty 0.00, 100 lines of 999999.999 -> 99999999.90 and single 1000000 -> 1000000.00 agree with the candidate and the separately inspected InvoiceTotals finite scope.",
+    "coverage": "The five actual named methods cover the distinguishing policy examples, aggregate half-up ties, one reversed-order example, repeated lines, empty input, the 100-line largest-fraction fixture and inclusive single-line maximum. The declared helper enforces numeric Decimal equality and exactly two decimal places. Coverage remains representative: order permutations use exact-cent amounts, the exact maximum is singleton, and the 100-line case uses 999999.999. The full cross-product and every admissible input are not exhausted; this grouped review is not a formal prose proof.",
+    "observation": "The displayed test_after_sum.py imports and calls invoice.round_after_sum directly with fixed literal expected values. The displayed helper constructs Decimal inputs and checks value plus exponent, without deriving expectations from implementation. The inspected runner is /opt/homebrew/bin/python3 -m unittest discover -s implementations -p test_after_sum.py -v, with the actual project cwd, 10000 ms limit and exactly the five mapped after-sum IDs. I have not executed the target or inferred a successful observation.",
+    "judgment": "The actual original test author is /root/authoring_propagate and the actual independent reviewer is /root/authoring_test_review; both remain agents. Status shows the controller-selected RoundAfterSum while the accepted commit still contains RoundEachLine. This approval is only for invoice-round-after and does not refresh invoice-round-each, select organizational accounting policy, impersonate a human, or authorize adoption. Existing target and acceptance requirements must receive their own current evidence and review when applicable."
+  },
+  "scope_at_review": {
+    "selected": "specs/round_after.allium#Contract:RoundAfterSum",
+    "accepted_source_commit": "e6645ca7695775ade1d35057aadbb9bcc4bba408",
+    "accepted_selection": "specs/round_each.allium#Contract:RoundEachLine",
+    "other_targets_approved_by_this_judgment": []
+  },
+  "ordinary_wrapper_operations_only": true,
+  "runs_by_reviewer": 0,
+  "implementation_edits_by_reviewer": 0,
+  "commits_by_reviewer": 0,
+  "adoptions_by_reviewer": 0,
+  "limits": [
+    "Approval applies only to the exact RoundAfterSum / invoice-round-after baseline; invoice-round-each and other scopes were not renewed or preapproved.",
+    "Exact aggregate ties distinguish half-up from half-even; numeric constants and scale checks remain independent of implementation.",
+    "Order permutations use exact-cent amounts, exact maximum is singleton and the 100-line case uses999999.999; no exhaustive cross-product or general prose proof is claimed.",
+    "Current selection remains separate from already accepted RoundEachLine. This review changes neither policy choice nor acceptance.",
+    "Outstanding source dirty06 guidance finding remains separate from this actual test-design judgment."
+  ]
+}

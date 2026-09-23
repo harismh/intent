@@ -1,0 +1,34 @@
+{
+  "schema": "intent-authoring-test-amendment/1",
+  "reason": "Original exact lexical cwd equality rejected macOS /var and /private/var names for the same actual manifest-parent directory. The transport requires actual workspace directory, not alias spelling.",
+  "behavior_changed": false,
+  "runtime_changed": false,
+  "case_identities_changed": false,
+  "native_case_count": 10,
+  "cli_group_count": 13,
+  "prior_baseline": "reports/authoring/test-design/baseline-v3.json",
+  "prior_review": "reports/authoring/reviews/test-design-review-03.json",
+  "original_failure": {
+    "path": "reports/authoring/implementation/authoring-03.log",
+    "retained_copy": "reports/authoring/test-design/amendment-02/before/authoring-03.log",
+    "sha256": "3839335104896c9fc3388e3b887ea6cd831cbc0ead22ac0d155fc09e373dc21a",
+    "classification": "test-defect-lexical-path-alias-assumption"
+  },
+  "change": "Only replace runner cwd string equality with required string, absolute path, existing canonical path and canonical equality to the fixture root.",
+  "preserved": [
+    "Exact argv",
+    "Adapter",
+    "Timeout",
+    "Actual Allium declaration and source path/line",
+    "Exact test and helper bytes",
+    "All other assertions and native test IDs"
+  ],
+  "source_justification": {
+    "path": "design/authoring/COMMANDS.md",
+    "passage": "The bounded path runs in the target manifest's parent, which must be the workspace root for newly generated manifests."
+  },
+  "limits": [
+    "This correction does not permit another canonical directory, relative cwd or a missing path.",
+    "Unrelated source-identity failures in authoring-03 remain runtime implementation work."
+  ]
+}

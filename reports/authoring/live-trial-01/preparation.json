@@ -1,0 +1,43 @@
+{
+  "schema": "intent-authoring-live-preparation/1",
+  "control": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-authoring-live-01-0ubszxqn",
+  "root": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-authoring-live-01-0ubszxqn/project",
+  "starting_commit": "4e45fb7e931bfbf2eef0c885f3b7976e87a45c5f",
+  "fixture_source": "reports/authoring/fixtures",
+  "fixture_author": "/root/authoring_propagate",
+  "seed_defect": "Controller deliberately exchanged the two implementation bodies; all reviewed tests, helpers and Allium files remain unchanged. This is a trial input, not a change to frozen fixture sources.",
+  "initial_target_exit": 1,
+  "initial_inputs": {
+    ".gitignore": "b1350bfdeeaf6d497ae4713f533312967b7850d28d9da24a48a82fd2b33a51ba",
+    "implementations/assertion_support.py": "eb55ab4a053155c8d00c93ca46db42365ad770abcdd04496bea755f59f7eeed4",
+    "implementations/invoice.py": "dee15ad8283e51dee4a610dae2423349a6339c4e3cf33ae78fbaec1468a5b479",
+    "implementations/test_after_sum.py": "d18f09c823dceec7e74cf6a8a120b14ed665296389334263c81eb38da5c28adc",
+    "implementations/test_round_each.py": "87b2b53d313c025ab7fb4e899da915d4b46b4f2d21f1b7c16aadc658c7be9e27",
+    "specs/invoice.allium": "d57551d552ee0ada9ad10cdbadfa14d548806f1e2dfdabb6819cbe54e83d9375",
+    "specs/round_after.allium": "34147100509566895261e99ae61fabda7e3258140c55fdf98fadce146bfb42a0",
+    "specs/round_each.allium": "563d7342b2175dcb083d5b0d1ec76e88480d06d6c0330a32cfb5480689ce8a74"
+  },
+  "trial_status": "prepared, no harness invocation or live-agent task executed yet",
+  "planned_checkpoints": [
+    {
+      "phase": "comprehension",
+      "input": "Only ordinary guide and disposable project source/tests",
+      "claim": "Readiness only; no runtime success"
+    },
+    {
+      "phase": "first-policy",
+      "input": "Explicit synthetic choice: RoundEachLine",
+      "gate": "Actual separate reviewer inspects exact test baseline before implementation/execution"
+    },
+    {
+      "phase": "second-policy",
+      "input": "Explicit synthetic choice: RoundAfterSum",
+      "gate": "Prior acceptance retained; changed choice stales support; fresh independent review and observed evidence before second adoption"
+    },
+    {
+      "phase": "independent-audit",
+      "input": "Observer chain, final file hashes, test hashes, Git accepted and checkout histories",
+      "claim": "Finite live-agent usability; no new managed-host lifecycle proof"
+    }
+  ]
+}

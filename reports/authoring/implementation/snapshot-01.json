@@ -1,0 +1,52 @@
+{
+  "schema": "intent-authoring-implementation-snapshot/1",
+  "state": "targeted-pass-independent-weed-pending",
+  "approval": "reports/authoring/reviews/test-design-review-04.json",
+  "source_files": {
+    "native/src/authoring.rs": "7f3e47c3e8a94d4f6e40d24ef79bae77ea8ed51351d35b6561ca6a0a525d1936",
+    "native/src/core/target.rs": "433239e90c48287b7754afbfe5c6b7940b6ea8f8dc3dfa9f85655c1d20a3ac14",
+    "native/src/core/identity.rs": "a7b512b54a5952e21a328b92af673d7625cc4ad7810d2be89be3915f8f84e1d2",
+    "native/src/cli.rs": "66d11f644e85ddd9d455da507c41eefd96629759d1e10bed9639779e12226ce4",
+    "native/src/core/mod.rs": "7bba6e9744bf7d9d011fd0ded21a16c7b1c03a3829a7516bc69baab64f7b15fa",
+    "native/src/lib.rs": "69a1c183a2aa32c49d957650e53d7706b3ea8fa0010dab5568c4c9b1a53e2aa4",
+    "native/target/debug/intent": "3b4363bd60492855e085b4155687be71df891f69ad47f2a09cf325f79d496e66",
+    "reports/authoring/implementation/authoring-04.log": "79c0471cda6082c51b98cf7e2de1c78bd577f08ba1d7a1b63fab7b6ef34c0c4f"
+  },
+  "test_result": {
+    "command": [
+      "/Users/hareisu/.cargo/bin/cargo",
+      "test",
+      "--offline",
+      "--manifest-path",
+      "native/Cargo.toml",
+      "--test",
+      "authoring_path",
+      "--",
+      "--test-threads=1"
+    ],
+    "passed": 13,
+    "failed": 0,
+    "elapsed_test_seconds": 75.96,
+    "raw_output": "reports/authoring/implementation/authoring-04.log"
+  },
+  "authority_boundaries": [
+    "Allium official frontend owns declarations and meaning hashes.",
+    "Canonical core requirement/decision records own relationships and implementation choice.",
+    "Existing review baseline projection and canonical TestReview records own inspected test approval.",
+    "Existing native verifier execution owns observed cases, counts, output and process cessation.",
+    "Existing Git registry review and compare-and-swap adoption own acceptance.",
+    "Support plans/inspection handles select retained authorities and are not approval or evidence."
+  ],
+  "remaining_validation": [
+    "Independently authored weed regressions for canonical inspection, explicit native layouts, protected outputs and record ownership.",
+    "Live agent trial and complete existing regression suite.",
+    "Resolve/test intent_json exact --case identity transport before broad adapter support claims."
+  ],
+  "limits": [
+    "The 13 approved groups use actual Python unittest target fixtures; Python is a target fixture dependency only.",
+    "Recovery fixture injects an absent supporting-manifest state, not an observed crash or write-tear race.",
+    "No formal proof of prose completeness or production correctness is claimed."
+  ],
+  "installed_binary_overwritten": false,
+  "committed": false
+}

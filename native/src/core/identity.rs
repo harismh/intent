@@ -203,3 +203,113 @@ pub(crate) fn execute(store: &Store, value: &Value) -> Result<Value> {
         }),
     )?)
 }
+
+/// Validate and retain a whole-file relocation before publishing its project
+/// mapping. Intermediate records carry both project bodies; only matching final
+/// project bytes complete the reconciliation. A retry reuses exact prior records.
+pub(crate) fn reconcile_project(
+    root: &std::path::Path,
+    proposed: &Value,
+    moves: &[(String, String, String, String)],
+) -> Result<()> {
+    store::require(!moves.is_empty(), "Identity reconciliation needs a move")?;
+    let authority = Store::load(&root.join("intent-records"))?;
+    let context = authority.context()?;
+    let project = context
+        .project
+        .ok_or_else(|| store::invalid("Initialized project required"))?;
+    let before = fs::read(&project)?;
+    let config: Value = serde_json::from_slice(&before)?;
+    let after = util::pretty(proposed).into_bytes();
+    let temp = Temporary(
+        project
+            .parent()
+            .unwrap()
+            .join(format!(".intent-identity-{}.json", util::unique_id())),
+    );
+    fs::write(&temp.0, &after)?;
+    let graph = frontend::to_linked(&allium::lower(&temp.0, None)?)?;
+    let mut bases = Vec::new();
+    let mut original_heads = BTreeMap::new();
+    for (id, old, new, definition) in moves {
+        let record_id = format!("identity:{id}");
+        let previous = authority.head_record(&record_id)?;
+        store::require(
+            previous.as_ref().is_none_or(|r| {
+                matches!(r.content.payload, RecordData::Identity(_))
+                    && r.content.subject == *id
+                    && r.content.target.is_none()
+            }),
+            "Identity navigation cannot replace another canonical record kind or scope",
+        )?;
+        for kind in ["requirement", "decision", "test_review"] {
+            crate::review::native_id_available(&authority, &record_id, kind)?;
+        }
+        original_heads.insert(record_id, previous.map(|r| r.reference()));
+        store::require(
+            config["identities"][old] == *id
+                && proposed["identities"][new] == *id
+                && proposed["identities"].get(old).is_none(),
+            "Identity reconciliation changed its original mapping",
+        )?;
+        let matches: Vec<_> = util::a(&graph["nodes"])
+            .iter()
+            .filter(|n| n["id"] == *id)
+            .collect();
+        store::require(
+            matches.len() == 1 && matches[0]["own_hash"] == *definition,
+            "Reconciled declaration must uniquely preserve its retained meaning",
+        )?;
+        let initial = authority
+            .head
+            .initial_identities
+            .get(id)
+            .is_some_and(|b| b.locator == *old && b.definition == *definition);
+        let supported = authority.records()?.into_iter().find(|r| {
+            r.content.inputs.iter().any(|i| {
+                i.kind == InputKind::Definition
+                    && i.key == format!("own:{id}")
+                    && i.digest == *definition
+                    && i.resolver == "canonical:workspace"
+            })
+        });
+        let basis = if initial {
+            IdentitySupport::Initial {
+                store_revision: authority.revision.clone(),
+            }
+        } else if let Some(record) = supported {
+            IdentitySupport::Record {
+                record: record.reference(),
+            }
+        } else if let Some(snapshot) =
+            super::query::retained_identity_basis(&authority, id, old, definition)?
+        {
+            IdentitySupport::Snapshot { snapshot }
+        } else {
+            return Err(store::invalid(format!(
+                "No independently retained identity basis for {old}"
+            )));
+        };
+        bases.push(basis);
+    }
+    for (index, ((id, old, new, definition), basis)) in moves.iter().zip(bases).enumerate() {
+        let authority = Store::load(&root.join("intent-records"))?;
+        let record_id = format!("identity:{id}");
+        let previous = authority.head_record(&record_id)?;
+        store::require(
+            previous.as_ref().map(|r| r.reference()) == original_heads[&record_id],
+            "Identity authority changed after validation; inspect before retrying",
+        )?;
+        let last = index + 1 == moves.len();
+        if !last&&previous.as_ref().is_some_and(|r|matches!(&r.content.payload,RecordData::Identity(d) if d.old_locator==*old&&d.new_locator==*new&&d.definition==*definition&&authority.body(&d.project_after).is_ok_and(|b|b==after))){continue;}
+        let project_before = authority.put_body(&before, "application/json")?;
+        let project_after = authority.put_body(&after, "application/json")?;
+        let evidence = if let IdentitySupport::Record { record } = &basis {
+            vec![record.clone()]
+        } else {
+            vec![]
+        };
+        authority.publish_with_file(RecordContent{schema:RECORD_SCHEMA.into(),id:record_id,predecessor:previous.map(|r|r.revision),category:Category::Derived,subject:id.clone(),target:None,inputs:vec![RetainedInput{kind:InputKind::Definition,key:format!("own:{id}"),path:None,digest:definition.clone(),resolver:"canonical:workspace".into()}],evidence,limits:vec!["Whole-project identity reconciliation is complete only while project bytes match the retained project_after body; navigation grants no review or adoption permission.".into()],payload:RecordData::Identity(IdentityData{basis,old_locator:old.clone(),new_locator:new.clone(),definition:definition.clone(),project_before,project_after})},if last{Some(FileChange{path:project.clone(),before:before.clone(),after:after.clone()})}else{None})?;
+    }
+    Ok(())
+}

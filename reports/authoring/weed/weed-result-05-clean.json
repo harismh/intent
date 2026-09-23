@@ -1,0 +1,9 @@
+{
+  "phase": "weed",
+  "mode": "check",
+  "verdict": "clean",
+  "divergences": [],
+  "open_questions": [],
+  "artefacts": [],
+  "summary": "No remaining divergence found in the pinned release-candidate-01 bounded authoring source; all21 frozen authoring groups pass unchanged. Full regression, live02 and witness remain separate."
+}

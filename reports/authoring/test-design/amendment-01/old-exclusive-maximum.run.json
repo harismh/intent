@@ -1,0 +1,26 @@
+{
+  "kind": "finite-mutation-control",
+  "label": "old-exclusive-maximum",
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    ".",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "started_at": "2026-09-23T03:00:09.990226+00:00",
+  "duration_ns": 37146458,
+  "exit_code": 0,
+  "classification": "observed-coverage-gap",
+  "input_hashes": {
+    "assertion_support.py": "eb55ab4a053155c8d00c93ca46db42365ad770abcdd04496bea755f59f7eeed4",
+    "invoice.py": "366a14f94990a7646ca98a5c8e189442273505844e83b1d9934685c0f3f817bd",
+    "test_after_sum.py": "d18f09c823dceec7e74cf6a8a120b14ed665296389334263c81eb38da5c28adc",
+    "test_round_each.py": "87b2b53d313c025ab7fb4e899da915d4b46b4f2d21f1b7c16aadc658c7be9e27"
+  }
+}

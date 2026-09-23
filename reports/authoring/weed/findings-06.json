@@ -1,0 +1,70 @@
+{
+  "observed_at": "2026-09-23T04:03:51.826643+00:00",
+  "phase": "live-counterexample-after-source-review",
+  "source_basis": {
+    "path": "reports/authoring/implementation/release-candidate-01.json",
+    "sha256": "38ec94d435dbb0647abf063ad958df40e9fcf3e26bde183222e52bce6603ec3a",
+    "authoring_sha256": "2dbda0194710695aac949ec24244e60022a980fcc7056936aa06b8cfdc6eebf8"
+  },
+  "finding": {
+    "subject": "EverydayAuthoring.MeaningfulSelectionImpact / truthful status next action after repair",
+    "classification": "code-bug",
+    "spec": "specs/harness/authoring.allium:76-84 requires current support to remain available without invented pending work and separates current support from earlier outcomes. COMMANDS.md:224-243 requires status distinctions and meaningful next actions.",
+    "code": "release-candidate-01 native/src/authoring.rs:1528-1532 unconditionally adds a rerun action for each stale observation before considering current support for the same candidate/target. Live02 sequence13 correctly shows failed stale and passed current after implementation-only repair, yet requests another run solely because the retained older failure is stale. Sequence14 then correctly accepts the already-current result."
+  },
+  "counterexample": {
+    "trial": 2,
+    "sequences": {
+      "failed": 11,
+      "passed_after_repair": 12,
+      "misleading_status": 13,
+      "actual_acceptance": 14
+    },
+    "failed_record": {
+      "id": "author.observation:3dc2910b6835b755a93765f5324de97c",
+      "revision": "6c728aab62c29059453c777be26b218b2b81832119e5f91d2a6312e1c1a58502"
+    },
+    "passed_record": {
+      "id": "author.observation:7a57c6b8d331dc38b501cc796c268137",
+      "revision": "b6572696d3e970cde57a865d2e4f7a4d7eb45ec25213d075400ae0380dc797e0"
+    },
+    "accepted_commit": "e6645ca7695775ade1d35057aadbb9bcc4bba408",
+    "accepted_basis": "e9b9ebc4b5c12368036432705f30d88dceb61b0e",
+    "retained_raw": {
+      "path": "reports/authoring/weed/mixed-currentness-observations-06.jsonl",
+      "sha256": "2dc73c2b666b668c307a8cb90c245990e8da6afbe8923ecb6d564aec2f26ae69"
+    }
+  },
+  "prior_review": {
+    "path": "reports/authoring/weed/weed-result-05-clean.json",
+    "sha256": "9b01dfb3a1ea2f4c2c21528f16a99620c60a5ed9627010df963a91d9785a630f",
+    "preserved_unchanged": true,
+    "assessment": "The earlier bounded review and21group pass did not discriminate mixed historical-stale plus current-passing guidance. This concrete live sequence reveals that missed combination and supersedes the current clean claim for the same candidate; it does not erase the earlier review record."
+  },
+  "minimal_independent_regression": {
+    "test_scope": "One additional independent regression appended separately from the frozen existing21groups; no source/spec/helper/fixture expectation changes.",
+    "sequence": [
+      "Use the approved per-line contract/test/helper and one configured target; register/select the candidate and retain independent test review.",
+      "Execute a real wrong-policy implementation and retain the observed failed record identity/outcome.",
+      "Repair implementation only. Before execution, status must retain the earlier failure as stale, show no current observation for that pair and request current execution.",
+      "Execute the exact reviewed tests and retain actual passing current evidence.",
+      "Status and history must preserve both record identities: old failed/stale and new passed/current. No next action may require another run solely because that historical observation is stale. Review and selected choice remain current."
+    ],
+    "discrimination": "The before-green negative control prevents suppressing all rerun guidance. The after-green assertion prevents historical stale observations from generating invented work. Preserve original failed outcome; do not delete evidence or relabel it passed.",
+    "scope_limits": [
+      "No concurrent timing test, new process-recovery mechanism or broad task scheduling requirement.",
+      "A current failure, absent current evidence, changed governing inputs or unknown cessation may still require corrective action or remain blocked.",
+      "No requirement to prescribe exact prose formatting, prefer one policy or perform adoption inside this regression."
+    ]
+  },
+  "effects": {
+    "runtime_edits": false,
+    "test_edits": false,
+    "git_or_index_changes": false,
+    "live_authority_changes": false
+  },
+  "limits": [
+    "Observation/currentness and adoption gates behaved correctly in this sequence; the defect is an invented rerun instruction, not a demonstrated acceptance bypass.",
+    "Root full legacy regression is active; no runtime or main Git state may be changed until root releases that boundary."
+  ]
+}

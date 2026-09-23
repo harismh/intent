@@ -31,3 +31,5 @@ mod target_runner;
 mod dependencies;
 
 mod execution_context;
+
+pub mod authoring;

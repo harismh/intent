@@ -24,6 +24,10 @@
     {
       "path": "specs/harness/rebuild/core.allium",
       "scope": "evidence-core"
+    },
+    {
+      "path": "specs/harness/authoring.allium",
+      "scope": "source-first-authoring"
     }
   ],
   "interfaces": [
@@ -66,6 +70,10 @@
     {
       "path": "AUTHORITY.md",
       "owner": "specs/harness/rebuild/core.allium"
+    },
+    {
+      "path": "design/authoring/COMMANDS.md",
+      "owner": "specs/harness/authoring.allium"
     }
   ],
   "generated": [

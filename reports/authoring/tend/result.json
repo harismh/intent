@@ -1,0 +1,12 @@
+{
+  "phase": "tend",
+  "spec_path": "specs/harness/authoring.allium",
+  "changes": [
+    "Added bounded EverydayAuthoring contract for source-first setup, explicit alternative relationships and scoped choice, actual-test review, native execution, readable status and existing Git adoption.",
+    "Preserved all eleven broader proposal invariants unchanged and separated the active bounded source from aspirational experience.",
+    "Specified exact eight-action CLI transport, independent inspected-baseline verdicts, ambiguity and retry behavior, safe source moves and preserved historical evidence.",
+    "Registered precise behavioral ownership and aligned a discriminating bounded two-rounding-policy trial with independently reviewed assertions."
+  ],
+  "open_questions": [],
+  "summary": "Specified a bounded Allium-first authoring path over existing authorities with explicit competing-policy choice and independent actual-test review."
+}

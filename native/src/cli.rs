@@ -461,7 +461,7 @@ fn runtime_tree(path: &Path, trees: &mut BTreeSet<PathBuf>) -> Result<()> {
 
 /// This preflight uses filesystem reads only, including Allium installation selection.
 /// Tree containment also reserves source/resource names that do not exist yet.
-fn protect_runtime(output: Option<&str>, binary: Option<&Path>) -> Result<()> {
+pub(crate) fn protect_runtime(output: Option<&str>, binary: Option<&Path>) -> Result<()> {
     let Some(output) = output.filter(|path| !path.is_empty()) else {
         return Ok(());
     };
@@ -1453,6 +1453,9 @@ fn run(args: &Arguments) -> Result<(i32, Value)> {
 
 /// Returns captured output for both the actual CLI and the direct test boundary.
 pub fn execute(argv: &[String]) -> (i32, String, String) {
+    if argv.first().is_some_and(|arg| arg == "author") {
+        return crate::authoring::execute(&argv[1..]);
+    }
     if argv
         .iter()
         .any(|arg| matches!(arg.as_str(), "--help" | "-h"))

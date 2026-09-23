@@ -1,5 +1,26 @@
 # Allium evidence-core rebuild
 
+## In-progress Allium authoring checkpoint — 23 September 2026
+
+Adds `intent author` setup, alternatives, choice, test preparation, independent
+review, execution, status and exact-commit acceptance over the existing authority.
+The user guide now leads with this Allium-first workflow.
+
+Candidate01 passed 74 Rust tests and all 205 preserved regression cases. A live
+agent exercised both invoice-rounding policies through independent review, real
+failures, corrections and separate explicit acceptances. Historical failures,
+choices and accepted revisions remain retained.
+
+This checkpoint is incomplete: a newly frozen regression exposes status asking
+for a rerun despite current passing support; final live status also asks to review
+an unselected stale candidate. Corrections, final validation and the independent
+witness remain outstanding. The new regression is intentionally committed red.
+See the [checkpoint handoff](reports/authoring/checkpoint/README.md).
+
+The release notes below describe the earlier completed rebuild, not a claim that
+this authoring follow-up has converged.
+
+
 These release notes describe the rebuild candidate on `rebuild/allium-core`.
 
 The harness now records requirements, decisions, findings, reviews, and observed execution in a typed local evidence store. Allium remains the behavioral source. Ordinary review, workflow, work continuation, and Git acceptance consume the same current evidence and explicit holds.

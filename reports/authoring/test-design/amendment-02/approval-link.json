@@ -1,0 +1,10 @@
+{
+  "schema": "intent-authoring-amendment-approval-link/1",
+  "review": "reports/authoring/reviews/test-design-review-04.json",
+  "review_sha256": "5cfb7c7e16c9180e291b88ecab85d3f5053237df07937967a98282aecc1c55b3",
+  "baseline": "reports/authoring/test-design/baseline-v4.json",
+  "propagate_result": "reports/authoring/test-design/propagate-result.json",
+  "previous_propagate_result": "reports/authoring/test-design/amendment-02/before/propagate-result.json",
+  "parent_ledger_updated": false,
+  "live_repository_updated": false
+}

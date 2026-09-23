@@ -9,7 +9,7 @@ and records accepted revisions in Git. There is no second behavioral DSL or expr
 
 [The user's guide](USER_GUIDE.md) covers common commands and day-to-day agentic workflows.
 [Rebuild release notes](RELEASE_NOTES.md) describe the evidence core, migration, fixes, and validation.
-The proposed [Allium-first authoring trial](design/authoring/README.md) makes specification editing and test-design review the primary engineer experience.
+The [Allium-first authoring path](design/authoring/README.md) makes specification editing and test-design review the primary engineer experience. `intent author` maintains supporting configuration and records through the existing evidence and Git interfaces.
 
 [The specification](SPEC.md) is a generated view of the [canonical Allium service](specs/harness/service.allium). The [authority inventory](AUTHORITY.md) identifies behavioral owners and interfaces. The [rebuilt evidence core](REBUILD.md) adds durable findings, purpose-specific tasks, deterministic recording and shared currentness; its behavior is in [core.allium](specs/harness/rebuild/core.allium). [Allium integration](ALLIUM_SPEC.md)
 and [graph interfaces](GRAPH_SPEC.md) describe its implementation boundaries.
@@ -38,18 +38,21 @@ continuation, recovery and human holds. It uses the configured model and saved
 authentication with workspace-write sandboxing. Review, witness and explicit Git
 adoption remain separate gates; host success alone does not complete work.
 
-## What is authored
+## What engineers author
+
+Engineers and agents edit Allium, implementation code and actual tests. Reviewers
+assess the test design; policy owners resolve open choices and explicitly accept
+a committed result. Supporting records are maintained by commands.
 
 | Artifact | Responsibility |
 | --- | --- |
-| `.allium` files | Entities, behavior, rules, invariants, and unresolved questions |
-| `project.json` | Entry files, stable declaration identities, catalog locations |
-| `catalog.json` | Organizational goals, alternative refinements, references to Allium behavior |
+| `.allium` files | Authored entities, behavior, rules, invariants, and unresolved questions |
 | Target source and ordinary tests | Independent implementations and checks of the Allium specification |
-| `targets.json` | Commands, artifact fingerprints, bindings, and reviewed test-to-Allium mappings |
-| `intent-records/` | Tracked requirements, decisions, findings, command observations, task and phase history |
-| `.intent/cache/` | Disposable immutable context manifests and shared bodies for bounded reads |
-| Git adoption decisions | Which candidate interpretation and implementation revision is accepted |
+| `project.json` and `catalog.json` | Tool-maintained source identities, entry files and explicitly recorded relationships |
+| `targets.json` | Tool-maintained execution configuration and proposed test mappings, based on supplied commands and actual files |
+| `intent-records/` | Retained requirements, judgments, findings, observations and task history |
+| `.intent/cache/` | Disposable context manifests and shared bodies for bounded reads |
+| Git adoption decisions | Explicit acceptance of a candidate interpretation and implementation revision |
 
 Catalogs and manifests contain no executable expectations. The graph, test plans, evidence,
 and agent contexts are derived artifacts. Tests are implementations of verification; Allium
@@ -76,6 +79,17 @@ collections, duplicates, signed values, and amounts beyond JavaScript's safe int
 Other Allium files describe invoice creation/issuance and an independent telemetry module.
 
 ## Explore or start a workspace
+
+For ordinary work, begin with existing Allium files:
+
+```sh
+bin/intent author setup --root /path/to/project
+bin/intent author status --root /path/to/project
+```
+
+Setup asks for concrete scope or execution configuration when it is needed. The
+[authoring guide](USER_GUIDE.md#work-in-allium) covers alternatives, choices,
+independent test review, execution and explicit acceptance.
 
 The [billing example](examples/billing/README.md) organizes canonical specs by context and
 keeps implementations in their native language folders. Linked guides, runtime reading paths

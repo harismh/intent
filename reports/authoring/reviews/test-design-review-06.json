@@ -1,0 +1,133 @@
+{
+  "schema": "intent-authoring-test-review/1",
+  "scope": "independent-live-feedback-regression",
+  "verdict": "approved",
+  "approved_at": "2026-09-23T04:15:36.774688+00:00",
+  "reviewer": {
+    "id": "/root/authoring_test_review",
+    "kind": "agent"
+  },
+  "test_author": {
+    "id": "/root/authoring_propagate",
+    "kind": "agent"
+  },
+  "prior_approval": {
+    "path": "reports/authoring/reviews/test-design-review-05.json",
+    "sha256": "f3f6617ad00c5dd6be6d5b543150e98e745659a54e8c21bffb351a58962a409c",
+    "preserved_unchanged": true
+  },
+  "baseline": {
+    "path": "reports/authoring/test-design/baseline-v6.json",
+    "sha256": "4c150890ab77a9b7560afc079906af165bd46497d3951ce325b201730683f739"
+  },
+  "reviewed_files": {
+    "specs/harness/authoring.allium": "ee5a72a15fd233404f7cd325cde1221533820c1965026b2b9644bd2c04e6bcd8",
+    "design/authoring/COMMANDS.md": "2412a2e6edb34b4d886247b8facc375b906c60e5372b4c845cbc9e3b7094b542",
+    "native/tests/authoring_path.rs": "0e5af1b4284e91e1ddfe9aa4c6ab93f3913a6328b1621a4b4c2b2f461e89ca2c",
+    "native/tests/authoring_support.rs": "d3e193a2de409cb67f3f4889c1c082269dd83979c6fd40a4611c21504a413a16",
+    "reports/authoring/test-design/observe_cli.py": "71c3b0a9ccde40c6c5ad493d8f38e87c40887672b62e310fcdc5ebf14a5acece",
+    "reports/authoring/fixtures/implementations/assertion_support.py": "eb55ab4a053155c8d00c93ca46db42365ad770abcdd04496bea755f59f7eeed4",
+    "reports/authoring/fixtures/implementations/invoice.py": "6529965d00289bceac453e2455ae9a239dbd8e2d0fced5dfc39dab5fc574207c",
+    "reports/authoring/fixtures/implementations/test_after_sum.py": "15c296f115e82b44afaefdcf9a02315a9af43c53d6090038ca012f6d1b630543",
+    "reports/authoring/fixtures/implementations/test_round_each.py": "aa3437af8f49a5efb0c20871ad5d7e6389714f41911b77013752feb5419a51d6",
+    "reports/authoring/fixtures/specs/invoice.allium": "d57551d552ee0ada9ad10cdbadfa14d548806f1e2dfdabb6819cbe54e83d9375",
+    "reports/authoring/fixtures/specs/round_after.allium": "34147100509566895261e99ae61fabda7e3258140c55fdf98fadce146bfb42a0",
+    "reports/authoring/fixtures/specs/round_each.allium": "563d7342b2175dcb083d5b0d1ec76e88480d06d6c0330a32cfb5480689ce8a74",
+    "native/tests/authoring_boundaries.rs": "8d4de227b7f39fa3ea653f6e7ed3086689941ae48ecb3622148030dc16062047",
+    "native/tests/authoring_feedback.rs": "361306987b0453ec141535363126b9f58c3d181e7474c6122c26082b9e0b95a6"
+  },
+  "changed_files": [
+    "native/tests/authoring_feedback.rs"
+  ],
+  "cli_groups": 22,
+  "new_cli_groups": 1,
+  "native_fixture_cases": 10,
+  "source_to_actual_assertions": [
+    {
+      "test": "historical_stale_failure_does_not_require_rerun_when_current_passing_support_exists",
+      "location": "native/tests/authoring_feedback.rs:128",
+      "source": [
+        "EverydayAuthoring.MeaningfulSelectionImpact",
+        "EverydayAuthoring.CurrentExecutionWithoutAutomaticAdoption",
+        "EverydayAuthoring.OrdinaryOutputAndDiagnosticAccess",
+        "design/authoring/COMMANDS.md:224"
+      ],
+      "actual_assertions": "Install a genuinely different rounding policy and retain an actual five-case failed observation. Repair only implementation, retaining review/choice/history and requiring execution while no current observation exists. Execute all five mapped cases successfully and preserve the failed/stale and passed/current records distinctly; this same candidate/target must not require rerun solely because stale history remains. Then invalidate the implementation again and require execution after all support becomes stale, preserving both exact history records and unchanged spec/test/helper bytes."
+    }
+  ],
+  "criteria": [
+    {
+      "name": "expectations",
+      "result": "pass",
+      "evidence": "The desired absence of an invented rerun follows the unchanged MeaningfulSelectionImpact invariant and status transport. The counterexample is independently retained live02 evidence, not a newly introduced policy. Native expected money values remain the independently frozen fixtures."
+    },
+    {
+      "name": "coverage",
+      "result": "pass",
+      "evidence": "One additional mixed-currentness sequence complements the prior21groups. Both repair-before-execution and invalidate-after-pass negative controls prevent a fix from simply suppressing all execution guidance. The prior13reviewed file pins are unchanged; the added file is pinned separately."
+    },
+    {
+      "name": "observation",
+      "result": "pass",
+      "evidence": "Read the entire final standalone test and verified its exact final compiler, binary, logs and all14input hashes. The pinned candidate01 actually reaches failed and passed five-case executions, both no-current-evidence controls and history-preservation assertions, then fails only the final invented-rerun assertion. This is a semantic red, not a missing-interface/preflight failure. No repaired green is claimed."
+    },
+    {
+      "name": "judgment",
+      "result": "pass",
+      "evidence": "Independent reviewer differs from test author and implementer. Synthetic test contributors remain explicitly synthetic; the real live checkpoint judgments are separate. Guidance recognition is finite and directive-oriented, avoiding noun mentions of a passing run; it does not mandate exact prose, JSON rendering in normal output, or count-based universal proof."
+    }
+  ],
+  "pre_freeze_refinement": {
+    "prior_path": "reports/authoring/test-design/amendment-04/before-guidance-refinement.rs",
+    "prior_sha256": "e3ff8c181d9acc04a865bc9af84ceeb572145e029e68d3b6089d1fa57636e3ae",
+    "reason": "Both author and reviewer identified that any run token could misclassify a noun phrase. Final assertion recognizes a bounded set of affirmative execution directives/required execution phrases; prior real red remains retained at its original hash."
+  },
+  "findings": [],
+  "observation": {
+    "path": "reports/authoring/test-design/amendment-04/final-candidate-01.run.json",
+    "sha256": "431a0a2b7feb490e5dc1e8f61d02f0002fb43419c9f86bf3a77762d27c64bf6a",
+    "binary_sha256": "c4a7fb99a574e54db700d0dadb91d5b940f0b56c715115f8be4b345302a707e9",
+    "test_executable_sha256": "75c7729f9d87491002f678ef65ceb4e084f7b74e5da7e604cb05fbc81e47249f",
+    "test_sha256": "361306987b0453ec141535363126b9f58c3d181e7474c6122c26082b9e0b95a6",
+    "passed": 0,
+    "failed": 1,
+    "classification": "semantic-red-invented-rerun",
+    "failed_assertion_location": "native/tests/authoring_feedback.rs:201"
+  },
+  "validation": {
+    "all_prior13inputs_unchanged": true,
+    "all14current_hashes_verified": true,
+    "protected_compile_and_run_before_after_equal": true,
+    "protected_current_runtime_build_index_and_binary_bytes_match": true,
+    "propagate_result_schema": "vendor/allium/skills/allium/references/schemas/propagate-result.schema.json",
+    "propagate_schema_validation": {
+      "command": "native/target/release/intent __rpc: workflow.validate_schema",
+      "exit_code": 0,
+      "response": {
+        "ok": true,
+        "result": null
+      }
+    },
+    "reviewer_target_executions": 0
+  },
+  "evidence_paths": [
+    "reports/authoring/weed/findings-06.json",
+    "reports/authoring/weed/weed-result-06-dirty.json",
+    "reports/authoring/weed/mixed-currentness-observations-06.jsonl",
+    "reports/authoring/test-design/amendment-04/amendment.json",
+    "reports/authoring/test-design/amendment-04/final-compile.json",
+    "reports/authoring/test-design/amendment-04/final-candidate-01.run.json",
+    "reports/authoring/test-design/amendment-04/final-candidate-01.stdout.log",
+    "reports/authoring/test-design/amendment-04/final-candidate-01.stderr.log"
+  ],
+  "effect": "Parent may freeze exact baseline-v6 and use this test for the bounded status-guidance correction after the active preservation run releases its runtime/Git freeze. This is test-design approval, not repaired runtime conformance or adoption. Preserve approval05 and dirty06 history.",
+  "limits": [
+    "The test exercises one selected candidate/target and unchanged independent test review; it does not prove every combination of multiple targets, unselected candidates, concurrent writes or cessation fences.",
+    "Finite affirmative-directive matching is not a universal natural-language classifier. Human text is retained for review but no exact layout or prefix is imposed.",
+    "The native five-case runs reuse existing monetary examples; total native fixture case identities remain10.",
+    "This regression does not execute adoption or change existing acceptance requirements.",
+    "Historical clean05 was a bounded source review, not an exhaustive mixed-state proof; dirty06 counterexample remains outstanding until source repair and fresh validation.",
+    "Runtime was read in weed, while these expectations derive from immutable Allium/public transport plus the separately observed live sequence.",
+    "Original205 regression provenance remains candidate-specific; no claim is made that it ran a later repaired binary."
+  ]
+}

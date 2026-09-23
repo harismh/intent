@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/Users/hareisu/.cargo/bin/cargo",
+    "test",
+    "--offline",
+    "--locked",
+    "--manifest-path",
+    "native/Cargo.toml",
+    "--test",
+    "authoring_path",
+    "--",
+    "--nocapture"
+  ],
+  "started_at": "2026-09-23T02:42:31.042351+00:00",
+  "duration_ns": 367198208,
+  "exit_code": 101,
+  "binary": "/Users/hareisu/Developer/intent-prototype/.tools/intent/bin/intent",
+  "binary_sha256": "461456a9a80dd07fd1d381d4bfb71c2ff72d7932ebfe070a67bd626e5e5b1b2a",
+  "classification": "missing-interface",
+  "reason": "Prior completed runtime does not recognize author. These failures do not establish semantic red for the 13 groups.",
+  "test_baseline": "baseline-v2.json"
+}

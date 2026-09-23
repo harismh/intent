@@ -1,0 +1,3 @@
+   Compiling intent-harness v0.8.0 (/Users/hareisu/Developer/intent-prototype/native)
+    Finished `test` profile [unoptimized] target(s) in 0.24s
+     Running tests/authoring_path.rs (native/target/debug/deps/authoring_path-7d68a4a9bbab086b)

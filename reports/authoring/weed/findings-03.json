@@ -1,0 +1,17 @@
+{
+  "observed_at": "2026-09-23T03:27:58.731606+00:00",
+  "source_basis": "reports/authoring/implementation/snapshot-01.json",
+  "finding": {
+    "subject": "EverydayAuthoring.MeaningfulSelectionImpact / OrdinaryOutputAndDiagnosticAccess",
+    "classification": "code-bug",
+    "spec": "specs/harness/authoring.allium:76-84 and117-127; design/authoring/COMMANDS.md:224-230 require ordinary status to describe accepted state and --history to include earlier canonical choices/reviews/observations and accepted revisions.",
+    "code": "Snapshot-01 native/src/authoring.rs render():1780-1852 renders current choices, reviews and observations only, omitting details.history and details.accepted. Live observer sequence8 confirms ordinary status --history prints no earlier canonical events; JSON retains them. The history flag therefore has no ordinary-text effect."
+  },
+  "live_evidence": {
+    "observer_sequence": 8,
+    "original_observer": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-authoring-live-01-0ubszxqn/observations/commands.jsonl",
+    "line_sha256": "57262a5954750bfec851531aeab72606e1f798ea7c5708bd661b2a1de83132e1"
+  },
+  "regression_routing": "Independent propagate boundary group requested. Preserve setup brevity, long flags and referenced-scope retrieval as friction observations rather than expanding normative scope.",
+  "prior_findings": "reports/authoring/weed/findings-02.json"
+}

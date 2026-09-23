@@ -1,0 +1,4 @@
+
+thread 'historical_stale_failure_does_not_require_rerun_when_current_passing_support_exists' (12862279) panicked at /Users/hareisu/Developer/intent-prototype/native/tests/authoring_feedback.rs:201:5:
+a current passing observation for this candidate and target already satisfies execution; retained older stale history must not invent a rerun: ["Run current reviewed tests for RoundEachLine again; prior evidence is stale.", "Run current reviewed tests for RoundEachLine again; prior evidence is stale."]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

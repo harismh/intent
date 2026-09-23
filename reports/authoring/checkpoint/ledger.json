@@ -1,0 +1,408 @@
+{
+  "goal": "Implement an Allium-first authoring path and exercise two competing invoice-rounding interpretations through independent test design, selection, implementation, evidence, explicit adoption and a changed choice, including a live-agent usability trial.",
+  "mode": "spec-first",
+  "tick": 4,
+  "active_inner_loop": "implement",
+  "completed_sub_goals": [],
+  "open_questions": [],
+  "generated_test_hashes": {
+    "native/tests/authoring_path.rs": "sha256:0e5af1b4284e91e1ddfe9aa4c6ab93f3913a6328b1621a4b4c2b2f461e89ca2c",
+    "native/tests/authoring_support.rs": "sha256:d3e193a2de409cb67f3f4889c1c082269dd83979c6fd40a4611c21504a413a16",
+    "reports/authoring/fixtures/implementations/assertion_support.py": "sha256:eb55ab4a053155c8d00c93ca46db42365ad770abcdd04496bea755f59f7eeed4",
+    "reports/authoring/fixtures/implementations/test_after_sum.py": "sha256:15c296f115e82b44afaefdcf9a02315a9af43c53d6090038ca012f6d1b630543",
+    "reports/authoring/fixtures/implementations/test_round_each.py": "sha256:aa3437af8f49a5efb0c20871ad5d7e6389714f41911b77013752feb5419a51d6",
+    "native/tests/authoring_boundaries.rs": "sha256:8d4de227b7f39fa3ea653f6e7ed3086689941ae48ecb3622148030dc16062047",
+    "native/tests/authoring_feedback.rs": "sha256:361306987b0453ec141535363126b9f58c3d181e7474c6122c26082b9e0b95a6"
+  },
+  "last_results": {
+    "tend": {
+      "phase": "tend",
+      "spec_path": "specs/harness/authoring.allium",
+      "changes": [
+        "Made absent generated-target-manifest recovery concrete: intact source, project and canonical choice history plus repeated explicit setup reconstruct configuration before test mappings/reviews exist.",
+        "Required preservation of prior canonical choice/history and no invented approval, passing observation or adoption during or after mechanical recovery.",
+        "Distinguished deterministic injected absent-publication coverage from unexercised crash, torn-write and concurrency cases without removing existing retry or fence guarantees."
+      ],
+      "open_questions": [],
+      "summary": "Clarified a deterministic supporting-state recovery case for independent tests while preserving canonical authority and the broader retry guarantee."
+    },
+    "propagate": {
+      "phase": "propagate",
+      "obligations": {
+        "total": 10,
+        "covered": 10,
+        "uncovered": 0
+      },
+      "uncovered_obligations": [],
+      "generated_tests": [
+        {
+          "path": "native/tests/authoring_path.rs",
+          "hash": "sha256:0e5af1b4284e91e1ddfe9aa4c6ab93f3913a6328b1621a4b4c2b2f461e89ca2c"
+        },
+        {
+          "path": "native/tests/authoring_support.rs",
+          "hash": "sha256:d3e193a2de409cb67f3f4889c1c082269dd83979c6fd40a4611c21504a413a16"
+        },
+        {
+          "path": "reports/authoring/fixtures/implementations/assertion_support.py",
+          "hash": "sha256:eb55ab4a053155c8d00c93ca46db42365ad770abcdd04496bea755f59f7eeed4"
+        },
+        {
+          "path": "reports/authoring/fixtures/implementations/test_after_sum.py",
+          "hash": "sha256:15c296f115e82b44afaefdcf9a02315a9af43c53d6090038ca012f6d1b630543"
+        },
+        {
+          "path": "reports/authoring/fixtures/implementations/test_round_each.py",
+          "hash": "sha256:aa3437af8f49a5efb0c20871ad5d7e6389714f41911b77013752feb5419a51d6"
+        },
+        {
+          "path": "native/tests/authoring_boundaries.rs",
+          "hash": "sha256:8d4de227b7f39fa3ea653f6e7ed3086689941ae48ecb3622148030dc16062047"
+        },
+        {
+          "path": "native/tests/authoring_feedback.rs",
+          "hash": "sha256:361306987b0453ec141535363126b9f58c3d181e7474c6122c26082b9e0b95a6"
+        }
+      ],
+      "test_paths": [
+        "native/tests/authoring_path.rs",
+        "native/tests/authoring_support.rs",
+        "reports/authoring/fixtures/implementations/test_round_each.py",
+        "reports/authoring/fixtures/implementations/test_after_sum.py",
+        "reports/authoring/fixtures/implementations/assertion_support.py",
+        "native/tests/authoring_boundaries.rs",
+        "native/tests/authoring_feedback.rs"
+      ],
+      "open_questions": [],
+      "summary": "10 obligations, 10 covered, 0 uncovered"
+    },
+    "weed": {
+      "phase": "weed",
+      "mode": "check",
+      "verdict": "dirty",
+      "divergences": [
+        {
+          "subject": "EverydayAuthoring.MeaningfulSelectionImpact / truthful status next action after repair",
+          "classification": "code-bug",
+          "spec": "specs/harness/authoring.allium:76-84 requires current support to remain available without invented pending work and separates current support from earlier outcomes. COMMANDS.md:224-243 requires status distinctions and meaningful next actions.",
+          "code": "release-candidate-01 native/src/authoring.rs:1528-1532 unconditionally adds a rerun action for each stale observation before considering current support for the same candidate/target. Live02 sequence13 correctly shows failed stale and passed current after implementation-only repair, yet requests another run solely because the retained older failure is stale. Sequence14 then correctly accepts the already-current result."
+        }
+      ],
+      "open_questions": [],
+      "artefacts": [],
+      "summary": "Live02 revealed one missed bounded divergence: stale historical evidence requests a rerun despite current passing support. Clean05 remains historical; no runtime or Git state changed."
+    }
+  },
+  "witness_records": [],
+  "base_commit": "4e25cb3",
+  "scope": {
+    "spec": "specs/harness/authoring.allium",
+    "experience": "design/authoring/README.md",
+    "reports": "reports/authoring",
+    "workflow": "vendor/allium/skills/allium/SKILL.md",
+    "proposal": "design/authoring/authoring.allium",
+    "transport": "design/authoring/COMMANDS.md"
+  },
+  "phase_events": [
+    {
+      "phase": "tend",
+      "status": "started",
+      "reason": "Refine the approved authoring proposal into a bounded public behavior contract before independent tests and implementation."
+    },
+    {
+      "phase": "integration-audit",
+      "status": "started",
+      "reason": "Identify reusable authority paths and live-agent trial constraints without changing source."
+    },
+    {
+      "phase": "tend",
+      "status": "completed",
+      "result": "reports/authoring/tend/result.json"
+    },
+    {
+      "phase": "propagate",
+      "status": "in-progress",
+      "reason": "Generate actual CLI assertions from sealed public source and transport, independently of runtime implementation."
+    },
+    {
+      "phase": "test-design-review",
+      "status": "in-progress",
+      "reason": "Independent review and freeze of actual assertions before implementation."
+    },
+    {
+      "phase": "implementation",
+      "status": "planning-only",
+      "reason": "The specification author is reading existing runtime APIs while independent tests and their review finish; runtime edits remain gated on test approval and initial observations."
+    },
+    {
+      "phase": "tend",
+      "status": "completed",
+      "result": "reports/authoring/tend/amendment-01/result.json",
+      "reason": "Independent review requested a deterministic partial-state recovery example and precise limits instead of an unobserved crash claim."
+    },
+    {
+      "phase": "propagate",
+      "status": "completed",
+      "result": "reports/authoring/test-design/propagate-result.json",
+      "baseline": "reports/authoring/test-design/baseline-v2.json"
+    },
+    {
+      "phase": "test-design-review",
+      "status": "approved",
+      "result": "reports/authoring/reviews/test-design-review-02.json",
+      "inputs_verified_by_orchestrator": 12
+    },
+    {
+      "phase": "implementation",
+      "status": "authorized-to-start",
+      "reason": "Independent exact-input review approved; existing binary initial interface failures retained."
+    },
+    {
+      "phase": "propagate",
+      "status": "amendment-in-progress",
+      "reason": "Fresh live-agent source/test comprehension found that RoundAfterSum fixtures did not discriminate exact half-up ties from half-even. Independent author/reviewer strengthening existing cases; runtime interface unchanged."
+    },
+    {
+      "phase": "propagate",
+      "status": "amendment-approved",
+      "approval": "reports/authoring/reviews/test-design-review-03.json",
+      "result": "reports/authoring/test-design/amendment-01/propagate-result.json",
+      "reason": "Stronger tie-breaking and inclusive-boundary assertions; all previous assertions and case identities retained."
+    },
+    {
+      "phase": "implementation-verification",
+      "status": "observed-failures",
+      "record": "reports/authoring/implementation/authoring-01.log",
+      "tests": {
+        "passed": 11,
+        "failed": 2
+      },
+      "route": "implementation",
+      "failures": [
+        "Unique contract source move incorrectly also matched a module locator",
+        "Prose obligation count missing from test preparation view"
+      ]
+    },
+    {
+      "phase": "weed",
+      "status": "dirty",
+      "record": "reports/authoring/weed/weed-result-01-dirty.json",
+      "route": "implementation fixes plus independently reviewed regression cases"
+    },
+    {
+      "phase": "propagate",
+      "status": "amendment-approved",
+      "approval": "reports/authoring/reviews/test-design-review-04.json",
+      "result": "reports/authoring/test-design/amendment-02/propagate-result.json",
+      "reason": "Correct overstrict filesystem alias assertion; absolute existing target directory identity still required."
+    },
+    {
+      "phase": "implementation-verification",
+      "status": "targeted-pass",
+      "record": "reports/authoring/implementation/snapshot-01.json",
+      "tests": {
+        "passed": 13,
+        "failed": 0
+      },
+      "route": "independent boundary regressions, remaining adapter correction, and observed live trial"
+    },
+    {
+      "phase": "live-trial",
+      "status": "started",
+      "record": "reports/authoring/live-trial-01/runtime.json",
+      "scope": "Fresh engineer through immutable runtime/observer; first actual independent review checkpoint pending"
+    },
+    {
+      "phase": "weed",
+      "status": "dirty",
+      "record": "reports/authoring/weed/weed-result-02-dirty.json",
+      "route": "Fix actual case identity transport, fresh discovery ambiguity and validated review predecessor CAS; preserve historical repaired findings."
+    },
+    {
+      "phase": "propagate",
+      "status": "amendment-approved",
+      "approval": "reports/authoring/reviews/test-design-review-05.json",
+      "result": "reports/authoring/test-design/amendment-03/propagate-result.json",
+      "reason": "Eight independent source/trial boundary regressions plus honest old-binary observations; prior13groups/fixtures unchanged."
+    },
+    {
+      "phase": "live-trial",
+      "status": "attempt-preserved-environment-blocked",
+      "record": "reports/authoring/implementation/live-trial-01-diagnostic/report.json",
+      "reason": "Default sandbox denied process census; native2passed3failed but cessation unknown; no public core recovery exists; preserve fence and use a distinct new trial with required process visibility."
+    },
+    {
+      "phase": "implementation-verification",
+      "status": "observed-failure",
+      "record": "reports/authoring/implementation/authoring-05.log",
+      "route": "Fix reviewability of a newly prepared baseline without transferring historical approval."
+    },
+    {
+      "phase": "implementation-verification",
+      "status": "targeted-pass",
+      "record": "reports/authoring/implementation/release-candidate-01.json",
+      "tests": {
+        "passed": 21,
+        "failed": 0
+      },
+      "route": "Final source review, full regressions, live02 with immutable release candidate."
+    },
+    {
+      "phase": "weed",
+      "status": "clean",
+      "record": "reports/authoring/weed/weed-result-05-clean.json",
+      "source_review": "reports/authoring/weed/final-review-05.json",
+      "candidate": "reports/authoring/implementation/release-candidate-01.json",
+      "remaining": "Full regression, live02 and independent witness"
+    },
+    {
+      "phase": "live-trial",
+      "status": "first-policy-accepted-with-new-feedback-defect",
+      "trial": "reports/authoring/live-trial-02",
+      "source_commit": "e6645ca7695775ade1d35057aadbb9bcc4bba408",
+      "accepted_basis": "e9b9ebc4b5c12368036432705f30d88dceb61b0e",
+      "native_red": {
+        "passed": 2,
+        "failed": 3
+      },
+      "native_green": {
+        "passed": 5,
+        "failed": 0
+      },
+      "finding": "reports/authoring/weed/weed-result-06-dirty.json",
+      "route": "Independent narrow status regression before repair; preserve historical failure and current pass."
+    },
+    {
+      "at": "2026-09-23T04:16:48.685488+00:00",
+      "phase": "propagate",
+      "reason": "Freeze independently reviewed live-feedback counterexample before repair; original205 preservation run complete.",
+      "record": "reports/authoring/reviews/test-design-review-06.json",
+      "tests": {
+        "passed": 0,
+        "failed": 1
+      },
+      "runtime_changed": false
+    },
+    {
+      "at": "2026-09-23T04:16:48.685619+00:00",
+      "phase": "verify",
+      "reason": "Original205 on immutable candidate01 completed with205 executed/no skips and exact source/Git preservation.",
+      "record": "reports/authoring/validation/original205-01.json",
+      "tests": {
+        "passed": 205,
+        "failed": 0
+      },
+      "binary_scope": "candidate01; not later status repair"
+    }
+  ],
+  "user_constraints": [
+    "Ordinary engineer work is Allium authoring and semantic test-design review; manual machinery edits target zero.",
+    "Reuse current core and Git adoption authority; implementation choice and adoption remain distinct.",
+    "Retain both interpretations, exact observations and historical decisions when the selected policy changes.",
+    "Use official Allium syntax and tools; introduce no second behavioral DSL."
+  ],
+  "trial_design": {
+    "kind": "fresh-isolated-collaboration-agent",
+    "scope": "Allium-first authoring usability and competing policy transition",
+    "observation": "external CLI wrapper retains actual invocations, outputs, exits, observed command timing and file hashes; independent final comparison",
+    "not_claimed": "new managed-host process lifecycle or identity-authentication proof",
+    "constraints": [
+      "Allium and target code/tests editable; machinery only through public author commands",
+      "Actual distinguishing assertions for 0.02 and 0.01",
+      "Controller supplies explicit synthetic trial choices; successful tests never silently adopt"
+    ]
+  },
+  "reconciliation": "10 obligations, 10 covered, 0 uncovered",
+  "red_before_green": [
+    {
+      "record": "reports/authoring/test-design/initial-interface-run.json",
+      "classification": "missing-interface",
+      "tests": {
+        "passed": 0,
+        "failed": 13
+      },
+      "limitation": "Does not establish semantic red for the new authoring behavior."
+    },
+    {
+      "record": "reports/authoring/test-design/amendment-04/final-candidate-01.run.json",
+      "classification": "semantic-red-invented-rerun",
+      "tests": {
+        "passed": 0,
+        "failed": 1
+      },
+      "binary_sha256": "c4a7fb99a574e54db700d0dadb91d5b940f0b56c715115f8be4b345302a707e9",
+      "approval": "reports/authoring/reviews/test-design-review-06.json"
+    }
+  ],
+  "test_design_approval": {
+    "path": "reports/authoring/reviews/test-design-review-06.json",
+    "sha256": "40dd55255dd38a6a5ecb8e9bf1e0f2bf054208ddc67f24041cf0c6965003cdbb",
+    "reviewer": {
+      "id": "/root/authoring_test_review",
+      "kind": "agent"
+    },
+    "checked_inputs": 14
+  },
+  "test_approval_history": [
+    {
+      "path": "reports/authoring/reviews/test-design-review-02.json",
+      "sha256": "7713c2ed0103eac78642ac5d327b2089b5964362cfe9c94b9bd8df4db8f90c01",
+      "reviewer": {
+        "id": "/root/authoring_test_review",
+        "kind": "agent"
+      },
+      "checked_inputs": 12
+    },
+    {
+      "path": "reports/authoring/reviews/test-design-review-03.json",
+      "sha256": "c66cf25f450a815e6c980679ffe0817203d88c6e547dadb1e51db08123d3e5dd",
+      "reviewer": {
+        "id": "/root/authoring_test_review",
+        "kind": "agent"
+      },
+      "checked_inputs": 12
+    },
+    {
+      "path": "reports/authoring/reviews/test-design-review-04.json",
+      "sha256": "5cfb7c7e16c9180e291b88ecab85d3f5053237df07937967a98282aecc1c55b3",
+      "reviewer": {
+        "id": "/root/authoring_test_review",
+        "kind": "agent"
+      },
+      "checked_inputs": 12
+    },
+    {
+      "path": "reports/authoring/reviews/test-design-review-05.json",
+      "sha256": "f3f6617ad00c5dd6be6d5b543150e98e745659a54e8c21bffb351a58962a409c",
+      "reviewer": {
+        "id": "/root/authoring_test_review",
+        "kind": "agent"
+      },
+      "checked_inputs": 13
+    }
+  ],
+  "last_complete_tests": {
+    "passed": 21,
+    "failed": 0,
+    "record": "reports/authoring/implementation/authoring-06.log",
+    "scope": "Candidate01 passed all21 authoring groups, fullCargo74 and original205; newly frozen22nd group exposes real status-guidance failure. Final convergence remains incomplete."
+  },
+  "checkpoint": {
+    "created_at": "2026-09-23T04:22:36.042024+00:00",
+    "reason": "User requested commit of current work.",
+    "state": "incomplete",
+    "current_candidate": "reports/authoring/implementation/release-candidate-01.json",
+    "completed_validation": {
+      "cargo_tests": 74,
+      "original205": 205,
+      "allium_modules": 8
+    },
+    "pending": [
+      "Repair status rerun advice despite current passing evidence (frozen genuine failing regression).",
+      "Scope default status review advice to selected work; preserve unselected stale review history.",
+      "Run final tests and independent source review after fixes.",
+      "Complete independent live-trial audit and fresh witness."
+    ],
+    "live_retention": "reports/authoring/live-trial-02/retained/retention.json"
+  }
+}

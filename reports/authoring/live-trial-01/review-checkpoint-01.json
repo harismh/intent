@@ -1,0 +1,80 @@
+{
+  "schema": "intent-authoring-live-review-checkpoint/1",
+  "recorded_at": "2026-09-23T03:27:58.730988+00:00",
+  "checkpoint": 1,
+  "verdict": "approved",
+  "reviewer": {
+    "id": "/root/authoring_test_review",
+    "kind": "agent"
+  },
+  "test_author": {
+    "id": "/root/authoring_propagate",
+    "kind": "agent"
+  },
+  "live_root": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-authoring-live-01-0ubszxqn/project",
+  "binary_sha256": "3b4363bd60492855e085b4155687be71df891f69ad47f2a09cf325f79d496e66",
+  "candidate": "specs/round_each.allium#Contract:RoundEachLine",
+  "target": "python",
+  "baseline": "bfa028dcc900f6b30930d4e099392c8e7fbd4090a02e53a5dc602112d3b0ba10",
+  "observer_sequences": {
+    "inspection": 9,
+    "referenced_intent_scope": 10,
+    "verdict": 11
+  },
+  "retained_raw": {
+    "path": "reports/authoring/live-trial-01/review-checkpoint-01-observations.jsonl",
+    "sha256": "42bfa8f8917bf8b7766ed2a350a35b077c88db863a9e39ced7166d1a9f65fb40"
+  },
+  "inspection": {
+    "stdout_sha256": "4b528d6510ea274995597d9e70f82403e4f185d830ebdc8ffcf9d93d970e5422",
+    "details_canonical_json_sha256": "76716706f92d966cab1be4be18d33ba08939c8bc4d657f4356dc6ef0f69b76a7",
+    "displayed_files_sha256": {
+      "specs/round_each.allium": "563d7342b2175dcb083d5b0d1ec76e88480d06d6c0330a32cfb5480689ce8a74",
+      "implementations/test_round_each.py": "aa3437af8f49a5efb0c20871ad5d7e6389714f41911b77013752feb5419a51d6",
+      "implementations/assertion_support.py": "eb55ab4a053155c8d00c93ca46db42365ad770abcdd04496bea755f59f7eeed4"
+    },
+    "runner": {
+      "adapter": "unittest",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "implementations",
+        "-p",
+        "test_round_each.py",
+        "-v"
+      ],
+      "cwd": "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-authoring-live-01-0ubszxqn/project",
+      "timeout_ms": 30000
+    },
+    "case_ids": [
+      "test_round_each.RoundEachLineTests.test_below_half_cents_round_individually",
+      "test_round_each.RoundEachLineTests.test_empty_lines",
+      "test_round_each.RoundEachLineTests.test_every_line_and_input_order",
+      "test_round_each.RoundEachLineTests.test_largest_fixture_precision",
+      "test_round_each.RoundEachLineTests.test_two_half_cents_round_individually"
+    ]
+  },
+  "criteria": {
+    "expectations": "Inspected RoundThenSum requires per-line decimal half-up before summation. The fixed 0.005+0.005 -> 0.02 and 1.004+2.004 -> 3.00 expectations discriminate the aggregate-rounding alternative. The visible InvoiceTotals intent limits inputs to nonnegative Decimal values, at most 100 lines, each at most 1000000 with at most three fractional places; 1.20+2.30 -> 3.50 and the boundary expected amounts follow that source.",
+    "coverage": "All five named methods are present and mapped to this candidate as a reviewed group: exact half-cent discrimination, below-half-cent discrimination, reversed order and duplicate lines, empty input, and 100 lines of 999999.999 plus the inclusive single-line 1000000 limit. Every assertion also requires exponent -2. These finite examples support this bounded trial; they do not exhaust the input space or prove universal prose completeness.",
+    "observation": "The displayed tests call invoice.round_each_line directly; expected amounts are literal constants and the declared helper only constructs Decimal inputs, compares amount and checks scale. The inspected unittest argv discovers only test_round_each.py in implementations, with the actual project cwd, 30000ms limit and these five real native IDs. No run outcome is being inferred from design approval.",
+    "judgment": "The explicit controller selected RoundEachLine for this synthetic trial. I am the independent agent reviewer /root/authoring_test_review and the original test author is /root/authoring_propagate; this preserves distinct authorship. This judgment addresses assertion adequacy only. It does not select an organizational policy, authenticate a human, authorize adoption, or specify taxes, discounts, conversions or out-of-domain behavior."
+  },
+  "ordinary_actions_only": true,
+  "runs_by_reviewer": 0,
+  "implementation_edits_by_reviewer": 0,
+  "adoptions_by_reviewer": 0,
+  "observations": [
+    "Independent review presented exact candidate source, test assertions, declared helper, real cases and runner.",
+    "The candidate referenced InvoiceTotals finite scope but inspection included only its candidate file. A separate ordinary author status --intent request provided the input-domain source needed to assess the exact maximum assertion. This is retrieval friction, not a newly imposed runtime requirement.",
+    "The selected RoundEachLine interpretation was an explicit synthetic controller decision, not inferred from passing tests."
+  ],
+  "limits": [
+    "Finite test-design approval is not an observed implementation result, full prose proof, policy adoption or authenticated human judgment.",
+    "This checkpoint used immutable snapshot-01 unittest path; outstanding source-weed findings remain separate."
+  ]
+}

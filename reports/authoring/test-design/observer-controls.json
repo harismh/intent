@@ -1,0 +1,16 @@
+{
+  "schema": "intent-authoring-observer-controls/1",
+  "checks": {
+    "fixed_root_injected": true,
+    "conflicting_root_rejected_before_execution": true,
+    "directory_symlink_recorded": true,
+    "out_of_command_machinery_change_observed": true,
+    "final_snapshot_retained": true
+  },
+  "limitations": [
+    "/usr/bin/true is a synthetic observer transport control, not harness behavior evidence",
+    "No observed forced interruption or concurrent journal writer",
+    "Git internals intentionally excluded; trial must inspect accepted refs/index/checkout separately"
+  ],
+  "control_correction": "Normalize macOS /var temporary root to /private/var before comparing exact injected argv; observer already resolves its root."
+}

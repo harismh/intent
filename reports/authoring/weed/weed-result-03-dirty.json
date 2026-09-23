@@ -1,0 +1,34 @@
+{
+  "phase": "weed",
+  "mode": "check",
+  "verdict": "dirty",
+  "divergences": [
+    {
+      "subject": "EverydayAuthoring.ProposedActualTestMapping / InspectBeforeIndependentVerdict / intent_json",
+      "classification": "code-bug",
+      "spec": "specs/harness/authoring.allium:39-63 and design/authoring/COMMANDS.md:154-199 promise retaining and presenting supplied native case identities; both unittest and intent_json are in scope at COMMANDS.md:88.",
+      "code": "Snapshot-01 native/src/authoring.rs:967-1031 creates only author.check:<subject> mappings for intent_json, discarding supplied --case identities. canonical_plan:1092-1116 reads only mappings[].cases, yielding no presented intent_json case IDs. Existing verifier protocol keys actual intent_json results by mapping id, so named cases cannot be exercised as requested."
+    },
+    {
+      "subject": "EverydayAuthoring.SourceAnchoredOnboarding / fresh ambiguous discovery",
+      "classification": "code-bug",
+      "spec": "specs/harness/authoring.allium:7-12 requires multiple viable projects or targets to produce named choices without choosing one. Explicit flag or retained workspace configuration may already select one.",
+      "code": "Snapshot-01 native/src/authoring.rs:378-408 discover_config returns the root standard filename when it appears among multiple discovered matching configs. Fresh discovery with root project.json and nested project.json silently picks root rather than requiring explicit choice."
+    },
+    {
+      "subject": "EverydayAuthoring.InspectBeforeIndependentVerdict / checked predecessor publication",
+      "classification": "code-bug",
+      "spec": "specs/harness/authoring.allium:49-63 and98-104 require an exact current inspected basis and canonical conflict handling without silently approving an unseen judgment basis.",
+      "code": "Snapshot-01 native/src/authoring.rs:1164-1288 reads and compares review_head against the inspection, but record():312-329 later reloads authority/head and supplies that new revision as expected_revision. A concurrent canonical review successor between validation and helper publication is accepted as a predecessor that the caller did not inspect. Carry the validated store/head revisions into canonical execution; existing Store CAS then rejects an intervening update."
+    },
+    {
+      "subject": "EverydayAuthoring.MeaningfulSelectionImpact / OrdinaryOutputAndDiagnosticAccess",
+      "classification": "code-bug",
+      "spec": "specs/harness/authoring.allium:76-84 and117-127; design/authoring/COMMANDS.md:224-230 require ordinary status to describe accepted state and --history to include earlier canonical choices/reviews/observations and accepted revisions.",
+      "code": "Snapshot-01 native/src/authoring.rs render():1780-1852 renders current choices, reviews and observations only, omitting details.history and details.accepted. Live observer sequence8 confirms ordinary status --history prints no earlier canonical events; JSON retains them. The history flag therefore has no ordinary-text effect."
+    }
+  ],
+  "open_questions": [],
+  "artefacts": [],
+  "summary": "4 remaining source divergences: intent_json case identity, ambiguous fresh configuration discovery, review predecessor validation, and omitted ordinary history/accepted status."
+}

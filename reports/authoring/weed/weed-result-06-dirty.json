@@ -1,0 +1,16 @@
+{
+  "phase": "weed",
+  "mode": "check",
+  "verdict": "dirty",
+  "divergences": [
+    {
+      "subject": "EverydayAuthoring.MeaningfulSelectionImpact / truthful status next action after repair",
+      "classification": "code-bug",
+      "spec": "specs/harness/authoring.allium:76-84 requires current support to remain available without invented pending work and separates current support from earlier outcomes. COMMANDS.md:224-243 requires status distinctions and meaningful next actions.",
+      "code": "release-candidate-01 native/src/authoring.rs:1528-1532 unconditionally adds a rerun action for each stale observation before considering current support for the same candidate/target. Live02 sequence13 correctly shows failed stale and passed current after implementation-only repair, yet requests another run solely because the retained older failure is stale. Sequence14 then correctly accepts the already-current result."
+    }
+  ],
+  "open_questions": [],
+  "artefacts": [],
+  "summary": "Live02 revealed one missed bounded divergence: stale historical evidence requests a rerun despite current passing support. Clean05 remains historical; no runtime or Git state changed."
+}

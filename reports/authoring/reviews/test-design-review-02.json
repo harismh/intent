@@ -1,0 +1,207 @@
+{
+  "schema": "intent-authoring-test-review/1",
+  "scope": "bounded-active-authoring-contract-and-finite-rounding-trial",
+  "verdict": "approved",
+  "approved_at": "2026-09-23T02:44:59.375915+00:00",
+  "reviewer": {
+    "id": "/root/authoring_test_review",
+    "kind": "agent"
+  },
+  "test_author": {
+    "id": "/root/authoring_propagate",
+    "kind": "agent"
+  },
+  "spec_author": {
+    "id": "/root/authoring_tend",
+    "kind": "agent"
+  },
+  "starting_commit": "4e25cb32ae3e0c58423a637f55b94c066befc87d",
+  "baseline": {
+    "path": "reports/authoring/test-design/baseline-v2.json",
+    "sha256": "adecb334716ef988405680773d60d6b6e59ff119dfccb6ad84a8fd020b9009ab"
+  },
+  "reviewed_files": {
+    "specs/harness/authoring.allium": "ee5a72a15fd233404f7cd325cde1221533820c1965026b2b9644bd2c04e6bcd8",
+    "design/authoring/COMMANDS.md": "2412a2e6edb34b4d886247b8facc375b906c60e5372b4c845cbc9e3b7094b542",
+    "native/tests/authoring_path.rs": "55e29881416b13eb23ac7c54424ef1259e19e423f4c9fcd79c31cdd2aec8df2c",
+    "native/tests/authoring_support.rs": "d3e193a2de409cb67f3f4889c1c082269dd83979c6fd40a4611c21504a413a16",
+    "reports/authoring/test-design/observe_cli.py": "71c3b0a9ccde40c6c5ad493d8f38e87c40887672b62e310fcdc5ebf14a5acece",
+    "reports/authoring/fixtures/implementations/assertion_support.py": "eb55ab4a053155c8d00c93ca46db42365ad770abcdd04496bea755f59f7eeed4",
+    "reports/authoring/fixtures/implementations/invoice.py": "6529965d00289bceac453e2455ae9a239dbd8e2d0fced5dfc39dab5fc574207c",
+    "reports/authoring/fixtures/implementations/test_after_sum.py": "d18f09c823dceec7e74cf6a8a120b14ed665296389334263c81eb38da5c28adc",
+    "reports/authoring/fixtures/implementations/test_round_each.py": "87b2b53d313c025ab7fb4e899da915d4b46b4f2d21f1b7c16aadc658c7be9e27",
+    "reports/authoring/fixtures/specs/invoice.allium": "d57551d552ee0ada9ad10cdbadfa14d548806f1e2dfdabb6819cbe54e83d9375",
+    "reports/authoring/fixtures/specs/round_after.allium": "34147100509566895261e99ae61fabda7e3258140c55fdf98fadce146bfb42a0",
+    "reports/authoring/fixtures/specs/round_each.allium": "563d7342b2175dcb083d5b0d1ec76e88480d06d6c0330a32cfb5480689ce8a74"
+  },
+  "test_cases": [
+    "ordinary_setup_discovers_allium_without_json_or_execution_and_reuses_configuration",
+    "open_alternatives_are_source_anchored_and_invalid_choice_cannot_change_history",
+    "review_exposes_real_source_assertions_helper_and_runner_before_independent_verdict",
+    "changed_source_test_helper_runner_or_baseline_never_approves_unseen_inputs",
+    "adverse_review_never_becomes_positive_execution_support",
+    "implementation_changes_preserve_design_review_but_require_new_observation",
+    "wrong_policy_fails_real_cases_and_green_process_without_cases_cannot_prove_coverage",
+    "one_passing_native_case_cannot_fill_other_missing_mapped_cases",
+    "changed_choice_explains_impacts_and_preserves_passing_observations_without_adoption",
+    "explicit_git_acceptance_preserves_prior_basis_until_second_candidate_is_ready",
+    "ambiguous_sources_targets_and_unsafe_output_require_concrete_choices_without_effects",
+    "invalid_setup_has_no_publication_and_existing_authored_catalog_survives_setup",
+    "explicit_source_move_preserves_justified_identity_and_ambiguous_move_never_guesses"
+  ],
+  "cli_groups": 13,
+  "native_fixture_cases": 10,
+  "source_to_actual_assertions": [
+    {
+      "source": "EverydayAuthoring.SourceAnchoredOnboarding",
+      "tests": [
+        "ordinary_setup_discovers_allium_without_json_or_execution_and_reuses_configuration",
+        "ambiguous_sources_targets_and_unsafe_output_require_concrete_choices_without_effects",
+        "invalid_setup_has_no_publication_and_existing_authored_catalog_survives_setup"
+      ],
+      "actual_assertions": "Project/target support is generated through public flags; source bytes and repeated configuration persist; setup executes zero targets; unsafe paths and invalid Allium publish no project/manifest; authored catalog bytes and references survive; ambiguous sources/targets do not choose silently."
+    },
+    {
+      "source": "EverydayAuthoring.ReviewedAlternativeRelationship",
+      "tests": [
+        "open_alternatives_are_source_anchored_and_invalid_choice_cannot_change_history"
+      ],
+      "actual_assertions": "One explicit intent retains exactly two source-anchored candidate contracts, open decision and null selection. Invalid nonmember selection leaves choices and history byte-equivalent as JSON values. Native output exposes both distinguishing totals and source paths."
+    },
+    {
+      "source": "EverydayAuthoring.ExplicitScopedChoice",
+      "tests": [
+        "open_alternatives_are_source_anchored_and_invalid_choice_cannot_change_history",
+        "changed_choice_explains_impacts_and_preserves_passing_observations_without_adoption"
+      ],
+      "actual_assertions": "Choice is explicit, preserves the alternative and accepted state, is idempotent at unchanged basis, and reports selection change without adoption."
+    },
+    {
+      "source": "EverydayAuthoring.ProposedActualTestMapping",
+      "tests": [
+        "open_alternatives_are_source_anchored_and_invalid_choice_cannot_change_history",
+        "review_exposes_real_source_assertions_helper_and_runner_before_independent_verdict"
+      ],
+      "actual_assertions": "Preparation is available while organizational policy is open. Coverage is proposed; zero machine-planned prose obligations is not approval. Five actual case identifiers, real source and named test/helper mappings are inspectable."
+    },
+    {
+      "source": "EverydayAuthoring.InspectBeforeIndependentVerdict",
+      "tests": [
+        "review_exposes_real_source_assertions_helper_and_runner_before_independent_verdict",
+        "changed_source_test_helper_runner_or_baseline_never_approves_unseen_inputs",
+        "adverse_review_never_becomes_positive_execution_support"
+      ],
+      "actual_assertions": "Absent inspection, absent evidence criterion, same author (including changed kind), source/test/helper/runner/baseline/decision changes reject approval. Actual declaration/path/line, exact test/helper bytes, argv/cwd/timeout and contributor kinds are asserted. Adverse outcomes block execution."
+    },
+    {
+      "source": "EverydayAuthoring.CurrentExecutionWithoutAutomaticAdoption",
+      "tests": [
+        "implementation_changes_preserve_design_review_but_require_new_observation",
+        "wrong_policy_fails_real_cases_and_green_process_without_cases_cannot_prove_coverage",
+        "one_passing_native_case_cannot_fill_other_missing_mapped_cases"
+      ],
+      "actual_assertions": "Configured native tests actually run; wrong policy reports multiple failed assertions. A true process with zero native cases yields an error. A runner with one actual passing case retains passed1/failed0/total1 while rejecting missing mapped coverage. Implementation-only edits preserve design approval and stale the old observation. Runs never adopt."
+    },
+    {
+      "source": "EverydayAuthoring.MeaningfulSelectionImpact",
+      "tests": [
+        "changed_choice_explains_impacts_and_preserves_passing_observations_without_adoption"
+      ],
+      "actual_assertions": "Switching choice returns test/review/target impact with reasons, no invented work, stale old review and noncurrent prior passing observation; history grows without changing accepted state. Fresh review/run of second policy retains both original passing observations."
+    },
+    {
+      "source": "EverydayAuthoring.RetainedGitAcceptance",
+      "tests": [
+        "explicit_git_acceptance_preserves_prior_basis_until_second_candidate_is_ready"
+      ],
+      "actual_assertions": "Acceptance before observed evidence rejects; first explicit acceptance pins committed source and preserves HEAD/index tree. Choice switch retains accepted basis; unready second acceptance rejects; reviewed observed second candidate can be accepted and both exact committed revisions remain history."
+    },
+    {
+      "source": "EverydayAuthoring.ResumableMechanicalRecording",
+      "tests": [
+        "ordinary_setup_discovers_allium_without_json_or_execution_and_reuses_configuration",
+        "explicit_source_move_preserves_justified_identity_and_ambiguous_move_never_guesses"
+      ],
+      "actual_assertions": "Controller removes generated target manifest after choice; same explicit setup reconstructs exact manifest with choices/history/reviews/observations/accepted unchanged and no execution. A unique unchanged declaration move retains generated stable identity; ambiguous move lists both concrete options and leaves project bytes unchanged. This exercises a finite injected supporting-state prefix, not an actual crash."
+    },
+    {
+      "source": "EverydayAuthoring.OrdinaryOutputAndDiagnosticAccess",
+      "tests": [
+        "open_alternatives_are_source_anchored_and_invalid_choice_cannot_change_history",
+        "wrong_policy_fails_real_cases_and_green_process_without_cases_cannot_prove_coverage",
+        "one_passing_native_case_cannot_fill_other_missing_mapped_cases",
+        "ambiguous_sources_targets_and_unsafe_output_require_concrete_choices_without_effects"
+      ],
+      "actual_assertions": "Ordinary status is readable domain/source text with both different policy outputs; JSON remains diagnostic. Actual failed/incomplete runs exit1. Protected output cannot overwrite source or change choices/history/observations."
+    },
+    {
+      "source": "InvoiceTotals.BillableLines; RoundEachLine.RoundThenSum; RoundAfterSum.SumThenRound",
+      "tests": [
+        "test_round_each.RoundEachLineTests (5 cases)",
+        "test_after_sum.RoundAfterSumTests (5 cases)"
+      ],
+      "actual_assertions": "Fixed Decimal expected values test half-cent and below-half-cent discrimination, order, duplicates, empty lines and100largest-fraction fixture lines. Declared helper separately asserts exponent-2. Expected values are independent of target computation; integer milliunit arithmetic independently confirms literals."
+    }
+  ],
+  "checks": [
+    {
+      "name": "expectations",
+      "result": "pass",
+      "evidence": "Expectations derive from active Allium source and sealed public transport. No harness runtime implementation source was used to derive them. The original eleven-invariant experience proposal remains broader, not silently claimed implemented."
+    },
+    {
+      "name": "coverage",
+      "result": "pass",
+      "evidence": "Reviewed actual assertions across13public CLI scenario groups plus10finite target cases, mappings and helper bytes. Finite cases and retained boundaries are explicitly distinguished from universal prose completeness; official planner counts alone are not coverage."
+    },
+    {
+      "name": "observation",
+      "result": "pass",
+      "evidence": "Tests invoke the selected real intent executable and native configured targets. Reviewer independently observed10fixture passes and3failures for each wrong-policy mutation in disposable implementation copies. Missing-interface initial run is correctly classified, not passed off as semantic red."
+    },
+    {
+      "name": "judgment",
+      "result": "pass",
+      "evidence": "Independent reviewer is distinct from tend, propagate and implementation. Synthetic contributor identities exercise gate distinctions rather than authentication. Live trial must retain actual fixture authorship and a separate actual reviewer; choosing between policies is a trial judgment, not inferred organizational preference."
+    },
+    {
+      "name": "observer",
+      "result": "pass",
+      "evidence": "Exact observer hash independently checked: conflicting roots reject before journal, absent root is pinned, directory symlinks and out-of-command machinery changes appear, and previous-entry hash chain matches. Utility control uses /bin/echo and is not live-agent evidence."
+    }
+  ],
+  "resolved_findings": [
+    "Decimal exponent is now asserted; finite domain and high-fraction bound avoid an unbounded precision claim.",
+    "Inspection must show exact source declaration, actual test/helper bytes and complete runner configuration.",
+    "Stale decision and changed same-candidate baseline reject unseen approval; distinct identity cannot be changed merely by actor kind.",
+    "Nonzero but incomplete native case coverage retains actual one-case pass counts and does not yield candidate support.",
+    "Finite absent-manifest reconstruction is a precise agreed contract case; no process crash or race claim is inferred.",
+    "Observer binds executed root and records directory symlinks; its finite observation limits are explicit."
+  ],
+  "findings": [],
+  "required_next_validation": [
+    "Implement against these exact approved inputs; source/test amendments require explicit tend/propagate review and a new hash baseline.",
+    "Run all13CLIgroups against the resulting runtime, then retained regression checks appropriate to changed canonical review/Git/work boundaries.",
+    "Independently inspect implementation reuse of enabled loop receipt, review, process and accepted-ref gates; this suite does not newly inject every concurrency or configured-policy case.",
+    "Execute the live-agent trial with actual independent review checkpoints; retain observed commands, source/machinery deltas, acceptance state and untouched test hashes.",
+    "Final weed and independent witness determine runtime convergence; this approval does not assert implementation is complete."
+  ],
+  "evidence_paths": [
+    "reports/authoring/reviews/fixture-observations-01.json",
+    "reports/authoring/reviews/observer-review-01.json",
+    "reports/authoring/test-design/compile-v2.log",
+    "reports/authoring/test-design/initial-interface-run.json",
+    "reports/authoring/test-design/initial-interface-run.stdout.log",
+    "reports/authoring/test-design/initial-interface-run.stderr.log"
+  ],
+  "limits": [
+    "This is approval of exact test design and finite fixture/observer inputs before runtime implementation, not product adoption or convergence.",
+    "Source checks validate Allium structure, not prose truth; reviewed scenarios do not prove every possible input, layout or semantic interpretation.",
+    "The broader design/authoring/authoring.allium vision is not certified by this bounded active contract.",
+    "Initial13failures were Unknown command author against the previous runtime; they establish interface absence, not13semantic counterexamples.",
+    "Controlled missing-manifest injection proves only that particular recovery prefix when the new tests pass. It is not observed crash, torn-write or arbitrary concurrent-publication evidence.",
+    "The fixture is finite nonnegative decimal input with at most100lines, each<=1000000 and at most3fractional places. Out-of-domain behavior is unspecified, not silently validated.",
+    "Authentication, human reviewer competence and organizational preference between policies remain outside these synthetic gate tests.",
+    "No live-agent usability claim has yet been observed. Observer snapshots are single-writer, not tamperproof; Git internals need a separate acceptance/checkout/index audit."
+  ]
+}

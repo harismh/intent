@@ -1,0 +1,304 @@
+# Authoring path command contract
+
+The behavioral authority for this bounded path is
+[`EverydayAuthoring`](../../specs/harness/authoring.allium). This document fixes its
+public transport so tests and implementations can be developed independently.
+The original [experience proposal](authoring.allium) remains broader than this
+slice. Specification and transport agreement does not itself establish runtime
+support; retained tests and the trial establish what is implemented.
+
+## Common boundary
+
+```text
+intent author ACTION --root DIR [--json] [--output FILE] ...
+```
+
+`--root` defaults to `.`. Ordinary output is readable text, including the source,
+meaning, result and next action. `--json` emits one result object on stdout.
+`--output FILE` writes that same object, independent of display mode. Existing
+protected-output checks run before every possible effect. Paths supplied as
+source, tests, helpers or artifacts are workspace relative; unsafe or escaping
+paths and symlink traversal reject. Executable argv is passed directly, not
+interpreted as shell text. Repeated `--arg` preserves order; `--arg=--flag` passes
+a literal leading-dash value. Unknown actions or flags reject.
+
+A source selector is `path.allium#Contract:Name` or an unambiguous contract name.
+The intent and candidate relationship operations in this slice accept contracts;
+other official Allium constructs remain available through existing interfaces.
+Named candidates need not share a file or imports. An ambiguous short name lists
+full source selectors; it does not choose a declaration. Names and proximity
+never infer a semantic relationship.
+
+The stable JSON envelope is:
+
+```json
+{
+  "schema": "intent-authoring-result/1",
+  "action": "status",
+  "state": "ready",
+  "summary": "Invoice total policy is awaiting a choice.",
+  "next_action": "Choose one of the two invoice total policies.",
+  "details": {}
+}
+```
+
+`state` is `ready`, `needs-choice`, `needs-review`, `blocked`, `recorded`, `passed`,
+`failed` or `adopted`; `next_action` is a string or null. Extra diagnostic fields
+are allowed. Invalid invocations may use the established CLI error envelope.
+Every `Source` below is `{selector,path,line,name,text}`: the canonical full
+selector, relative path, positive declaration line, declaration name and exact
+Allium declaration text. Do not strip `@guidance` into normative prose.
+
+Exit 0 means a requested inspection or recording completed. Status inspection
+can report unresolved or stale state with exit 0. A blocked mutation/execution
+or observed failed run exits 1. Invalid arguments, unsafe paths, missing tools
+and malformed setup exit 2. A recorded adverse review is still a completed
+recording and exits 0. No action silently makes a Git commit.
+
+## Setup
+
+```text
+intent author setup [--spec PATH ...] [--project PATH] [--manifest PATH]
+  [--namespace NAME]
+  [--target NAME --command EXECUTABLE --arg ARG ... --artifact PATH ...
+   --adapter unittest|intent_json --timeout-ms MILLISECONDS]
+```
+
+Discover an existing project and target manifest, honoring their configuration.
+When no project exists, explicit files or unambiguous normal discovery can supply
+it; the tool writes the project and workspace support without a handwritten JSON
+step. An explicit file list defines the complete intended entry-file scope rather than
+silently adding every discoverable Allium document. On a later setup, an explicit
+list replaces that entry-file list while preserving catalogs and existing identity
+records. For a move, supply the complete desired list with the new path. Reconcile
+an old locator to a unique new declaration only when its existing definition basis
+is unchanged; retain its stable identity and make source-dependent review stale.
+Multiple matches block with full selectors, and a simultaneous meaning change is
+not automatically treated as identity preservation. Without an explicit file list,
+missing old entries prompt the concrete setup action rather than silent deletion. Allium syntax must validate before publication.
+The defaults for newly generated files are `project.json` and `targets.json`.
+An explicit existing project/manifest is preserved, including authored catalog
+meaning and declaration identities. Repeated unchanged setup is idempotent.
+
+A new target requires its explicit argv, artifacts and adapter; its default limit
+is 10,000 ms. The bounded path runs in the target manifest's parent, which must be
+the workspace root for newly generated manifests. It does not promise per-target
+working directories. Existing target layouts remain usable through existing
+configuration. Unsupported adapters reject rather than guessing a coverage model.
+Only `unittest` and the existing `intent_json` target adapter are in this slice.
+The target need not be supplied until execution configuration is needed. No setup
+command executes the target or creates a successful observation. Existing target
+configuration may be reused without repeating its command. A supplied command for
+an existing target is an explicit reconfiguration and makes dependent support
+stale; omitted options retain it.
+
+Initialize or reuse canonical local records and independent review governance.
+Do not initialize Git adoption merely to inspect an uncommitted workspace.
+On ambiguity or validation failure, explain concrete options and publish no
+configuration changes. An interruption after validated publication begins may
+leave recoverable mechanical partials, but never an approving judgment or a success
+claim. Retrying the same request reconciles completed records and continues or
+reports the remaining action without control-file repair.
+
+A concrete recoverable prefix is an absent generated target manifest after the
+project, source identities and a canonical choice were retained, before test
+mapping/review publication. With those retained inputs intact, repeating the same
+explicit setup recipe reconstructs the missing target configuration while
+preserving the exact prior choice and history. Until reconstruction, absent
+configuration is not positive support for execution or adoption. Recovery creates
+no approval, passing observation or adopted behavior. It must not substitute a new
+authority or discard history merely because a generated support file is absent.
+
+Details: `project` and `manifest` (relative paths or null), `targets` (names),
+`choices` (objects with `kind` and string `options`), `executed_commands: 0`.
+
+## Relate alternatives and choose an interpretation
+
+```text
+intent author alternatives --intent SOURCE --candidate SOURCE ...
+  --by CONTRIBUTOR --kind human|agent --reason TEXT
+intent author choose --intent SOURCE --candidate SOURCE
+  --by CONTRIBUTOR --kind human|agent --reason TEXT
+```
+
+`alternatives` explicitly registers at least two candidates against the authored
+intent. Repeat registration may add candidates; omission never removes an
+existing candidate. Preserve exact source bases and the contributor's rationale
+in canonical records. Maintain generated catalog/source mappings as projections.
+Do not overwrite an authored catalog entry or its meaning on a collision; explain
+the conflict. Retain an open decision for a newly registered group and select
+nothing. Existing resolved choices remain resolved when new alternatives appear,
+but changed governing inputs may make their support stale.
+
+`choose` requires membership in that group. It resolves the same canonical
+intent decision, pins the selected candidate's exact definition, and reports
+actual affected support. Its scope is the workspace's existing policy authority,
+not an implicit target-specific policy override. Other alternatives remain
+visible. An identical choice with unchanged source basis is idempotent; a changed
+candidate basis requires a new recorded judgment even if its name is unchanged.
+No accepted Git ref changes. Actual Allium `open question` declarations remain
+open unless edited; the organizational choice does not rewrite source.
+
+Alternative details: `intent` (Source), `candidates` (Source list), `selected`
+(Source or null), `decision_status` (`open` or `resolved`).
+Choice details: `intent`, `selected`, `previous` (Source or null), `adopted: false`,
+`impact` (list of `{kind,subject,state,reason}`). Impact kind is `tests`, `review`,
+`target` or `work`; its subject is a readable target, source selector or work
+name. It explains known changes; an empty set is valid when no support exists.
+Neither `stale` nor `unselected` means an earlier observed test failed.
+
+## Prepare and review actual tests
+
+```text
+intent author tests --candidate SOURCE --target NAME
+  --test FILE ... [--helper FILE ...] --case NATIVE_CASE_ID ...
+  --by AUTHOR --kind human|agent --reason TEXT
+intent author review --candidate SOURCE --target NAME
+  --by REVIEWER --kind human|agent
+intent author review --candidate SOURCE --target NAME
+  --by REVIEWER --kind human|agent
+  --verdict approved|changes-requested|human-decision-required --summary TEXT
+  --expectations TEXT --coverage TEXT --observation TEXT --judgment TEXT
+```
+
+`tests` prepares a proposed baseline and binding using the actual named files and
+case identifiers. Supplied test/helper paths must be declared target artifacts;
+otherwise explain the missing setup declaration. The candidate contract is one
+review unit: its provided cases are proposed against its obligations as a group.
+An independent reviewer must assess that grouping. No successful execution,
+approval, complete formal proof or semantic equivalence follows from preparation.
+The tool records current source/requirements/decisions, mapping, runner and file
+bytes through existing baseline mechanisms. Existing configured mappings outside
+this candidate scope are preserved. Changing tests or selection does not update
+a previously approved baseline in place.
+
+A `review` with no verdict shows the retained baseline's actual Allium, tests,
+helpers, runner, proposed mapping, expected scope and currentness. It remembers
+that exact inspection for this reviewer, candidate and target. This inspection
+handle is supporting state, not an independent authority to approve. An approval
+must be independent of the test author by contributor identity and includes
+all four substantive explanations; blanket count-based or automatically generated
+approval evidence is not supplied by the harness. The supplied kind is explicit:
+agent actions cannot satisfy a decision requiring a human.
+
+A verdict uses the previously inspected baseline, without recapturing new inputs.
+If input bytes, governing judgment or baseline changed, it blocks before recording
+approval and explains whether to prepare tests or inspect again. Missing inspection
+also blocks. Review can request changes or retain a need for human judgment with
+its summary and four explanations. Those outcomes never become positive support.
+A retry after partial publication reconciles existing canonical records; it does
+not ask the engineer to edit a ledger or substitute a newly captured approval.
+
+Test details: `candidate` (Source), `target`, `review_state: "pending"`, `tests`
+(relative file list), `cases` (native ID list), and `coverage` with
+`machine_obligations` and `prose_obligations` integer counts plus
+`claim: "proposed"`. A machine count of zero cannot prove a prose contract.
+
+Inspection details: `candidate`, `target`, `review_state`, `author` and `reviewer`
+(`{id,kind}`), `sources`, `tests`, `helpers` (each `{path,content}` lists), `cases`,
+`runner` (`argv`, `cwd`, `adapter`, `timeout_ms`), `mapping`, `assumptions` and
+`uncovered`. A verdict result retains these or references the inspected basis
+and includes `review_state` equal to its verdict. Diagnostic hashes are optional.
+
+## Execute, inspect and accept
+
+```text
+intent author run [--candidate SOURCE] [--target NAME]
+intent author status [--intent SOURCE] [--candidate SOURCE] [--target NAME]
+  [--history]
+intent author accept --commit GIT_REF --reason TEXT [--loop-receipt PATH]
+```
+
+`run` resolves an omitted candidate from the current explicit selection and an
+omitted target from an unambiguous configured target. It applies existing scoped
+review/decision gates, executes the configured target and retains native evidence.
+It never adopts. An explicitly supplied registered but unselected candidate may
+be verified when its applicable current review and decision gates pass; that
+observation does not change the current choice. A target may run cases for both
+candidates, but only actual
+mapped case results support a candidate; aggregate process success is insufficient.
+Run details: `candidate`, `target`, `adopted: false`, `observation` with `outcome`
+(`passed`, `failed`, `timed-out` or `error`) and `tests` (null or an object with
+`passed`, `failed`, `skipped`, `total`). Exact execution records stay inspectable.
+
+`status` can be used before setup and before selection. It describes alternatives,
+current choice, support, observed outcomes, accepted state and next actions. It
+preserves distinctions between absent, stale, failed, unselected and unresolved.
+Normal output includes enough source meaning to distinguish the rounding policies.
+`--history` includes earlier canonical choices/reviews/observations and accepted
+revisions. It does not relabel an earlier observation with today's selection.
+
+Status details are always lists/objects, including when empty:
+
+- `choices`: `{intent: Source,candidates: [Source],selected: Source|null}` entries.
+- `reviews`: `{candidate: Source,target,state}` entries; state is `missing`,
+  `pending`, `approved`, `changes-requested`, `human-decision-required` or `stale`.
+- `observations`: `{candidate: Source,target,outcome,currentness}` entries;
+  currentness is `current`, `stale` or `historical`, separate from the original
+  observed outcome. An unselected candidate can retain a passing observation.
+- `accepted`: `{state,source_commit,selections}`; state is `none` or `accepted`,
+  commit is a Git commit or null, and selections is a list of
+  `{intent: Source,candidate: Source}`.
+- `next_actions`: readable strings; `history`: retained events when requested,
+  each with `kind`, `summary` and diagnostic `record` provenance. Otherwise `[]`.
+
+`accept` resolves and pins the supplied Git ref before preparing any attempt. It
+uses current explicit choices and configured required goals/targets, derives
+policy versus implementation kind through existing rules, and rechecks actual
+candidate evidence/review and any required Allium receipt. Existing adoption
+policy and compare-and-swap publication remain authoritative. In a new workspace
+with no Git registry, initialize from committed current supporting inputs with
+independent review required; use its namespace as authority scope and preserve all
+goals/targets. Unresolved extra authored goals are blockers, never silently omitted.
+A missing required loop receipt yields a meaningful next action; supply one or
+reuse an existing exact matching receipt through the retained workflow interface.
+The helper never fabricates witness output or drops an enabled gate. Adoption
+uses the existing configured Git committer identity and rejects when that identity
+is unavailable. The independent reviewer remains the contributor recorded in the
+prior test review; acceptance does not manufacture or replace that reviewer.
+
+Acceptance details: `adoption` (`adopted` or `blocked`), `source_commit`,
+`accepted_basis` (Git reference or null), `blockers` (existing diagnostic objects),
+`selected` (intent/candidate source pairs). Blocked acceptance exits 1 and leaves
+any previously accepted basis unchanged. If it initializes a previously absent
+registry, that empty revision adopts no behavior and is reported as initialization,
+not acceptance; no failed adoption can replace an existing accepted revision. Successful acceptance changes only the retained
+accepted Git authority and its history, preserving checkout/index and alternatives.
+
+## Bounded capability and trial
+
+This slice does not automatically discover that two differently named contracts
+mean the same thing, synthesize behavioral specs from arbitrary prose, schedule
+agents, replace the host supervisor, or provide a general-purpose review editor.
+A live agent may perform mechanical test and implementation work using this path
+and existing Allium skills; those operations do not become engineer bookkeeping.
+Core/work/loop diagnostic interfaces remain available for advanced host operations.
+
+The test fixture must contain three separate official Allium contract declarations:
+`InvoiceTotals` intent, `RoundEachLine` and `RoundAfterSum` candidates. They describe
+at most 100 finite nonnegative decimal line values, each at most 1,000,000 with
+at most three fractional digits. They require half-up rounding and a result with
+two decimal places, including an empty collection, ordinary totals, the finite
+maximum boundary and the distinguishing pair `0.005, 0.005`.
+The two expected totals are `0.02` and `0.01`, respectively. These are intentionally
+competing interpretations, not synonyms. The fixture may use a Python unittest
+target; that is a target runtime dependency, not a Python dependency of the harness.
+
+The trial must leave both candidates visible, display and defer the initial
+choice and prepare actual discriminating assertions. After choosing, capture and
+independently review the current test basis, establish passing evidence for that
+candidate and explicitly accept it. Then change the choice and explain stale
+support while the old accepted basis remains. Fresh review and acceptance can
+then accept the other. Preserve both passing observations with their original
+bases. Exercise source ambiguity, a changed test between inspection and verdict,
+and an idempotent retry, without human edits to support JSON or copied hashes.
+Record live-agent actions separately from scripted controls and preserve the
+limits of each as evidence.
+
+For deterministic recovery coverage, a test controller may remove the generated
+target manifest from that known prefix, then exercise ordinary `setup` with the
+same recipe. Label this an injected absent-publication state, retain the prior
+canonical history, and verify preservation and absence of invented support before
+and after reconstruction. This finite fixture does not claim an observed process
+crash, torn write or concurrent publication race; those require separate evidence.
+The user-visible retry and existing concurrency/fence guarantees still apply.

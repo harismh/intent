@@ -1,0 +1,30 @@
+{
+  "primary": "reports/authoring/test-design/reconciliation.json",
+  "prior_supplement": "reports/authoring/test-design/amendment-03/reconciliation-supplement.json",
+  "source_invariants": 10,
+  "existing_cli_groups": 21,
+  "additional_cli_groups": 1,
+  "total_cli_groups": 22,
+  "native_fixture_cases": 10,
+  "mappings": [
+    {
+      "test_group": "historical_stale_failure_does_not_require_rerun_when_current_passing_support_exists",
+      "source_obligations": [
+        "EverydayAuthoring.MeaningfulSelectionImpact",
+        "EverydayAuthoring.CurrentExecutionWithoutAutomaticAdoption",
+        "EverydayAuthoring.OrdinaryOutputAndDiagnosticAccess"
+      ],
+      "expectation": "Status retains actual old failed evidence and current passing support for the same candidate/target without inventing a rerun; when implementation-only changes remove all applicable current support it still requests execution."
+    }
+  ],
+  "uncovered_obligations": [],
+  "limits": [
+    "This adds one combination to the same10named source invariants, not a new policy or universal completeness claim.",
+    "The two actual native executions reuse the approved five per-line cases; no new semantic monetary cases are counted.",
+    "The one target and candidate control does not prove concurrent scheduling, multi-target history, cessation recovery or adoption.",
+    "Synthetic identities exercise independence semantics, not contributor authentication.",
+    "Next-action assertions recognize finite imperative/required execution language without requiring exact prose or normal display layout. Normal status text is retained for inspection; its complete natural-language equivalence is not mechanically proven.",
+    "Real red reached every evidence/history/currentness and invalidation assertion before the final invented-rerun failure. No repaired green is claimed in this handoff.",
+    "Direct rustc reused existing dependency artifacts and generated only a new isolated test executable; Cargo/build.rs/main Git/runtime were not changed."
+  ]
+}

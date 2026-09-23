@@ -1,0 +1,73 @@
+{
+  "schema": "intent-authoring-independent-fixture-observations/1",
+  "reviewer": {
+    "id": "/root/authoring_test_review",
+    "kind": "agent"
+  },
+  "input_hashes": {
+    "reports/authoring/fixtures/implementations/assertion_support.py": "eb55ab4a053155c8d00c93ca46db42365ad770abcdd04496bea755f59f7eeed4",
+    "reports/authoring/fixtures/implementations/invoice.py": "6529965d00289bceac453e2455ae9a239dbd8e2d0fced5dfc39dab5fc574207c",
+    "reports/authoring/fixtures/implementations/test_after_sum.py": "d18f09c823dceec7e74cf6a8a120b14ed665296389334263c81eb38da5c28adc",
+    "reports/authoring/fixtures/implementations/test_round_each.py": "87b2b53d313c025ab7fb4e899da915d4b46b4f2d21f1b7c16aadc658c7be9e27",
+    "reports/authoring/fixtures/specs/invoice.allium": "d57551d552ee0ada9ad10cdbadfa14d548806f1e2dfdabb6819cbe54e83d9375",
+    "reports/authoring/fixtures/specs/round_after.allium": "34147100509566895261e99ae61fabda7e3258140c55fdf98fadce146bfb42a0",
+    "reports/authoring/fixtures/specs/round_each.allium": "563d7342b2175dcb083d5b0d1ec76e88480d06d6c0330a32cfb5480689ce8a74"
+  },
+  "observations": [
+    {
+      "label": "correct-both",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        ".",
+        "-v"
+      ],
+      "duration_ns": 45416916,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_below_half_cents_sum_exactly_first (test_after_sum.RoundAfterSumTests.test_below_half_cents_sum_exactly_first) ... ok\ntest_empty_lines (test_after_sum.RoundAfterSumTests.test_empty_lines) ... ok\ntest_every_line_and_input_order (test_after_sum.RoundAfterSumTests.test_every_line_and_input_order) ... ok\ntest_largest_fixture_precision (test_after_sum.RoundAfterSumTests.test_largest_fixture_precision) ... ok\ntest_two_half_cents_sum_exactly_first (test_after_sum.RoundAfterSumTests.test_two_half_cents_sum_exactly_first) ... ok\ntest_below_half_cents_round_individually (test_round_each.RoundEachLineTests.test_below_half_cents_round_individually) ... ok\ntest_empty_lines (test_round_each.RoundEachLineTests.test_empty_lines) ... ok\ntest_every_line_and_input_order (test_round_each.RoundEachLineTests.test_every_line_and_input_order) ... ok\ntest_largest_fixture_precision (test_round_each.RoundEachLineTests.test_largest_fixture_precision) ... ok\ntest_two_half_cents_round_individually (test_round_each.RoundEachLineTests.test_two_half_cents_round_individually) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.000s\n\nOK\n",
+      "temporary_implementation_sha256": "6529965d00289bceac453e2455ae9a239dbd8e2d0fced5dfc39dab5fc574207c"
+    },
+    {
+      "label": "per-line-uses-after-sum",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "test_round_each",
+        "-v"
+      ],
+      "duration_ns": 40430875,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "test_below_half_cents_round_individually (test_round_each.RoundEachLineTests.test_below_half_cents_round_individually) ... FAIL\ntest_empty_lines (test_round_each.RoundEachLineTests.test_empty_lines) ... ok\ntest_every_line_and_input_order (test_round_each.RoundEachLineTests.test_every_line_and_input_order) ... ok\ntest_largest_fixture_precision (test_round_each.RoundEachLineTests.test_largest_fixture_precision) ... FAIL\ntest_two_half_cents_round_individually (test_round_each.RoundEachLineTests.test_two_half_cents_round_individually) ... FAIL\n\n======================================================================\nFAIL: test_below_half_cents_round_individually (test_round_each.RoundEachLineTests.test_below_half_cents_round_individually)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/authoring-review-policy-li3fcmm7/test_round_each.py\", line 12, in test_below_half_cents_round_individually\n    assert_amount(self, round_each_line(amounts(\"1.004\", \"2.004\")), \"3.00\")\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/authoring-review-policy-li3fcmm7/assertion_support.py\", line 10, in assert_amount\n    case.assertEqual(actual, Decimal(expected))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Decimal('3.01') != Decimal('3.00')\n\n======================================================================\nFAIL: test_largest_fixture_precision (test_round_each.RoundEachLineTests.test_largest_fixture_precision)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/authoring-review-policy-li3fcmm7/test_round_each.py\", line 23, in test_largest_fixture_precision\n    assert_amount(self, round_each_line(amounts(*([\"999999.999\"] * 100))), \"100000000.00\")\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/authoring-review-policy-li3fcmm7/assertion_support.py\", line 10, in assert_amount\n    case.assertEqual(actual, Decimal(expected))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Decimal('99999999.90') != Decimal('100000000.00')\n\n======================================================================\nFAIL: test_two_half_cents_round_individually (test_round_each.RoundEachLineTests.test_two_half_cents_round_individually)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/authoring-review-policy-li3fcmm7/test_round_each.py\", line 9, in test_two_half_cents_round_individually\n    assert_amount(self, round_each_line(amounts(\"0.005\", \"0.005\")), \"0.02\")\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/authoring-review-policy-li3fcmm7/assertion_support.py\", line 10, in assert_amount\n    case.assertEqual(actual, Decimal(expected))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Decimal('0.01') != Decimal('0.02')\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nFAILED (failures=3)\n",
+      "temporary_implementation_sha256": "73b135dc3c48924d5b5e1da4d75a55eb1126f6cb81523c083bf469318dd4b938"
+    },
+    {
+      "label": "after-sum-uses-per-line",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "test_after_sum",
+        "-v"
+      ],
+      "duration_ns": 38552000,
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "test_below_half_cents_sum_exactly_first (test_after_sum.RoundAfterSumTests.test_below_half_cents_sum_exactly_first) ... FAIL\ntest_empty_lines (test_after_sum.RoundAfterSumTests.test_empty_lines) ... ok\ntest_every_line_and_input_order (test_after_sum.RoundAfterSumTests.test_every_line_and_input_order) ... ok\ntest_largest_fixture_precision (test_after_sum.RoundAfterSumTests.test_largest_fixture_precision) ... FAIL\ntest_two_half_cents_sum_exactly_first (test_after_sum.RoundAfterSumTests.test_two_half_cents_sum_exactly_first) ... FAIL\n\n======================================================================\nFAIL: test_below_half_cents_sum_exactly_first (test_after_sum.RoundAfterSumTests.test_below_half_cents_sum_exactly_first)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/authoring-review-policy-rjk7i9jp/test_after_sum.py\", line 12, in test_below_half_cents_sum_exactly_first\n    assert_amount(self, round_after_sum(amounts(\"1.004\", \"2.004\")), \"3.01\")\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/authoring-review-policy-rjk7i9jp/assertion_support.py\", line 10, in assert_amount\n    case.assertEqual(actual, Decimal(expected))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Decimal('3.00') != Decimal('3.01')\n\n======================================================================\nFAIL: test_largest_fixture_precision (test_after_sum.RoundAfterSumTests.test_largest_fixture_precision)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/authoring-review-policy-rjk7i9jp/test_after_sum.py\", line 23, in test_largest_fixture_precision\n    assert_amount(self, round_after_sum(amounts(*([\"999999.999\"] * 100))), \"99999999.90\")\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/authoring-review-policy-rjk7i9jp/assertion_support.py\", line 10, in assert_amount\n    case.assertEqual(actual, Decimal(expected))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Decimal('100000000.00') != Decimal('99999999.90')\n\n======================================================================\nFAIL: test_two_half_cents_sum_exactly_first (test_after_sum.RoundAfterSumTests.test_two_half_cents_sum_exactly_first)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/authoring-review-policy-rjk7i9jp/test_after_sum.py\", line 9, in test_two_half_cents_sum_exactly_first\n    assert_amount(self, round_after_sum(amounts(\"0.005\", \"0.005\")), \"0.01\")\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/authoring-review-policy-rjk7i9jp/assertion_support.py\", line 10, in assert_amount\n    case.assertEqual(actual, Decimal(expected))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Decimal('0.02') != Decimal('0.01')\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nFAILED (failures=3)\n",
+      "temporary_implementation_sha256": "b87768d66ed37559e7515961ee2b538130e0889b1d960498a611081b0d919b34"
+    }
+  ],
+  "scope": "Independent finite target assertion controls only; not authoring-harness runtime tests. Original fixture bytes unchanged. Expected fixed totals independently checked with integer milliunit arithmetic.",
+  "limits": [
+    "Finite input examples do not prove universal arithmetic.",
+    "Each mutation is made only to a disposable implementation copy, not to reviewed tests or source contracts."
+  ]
+}

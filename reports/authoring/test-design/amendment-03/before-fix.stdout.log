@@ -1,0 +1,19 @@
+
+running 5 tests
+test newly_generated_nested_manifest_is_rejected_before_configuration_publication ... FAILED
+test existing_nested_project_and_manifest_keep_their_own_parent_relative_meaning ... FAILED
+test source_relocation_cannot_replace_an_admitted_non_identity_record_at_its_operation_id ... FAILED
+test corrupt_support_plan_cannot_approve_canonical_assertions_that_were_never_presented ... FAILED
+test explicitly_selected_source_under_ignored_directory_is_protected_before_choice_effects ... FAILED
+
+failures:
+
+failures:
+    corrupt_support_plan_cannot_approve_canonical_assertions_that_were_never_presented
+    existing_nested_project_and_manifest_keep_their_own_parent_relative_meaning
+    explicitly_selected_source_under_ignored_directory_is_protected_before_choice_effects
+    newly_generated_nested_manifest_is_rejected_before_configuration_publication
+    source_relocation_cannot_replace_an_admitted_non_identity_record_at_its_operation_id
+
+test result: FAILED. 0 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.97s
+

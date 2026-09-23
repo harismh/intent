@@ -3,7 +3,7 @@
 pub(crate) mod authority;
 mod finding;
 pub(crate) mod gate;
-mod identity;
+pub(crate) mod identity;
 pub(crate) mod inputs;
 mod phase;
 mod query;
@@ -73,3 +73,5 @@ pub fn execute(path: &Path, operation: &str, request: &Value) -> Result<Value> {
         ))),
     }
 }
+
+pub(crate) mod target;

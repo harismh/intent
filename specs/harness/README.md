@@ -10,6 +10,12 @@ authority, findings, purpose-specific completion, recording, cached question
 queries and integration gates. [REBUILD.md](../../REBUILD.md) documents those
 interfaces and the checked legacy-governance projection.
 
+[authoring.allium](authoring.allium) owns the bounded `intent author` path; its
+[command contract](../../design/authoring/COMMANDS.md) defines source-first setup,
+choices, actual-test review and retained Git acceptance. The broader
+[experience proposal](../../design/authoring/authoring.allium) remains separate;
+structural validation and authority ownership do not certify runtime completion.
+
 The [rebuild report](../../reports/rebuild/README.md) records current validation.
 Older migration freezes and case totals below remain historical evidence.
 The new contributor runner preserves the original205 case bodies without making

@@ -1,0 +1,45 @@
+{
+  "schema": "intent-authoring-test-baseline/1",
+  "status": "pending-independent-review",
+  "revision": 5,
+  "supersedes": "baseline-v4.json",
+  "files": {
+    "native/tests/authoring_path.rs": "sha256:0e5af1b4284e91e1ddfe9aa4c6ab93f3913a6328b1621a4b4c2b2f461e89ca2c",
+    "native/tests/authoring_support.rs": "sha256:d3e193a2de409cb67f3f4889c1c082269dd83979c6fd40a4611c21504a413a16",
+    "reports/authoring/test-design/observe_cli.py": "sha256:71c3b0a9ccde40c6c5ad493d8f38e87c40887672b62e310fcdc5ebf14a5acece",
+    "reports/authoring/fixtures/implementations/assertion_support.py": "sha256:eb55ab4a053155c8d00c93ca46db42365ad770abcdd04496bea755f59f7eeed4",
+    "reports/authoring/fixtures/implementations/invoice.py": "sha256:6529965d00289bceac453e2455ae9a239dbd8e2d0fced5dfc39dab5fc574207c",
+    "reports/authoring/fixtures/implementations/test_after_sum.py": "sha256:15c296f115e82b44afaefdcf9a02315a9af43c53d6090038ca012f6d1b630543",
+    "reports/authoring/fixtures/implementations/test_round_each.py": "sha256:aa3437af8f49a5efb0c20871ad5d7e6389714f41911b77013752feb5419a51d6",
+    "reports/authoring/fixtures/specs/invoice.allium": "sha256:d57551d552ee0ada9ad10cdbadfa14d548806f1e2dfdabb6819cbe54e83d9375",
+    "reports/authoring/fixtures/specs/round_after.allium": "sha256:34147100509566895261e99ae61fabda7e3258140c55fdf98fadce146bfb42a0",
+    "reports/authoring/fixtures/specs/round_each.allium": "sha256:563d7342b2175dcb083d5b0d1ec76e88480d06d6c0330a32cfb5480689ce8a74",
+    "native/tests/authoring_boundaries.rs": "sha256:8d4de227b7f39fa3ea653f6e7ed3086689941ae48ecb3622148030dc16062047"
+  },
+  "behavior_sources": {
+    "specs/harness/authoring.allium": "sha256:ee5a72a15fd233404f7cd325cde1221533820c1965026b2b9644bd2c04e6bcd8",
+    "design/authoring/COMMANDS.md": "sha256:2412a2e6edb34b4d886247b8facc375b906c60e5372b4c845cbc9e3b7094b542"
+  },
+  "cli_groups": 21,
+  "native_cases": 10,
+  "source_of_expectations": "authored Allium and sealed public transport; no implementation source inspected",
+  "review_amendments": [
+    "Exact inspected source declaration, tests, helpers and runner",
+    "Missing criterion and same author with changed kind rejection",
+    "Decision-stale inspection, same-candidate changed baseline",
+    "Actual one native pass plus four missing mapped cases and actual empty runner observation",
+    "Deterministically injected absent generated manifest recovered through ordinary setup",
+    "Observer pins target root and records symlink directories",
+    "Aggregate exact half-cent ties reject half-even; both policies assert the inclusive single-line maximum; all prior assertions and case identities retained.",
+    "Runner cwd must be absolute and resolve to the actual manifest-parent directory; lexical macOS /var alias spelling is not a behavioral requirement.",
+    "Eight independent confirmed-boundary regressions: canonical inspection, native path bases, new-manifest limits, explicit-source output safety, identity-kind collision, exact protocol IDs and outcomes, ambiguous setup, and truthful human status/history."
+  ],
+  "review_limits": [
+    "Synthetic contributors exercise identity distinctions, not authentication",
+    "Finite decimal domain, no production monetary proof",
+    "CLI integration controls do not prove live-agent usability",
+    "Partial-state injection is not an observed crash or write tear",
+    "Existing host fences remain covered by retained regression tests"
+  ],
+  "amendment": "reports/authoring/test-design/amendment-03/amendment.json"
+}

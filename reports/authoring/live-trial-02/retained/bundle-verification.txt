@@ -1,0 +1,7 @@
+The bundle contains these 3 refs:
+e5a516e600f5ec59a732ddd52e683f3f5d0fdba5 refs/heads/intent-accepted
+8f9e9abb113a10b0c48a1272b1371cdc6a3fd179 refs/heads/main
+8f9e9abb113a10b0c48a1272b1371cdc6a3fd179 HEAD
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
+/Users/hareisu/Developer/intent-prototype/reports/authoring/live-trial-02/retained/repository.bundle is okay

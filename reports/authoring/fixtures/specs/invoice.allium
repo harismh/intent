@@ -1,0 +1,12 @@
+-- allium: 3
+-- A finite policy-choice fixture; neither policy is organizationally preferred.
+
+contract InvoiceTotals {
+    @invariant BillableLines
+        -- Invoice totals reflect every billable line exactly once. For this
+        -- exercise there are at most 100 lines. Each line is a nonnegative Decimal
+        -- amount no greater than 1000000, with at most three fractional places,
+        -- in one currency. Inputs outside this finite scope are unspecified.
+        -- There are no discounts, taxes or currency conversions. The total is
+        -- reported at two decimal places. The rounding stage is a policy choice.
+}

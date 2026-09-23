@@ -1,0 +1,103 @@
+{
+  "schema": "intent-authoring-test-amendment/1",
+  "reason": "Independent source review and observed live-trial behavior exposed eight bounded divergences from unchanged active authoring/public protocols.",
+  "behavior_changed": false,
+  "runtime_changed": false,
+  "existing_test_inputs_changed": false,
+  "new_test_path": "native/tests/authoring_boundaries.rs",
+  "new_cli_groups": 8,
+  "total_cli_groups": 21,
+  "native_fixture_case_count": 10,
+  "prior_baseline": "reports/authoring/test-design/baseline-v4.json",
+  "pending_baseline": "reports/authoring/test-design/baseline-v5.json",
+  "mappings": [
+    {
+      "test_group": "corrupt_support_plan_cannot_approve_canonical_assertions_that_were_never_presented",
+      "source_obligations": [
+        "EverydayAuthoring.InspectBeforeIndependentVerdict",
+        "EverydayAuthoring.ResumableMechanicalRecording"
+      ],
+      "expectation": "Mutable support navigation cannot replace canonical inspected assertions; exact reconstruction or rejection followed by ordinary reprepare is allowed."
+    },
+    {
+      "test_group": "existing_nested_project_and_manifest_keep_their_own_parent_relative_meaning",
+      "source_obligations": [
+        "EverydayAuthoring.SourceAnchoredOnboarding"
+      ],
+      "expectation": "Existing nested project, catalog and manifest declarations retain their owning directory semantics, even when wrong workspace-root duplicates exist."
+    },
+    {
+      "test_group": "newly_generated_nested_manifest_is_rejected_before_configuration_publication",
+      "source_obligations": [
+        "EverydayAuthoring.SourceAnchoredOnboarding"
+      ],
+      "expectation": "Unsupported newly generated nested manifest rejects before project, manifest, workspace or authority publication."
+    },
+    {
+      "test_group": "explicitly_selected_source_under_ignored_directory_is_protected_before_choice_effects",
+      "source_obligations": [
+        "EverydayAuthoring.OrdinaryOutputAndDiagnosticAccess"
+      ],
+      "expectation": "An explicitly selected source remains protected before all effects even in normally ignored reports directories."
+    },
+    {
+      "test_group": "source_relocation_cannot_replace_an_admitted_non_identity_record_at_its_operation_id",
+      "source_obligations": [
+        "EverydayAuthoring.SourceAnchoredOnboarding",
+        "EverydayAuthoring.ResumableMechanicalRecording"
+      ],
+      "expectation": "A public admitted requirement cannot be replaced by an identity operation using its logical record ID; rejection preserves project bytes and complete canonical store."
+    },
+    {
+      "test_group": "intent_json_preserves_actual_case_ids_and_rejects_failed_missing_or_wrong_results",
+      "source_obligations": [
+        "EverydayAuthoring.ProposedActualTestMapping",
+        "EverydayAuthoring.InspectBeforeIndependentVerdict",
+        "EverydayAuthoring.CurrentExecutionWithoutAutomaticAdoption",
+        "EverydayAuthoring.MeaningfulSelectionImpact"
+      ],
+      "expectation": "Exact intent_json case IDs survive preparation, inspection and real assertion execution; unrelated mappings persist; failed, missing and wrong-ID observations cannot pass. Current failure needs concrete investigation or repair guidance."
+    },
+    {
+      "test_group": "fresh_multiple_project_and_manifest_options_require_explicit_resolution_and_reuse_it",
+      "source_obligations": [
+        "EverydayAuthoring.SourceAnchoredOnboarding"
+      ],
+      "expectation": "Fresh viable projects and manifests produce concrete choices, possibly one ambiguity at a time; no guessed authority is published. Explicit selection is retained for reuse."
+    },
+    {
+      "test_group": "ordinary_history_output_exposes_retained_event_meaning_and_the_accepted_state",
+      "source_obligations": [
+        "EverydayAuthoring.OrdinaryOutputAndDiagnosticAccess",
+        "EverydayAuthoring.MeaningfulSelectionImpact"
+      ],
+      "expectation": "Ordinary --history adds the earlier candidate judgment beyond current alternatives and shows the actual absence of acceptance without requiring diagnostic summary wording or IDs."
+    }
+  ],
+  "supporting_reference_hashes": {
+    "REBUILD.md": "sha256:f8f729a943877d204b19064702f069f15deba9599d7dff1aae13be4568027e16",
+    "SPEC.md": "sha256:7c35e5fe7bb61d932db69a5d6f78cec27cf925fa5b3233b8e167d82debc63d82"
+  },
+  "observations": {
+    "final-pre-weed.run.json": {
+      "passed": 0,
+      "failed": 8
+    },
+    "final-snapshot-01.run.json": {
+      "passed": 5,
+      "failed": 3,
+      "failures": [
+        "Fresh discovery silently selects conventional root config",
+        "intent_json inspection loses actual supplied case IDs",
+        "Ordinary --history adds no event meaning"
+      ]
+    }
+  },
+  "limits": [
+    "All supporting-file edits are labelled adversarial/existing-layout boundary fixture construction, not engineer chores in the ordinary authoring trial.",
+    "A passing end-to-end group is needed before claiming all its later assertions ran; old snapshot protocol execution/missing-result/status assertions were not reached after its initial missing-case inspection failure.",
+    "The human history test compares added domain meaning, not serialized record IDs or exact JSON summary wording.",
+    "Partial invalid publication and identity collision are deterministic controls, not observed crash or thread-race claims.",
+    "Canonical review compare-and-swap races remain covered by retained core controls and source plumbing review, not timing sleeps."
+  ]
+}

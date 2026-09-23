@@ -1,0 +1,40 @@
+{
+  "schema": "intent-authoring-implementation-amendment/1",
+  "scope": "retain-validated-review-cas-predecessor",
+  "state": "implemented-core-checks-passed-independent-final-weed-pending",
+  "parent_snapshot": "reports/authoring/implementation/snapshot-01.json",
+  "changed_runtime_files": [
+    "native/src/authoring.rs"
+  ],
+  "pins": {
+    "native/src/authoring.rs": "a2f5a9fadd7b3dcbcf4f031fe92be6a5b098ab0b687f50b1a693096b755808ec",
+    "native/target/debug/intent": "3e57ca3de0ecb162db321f18552b3be04a7a23fce44fdce2f2e7ac3220e3953a",
+    "reports/authoring/implementation/cas-01.log": "844f8c253cf9abba526770ce0a65a84648a03999b17b9cafeb9091caaa9a593a"
+  },
+  "change": "Review captures canonical Store before reading its semantic basis, then passes that same validated Store into record_from. Expected store revision and predecessor are taken from that snapshot rather than a later authority reload. Intervening canonical publication conflicts through existing core CAS.",
+  "validation": {
+    "command": [
+      "/Users/hareisu/.cargo/bin/cargo",
+      "test",
+      "--offline",
+      "--manifest-path",
+      "native/Cargo.toml",
+      "--test",
+      "rebuild_atomic",
+      "--",
+      "--test-threads=1"
+    ],
+    "passed": 2,
+    "failed": 0,
+    "elapsed_test_seconds": 1.18,
+    "raw_output": "reports/authoring/implementation/cas-01.log",
+    "limits": "Existing core concurrency and input-capture checks plus direct source review; no newly claimed deterministic timing race between adapter validation and publication."
+  },
+  "deferred_until_independent_test_approval": [
+    "intent_json supplied case-ID mapping",
+    "fresh ambiguous configuration discovery"
+  ],
+  "frozen_source_transport_tests_modified": false,
+  "installed_binary_overwritten": false,
+  "committed": false
+}

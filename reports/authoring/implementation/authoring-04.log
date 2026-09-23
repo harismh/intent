@@ -1,0 +1,21 @@
+   Compiling intent-harness v0.8.0 (/Users/hareisu/Developer/intent-prototype/native)
+    Finished `test` profile [unoptimized] target(s) in 2.00s
+     Running tests/authoring_path.rs (native/target/debug/deps/authoring_path-7d68a4a9bbab086b)
+
+running 13 tests
+test adverse_review_never_becomes_positive_execution_support ... ok
+test ambiguous_sources_targets_and_unsafe_output_require_concrete_choices_without_effects ... ok
+test changed_choice_explains_impacts_and_preserves_passing_observations_without_adoption ... ok
+test changed_source_test_helper_runner_or_baseline_never_approves_unseen_inputs ... ok
+test explicit_git_acceptance_preserves_prior_basis_until_second_candidate_is_ready ... ok
+test explicit_source_move_preserves_justified_identity_and_ambiguous_move_never_guesses ... ok
+test implementation_changes_preserve_design_review_but_require_new_observation ... ok
+test invalid_setup_has_no_publication_and_existing_authored_catalog_survives_setup ... ok
+test one_passing_native_case_cannot_fill_other_missing_mapped_cases ... ok
+test open_alternatives_are_source_anchored_and_invalid_choice_cannot_change_history ... ok
+test ordinary_setup_discovers_allium_without_json_or_execution_and_reuses_configuration ... ok
+test review_exposes_real_source_assertions_helper_and_runner_before_independent_verdict ... ok
+test wrong_policy_fails_real_cases_and_green_process_without_cases_cannot_prove_coverage ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 75.96s
+

@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "reports/rebuild/test-design/run_legacy.py",
+    "--binary",
+    "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-authoring-live-02-uepz3e0c/intent-candidate-01",
+    "--approval",
+    "reports/rebuild/reviews/legacy-runner-review-02.json",
+    "--output",
+    "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-authoring-original205-01-uloopuo7/result.json"
+  ],
+  "started_at": "2026-09-23T03:57:18.474442+00:00",
+  "temporary_result": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-authoring-original205-01-uloopuo7/result.json",
+  "binary_sha256": "c4a7fb99a574e54db700d0dadb91d5b940f0b56c715115f8be4b345302a707e9"
+}

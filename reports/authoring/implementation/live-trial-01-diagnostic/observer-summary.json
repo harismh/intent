@@ -1,0 +1,68 @@
+[
+  {
+    "sequence": 12,
+    "argv": [
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-authoring-live-01-0ubszxqn/intent-snapshot-01",
+      "author",
+      "run",
+      "--root",
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-authoring-live-01-0ubszxqn/project",
+      "--candidate",
+      "RoundEachLine",
+      "--target",
+      "python"
+    ],
+    "exit_code": 1,
+    "stdout": "RoundEachLine / python: failed. Acceptance remains separate.\n\nNext: Inspect the actual target output and fix the behavior or missing mapped test execution.\n",
+    "stderr": "",
+    "changed_paths": [
+      "intent-records/HEAD",
+      "intent-records/bodies/10667171be30b99f87f0532e886c23281a118efd72647f46c33d919ac8731a82",
+      "intent-records/bodies/32dcde94b947c2ae559b2a5d02915bbecc0723701ecc916db39cb9bc391a83b9",
+      "intent-records/bodies/51cb7caf7c4f715c687f49733a2c4ffb09467a7188bb47168b358174e91989f7",
+      "intent-records/bodies/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "intent-records/heads/075ac1565396071a1b571db12fc81c8538de4dd8ef347df6ca1f12d1481813dd.json",
+      "intent-records/invocations/c9501c577ba78a9b47daebb1b72f8d29fa2ed384b72e5a5cf4f3f61bd836b10e",
+      "intent-records/records/586eb492ab4368b3045ca597905e06394e2c5f09c1026c5cfc0955c522443002.json"
+    ]
+  },
+  {
+    "sequence": 13,
+    "argv": [
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-authoring-live-01-0ubszxqn/intent-snapshot-01",
+      "author",
+      "status",
+      "--root",
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-authoring-live-01-0ubszxqn/project",
+      "--candidate",
+      "RoundEachLine",
+      "--target",
+      "python",
+      "--history",
+      "--json"
+    ],
+    "exit_code": 0,
+    "stdout": "{\n  \"action\": \"status\",\n  \"details\": {\n    \"accepted\": {\n      \"selections\": [],\n      \"source_commit\": null,\n      \"state\": \"none\"\n    },\n    \"choices\": [\n      {\n        \"candidates\": [\n          {\n            \"line\": 3,\n            \"name\": \"RoundAfterSum\",\n            \"path\": \"specs/round_after.allium\",\n            \"selector\": \"specs/round_after.allium#Contract:RoundAfterSum\",\n            \"text\": \"contract RoundAfterSum {\\n    @invariant SumThenRound\\n        -- Sum the exact billable line amounts, then round the sum to two decimal\\n        -- places using decimal half-up rounding. Return zero for no lines.\\n        -- The result is independent of the input order and includes every line.\\n        -- Two lines of 0.005 have total 0.01. Lines of 1.004 and 2.004 have total\\n        -- 3.01. Lines of 1.20 and 2.30 have total 3.50. No lines have total 0.00.\\n        -- One hundred lines of 999999.999 have total 99999999.90.\\n        -- This contract applies within the finite InvoiceTotals input scope.\\n}\"\n          },\n          {\n            \"line\": 3,\n            \"name\": \"RoundEachLine\",\n            \"path\": \"specs/round_each.allium\",\n            \"selector\": \"specs/round_each.allium#Contract:RoundEachLine\",\n            \"text\": \"contract RoundEachLine {\\n    @invariant RoundThenSum\\n        -- Round each billable line to two decimal places using decimal half-up\\n        -- rounding, then sum the rounded amounts. Return zero for no lines.\\n        -- The result is independent of the input order and includes every line.\\n        -- Two lines of 0.005 have total 0.02. Lines of 1.004 and 2.004 have total\\n        -- 3.00. Lines of 1.20 and 2.30 have total 3.50. No lines have total 0.00.\\n        -- One hundred lines of 999999.999 have total 100000000.00.\\n        -- This contract applies within the finite InvoiceTotals input scope.\\n}\"\n          }\n        ],\n        \"intent\": {\n          \"line\": 4,\n          \"name\": \"InvoiceTotals\",\n          \"path\": \"specs/invoice.allium\",\n          \"selector\": \"specs/invoice.allium#Contract:InvoiceTotals\",\n          \"text\": \"contract InvoiceTotals {\\n    @invariant BillableLines\\n        -- Invoice totals reflect every billable line exactly once. For this\\n        -- exercise there are at most 100 lines. Each line is a nonnegative Decimal\\n        -- amount no greater than 1000000, with at most three fractional places,\\n        -- in one currency. Inputs outside this finite scope are unspecified.\\n        -- There are no discounts, taxes or currency conversions. The total is\\n        -- reported at two decimal places. The rounding stage is a policy choice.\\n}\"\n        },\n        \"selected\": {\n          \"line\": 3,\n          \"name\": \"RoundEachLine\",\n          \"path\": \"specs/round_each.allium\",\n          \"selector\": \"specs/round_each.allium#Contract:RoundEachLine\",\n          \"text\": \"contract RoundEachLine {\\n    @invariant RoundThenSum\\n        -- Round each billable line to two decimal places using decimal half-up\\n        -- rounding, then sum the rounded amounts. Return zero for no lines.\\n        -- The result is independent of the input order and includes every line.\\n        -- Two lines of 0.005 have total 0.02. Lines of 1.004 and 2.004 have total\\n        -- 3.00. Lines of 1.20 and 2.30 have total 3.50. No lines have total 0.00.\\n        -- One hundred lines of 999999.999 have total 100000000.00.\\n        -- This contract applies within the finite InvoiceTotals input scope.\\n}\"\n        }\n      }\n    ],\n    \"history\": [\n      {\n        \"kind\": \"choice\",\n        \"record\": {\n          \"id\": \"author.choice:project:specs/invoice.allium#Contract:InvoiceTotals\",\n          \"revision\": \"777fcd1d2d1b218fbf214ac5a3e3dd7f36c9ef71417b7a7274e09f48fca2ebb9\"\n        },\n        \"summary\": \"Which candidate contract should implement InvoiceTotals?: Open unresolved\"\n      },\n      {\n        \"kind\": \"choice\",\n        \"record\": {\n          \"id\": \"author.choice:project:specs/invoice.allium#Contract:InvoiceTotals\",\n          \"revision\": \"d37107f645248277c8db2285ff4efd6befe0dd23e86bbd62f85272e141db9b40\"\n        },\n        \"summary\": \"Which candidate contract should implement InvoiceTotals?: Resolved author.refinement:project:specs/round_each.allium#Contract:RoundEachLine\"\n      },\n      {\n        \"kind\": \"observation\",\n        \"record\": {\n          \"id\": \"author.observation:b8e313ba3241ef90f67c3faed0d78664\",\n          \"revision\": \"586eb492ab4368b3045ca597905e06394e2c5f09c1026c5cfc0955c522443002\"\n        },\n        \"summary\": \"project:specs/round_each.allium#Contract:RoundEachLine / python: failed\"\n      },\n      {\n        \"kind\": \"relationship\",\n        \"record\": {\n          \"id\": \"author.requirement:project:specs/round_after.allium#Contract:RoundAfterSum\",\n          \"revision\": \"111ae41a49f0940650ec102920fc56282c050c15dcd3e99accc1ed47b9e0a4e5\"\n        },\n        \"summary\": \"RoundAfterSum interprets InvoiceTotals. /root/authoring_live_trial (agent) supplied the relationship: Both contracts refine InvoiceTotals within its finite decimal input scope, but they intentionally disagree on whether half-up rounding occurs per line or after exact summation. Registration leaves that policy judgment open and preserves both alternatives.. Source meanings remain in their Allium declarations.\"\n      },\n      {\n        \"kind\": \"relationship\",\n        \"record\": {\n          \"id\": \"author.requirement:project:specs/round_each.allium#Contract:RoundEachLine\",\n          \"revision\": \"d0d5ebd7913727ee9f0603e8920cdf0d1f9386a3712262d32b0019bb7a248fdd\"\n        },\n        \"summary\": \"RoundEachLine interprets InvoiceTotals. /root/authoring_live_trial (agent) supplied the relationship: Both contracts refine InvoiceTotals within its finite decimal input scope, but they intentionally disagree on whether half-up rounding occurs per line or after exact summation. Registration leaves that policy judgment open and preserves both alternatives.. Source meanings remain in their Allium declarations.\"\n      },\n      {\n        \"kind\": \"review\",\n        \"record\": {\n          \"id\": \"author.review:90d93a1bab0b79df1febf9c527d6948b231be97fd8082e1e26744175178ad934\",\n          \"revision\": \"83f9ac66ca8ac63cb9963e1ee448aa3adb663f5f85f8a56f0eedf8df21cb3233\"\n        },\n        \"summary\": \"Approved: Independent review approves the inspected finite RoundEachLine test design for implementation; this is not organizational rounding-policy selection or execution evidence.\"\n      }\n    ],\n    \"next_actions\": [\n      \"Inspect current evidence and explicitly accept a committed candidate when ready.\"\n    ],\n    \"observations\": [\n      {\n        \"candidate\": {\n          \"line\": 3,\n          \"name\": \"RoundEachLine\",\n          \"path\": \"specs/round_each.allium\",\n          \"selector\": \"specs/round_each.allium#Contract:RoundEachLine\",\n          \"text\": \"contract RoundEachLine {\\n    @invariant RoundThenSum\\n        -- Round each billable line to two decimal places using decimal half-up\\n        -- rounding, then sum the rounded amounts. Return zero for no lines.\\n        -- The result is independent of the input order and includes every line.\\n        -- Two lines of 0.005 have total 0.02. Lines of 1.004 and 2.004 have total\\n        -- 3.00. Lines of 1.20 and 2.30 have total 3.50. No lines have total 0.00.\\n        -- One hundred lines of 999999.999 have total 100000000.00.\\n        -- This contract applies within the finite InvoiceTotals input scope.\\n}\"\n        },\n        \"currentness\": \"current\",\n        \"outcome\": \"failed\",\n        \"record\": {\n          \"id\": \"author.observation:b8e313ba3241ef90f67c3faed0d78664\",\n          \"revision\": \"586eb492ab4368b3045ca597905e06394e2c5f09c1026c5cfc0955c522443002\"\n        },\n        \"target\": \"python\"\n      }\n    ],\n    \"reviews\": [\n      {\n        \"candidate\": {\n          \"line\": 3,\n          \"name\": \"RoundEachLine\",\n          \"path\": \"specs/round_each.allium\",\n          \"selector\": \"specs/round_each.allium#Contract:RoundEachLine\",\n          \"text\": \"contract RoundEachLine {\\n    @invariant RoundThenSum\\n        -- Round each billable line to two decimal places using decimal half-up\\n        -- rounding, then sum the rounded amounts. Return zero for no lines.\\n        -- The result is independent of the input order and includes every line.\\n        -- Two lines of 0.005 have total 0.02. Lines of 1.004 and 2.004 have total\\n        -- 3.00. Lines of 1.20 and 2.30 have total 3.50. No lines have total 0.00.\\n        -- One hundred lines of 999999.999 have total 100000000.00.\\n        -- This contract applies within the finite InvoiceTotals input scope.\\n}\"\n        },\n        \"state\": \"approved\",\n        \"target\": \"python\"\n      }\n    ]\n  },\n  \"next_action\": \"Inspect current evidence and explicitly accept a committed candidate when ready.\",\n  \"schema\": \"intent-authoring-result/1\",\n  \"state\": \"ready\",\n  \"summary\": \"Allium choices, current test support and accepted behavior.\"\n}\n",
+    "stderr": "",
+    "changed_paths": []
+  },
+  {
+    "sequence": 14,
+    "argv": [
+      "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-authoring-live-01-0ubszxqn/intent-snapshot-01",
+      "author",
+      "run",
+      "--root",
+      "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-authoring-live-01-0ubszxqn/project",
+      "--candidate",
+      "RoundEachLine",
+      "--target",
+      "python",
+      "--json"
+    ],
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "{\n  \"error\": {\n    \"code\": \"invalid_core\",\n    \"message\": \"A previous command has uncertain cessation; establish quiescence through existing recovery before running\",\n    \"source\": null\n  }\n}\n",
+    "changed_paths": []
+  }
+]

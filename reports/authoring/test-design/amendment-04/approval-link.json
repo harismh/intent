@@ -1,0 +1,25 @@
+{
+  "schema": "intent-authoring-amendment-approval-link/1",
+  "review": "reports/authoring/reviews/test-design-review-06.json",
+  "review_sha256": "40dd55255dd38a6a5ecb8e9bf1e0f2bf054208ddc67f24041cf0c6965003cdbb",
+  "baseline": "reports/authoring/test-design/baseline-v6.json",
+  "baseline_sha256": "4c150890ab77a9b7560afc079906af165bd46497d3951ce325b201730683f739",
+  "propagate_result": "reports/authoring/test-design/propagate-result.json",
+  "propagate_result_sha256": "edf55ee3978ba29f861b6b9efd2f3f2333f5e158609f74b9d912f005defa9077",
+  "previous_propagate_result": "reports/authoring/test-design/amendment-04/before/propagate-result.json",
+  "previous_propagate_result_sha256": "e4880b09a83fbbd4c673119dd35d4cbcccbd005b2a1b52454a8f8d558a21a0aa",
+  "schema_validation": {
+    "command": "native/target/release/intent __rpc: workflow.validate_schema",
+    "exit_code": 0,
+    "response": {
+      "ok": true,
+      "result": null
+    }
+  },
+  "parent_ledger_updated": false,
+  "live_repository_updated": false,
+  "runtime_changed": false,
+  "limits": [
+    "This freezes independent test design and actual semantic red; it does not claim the runtime is repaired or the live trial complete."
+  ]
+}

@@ -49,7 +49,77 @@ test runners still invoke Rust, and example targets may use any language.
 A missing native executable produces a setup error. The launcher does not build,
 download, or switch engines automatically.
 
-## The everyday evidence workflow
+## Work in Allium
+
+Start with your project's Allium files. The ordinary authoring path maintains
+project discovery, graph relationships, test mappings and evidence records for
+you. Use the same path in an agent workflow: the engineer edits the specification,
+reviews the meaning of actual tests and makes the policy or acceptance decisions
+that remain open.
+
+```sh
+bin/intent author setup --root /path/to/project
+bin/intent author status --root /path/to/project
+```
+
+Setup reuses existing configuration. For a new project it discovers the Allium
+scope; use repeated `--spec path/to/file.allium` to choose an explicit initial
+scope. An ambiguous project, source name or target produces concrete choices.
+The first executable target needs an explicit command, artifacts and adapter;
+setup does not guess or run a command. Once configured, reuse it on later changes.
+When reconfiguring an existing target, supply its complete `--artifact` list; omit
+that option to retain the current declaration.
+
+A useful agent request is:
+
+> Update the Allium specification for this feature. Use the pinned Allium loop
+> and `intent author` to maintain supporting records. Keep unresolved policy
+> choices visible. Prepare the actual tests for independent review before
+> implementing. Show me their counterexamples, assumptions and uncovered behavior.
+> After implementation, explain the observed evidence and any remaining judgment
+> before explicit acceptance.
+
+The available actions correspond to that work:
+
+| Action | When to use it |
+| --- | --- |
+| `author setup` | Discover or explicitly configure source and target scope. |
+| `author alternatives` | Record a reviewed relationship between an intent contract and candidate contracts. |
+| `author choose` | Select a candidate for work and see the consequences for existing support. |
+| `author tests` | Prepare real test files, helpers and case mappings for review. |
+| `author review` | Inspect exact source, assertions, helpers and runner; then record a separate reviewer's judgment. |
+| `author run` | Execute the configured target and retain observed results. |
+| `author status --history` | Explain current choices, stale support and earlier observations or accepted revisions. |
+| `author accept --commit GIT_REF --reason TEXT` | Request acceptance of an exact committed candidate through the existing Git gates. |
+
+All actions accept `--root DIR`. Human-readable output is the default; `--json`
+and `--output FILE` expose the same result for tools. The
+[authoring command reference](design/authoring/COMMANDS.md) gives complete flags,
+review evidence fields and configuration boundaries.
+
+A review is an inspection followed by a verdict on those same inputs. Editing a
+test, helper, runner or governing choice between those actions requires fresh
+review. An implementation edit requires fresh execution evidence without
+invalidating an otherwise current test-design review. The harness retains the
+bookkeeping; the reviewer supplies the assessment. Record the actual test author
+and reviewer, including whether each is a human or agent.
+
+Choosing an interpretation and passing tests do not adopt it. Commit source and
+tool-maintained records with Git, complete any configured loop/review gates, and
+use explicit acceptance. An earlier accepted revision remains historical when
+a policy changes. `author status` explains the next action without asking you to
+repair records by hand. Advanced workflow and host operations remain available
+below.
+
+Target execution needs permission to observe its child processes. In an agent
+sandbox that denies process inspection, the tests may run while the harness
+cannot confirm cessation. That uncertainty blocks another run. The current
+`author` path has no recovery command for this condition; preserve its records
+and inspect the process evidence. Run supervised targets in a local execution
+environment with process visibility. This limitation is separate from the
+recoverable managed-host attempts described below.
+
+## Advanced evidence commands
 
 Use `workspace-init` for new Allium folders, then `init` once to add a tracked
 local evidence store. Existing projects keep their native folder layout.
@@ -206,16 +276,21 @@ Read the generated `REPORT.md`. The demo exercises a defect, a correction, stale
 tests after a specification change, and explicit Git review/adoption. It does
 not adopt anything in your current checkout. Choose a fresh output directory.
 
-## Know which files to edit
+## Know which files you author and which the tools maintain
+
+Ordinary authoring changes Allium and target code/tests. The authoring commands
+maintain the supporting files below; inspect them when diagnosing or reviewing a
+mechanical change. Existing deliberately authored catalogs and native layouts are
+preserved.
 
 | File or directory | What belongs there |
 | --- | --- |
 | `specs/<context>/*.allium` | Canonical entities, behavior, rules, invariants and open questions. |
 | `specs/README.md` | A human-readable map of contexts and reading order. |
-| `project.json` | Entry files, stable declaration IDs and catalog locations. |
-| `catalog.json` | Goals, alternative refinements and references to Allium behavior. |
+| `project.json` | Tool-maintained entry files, stable declaration IDs and catalog locations. |
+| `catalog.json` | Organizational relationships; the authoring path maintains its generated projection from reviewed source relationships. |
 | `implementations/` or your existing source layout | Target code and ordinary tests in their own languages. |
-| `targets.json` | Runner commands, declared artifacts, bindings and reviewed test mappings. |
+| `targets.json` | Tool-maintained runner configuration, artifacts and reviewed test mappings. |
 | `decisions/` | Explanations and decisions useful to people finding their way around. |
 | `review-governance.json` | Checked compatibility projection after `intent init`; use review commands rather than editing it. |
 | `.allium-loop/` | The agent loop's local ledger, trace and witness artifacts. |
@@ -233,8 +308,9 @@ bin/intent discover --root "$RUN_DIR/new-project"
 ```
 
 This creates a starter spec, project/workspace files, navigation guides and an
-ignore file. Add your behavior, implementation, tests and target manifest. It does
-not invent a working implementation or a reviewed target configuration.
+ignore file. Add behavior, implementation and tests; use `author setup` to
+configure a target. Scaffolding does not invent an implementation or a reviewed
+target configuration.
 
 ## A normal working day
 

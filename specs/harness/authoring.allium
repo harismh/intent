@@ -1,0 +1,126 @@
+-- allium: 3
+-- Scope: the bounded source-first authoring path described by
+-- design/authoring/COMMANDS.md. The broader authoring experience remains
+-- a design proposal in design/authoring/authoring.allium.
+
+contract EverydayAuthoring {
+    @invariant SourceAnchoredOnboarding
+        -- Setup accepts explicit Allium files or unambiguous existing discovery,
+        -- preserves native layouts and authored catalogs, and maintains supporting
+        -- project records. Multiple viable projects, targets or source declarations
+        -- produce named choices without choosing one. Setup validates the complete
+        -- requested configuration before publishing it and never runs a target.
+        -- Repeating unchanged setup preserves identities, relationships and history.
+        -- The bounded path uses workspace-relative paths and a target command as
+        -- an argv vector, never shell text. Existing runner configuration is reused.
+
+    @invariant ReviewedAlternativeRelationship
+        -- A contributor explicitly associates one authored intent declaration with
+        -- at least two authored candidate contracts and supplies a rationale. Each
+        -- relationship retains the contributor and exact source basis. A catalog
+        -- projection contains source references and navigation, not a second copy
+        -- of behavioral requirements. Existing catalog meanings remain authoritative
+        -- in their own scope and are never replaced to simplify this operation.
+        -- Registering alternatives creates an open canonical decision, makes every
+        -- candidate inspectable and selects none. Same words, names or source
+        -- proximity never establish equivalence or a refinement relationship.
+
+    @invariant ExplicitScopedChoice
+        -- Choosing a registered candidate resolves the canonical decision for that
+        -- intent in the workspace's authority scope, recording contributor, reason
+        -- and exact intent and candidate definitions. A new choice revises that same
+        -- decision rather than opening an unrelated authority. The other candidates
+        -- remain available. This choice prepares implementation; it never adopts an
+        -- implemented revision, changes an accepted Git basis, or claims tests pass.
+        -- Leaving the decision open permits discovery and test-design preparation.
+        -- An authored open question is not silently erased or treated as answered
+        -- merely because a candidate was chosen in an organizational decision.
+
+    @invariant ProposedActualTestMapping
+        -- A test author identifies a candidate, configured target, actual test and
+        -- helper files, actual case identifiers, and the rationale for their mapping.
+        -- The harness retains that exact proposed basis and source-to-test mapping,
+        -- including runner configuration, authored scope and current requirements
+        -- and decisions. It does not approve the author's proposal. For this bounded
+        -- path a candidate contract is reviewed as one unit with its supplied cases;
+        -- this grouping is visible and never claimed as automatically inferred proof.
+        -- Machine-planned obligations and prose obligations remain distinguishable.
+        -- Zero machine-planned obligations cannot establish coverage of prose.
+
+    @invariant InspectBeforeIndependentVerdict
+        -- Review first presents the exact retained baseline: candidate source,
+        -- proposed mappings, real test and helper contents, case names, runner,
+        -- assumptions, uncovered behavior and test author. The interface remembers
+        -- which baseline that reviewer inspected so the next judgment needs no hash
+        -- copying. Recording a verdict requires that inspection and a reviewer
+        -- independent of the test author. Contributors retain their actual kind;
+        -- an agent review never becomes a human judgment by omission or inference.
+        -- An approval includes explicit evidence for expectations, coverage,
+        -- observations and remaining judgment. Changes requested or a required human
+        -- judgment are retained as adverse review outcomes, not converted to approval.
+        -- A changed source, tests, helper, runner, mapping, requirement, decision or
+        -- baseline invalidates the inspection. The verdict then blocks with a fresh
+        -- inspection or test-design action and never approves newly captured bytes.
+
+    @invariant CurrentExecutionWithoutAutomaticAdoption
+        -- Running uses the configured argv, adapter, workspace directory, limits and
+        -- exact candidate scope through the retained execution authority. The path
+        -- enforces applicable current review and decision gates before execution.
+        -- An omitted candidate or target is selected only if the current choice and
+        -- configuration identify it unambiguously; otherwise the path explains the
+        -- required choice. Observations retain actual native outcomes, failures,
+        -- timeouts and available case identities. A passing process without mapped
+        -- observed cases cannot supply a coverage claim. Run completion never adopts.
+
+    @invariant MeaningfulSelectionImpact
+        -- Changing the choice reports the actual affected test mappings, approvals,
+        -- target implementations and known pending work with their reason for change.
+        -- Affected support is stale or unselected rather than retrospectively failed.
+        -- Prior observations, review decisions, choices and accepted Git revisions
+        -- remain queryable with their original bases. Existing unaffected support
+        -- remains available; the tool does not invent pending work or invalidate
+        -- unrelated scope merely to populate an impact summary.
+        -- The normal view separates current selection, current support, observed
+        -- outcome, an open judgment and previously accepted behavior.
+
+    @invariant RetainedGitAcceptance
+        -- Acceptance names a committed candidate and an explicit reason. It checks
+        -- the current choice, evidence and review against that exact commit, prepares
+        -- the required policy or implementation attempt and uses existing Git review
+        -- and compare-and-swap adoption. It retains configured loop and review policy,
+        -- never weakening them when an input or receipt is absent. Initializing a
+        -- previously unconfigured authority requires committed supporting records;
+        -- the bounded path requires independent review and uses its workspace scope.
+        -- A missing or stale prerequisite produces its meaningful next action.
+        -- Acceptance never silently commits edits, changes the user's checkout or
+        -- index, merges, deploys, or adopts an interpretation other than the reviewed
+        -- current selection. An accepted-basis conflict requires renewed review.
+
+    @invariant ResumableMechanicalRecording
+        -- Supporting records use the existing canonical core, review and Git
+        -- authorities. Disposable views and retained inspection handles are not a
+        -- competing source of permission. Conflicting or interrupted publication
+        -- cannot advertise successful completion with a partially authorized state.
+        -- Retrying reads authoritative current state, preserves completed history
+        -- and resumes or explains the remaining operation without manual file repair.
+        -- In particular, when a generated target manifest is absent before test
+        -- mapping and review publication, intact source, project and canonical
+        -- choice history plus the repeated explicit setup recipe suffice to
+        -- reconstruct that target configuration. This recovery preserves the
+        -- recorded choice and history and creates no review, passing observation
+        -- or adoption. Missing supporting configuration cannot itself provide
+        -- positive support while recovery is incomplete.
+        -- Identity moves reuse an existing identity only when the current definition
+        -- and unique new source justify it; ambiguity produces source-level choices.
+        -- Existing process fences and uncertain-cessation restrictions still apply.
+
+    @invariant OrdinaryOutputAndDiagnosticAccess
+        -- The default response names the specification, candidate behavior, actual
+        -- outcome and next action in readable text. Source excerpts preserve the
+        -- distinction between normative annotations and guidance. Diagnostic output
+        -- may include IDs and hashes without requiring their manual transport.
+        -- A read-only status request can explain unresolved or stale state without
+        -- itself failing. An attempted blocked mutation or failed execution returns
+        -- an unsuccessful status. Unsafe output destinations are rejected before any
+        -- source, authority or execution effect, as in the existing command boundary.
+}
