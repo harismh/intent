@@ -66,7 +66,7 @@ See [graph interfaces](../../GRAPH_SPEC.md), [the rebuilt core](../../REBUILD.md
 and [workspace discovery](../../WORKSPACE_SPEC.md).
 
 The lower-level interfaces expose request JSON and separate configuration and
-review steps. The bounded path connects them through `intent author`: setup,
+review steps. The bounded path connects them through `intent`: setup,
 source-anchored alternatives, explicit choice, actual-test preparation and
 independent review, execution, readable status, and explicit Git acceptance. It
 reuses existing authorities rather than creating another permission store.

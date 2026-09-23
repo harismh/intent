@@ -20,7 +20,7 @@ const REFINEMENT: &str = "author.refinement:";
 const CHOICE: &str = "author.choice:";
 const AUTHOR_HELP: &str = r#"Allium-first authoring
 
-Usage: intent author ACTION [options]
+Usage: intent ACTION [options]
 
 Actions:
   setup          Discover Allium sources and configure a workspace or target
@@ -40,11 +40,11 @@ Common options:
   --output FILE   Also write the JSON result to a file
 
 Examples:
-  intent author setup --root DIR
-  intent author select --source specs/example.allium#Rule:Behavior
-    --by NAME --kind human --reason TEXT
-  intent author status --root DIR
-  intent author prepare --root DIR --goal "Implement invoice totals" \
+  intent setup --root DIR
+  intent select --source SOURCE
+    --by NAME --kind KIND --reason REASON
+  intent status --root DIR
+  intent prepare --root DIR --goal GOAL \
     --output handoff.json
 
 Review actual tests before approving them. Choosing an interpretation and
@@ -84,7 +84,7 @@ impl Args {
 fn parse(argv: &[String]) -> Result<Args> {
     let action = argv
         .first()
-        .ok_or_else(|| IntentError::new("invalid_input", "Choose an author action"))?
+        .ok_or_else(|| IntentError::new("invalid_input", "Choose an action"))?
         .clone();
     let mut allowed: BTreeSet<&str> = ["root", "json", "output"].into_iter().collect();
     let extra: &[&str] = match action.as_str() {
@@ -131,7 +131,7 @@ fn parse(argv: &[String]) -> Result<Args> {
         _ => {
             return Err(IntentError::new(
                 "invalid_input",
-                format!("Unknown author action {action}"),
+                format!("Unknown action {action}"),
             ))
         }
     };
@@ -259,7 +259,7 @@ fn frame(root: &Path) -> Result<(Value, Value, Value, Value)> {
     workspace::load(root, None, None, None)
 }
 fn node<'a>(graph: &'a Value, id: &str) -> Result<&'a Value> {
-    a(&graph["nodes"]).iter().find(|n|n["id"]==id).ok_or_else(||invalid(format!("Source declaration {id} is missing; run author setup with the intended --spec files")))
+    a(&graph["nodes"]).iter().find(|n|n["id"]==id).ok_or_else(||invalid(format!("Source declaration {id} is missing; run intent setup with the intended --spec files")))
 }
 fn source(root: &Path, n: &Value) -> Result<Value> {
     let path = s(&n["source"]["file"]);
@@ -338,7 +338,7 @@ fn group_for(graph: &Value, candidate: &str) -> Result<Value> {
     let refinement = node(graph, &rid)?;
     require(
         refinement["kind"] == "refinement",
-        "Select this behavior with author select or register alternatives first",
+        "Select this behavior with intent select or register alternatives first",
         "invalid_authoring",
     )?;
     Ok(refinement.clone())
@@ -943,7 +943,7 @@ fn setup(root: &Path, args: &Args) -> Result<(i32, Value)> {
             Some(if configured_targets == 0 {
                 "Select one authored behavior, then configure an implementation target before test review."
             } else {
-                "Select one authored behavior or relate competing alternatives; inspect author status for the next gate."
+                "Select one authored behavior or relate competing alternatives; inspect intent status for the next gate."
             }),
             json!({"project":project_name,"manifest":if a(&manifest["targets"]).is_empty(){Value::Null}else{json!(manifest_name)},"targets":a(&manifest["targets"]).iter().map(|t|t["id"].clone()).collect::<Vec<_>>(),"choices":[],"executed_commands":0}),
         ),
@@ -971,7 +971,7 @@ fn alternatives(root: &Path, args: &Args) -> Result<(i32, Value)> {
         }
         require(
             candidates.len() >= 2,
-            "Register at least two candidate behaviors; use author select for one behavior",
+            "Register at least two candidate behaviors; use intent select for one behavior",
             "invalid_authoring",
         )?;
     }
@@ -1211,7 +1211,7 @@ fn target<'a>(targets: &'a Value, name: Option<&str>) -> Result<&'a Value> {
         return a(targets)
             .iter()
             .find(|t| t["id"] == name)
-            .ok_or_else(|| invalid(format!("Configure target {name} with author setup")));
+            .ok_or_else(|| invalid(format!("Configure target {name} with intent setup")));
     }
     require(
         a(targets).len() == 1,
@@ -1393,7 +1393,7 @@ fn tests(root: &Path, args: &Args) -> Result<(i32, Value)> {
             "needs-review",
             "Actual tests and their proposed source mapping are retained for independent review.",
             Some(
-                "Inspect the actual tests with author review, then record an independent verdict.",
+                "Inspect the actual tests with intent review, then record an independent verdict.",
             ),
             json!({"candidate":source,"target":tid,"review_state":"pending","tests":tests,"cases":cases,"coverage":{"machine_obligations":machine,"prose_obligations":prose,"claim":"proposed"}}),
         ),
@@ -1492,7 +1492,7 @@ fn review_action(root: &Path, args: &Args) -> Result<(i32, Value)> {
     if pointer.is_null() {
         return Ok(blocked(
             "review",
-            "Prepare actual tests with author tests before review.",
+            "Prepare actual tests with intent tests before review.",
             json!({}),
         ));
     }
@@ -1512,7 +1512,7 @@ fn review_action(root: &Path, args: &Args) -> Result<(i32, Value)> {
         if state == "stale" {
             return Ok(blocked(
                 "review",
-                "Prepare a current test baseline with author tests, then inspect again.",
+                "Prepare a current test baseline with intent tests, then inspect again.",
                 details,
             ));
         }
@@ -1572,7 +1572,7 @@ fn review_action(root: &Path, args: &Args) -> Result<(i32, Value)> {
             "review",
             "recorded",
             format!("Independent review recorded: {verdict}."),
-            Some("Use author status to see the current implementation gate."),
+            Some("Use intent status to see the current implementation gate."),
             details,
         ),
     ))
@@ -1708,14 +1708,14 @@ fn status(root: &Path, args: &Args) -> Result<(i32, Value)> {
     let mut details = json!({"choices":[],"reviews":[],"observations":[],"accepted":{"state":"none","source_commit":null,"selections":[]},"next_actions":[],"history":[]});
     if !root.join("intent-records/HEAD").is_file() {
         details["next_actions"] =
-            json!(["Set up Allium sources and explicitly configure a target with author setup."]);
+            json!(["Set up Allium sources and explicitly configure a target with intent setup."]);
         return Ok((
             0,
             result(
                 "status",
                 "ready",
                 "Allium authoring has not been configured.",
-                Some("Run author setup to discover sources and configure a target when needed."),
+                Some("Run intent setup to discover sources and configure a target when needed."),
                 details,
             ),
         ));
@@ -1908,7 +1908,7 @@ fn status(root: &Path, args: &Args) -> Result<(i32, Value)> {
     }
     if actions.is_empty() {
         actions.insert(if a(&details["choices"]).is_empty() {
-            "Select one authored behavior with author select --source, or relate competing behaviors with author alternatives.".into()
+            "Select one authored behavior with intent select --source, or relate competing behaviors with intent alternatives.".into()
         } else {
             "Inspect current passing evidence and explicitly accept a committed candidate when ready.".into()
         });

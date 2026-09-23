@@ -10,15 +10,13 @@ support; retained tests and the trial establish what is implemented.
 ## Common boundary
 
 ```text
-intent author ACTION --root DIR [--json] [--output FILE] ...
+intent ACTION --root DIR [--json] [--output FILE] ...
 ```
 
 This is the routine command surface. The lower-level graph, host, evidence and
 Git operations are available as `intent advanced COMMAND` for explicit control
-and automation. Their older direct spellings remain compatibility aliases with
-identical arguments, output and exit codes during migration; they are deprecated
-for a future breaking release. `author` continues to use the same underlying
-authorities rather than creating separate records or acceptance rules.
+and automation. Routine actions use the same underlying authorities rather than
+creating separate records or acceptance rules.
 
 `--root` defaults to `.`. Ordinary output is readable text, including the source,
 meaning, result and next action. `--json` emits one result object on stdout.
@@ -49,7 +47,7 @@ The stable JSON envelope is:
 }
 ```
 
-`state` is `ready`, `needs-source`, `needs-setup`, `needs-selection`, `needs-target`,
+`state` is `ready`, `needs-source`, `needs-behavior`, `needs-setup`, `needs-selection`, `needs-target`,
 `needs-evidence`, `needs-choice`, `needs-review`, `blocked`, `recorded`, `passed`,
 `failed` or `adopted`; `next_action` is a string or null. Extra diagnostic fields
 are allowed. Status adds `details.next_command`, a shell-quoted runnable command
@@ -76,7 +74,7 @@ recording and exits 0. No action silently makes a Git commit.
 ## Setup
 
 ```text
-intent author setup [--spec PATH ...] [--project PATH] [--manifest PATH]
+intent setup [--spec PATH ...] [--project PATH] [--manifest PATH]
   [--namespace NAME]
   [--target NAME --command EXECUTABLE --arg ARG ... --artifact PATH ...
    --adapter unittest|intent_json --timeout-ms MILLISECONDS]
@@ -137,11 +135,11 @@ Details: `project` and `manifest` (relative paths or null), `targets` (names),
 ## Select one behavior or relate alternatives
 
 ```text
-intent author select --source SOURCE
+intent select --source SOURCE
   --by CONTRIBUTOR --kind human|agent --reason TEXT
-intent author alternatives --intent SOURCE --candidate SOURCE ...
+intent alternatives --intent SOURCE --candidate SOURCE ...
   --by CONTRIBUTOR --kind human|agent --reason TEXT
-intent author choose --intent SOURCE --candidate SOURCE
+intent choose --intent SOURCE --candidate SOURCE
   --by CONTRIBUTOR --kind human|agent --reason TEXT
 ```
 
@@ -181,12 +179,12 @@ Neither `stale` nor `unselected` means an earlier observed test failed.
 ## Prepare and review actual tests
 
 ```text
-intent author tests --candidate SOURCE --target NAME
+intent tests --candidate SOURCE --target NAME
   --test FILE ... [--helper FILE ...] --case NATIVE_CASE_ID ...
   --by AUTHOR --kind human|agent --reason TEXT
-intent author review --candidate SOURCE --target NAME
+intent review --candidate SOURCE --target NAME
   --by REVIEWER --kind human|agent
-intent author review --candidate SOURCE --target NAME
+intent review --candidate SOURCE --target NAME
   --by REVIEWER --kind human|agent
   --verdict approved|changes-requested|human-decision-required --summary TEXT
   --expectations TEXT --coverage TEXT --observation TEXT --judgment TEXT
@@ -234,13 +232,13 @@ and includes `review_state` equal to its verdict. Diagnostic hashes are optional
 ## Execute, inspect and accept
 
 ```text
-intent author prepare --goal TEXT [--slug SLUG]
+intent prepare --goal TEXT [--slug SLUG]
   [--phase elicit|propagate|review|implementation]
   [--focus SOURCE ...] [--target NAME ...]
-intent author run [--candidate SOURCE] [--target NAME]
-intent author status [--intent SOURCE] [--candidate SOURCE] [--target NAME]
+intent run [--candidate SOURCE] [--target NAME]
+intent status [--intent SOURCE] [--candidate SOURCE] [--target NAME]
   [--history]
-intent author accept --commit GIT_REF --reason TEXT [--loop-receipt PATH]
+intent accept --commit GIT_REF --reason TEXT [--loop-receipt PATH]
 ```
 
 `prepare` creates a handoff request for the pinned upstream Allium skill. Each
@@ -316,7 +314,7 @@ provenance, not a second semantic decision. Phase/evidence currentness is derive
 from the retained inputs. `raw_observations` lists explicit `exit_status` core runs tied to a visible
 candidate, including their target, outcome and captured-input currentness. They
 have `coverage: "unverified"` and never fill a mapped case, review or adoption
-gate. A configured `author run` continues to use its native mapped adapter. A
+gate. A configured `intent run` continues to use its native mapped adapter. A
 recorded unsuccessful phase or test outcome appears as evidence of that outcome
 and remains distinct from an invocation error such as invalid arguments or an
 invalid request. Status remains a successful read-only inspection when unresolved

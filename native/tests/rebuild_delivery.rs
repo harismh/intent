@@ -104,7 +104,7 @@ fn scenario(name: &str) {
         .args(["-I", "-B"])
         .arg(script)
         .arg(Fixture::home())
-        .arg(env!("CARGO_BIN_EXE_intent"))
+        .arg(f.advanced_binary())
         .arg(name)
         .output()
         .unwrap();

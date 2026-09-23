@@ -614,7 +614,13 @@ pub fn scaffold(root: &Path, namespace: &str) -> Result<Value> {
     for directory in ["specs", "decisions", "implementations"] {
         fs::create_dir(root.join(directory))?;
     }
-    fs::write(root.join("specs/README.md"), "# Specification map\n\nOrganize by bounded context. Each context owns its vocabulary and behavior.\nKeep lifecycles, rules, invariants and surfaces together until a real boundary emerges.\n\nStart with [the open question](./main.allium). Readiness and adoption do not determine folders.\n")?;
+    fs::write(
+        root.join("README.md"),
+        format!(
+            "# {namespace} Allium workspace\n\nStart with [specs/main.allium](specs/main.allium): replace its starter question with one concrete behavior and keep any unresolved questions explicit. The [specification map](specs/README.md) explains where later contexts belong.\n\nThen use the routine CLI:\n\n```sh\nintent setup --root .\nintent status --root .\nintent prepare --root . --goal \"Implement the first behavior\" --output handoff.json\n```\n\nThe agent host follows the pinned Allium skill from the saved handoff. Review real native tests, observe each target, assess the evidence, and explicitly adopt a committed result. `intent --help` lists daily actions; `intent advanced --help` groups host and graph interfaces.\n\nKeep implementation code and ordinary tests in their native layout under [implementations/](implementations/README.md), and record significant decisions under [decisions/](decisions/README.md). `project.json` records source entry points. Add a reviewed `targets.json` when there is an executable implementation target. Local `.allium-loop/` and `.intent/` outputs are ignored.\n"
+        ),
+    )?;
+    fs::write(root.join("specs/README.md"), "# Specification map\n\nOrganize by bounded context. Each context owns its vocabulary and behavior.\nKeep lifecycles, rules, invariants and surfaces together until a real boundary emerges.\n\nStart with [main.allium](./main.allium) and replace its starter question with concrete behavior. Readiness and adoption do not determine folders.\n")?;
     fs::write(
         root.join("specs/main.allium"),
         "-- allium: 3\n\nopen question \"Which domain behavior should this workspace specify?\"\n",

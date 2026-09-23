@@ -16,7 +16,7 @@ and cache outputs are deliberately outside version control.
 From the harness repository root, run each target through the native host:
 
 ```
-bin/intent verify --project /absolute/trial/project.json --manifest /absolute/trial/targets.json --output /absolute/evidence.json
+bin/intent advanced verify --project /absolute/trial/project.json --manifest /absolute/trial/targets.json --output /absolute/evidence.json
 ```
 
 Run the 20 portable black-box groups directly with RETRIEVAL_COMMAND set to a JSON

@@ -83,7 +83,8 @@ Canonical anchors: `AtomicInspectableHistory`, `IsolatedPinnedWorkspace`,
 
 ## CLI boundary
 
-All commands use `bin/intent COMMAND --repository REPO`. `--output FILE`
+All commands use `bin/intent advanced COMMAND --repository REPO`, under the
+`Local work` group in `intent advanced --help`. `--output FILE`
 may retain the usual JSON result. Mutations require `--expected-revision REV`;
 a stale value fails without a ref change, child launch or signal. Work-local
 mutations also bind the current work and fence as shown below. The foreground

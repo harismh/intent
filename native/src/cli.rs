@@ -325,7 +325,6 @@ fn parse(argv: &[String]) -> Result<Arguments> {
                 repeated.insert("attempt");
             }
         }
-        "demo" => defaults.push(("output", "reports/demo")),
         _ => {
             return Err(IntentError::new(
                 "invalid_input",
@@ -1440,10 +1439,6 @@ fn run(args: &Arguments) -> Result<(i32, Value)> {
             };
             Ok((code, result))
         }
-        "demo" => {
-            let result = crate::demo::run(Path::new(args.required("output")?))?;
-            Ok((i32::from(result["success"] != true), result))
-        }
         _ => Err(IntentError::new(
             "invalid_input",
             format!("Unknown command: {command}"),
@@ -1456,16 +1451,19 @@ pub fn execute(argv: &[String]) -> (i32, String, String) {
     const TOP_HELP: &str = r#"Intent — Allium-driven development with evidence and Git adoption.
 
 Usage:
-  intent author ACTION [options]       Routine authoring workflow
+  intent ACTION [options]              Routine authoring workflow
   intent advanced COMMAND [options]    Lower-level interfaces
 
-Start here:
-  intent author setup --root DIR
-  intent author status --root DIR
-  intent author prepare --root DIR --goal "Implement invoice totals"
+Actions: setup, select, alternatives, choose, tests, review,
+         prepare, run, status, accept
 
-Run `intent author --help` for actions and `intent advanced --help` for command groups.
-Legacy direct command spellings remain compatibility aliases during migration.
+Start here:
+  intent setup --root DIR
+  intent status --root DIR
+  intent prepare --root DIR --goal GOAL
+
+Run `intent setup --help` for action options and `intent advanced --help` for
+lower-level groups.
 "#;
     const ADVANCED_HELP: &str = r#"Lower-level Intent interfaces
 
@@ -1489,29 +1487,18 @@ Local work:
   work-create, work-show, work-status, work-launch, work-resume
   work-cancel, work-hold, work-release, work-recover
   work-candidate, work-complete
-Example: demo
 
-Use `intent author --help` for routine work. Direct command spellings remain
-compatibility aliases during migration.
+Use `intent --help` for routine work.
 "#;
     if argv.is_empty() {
         return (0, TOP_HELP.to_string(), String::new());
     }
-    if argv.first().is_some_and(|arg| arg == "author") {
-        return crate::authoring::execute(&argv[1..]);
-    }
     if argv.first().is_some_and(|arg| arg == "advanced") {
-        if argv.len() == 1
-            || argv[1..]
-                .iter()
-                .any(|arg| matches!(arg.as_str(), "--help" | "-h"))
-        {
-            return (0, ADVANCED_HELP.to_string(), String::new());
-        }
-        if matches!(argv[1].as_str(), "author" | "advanced") {
+        if argv.len() > 1 && matches!(argv[1].as_str(), "author" | "advanced" | "setup" | "select"
+            | "alternatives" | "choose" | "tests" | "review" | "prepare" | "accept") {
             let error = IntentError::new(
                 "invalid_input",
-                "Choose a lower-level command after advanced; use intent author for routine authoring",
+                "Choose a lower-level command after advanced; use intent ACTION for routine authoring",
             );
             return (
                 2,
@@ -1519,14 +1506,28 @@ compatibility aliases during migration.
                 util::pretty(&json!({"error": error.detail})),
             );
         }
-        return execute(&argv[1..]);
+        if argv.len() == 1
+            || argv[1..]
+                .iter()
+                .any(|arg| matches!(arg.as_str(), "--help" | "-h"))
+        {
+            return (0, ADVANCED_HELP.to_string(), String::new());
+        }
+        return execute_lower(&argv[1..]);
     }
-    if argv
-        .iter()
-        .any(|arg| matches!(arg.as_str(), "--help" | "-h"))
-    {
+    if argv.first().is_some_and(|arg| matches!(arg.as_str(),
+        "setup" | "select" | "alternatives" | "choose" | "tests" | "review"
+        | "prepare" | "run" | "status" | "accept")) {
+        return crate::authoring::execute(argv);
+    }
+    if argv.len() == 1 && matches!(argv[0].as_str(), "--help" | "-h") {
         return (0, TOP_HELP.to_string(), String::new());
     }
+    let error = IntentError::new("invalid_input", format!("Unknown command: {}", argv[0]));
+    (2, String::new(), util::pretty(&json!({"error": error.detail})))
+}
+
+fn execute_lower(argv: &[String]) -> (i32, String, String) {
     let normalized;
     let argv = if argv.first().is_some_and(|v| v == "core")
         && argv.get(1).is_some_and(|v| !v.starts_with('-'))
@@ -1546,7 +1547,7 @@ compatibility aliases during migration.
     };
     match parse(argv).and_then(|args| {
         let (code, result) = run(&args)?;
-        if let Some(output) = args.get("output").filter(|_| args.command != "demo") {
+        if let Some(output) = args.get("output") {
             protect_runtime(Some(output), args.get("allium").map(Path::new))?;
             write_json(Path::new(output), &result)?;
             Ok((code, util::pretty(&json!({"output": output, "exit_code": code, "summary": result.get("summary").unwrap_or(&Value::Null)}))))

@@ -392,13 +392,13 @@ contract IntentService {
         -- | Run the workflow in a repository with the project and target files committed:
         -- | 
         -- | ```sh
-        -- | bin/intent git-init --repository . --project examples/billing/project.json --manifest examples/billing/targets.json --scope billing --required-goal billing.goal.issue --required-goal arithmetic.goal.exact --required-target python --required-target javascript
-        -- | bin/intent git-propose --repository . --candidate HEAD --kind policy --select billing.goal.issue=billing.refinement.issue --select arithmetic.goal.exact=arithmetic.refinement.sum --output /tmp/attempt.json
-        -- | bin/intent git-verify --repository . --candidate HEAD --output /tmp/evidence.json
-        -- | bin/intent git-review --repository . --attempt /tmp/attempt.json --evidence /tmp/evidence.json
-        -- | bin/intent git-adopt --repository . --attempt /tmp/attempt.json --evidence /tmp/evidence.json --reason "Accept reviewed Allium behavior"
-        -- | bin/intent git-graph --repository . --candidate HEAD --evidence /tmp/evidence.json --output /tmp/accepted-graph.json
-        -- | bin/intent git-show --repository .
+        -- | bin/intent advanced git-init --repository . --project examples/billing/project.json --manifest examples/billing/targets.json --scope billing --required-goal billing.goal.issue --required-goal arithmetic.goal.exact --required-target python --required-target javascript
+        -- | bin/intent advanced git-propose --repository . --candidate HEAD --kind policy --select billing.goal.issue=billing.refinement.issue --select arithmetic.goal.exact=arithmetic.refinement.sum --output /tmp/attempt.json
+        -- | bin/intent advanced git-verify --repository . --candidate HEAD --output /tmp/evidence.json
+        -- | bin/intent advanced git-review --repository . --attempt /tmp/attempt.json --evidence /tmp/evidence.json
+        -- | bin/intent advanced git-adopt --repository . --attempt /tmp/attempt.json --evidence /tmp/evidence.json --reason "Accept reviewed Allium behavior"
+        -- | bin/intent advanced git-graph --repository . --candidate HEAD --evidence /tmp/evidence.json --output /tmp/accepted-graph.json
+        -- | bin/intent advanced git-show --repository .
         -- | ```
         -- | 
         -- | Git provides immutable object identity and version history. Repository access provides local
@@ -424,7 +424,7 @@ contract IntentService {
         -- | 
         -- | Commands: `lower` (`allium-lower` alias), `requirements`, `verify`, `check`, `plan`, `graph`,
         -- | `module-check`, `module-graph`, `graph-check`, `trace`, `context`, `context-read`, `context-check`, `git-init`,
-        -- | `git-propose`, `git-verify`, `git-review`, `git-adopt`, `git-graph`, `git-show`, and `demo`.
+        -- | `git-propose`, `git-verify`, `git-review`, `git-adopt`, `git-graph`, and `git-show`.
         -- | 
         -- | The optional [review governance profile](REVIEW_GOVERNANCE.md) adds `review-init`,
         -- | `review-record`, `review-baseline` and `review-check`, an implementation-entry phase guard,
@@ -434,7 +434,7 @@ contract IntentService {
         -- | profile adds review prerequisites to the existing verification and adoption gates.
         -- | 
         -- | Exit 0 means the requested operation completed. Exit 1 means an incomplete frontend export,
-        -- | insufficient verification, stale context, blocked review/adoption, or failed demo. Exit 2
+        -- | insufficient verification, stale context, or blocked review/adoption. Exit 2
         -- | means invalid input/configuration, tooling/I/O failure, or an unsafe output path. Inspection
         -- | commands can return 0 while reporting unresolved work. `module-check` and `graph-check`
         -- | validate wire integrity, not behavioral adequacy.
@@ -444,9 +444,10 @@ contract IntentService {
         -- | Current conformance uses the reviewed [Rust-only promotion profile](reports/rust-only-promotion/)
         -- | for native real-tool integration, target verification, Git adoption, graph, retrieval and
         -- | the later review/work interfaces. The old direct Python-engine runner is archived.
-        -- | `bin/intent demo --output NEW_DIRECTORY` exercises the workflow in a fictional temporary
-        -- | Git repository. The suite tests selected requirements and failure modes; it is not a
-        -- | formal proof of this specification or of arbitrary target correctness.
+        -- | The Rust test suite and ordinary target verification exercise selected requirements
+        -- | and failure modes. They are not formal proof of this specification or arbitrary
+        -- | target correctness. The pinned Allium skills drive semantic convergence; the
+        -- | harness retains their evidence and keeps Git adoption explicit.
         -- | 
         -- | The pre-0.6 parser, evaluator, examples, tests, and historical reports are archived together.
         -- | Old evidence, contexts, and accepted registries MUST NOT be relabeled as Allium evidence or

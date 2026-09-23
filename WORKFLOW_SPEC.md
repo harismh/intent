@@ -1,6 +1,7 @@
 # Hosting the upstream Allium loop
 
-Service profile 0.7. Normative requirements are in [SPEC.md](SPEC.md).
+Loop-host interface profile 0.7 within the Rust harness 0.8. Normative requirements
+are in [SPEC.md](SPEC.md).
 
 ## Ownership and pins
 
@@ -24,7 +25,7 @@ request and ingests its artifacts; it does not implement an autonomous agent sch
 ## Host request
 
 ```sh
-bin/intent loop-prepare --root examples/billing \
+bin/intent advanced loop-prepare --root examples/billing \
   --goal "Implement the reviewed billing and exact-total behavior" --slug billing-totals \
   --focus billing.refinement.issue --focus arithmetic.refinement.sum \
   --target python --target javascript --output /tmp/allium-request.json
@@ -40,17 +41,17 @@ It grants no adoption, merge or deployment authority. Source bodies remain on di
 follows Allium's own loop; there is no alternate phase router in the harness.
 
 Commands in this fixture use the service's JSON stdin runner protocol. Run them through
-`intent verify --project ... --manifest ... --output ...`, not as bare scripts without input.
+`intent advanced verify --project ... --manifest ... --output ...`, not as bare scripts without input.
 The upstream host can use native test commands in other target adapters.
 
 The CLI now supplies a compact context index by default. Fetch detail from the current
 workspace using the saved request:
 
 ```sh
-bin/intent loop-read --root examples/billing --request /tmp/allium-request.json --resource index
-bin/intent loop-read --root examples/billing --request /tmp/allium-request.json --resource scope
+bin/intent advanced loop-read --root examples/billing --request /tmp/allium-request.json --resource index
+bin/intent advanced loop-read --root examples/billing --request /tmp/allium-request.json --resource scope
 # Use a listed node reference for a definition, source anchor, work item or evidence:
-# bin/intent loop-read --root examples/billing --request /tmp/allium-request.json --resource 'node:<node ID>'
+# bin/intent advanced loop-read --root examples/billing --request /tmp/allium-request.json --resource 'node:<node ID>'
 ```
 
 Read relevant source and evidence before test review or implementation. Continue paged
@@ -107,13 +108,13 @@ therefore creates a harness checkpoint immediately before invoking the upstream 
    checks generated-test hashes and reruns the declared target suites.
 
 ```sh
-bin/intent loop-checkpoint --root examples/billing \
+bin/intent advanced loop-checkpoint --root examples/billing \
   --request /tmp/allium-request.json --output /tmp/allium-checkpoint.json
 # The agent host now runs the pinned upstream witness against the frozen workspace.
-bin/intent loop-ingest --root examples/billing \
+bin/intent advanced loop-ingest --root examples/billing \
   --checkpoint /tmp/allium-checkpoint.json --output /tmp/allium-receipt.json
-bin/intent loop-check --root examples/billing --receipt /tmp/allium-receipt.json
-bin/intent workspace-graph --root examples/billing \
+bin/intent advanced loop-check --root examples/billing --receipt /tmp/allium-receipt.json
+bin/intent advanced workspace-graph --root examples/billing \
   --receipt /tmp/allium-receipt.json --output /tmp/loop-graph.json
 ```
 
@@ -166,9 +167,9 @@ current target-test policy. A caller can also explicitly supply a receipt to a n
 then it is checked and retained if adopted.
 
 ```sh
-bin/intent git-review --repository . --attempt /tmp/attempt.json \
+bin/intent advanced git-review --repository . --attempt /tmp/attempt.json \
   --evidence /tmp/evidence.json --loop-receipt /tmp/allium-receipt.json
-bin/intent git-adopt --repository . --attempt /tmp/attempt.json \
+bin/intent advanced git-adopt --repository . --attempt /tmp/attempt.json \
   --evidence /tmp/evidence.json --loop-receipt /tmp/allium-receipt.json \
   --reason "Accept the reviewed Allium behavior and implementations"
 ```
@@ -185,5 +186,5 @@ No receipt can select alternatives or advance the accepted ref by itself.
 `tests/test_workflow.py` uses explicitly synthetic phase and witness records to test the host
 contract, while ingestion runs real Python/JavaScript processes. Those fixtures test plumbing,
 contradiction rejection, freshness and Git retention. They are not evidence of a live agent
-loop or of semantic conformance judged by upstream weed. The existing executed demo tests
-the Allium CLI, ordinary test evidence and Git adoption independently.
+loop or of semantic conformance judged by upstream weed. Historical integration
+trials tested the Allium CLI, ordinary test evidence and Git adoption independently.

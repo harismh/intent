@@ -5,7 +5,7 @@ second specification, an implementation receipt, or a completeness certificate.
 The behavioral owner is `CanonicalAuthorityAndTrial.ExplicitBehaviorOwnership`
 in `specs/harness/rebuild/core.allium`. This document defines its transport.
 
-`intent authority --root DIR` reads the map and reports currentness. Adding
+`intent advanced authority --root DIR` reads the map and reports currentness. Adding
 `--check` returns exit 1 for drift and exit 0 when current. Malformed input may
 return exit 2 with a JSON diagnostic. The command never writes or repairs files.
 

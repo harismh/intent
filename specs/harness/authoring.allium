@@ -127,7 +127,7 @@ contract EverydayAuthoring {
         -- Existing process fences and uncertain-cessation restrictions still apply.
 
     @invariant PinnedWorkflowHandoffAndDerivedStatus
-        -- `author prepare` is a thin handoff to the pinned upstream Allium skill.
+        -- `prepare` is a thin handoff to the pinned upstream Allium skill.
         -- It may prepare an explicit targetless elicitation request; an absent
         -- target is never guessed. The request retains the exact goal, phase,
         -- selected source focus, configured targets and pinned workflow provenance
@@ -135,7 +135,7 @@ contract EverydayAuthoring {
         -- runs an agent, marks work complete, creates evidence, resolves an open
         -- judgment or grants adoption authority. Allium's pinned skill performs
         -- elicitation, distillation, tending, propagation, weeding and witnessing;
-        -- these phases are not new `intent author` subcommands.
+        -- these phases are not new `intent` subcommands.
         -- Authoring status derives per-candidate and per-target activity, current
         -- evidence, blockers and next action from the canonical authoring, test,
         -- execution, workflow and Git authorities. The derived view is not a new
@@ -145,12 +145,12 @@ contract EverydayAuthoring {
         -- adopts or erases prior evidence.
 
     @invariant RoutineAndAdvancedCommandBoundary
-        -- `intent author` is the routine command path for describing, selecting,
+        -- `intent` is the routine command path for describing, selecting,
         -- preparing, observing, reviewing and accepting behavior. Lower-level
         -- host, evidence, graph and Git operations are grouped under
         -- `intent advanced COMMAND` and retain their existing authorities.
-        -- Direct lower-level command spellings remain compatibility aliases
-        -- during migration with the same inputs, outputs, exit codes and effects.
+        -- Lower-level commands require the `advanced` group; `author` and direct
+        -- lower-level spellings are not public command paths.
         -- The namespace does not add a second implementation of those commands
         -- or an alternate approval path.
 

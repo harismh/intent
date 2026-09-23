@@ -81,7 +81,6 @@ impl Fixture {
             .unwrap_or_else(|| PathBuf::from(env!("CARGO_BIN_EXE_intent")));
         let mut command = Command::new(binary);
         command
-            .arg("author")
             .arg(action)
             .arg("--root")
             .arg(&self.root);

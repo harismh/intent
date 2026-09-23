@@ -32,7 +32,7 @@ fn setup_review(f: &Fixture) -> Value {
         .arg(script)
         .arg(&f.root)
         .arg(Fixture::home())
-        .arg(env!("CARGO_BIN_EXE_intent"))
+        .arg(f.advanced_binary())
         .env("PYTHONDONTWRITEBYTECODE", "1")
         .output()
         .unwrap();

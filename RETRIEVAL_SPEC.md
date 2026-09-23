@@ -7,12 +7,12 @@ changes delivery, not traversal, dependency closure, source interpretation or ev
 
 ## Interface
 
-`intent context --graph GRAPH --focus ID [--purpose PURPOSE]` defaults to a compact
+`intent advanced context --graph GRAPH --focus ID [--purpose PURPOSE]` defaults to a compact
 `intent-agent-context/3` packet. `--format full` retains the existing /2 packet.
 `--max-definitions` keeps its existing traversal meaning. `--max-bytes` defaults to 16384;
 it bounds the compact packet, including its initial index page, not the selected closure.
 
-`intent context-read --graph GRAPH --packet PACKET --resource RESOURCE` fetches a page.
+`intent advanced context-read --graph GRAPH --packet PACKET --resource RESOURCE` fetches a page.
 `--cursor TOKEN` continues that resource; `--max-bytes N` bounds each response. Resources:
 
 - `index`: navigation descriptors for selected nodes (reference, kind, provenance,
@@ -30,8 +30,8 @@ shared by multiple contexts is indexed once, and revisions retain distinct refer
 Source-location nodes, bindings, observations, work and full receipts are all retrievable.
 No file path embedded in a node is automatically opened or executed.
 
-`intent loop-prepare` defaults to compact context; `--context-format full` opts out.
-`intent loop-read --root ROOT --request REQUEST --resource RESOURCE` reads the
+`intent advanced loop-prepare` defaults to compact context; `--context-format full` opts out.
+`intent advanced loop-read --root ROOT --request REQUEST --resource RESOURCE` reads the
 request's pinned cache after checking captured inputs. It uses the same cursor/budget
 flags. Changed source, target artifacts or workspace metadata make the request stale;
 prepare a fresh request before continuing retrieval. Preparation can populate derived

@@ -28,11 +28,11 @@ cached sources/dependencies or download access:
 
 ```sh
 sh scripts/setup_native.sh
-bin/intent allium-lower --project examples/billing/project.json --output reports/allium-module.json
-bin/intent module-check --module reports/allium-module.json
-bin/intent module-graph --module reports/allium-module.json --output reports/allium-graph.json
-bin/intent context --graph reports/allium-graph.json --focus billing.issue --purpose implementation --output reports/allium-context.json
-bin/intent trace --graph reports/allium-graph.json --intent billing.issue
+bin/intent advanced allium-lower --project examples/billing/project.json --output /tmp/allium-module.json
+bin/intent advanced module-check --module /tmp/allium-module.json
+bin/intent advanced module-graph --module /tmp/allium-module.json --output /tmp/allium-graph.json
+bin/intent advanced context --graph /tmp/allium-graph.json --focus billing.issue --purpose implementation --output /tmp/allium-context.json
+bin/intent advanced trace --graph /tmp/allium-graph.json --intent billing.issue
 ```
 
 The setup script installs both native tools. Its Rust bootstrap builds the unchanged
@@ -141,7 +141,7 @@ unresolved if any reference extraction is incomplete. Bounded slices expose thei
 Read a committed project without changing its working tree, index or current branch:
 
 ```sh
-bin/intent allium-lower --repository /path/to/project --candidate HEAD \
+bin/intent advanced allium-lower --repository /path/to/project --candidate HEAD \
   --project path/from/repository/project.json --output /tmp/module.json
 ```
 
@@ -191,7 +191,8 @@ and reviewed portable test boundary are in `specs/harness/` and `reports/rust-mi
 
 ```sh
 bin/intent --help
-bin/intent demo --output /tmp/allium-new-run
+bin/intent --help
+bin/intent advanced --help
 ```
 
 Current conformance uses the real native engine and pinned tool, with Python limited to

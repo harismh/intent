@@ -21,7 +21,7 @@ fn concurrent_store_successors_have_one_winner_and_no_silently_lost_or_merged_re
         );
         children.push(
             Command::new(env!("CARGO_BIN_EXE_intent"))
-                .args(["core", "record", "--store"])
+                .args(["advanced", "core", "record", "--store"])
                 .arg(&f.store)
                 .arg("--input")
                 .arg(input)

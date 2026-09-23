@@ -135,7 +135,7 @@ fn alternate_store_output_protects_its_configured_authority_and_selected_executo
             let input = external.json(&format!("relative-path-{operation}.json"), request);
             let mut command = Command::new(env!("CARGO_BIN_EXE_intent"));
             command
-                .args(["core", operation, "--store"])
+                .args(["advanced", "core", operation, "--store"])
                 .arg(&external.store)
                 .arg("--input")
                 .arg(input)

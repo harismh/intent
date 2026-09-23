@@ -261,14 +261,14 @@ self-reference. Final adoption still evaluates its exact candidate commit.
 ### Commands
 
 ```sh
-intent review-init --root <workspace>
-intent review-record --root <workspace> --record <record.json> --expected <store-fingerprint>
-intent review-baseline --root <workspace> --focus <Allium-ID> --target <target-ID> \
+intent advanced review-init --root <workspace>
+intent advanced review-record --root <workspace> --record <record.json> --expected <store-fingerprint>
+intent advanced review-baseline --root <workspace> --focus <Allium-ID> --target <target-ID> \
   --test <test-path> --helper <helper-path> --reconciliation <reconciliation-path> \
   --test-author <author-ID> --test-author-kind agent --output <baseline.json>
-intent review-check --root <workspace> --phase implementation --focus <Allium-ID> --target <target-ID>
-intent loop-prepare --root <workspace> --phase propagate <existing arguments>
-intent git-init --repository <repository> --require-review <existing arguments>
+intent advanced review-check --root <workspace> --phase implementation --focus <Allium-ID> --target <target-ID>
+intent advanced loop-prepare --root <workspace> --phase propagate <existing arguments>
+intent advanced git-init --repository <repository> --require-review <existing arguments>
 ```
 
 `--focus`, `--target`, `--test`, and `--helper` repeat. Paths in the retained record

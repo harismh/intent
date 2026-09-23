@@ -1,6 +1,7 @@
 # Generated graph and retrieval interfaces
 
-Service profile 0.7. This document supplements [SPEC.md](SPEC.md); it is not a behavioral DSL.
+Graph interface profile 0.7 within the Rust harness 0.8. This document supplements
+[SPEC.md](SPEC.md); it is not a behavioral DSL.
 
 ## 1. Layered representations
 

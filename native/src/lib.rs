@@ -4,7 +4,6 @@ pub mod catalog;
 pub mod cli;
 pub mod codex_host;
 pub mod context_graph;
-pub mod demo;
 pub mod frontend;
 pub mod git_registry;
 pub mod linked;

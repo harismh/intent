@@ -81,8 +81,8 @@ fn unconfigured_status_has_actionable_workflow_guidance() {
     assert!(result["details"]["workflow"]["next_action"]
         .as_str()
         .unwrap()
-        .contains("author setup"));
-    let expected = format!("intent author setup --root '{}'", f.root.canonicalize().unwrap().display());
+        .contains("intent setup"));
+    let expected = format!("intent setup --root '{}'", f.root.canonicalize().unwrap().display());
     assert_eq!(result["details"]["next_command"], expected);
     assert_eq!(result["details"]["workflow"]["next_command"], expected);
     let executable_dir = std::path::Path::new(env!("CARGO_BIN_EXE_intent")).parent().unwrap();
@@ -98,7 +98,7 @@ fn unconfigured_workspace_without_allium_source_does_not_emit_a_failing_command(
     let root = std::env::temp_dir().join(format!("intent-no-allium-{}", std::process::id()));
     fs::create_dir_all(&root).unwrap();
     let output = Command::new(env!("CARGO_BIN_EXE_intent"))
-        .args(["author", "status", "--root", root.to_str().unwrap(), "--json"])
+        .args(["status", "--root", root.to_str().unwrap(), "--json"])
         .env("INTENT_HOME", Fixture::home())
         .output().unwrap();
     assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
@@ -107,6 +107,30 @@ fn unconfigured_workspace_without_allium_source_does_not_emit_a_failing_command(
     assert!(value["details"]["next_command"].is_null());
     assert!(value["details"]["workflow"]["next_command"].is_null());
     assert!(value["next_action"].as_str().unwrap().contains("--spec PATH"));
+    fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
+fn scaffold_points_to_first_behavior_before_setup() {
+    use std::{fs, process::Command};
+    let root = std::env::temp_dir().join(format!("intent-starter-{}", std::process::id()));
+    if root.exists() { fs::remove_dir_all(&root).unwrap(); }
+    let create = Command::new(env!("CARGO_BIN_EXE_intent"))
+        .args(["advanced", "workspace-init", "--root", root.to_str().unwrap(), "--namespace", "starter"])
+        .env("INTENT_HOME", Fixture::home()).output().unwrap();
+    assert!(create.status.success(), "{}", String::from_utf8_lossy(&create.stderr));
+    let readme = fs::read_to_string(root.join("README.md")).unwrap();
+    assert!(readme.contains("specs/main.allium"));
+    assert!(readme.contains("intent setup --root ."));
+    assert!(readme.contains("intent --help"));
+    let status = Command::new(env!("CARGO_BIN_EXE_intent"))
+        .args(["status", "--root", root.to_str().unwrap(), "--json"])
+        .env("INTENT_HOME", Fixture::home()).output().unwrap();
+    assert!(status.status.success(), "{}", String::from_utf8_lossy(&status.stderr));
+    let value: Value = serde_json::from_slice(&status.stdout).unwrap();
+    assert_eq!(value["state"], "needs-behavior");
+    assert!(value["details"]["next_command"].is_null());
+    assert!(value["next_action"].as_str().unwrap().contains("specs/main.allium"));
     fs::remove_dir_all(root).unwrap();
 }
 
@@ -180,7 +204,7 @@ fn status_exposes_each_retained_allium_phase_without_treating_it_as_adoption() {
             "target":"python","result_path":result_path,"evidence":[]});
         fs::write(&request_path, serde_json::to_vec(&request).unwrap()).unwrap();
         let output = Command::new(env!("CARGO_BIN_EXE_intent"))
-            .args(["core", "phase", "--store", f.root.join("intent-records").to_str().unwrap(),
+            .args(["advanced", "core", "phase", "--store", f.root.join("intent-records").to_str().unwrap(),
                 "--input", request_path.to_str().unwrap()])
             .env("INTENT_HOME", Fixture::home()).output().unwrap();
         assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
@@ -226,7 +250,7 @@ fn raw_exit_status_is_visible_but_cannot_fill_the_mapped_test_gate() {
             "path":"implementations/test_round_each.py"}]});
     fs::write(&request_path, serde_json::to_vec(&request).unwrap()).unwrap();
     let output = Command::new(env!("CARGO_BIN_EXE_intent"))
-        .args(["core", "run", "--store", f.root.join("intent-records").to_str().unwrap(),
+        .args(["advanced", "core", "run", "--store", f.root.join("intent-records").to_str().unwrap(),
             "--input", request_path.to_str().unwrap()])
         .env("INTENT_HOME", Fixture::home()).output().unwrap();
     assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
@@ -268,7 +292,7 @@ fn native_phase_results_stay_separate_for_two_targets_of_one_behavior() {
             "target":target,"result_path":result_path,"evidence":[]});
         fs::write(&request_path, serde_json::to_vec(&request).unwrap()).unwrap();
         let output = Command::new(env!("CARGO_BIN_EXE_intent"))
-            .args(["core", "phase", "--store", f.root.join("intent-records").to_str().unwrap(),
+            .args(["advanced", "core", "phase", "--store", f.root.join("intent-records").to_str().unwrap(),
                 "--input", request_path.to_str().unwrap()])
             .env("INTENT_HOME", Fixture::home()).output().unwrap();
         assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
@@ -469,7 +493,7 @@ fn reviewed_implementation_can_proceed_while_adoption_waits_for_observation() {
     assert_eq!(selected["activity"], "awaiting_observation");
     assert_eq!(selected["gates"]["adoption"], "not_accepted");
     let expected_command = format!(
-        "intent author prepare --root '{}' --goal 'Implement RoundEachLine' --phase implementation --focus '{}' --target 'python'",
+        "intent prepare --root '{}' --goal 'Implement RoundEachLine' --phase implementation --focus '{}' --target 'python'",
         f.root.canonicalize().unwrap().display(), EACH);
     assert_eq!(selected["next_command"], expected_command);
     assert_eq!(status(&f)["details"]["next_command"], expected_command);

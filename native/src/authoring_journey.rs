@@ -1,4 +1,4 @@
-//! Read-only workflow projection layered onto the established author status.
+//! Read-only workflow projection layered onto the established intent status.
 //! Choices, reviews, observations and acceptance remain owned by their existing authorities.
 use crate::{
     core::{self, store::Store, RecordData}, workspace,
@@ -55,7 +55,7 @@ fn entry_command(root: &Path, entry: &Value) -> Option<String> {
     if entry["phase"]["name"] != "implementation" || entry["phase"]["current"] != true {
         let goal = format!("Implement {}", text(&entry["candidate"]["name"]));
         Some(format!(
-            "intent author prepare --root {root} --goal {} --phase implementation --focus {} --target {}",
+            "intent prepare --root {root} --goal {} --phase implementation --focus {} --target {}",
             shell_quote(&goal),
             shell_quote(candidate),
             shell_quote(target)
@@ -64,7 +64,7 @@ fn entry_command(root: &Path, entry: &Value) -> Option<String> {
         && entry["activity"] == "awaiting_observation"
     {
         Some(format!(
-            "intent author run --root {root} --candidate {} --target {}",
+            "intent run --root {root} --candidate {} --target {}",
             shell_quote(candidate),
             shell_quote(target)
         ))
@@ -73,7 +73,7 @@ fn entry_command(root: &Path, entry: &Value) -> Option<String> {
     }
 }
 
-/// Adds a workflow reading to the established author status without changing its fields.
+/// Adds a workflow reading to the established intent status without changing its fields.
 pub(crate) fn augment(
     root: &Path,
     author_status: &mut Value,
@@ -96,19 +96,26 @@ pub(crate) fn augment(
                     _ => None,
                 }
             });
-        let can_setup = !source_files.is_empty() && ambiguity.is_none();
+        let starter_source = root.join("specs/main.allium");
+        let starter_only = source_files.len() == 1
+            && starter_source.is_file()
+            && std::fs::read_to_string(&starter_source)?.trim()
+                == "-- allium: 3\n\nopen question \"Which domain behavior should this workspace specify?\"";
+        let can_setup = !source_files.is_empty() && ambiguity.is_none() && !starter_only;
         let command = can_setup.then(|| format!(
-            "intent author setup --root {}",
+            "intent setup --root {}",
             shell_quote(&root.display().to_string())
         ));
-        let next_action = if ambiguity == Some("project") {
-            "Choose the intended project with author setup --project PATH."
+        let next_action = if starter_only {
+            "Start in specs/main.allium: replace the starter question with one concrete behavior, then run intent setup."
+        } else if ambiguity == Some("project") {
+            "Choose the intended project with intent setup --project PATH."
         } else if ambiguity == Some("manifest") {
-            "Choose the intended target manifest with author setup --manifest PATH."
+            "Choose the intended target manifest with intent setup --manifest PATH."
         } else if can_setup {
-            "Run author setup to configure the discovered Allium sources."
+            "Run intent setup to configure the discovered Allium sources."
         } else {
-            "Author an Allium source, then run author setup --spec PATH."
+            "Author an Allium source, then run intent setup --spec PATH."
         };
         author_status["details"]["workflow"] = json!({
             "activity":"not_configured", "entries":[], "evidence":[], "raw_observations":[],
@@ -119,8 +126,16 @@ pub(crate) fn augment(
         author_status["details"]["next_command"] = json!(command);
         author_status["details"]["next_actions"] = json!([next_action]);
         author_status["next_action"] = json!(next_action);
-        author_status["state"] = json!(if !source_files.is_empty() { "needs-setup" } else { "needs-source" });
-        author_status["summary"] = json!(if !source_files.is_empty() {
+        author_status["state"] = json!(if starter_only {
+            "needs-behavior"
+        } else if !source_files.is_empty() {
+            "needs-setup"
+        } else {
+            "needs-source"
+        });
+        author_status["summary"] = json!(if starter_only {
+            "The starter workspace has no authored behavior yet."
+        } else if !source_files.is_empty() {
             "Allium sources are discoverable; authoring setup is still needed."
         } else {
             "No ready Allium source is configured for authoring."
@@ -333,7 +348,7 @@ pub(crate) fn augment(
                 let next_action = if !selected {
                     "Choose this candidate only if it reflects the intended interpretation."
                 } else if target.is_none() {
-                    "Configure an implementation target with author setup."
+                    "Configure an implementation target with intent setup."
                 } else if review_state != "approved" {
                     "Prepare or independently review current tests for this candidate and target."
                 } else if !phase_current {
@@ -429,12 +444,17 @@ pub(crate) fn augment(
     } else {
         "in_progress"
     };
+    let no_candidate_action = if root.join("specs/main.allium").is_file() {
+        "Author a concrete behavior in specs/main.allium, then inspect intent status again."
+    } else {
+        "Author a concrete Allium behavior, then inspect intent status again."
+    };
     let next_action = entries
         .iter()
         .find(|e| e["selected"] == true)
         .and_then(|e| e["next_action"].as_str())
         .or_else(|| entries.first().and_then(|e| e["next_action"].as_str()))
-        .unwrap_or("Select one authored behavior with author select --source, or relate competing behaviors with author alternatives.");
+        .unwrap_or(no_candidate_action);
     let direct_single = choices.len() == 1
         && arr(&choices[0]["candidates"]).len() == 1
         && selected_entries.len() == 1;
@@ -454,7 +474,10 @@ pub(crate) fn augment(
     author_status["details"]["next_command"] = json!(next_command);
     if author_status["state"] == "ready" {
         let (state, summary) = match activity {
-            "no_candidates" => ("needs-selection", "Allium sources are configured; select a behavior to work on."),
+            "no_candidates" => (
+                "needs-behavior",
+                "Allium sources are configured; author a selectable behavior to work on.",
+            ),
             "needs_target" => ("needs-target", "Allium behavior is selected; no implementation target is configured."),
             "evidence_ready" => ("ready", "Current target evidence is ready for assessment; adoption remains explicit."),
             _ => ("needs-evidence", "Allium behavior is configured; implementation evidence is still pending."),
@@ -500,7 +523,7 @@ mod tests {
         let root = Path::new("/tmp/project with spaces");
         let entry = implementation_entry();
         assert_eq!(entry_command(root, &entry).as_deref(), Some(
-            "intent author run --root '/tmp/project with spaces' --candidate 'specs/invoice.allium#Contract:InvoiceTotals' --target 'python'"));
+            "intent run --root '/tmp/project with spaces' --candidate 'specs/invoice.allium#Contract:InvoiceTotals' --target 'python'"));
 
         let mut blocked = entry.clone();
         blocked["gates"]["implementation"] = json!("blocked");
@@ -511,13 +534,13 @@ mod tests {
         stale["gates"]["implementation"] = json!("blocked");
         assert!(entry_command(root, &stale)
             .unwrap()
-            .starts_with("intent author prepare "));
+            .starts_with("intent prepare "));
 
         let mut missing_phase = entry.clone();
         missing_phase["phase"] = json!({"name":null,"current":null});
         assert!(entry_command(root, &missing_phase)
             .unwrap()
-            .starts_with("intent author prepare "));
+            .starts_with("intent prepare "));
 
         let mut failed = entry.clone();
         failed["evidence"] = json!([{"kind":"observation","current":true,"outcome":"failed"}]);

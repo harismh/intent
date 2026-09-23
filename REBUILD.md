@@ -6,20 +6,21 @@ Allium, review, work and Git boundaries. It is not a second requirements languag
 The rebuild starts from Git commit
 `ec6625e0894fa68d95a28b0a792014023d5b5922`; that commit is the historical prototype.
 
-## Ordinary workflow and authority
+## Evidence interface and authority
 
-The ordinary entry points are `intent init`, `intent status`, `intent run`,
-`intent query` and `intent complete`. They project the same core operations
+Routine work begins with `intent` (see the [user guide](USER_GUIDE.md)).
+The lower-level evidence commands are grouped under `intent advanced` as
+`init`, `status`, `run`, `query` and `complete`. They project the same core operations
 described below. Existing explicit `git-adopt` remains the publication boundary.
 Existing diagnostic commands remain available. Allium chooses its phases using
 the pinned upstream workflow; the harness records the facts and applies gates.
 
 ```text
-intent init --root DIR [--project FILE]
-intent status --root DIR [--input JSON_FILE]
-intent run --root DIR --input JSON_FILE
-intent query --root DIR --input JSON_FILE
-intent complete --root DIR --input JSON_FILE
+intent advanced init --root DIR [--project FILE]
+intent advanced status --root DIR [--input JSON_FILE]
+intent advanced run --root DIR --input JSON_FILE
+intent advanced query --root DIR --input JSON_FILE
+intent advanced complete --root DIR --input JSON_FILE
 ```
 
 These entry points derive `DIR/intent-records` and invoke the corresponding core
@@ -44,7 +45,7 @@ The service/runtime authority inventory remains the root integration's companion
 to this bounded module inventory. Markdown wire examples are interface guidance;
 retained historical reports do not override these behavioral sources.
 
-After `intent init`, `intent-records` is also the authority for the existing
+After `intent advanced init`, `intent-records` is also the authority for the existing
 review wire interface. Initialization imports an existing `review-governance.json`
 as a producer-owned immutable `governance_projection` record. `review-init` can
 create it afterward. `review-record` validates the existing wire and updates that
@@ -72,7 +73,7 @@ is a reference to that authority, never a second way to adopt.
 Low-level invocation:
 
 ```text
-intent core OP --store DIR --input JSON_FILE
+intent advanced core OP --store DIR --input JSON_FILE
 ```
 
 Input and output use UTF-8 JSON and snake_case. Unknown operation, unknown schema,

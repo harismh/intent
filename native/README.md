@@ -5,6 +5,10 @@ workflow and Git interfaces described by the root specifications. `bin/intent` a
 selected native executable are the sole supported harness entry points under the
 [current runtime contract](../specs/harness/rust-only-promotion.allium). The earlier
 native-default migration observations remain historical in `reports/rust-migration`.
+`intent` is the routine Allium-first workflow; `intent advanced` groups
+workspace/discovery, evidence/governance, Allium/context, agent-loop, Git-adoption
+and local-work interfaces. The [user guide](../USER_GUIDE.md) starts from the
+daily workflow, while this file covers the Rust runtime.
 
 The parser dependency is the unchanged official `allium-parser` crate. Its source
 is captured at the revision in `../allium-tools.lock.json`; `build.rs` checks the
@@ -16,6 +20,8 @@ From the repository root:
 ```sh
 sh scripts/setup_native.sh
 bin/intent --version
+bin/intent --help
+bin/intent advanced --help
 ```
 
 The setup script installs the harness and official Allium CLI for the Rust host target,

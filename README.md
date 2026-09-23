@@ -8,15 +8,32 @@ The service preserves its AST in a generated graph, tracks multiple implementati
 and records accepted revisions in Git. There is no second behavioral DSL or expression runtime.
 
 [The user's guide](USER_GUIDE.md) covers common commands and day-to-day agentic workflows.
-[Rebuild release notes](RELEASE_NOTES.md) describe the evidence core, migration, fixes, and validation.
+[The documentation map](docs/README.md) separates daily use, interface references and retained history.
+[The changelog](RELEASE_NOTES.md) records the current CLI and earlier Rust milestones.
 [The Allium-first design rule](design/ALLIUM_FIRST.md) guides future harness changes and keeps semantic loop ownership with Allium.
-The [Allium-first authoring path](design/authoring/README.md) makes specification editing and test-design review the primary engineer experience. `intent author` maintains supporting configuration and records through the existing evidence and Git interfaces, prepares scoped handoffs to the pinned Allium skill, and derives workflow status from existing authorities.
+The [Allium-first authoring path](design/authoring/README.md) makes specification editing and test-design review the primary engineer experience. `intent` maintains supporting configuration and records through the existing evidence and Git interfaces, prepares scoped handoffs to the pinned Allium skill, and derives workflow status from existing authorities.
 
-`intent author` is the routine CLI. Lower-level host, graph, evidence and Git
+Routine actions are top-level commands. Lower-level host, graph, evidence and Git
 operations live under `intent advanced COMMAND`; run `intent advanced --help` to
-see those groups. Existing direct forms such as `intent loop-prepare` and
-`intent git-adopt` remain compatibility aliases during migration, with the same
-arguments, output and exit codes. New usage should use `author` or `advanced`.
+see those groups.
+
+The CLI's starting sequence is:
+
+```sh
+bin/intent setup --root DIR
+bin/intent status --root DIR
+bin/intent prepare --root DIR --goal GOAL
+```
+
+Run `bin/intent --help` for routine actions and
+`bin/intent advanced --help` for the grouped lower-level interfaces. For a new
+workspace, run `bin/intent advanced workspace-init --root DIR --namespace NAME`,
+then edit its `specs/main.allium` before `setup`.
+
+The `advanced --help` groups are **Workspace and discovery**, **Evidence and
+governance**, **Allium and context**, **Agent loop**, **Git adoption**, and
+**Local work**. The [advanced CLI reference](docs/CLI_REFERENCE.md)
+uses those same groups and lists their commands.
 
 [The specification](SPEC.md) is a generated view of the [canonical Allium service](specs/harness/service.allium). The [authority inventory](AUTHORITY.md) identifies behavioral owners and interfaces. The [rebuilt evidence core](REBUILD.md) adds durable findings, purpose-specific tasks, deterministic recording and shared currentness; its behavior is in [core.allium](specs/harness/rebuild/core.allium). [Allium integration](ALLIUM_SPEC.md)
 and [graph interfaces](GRAPH_SPEC.md) describe its implementation boundaries.
@@ -89,26 +106,33 @@ Other Allium files describe invoice creation/issuance and an independent telemet
 
 ## Explore or start a workspace
 
-The routine path follows one loop. Test design is reviewed before implementation;
-an assessment can send the behavior back for revision.
+Start from a goal or existing code and describe intended behavior in Allium.
+Intent selects scope, prepares the pinned skill handoff, retains observations
+and reviews, and makes adoption explicit.
 
 ```mermaid
 flowchart LR
-    describe["Describe behavior"] --> context["Select context"]
-    context -->|"review tests"| implement["Implement"]
-    implement --> observe["Observe"]
-    observe --> review["Review result"]
-    review --> assess["Assess"]
-    assess -->|"ready"| adopt["Adopt"]
-    assess -->|"revise"| describe
+    setup["intent setup"] --> status["intent status"]
+    status --> select["intent select / alternatives / choose"]
+    select --> prepare["intent prepare"]
+    prepare --> review["intent tests / review"]
+    review --> run["intent run"]
+    run --> status
+    status -->|"revise scope"| select
+    status -->|"revise tests"| review
+    status -->|"ready"| accept["intent accept"]
 ```
+
+The pinned Allium skill checks semantic convergence inside the handoff. Test
+design is reviewed before implementation, and Git adoption remains a separate
+decision.
 
 For ordinary work, begin with existing Allium files:
 
 ```sh
-bin/intent author setup --root /path/to/project
-bin/intent author status --root /path/to/project
-bin/intent author prepare --root /path/to/project --goal "Implement invoice totals"
+bin/intent setup --root /path/to/project
+bin/intent status --root /path/to/project
+bin/intent prepare --root /path/to/project --goal GOAL
 ```
 
 Setup asks for concrete scope or execution configuration when it is needed. The
@@ -133,7 +157,7 @@ The upstream Allium skills and phase schemas are pinned separately from the CLI 
 unchanged. For exact host control, `advanced loop-prepare` emits a scoped request;
 `advanced loop-checkpoint`, `advanced loop-ingest` and `advanced loop-check`
 bind its native ledger, trace and witness to current source and target revisions.
-[Follow the host contract](WORKFLOW_SPEC.md) to run this flow. `author prepare`
+[Follow the host contract](WORKFLOW_SPEC.md) to run this flow. `prepare`
 prepares the routine handoff; `advanced work-launch` provides the optional local
 Codex execution path.
 An optional `advanced git-init --require-loop` policy makes retained current
@@ -144,8 +168,8 @@ separate states.
 
 The harness requires its Rust executable, Git and the pinned Allium Tools 3.6.1 CLI.
 Building requires a current Rust/Cargo toolchain and cached dependencies or download access.
-Installation and normal harness use need no Python. The optional billing target checks and
-demo require Python 3.11+ and Node.js 18+; contributor conformance tests also use Python.
+Installation and normal harness use need no Python. The optional billing target checks
+require Python 3.11+ and Node.js 18+; contributor conformance tests also use Python.
 Discovery, graph, test and Git commands need no model or API key.
 Running upstream semantic phases requires an agent host.
 
@@ -231,21 +255,20 @@ when every implementation test passes. Implementation-only changes can retain th
 ```sh
 bin/intent advanced verify --project examples/billing/project.json --manifest examples/billing/targets.json --output /tmp/billing-evidence.json
 bin/intent advanced check --project examples/billing/project.json --manifest examples/billing/targets.json --evidence /tmp/billing-evidence.json
-# Choose a fresh directory; existing reports are preserved.
-bin/intent advanced demo --output /tmp/intent-allium-demo
 ```
 
 The native rebuild tests run with `cargo test --locked --manifest-path native/Cargo.toml`.
 The independently reviewed [regression runner](reports/rebuild/test-design/run_legacy.py)
-preserves all 205 original counterexamples against a narrow Git-pinned input inventory.
-Use the command in the [user guide](USER_GUIDE.md#check-changes-to-the-harness-itself).
-Python is contributor tooling for those tests; the installed product and setup remain Rust-only.
+preserves 205 original counterexamples against a narrow Git-pinned input inventory.
+Its frozen CLI expectations predate the current command split, so use the native
+suite for current conformance. Python remains contributor tooling; the installed
+product and setup are Rust-only.
 Older conformance manifests retain their original scope and document hashes as historical evidence.
 
 The [migration report](reports/rust-migration/README.md) retains the reviewed baseline,
 staged native conformance and independent review. Its 102 cases include all 93 original
 service cases unchanged. The [conformance matrix](reports/conformance.md) maps the original
-service requirements to executable checks. The [executed Rust demo](reports/rust-migration/demo-native-final/REPORT.md) detects an injected JavaScript defect,
+service requirements to executable checks. The [historical Rust trial](reports/rust-migration/demo-native-final/REPORT.md) detects an injected JavaScript defect,
 passes 22 target checks after removing it, blocks old tests after a spec change, and completes
 review/adoption and policy revision in a fictional temporary Git repository. Its exported
 Git bundle retains accepted history. It does not initialize an accepted ref in this repository.

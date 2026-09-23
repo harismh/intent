@@ -7,9 +7,9 @@ Allium declarations to independent Python and JavaScript implementations.
 From the repository root:
 
 ```sh
-bin/intent discover --root examples/billing
-bin/intent workspace-view --root examples/billing --by context
-bin/intent workspace-graph --root examples/billing --output /tmp/billing-workspace.json
+bin/intent advanced discover --root examples/billing
+bin/intent advanced workspace-view --root examples/billing --by context
+bin/intent advanced workspace-graph --root examples/billing --output /tmp/billing-workspace.json
 ```
 
 The map, folder names and ADRs aid navigation. Behavior lives in Allium; Git adoption records

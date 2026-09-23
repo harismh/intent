@@ -1,6 +1,7 @@
 # Allium workspace conventions and discovery
 
-Service profile 0.7. Normative requirements are in [SPEC.md](SPEC.md).
+Workspace interface profile 0.7 within the Rust harness 0.8. Normative requirements
+are in [SPEC.md](SPEC.md).
 
 ## Purpose
 
@@ -12,6 +13,7 @@ readiness, acceptance, or implementation correctness.
 ## Recommended layout
 
 ```text
+README.md                       # First edit and routine workflow
 project.json                    # Entry points, stable IDs, catalog references
 targets.json                    # Reviewed target bindings and coverage
 allium-workspace.json            # Optional discovery overrides
@@ -119,15 +121,17 @@ the export and its context freshness while leaving behavioral hashes unchanged.
 ## Commands
 
 ```sh
-bin/intent workspace-init --root /tmp/new-allium-project --namespace commerce
-bin/intent discover --root examples/billing
-bin/intent workspace-view --root examples/billing --by lifecycle
-bin/intent workspace-graph --root examples/billing --output /tmp/workspace-graph.json
-bin/intent context --graph /tmp/workspace-graph.json --focus billing.issue --purpose implementation
+bin/intent advanced workspace-init --root /tmp/new-allium-project --namespace commerce
+bin/intent advanced discover --root examples/billing
+bin/intent advanced workspace-view --root examples/billing --by lifecycle
+bin/intent advanced workspace-graph --root examples/billing --output /tmp/workspace-graph.json
+bin/intent advanced context --graph /tmp/workspace-graph.json --focus billing.issue --purpose implementation
 ```
 
-Scaffolding requires a new or empty directory. It writes reading guides, an Allium open
-question, a project manifest and ignore rules. It invents no domain behavior or passing tests.
+Scaffolding requires a new or empty directory. It writes a root README with the first
+edit and `author` commands, reading guides, an Allium open question, a project
+manifest and ignore rules. Replace `specs/main.allium`'s question with concrete
+behavior before running `intent setup`. It invents no domain behavior or passing tests.
 
 The [billing example](examples/billing/README.md) demonstrates the convention with four
 canonical Allium files, two implementations, a runtime reading path and a linked decision.

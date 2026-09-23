@@ -1,4 +1,4 @@
-//! The everyday authoring surface and lower-level compatibility boundary.
+//! The top-level routine surface and grouped lower-level boundary.
 mod authoring_support;
 
 use authoring_support::Fixture;
@@ -29,20 +29,16 @@ fn help_points_to_one_everyday_surface_and_a_grouped_advanced_interface() {
         top,
         String::from_utf8(invoke(&fixture, &["-h"]).stdout).unwrap()
     );
-    assert!(top.contains("Usage:\n  intent author ACTION"));
-    assert!(top.contains("intent author prepare --root DIR --goal"));
+    assert!(top.contains("Usage:\n  intent ACTION"));
+    assert!(top.contains("intent prepare --root DIR --goal"));
     assert!(top.contains("intent advanced COMMAND"));
-    assert!(top.contains("compatibility aliases"));
+    assert!(!top.contains("compatibility alias"));
     assert!(!top.contains("Advanced commands:"));
 
-    let author = invoke(&fixture, &["author", "--help"]);
-    assert!(author.status.success());
-    let author = String::from_utf8(author.stdout).unwrap();
-    assert_eq!(
-        author,
-        String::from_utf8(invoke(&fixture, &["author", "-h"]).stdout).unwrap()
-    );
-    assert!(author.contains("Usage: intent author ACTION [options]"));
+    let routine = invoke(&fixture, &["setup", "--help"]);
+    assert!(routine.status.success());
+    let routine = String::from_utf8(routine.stdout).unwrap();
+    assert!(routine.contains("Usage: intent ACTION [options]"));
     for action in [
         "setup",
         "alternatives",
@@ -55,15 +51,15 @@ fn help_points_to_one_everyday_surface_and_a_grouped_advanced_interface() {
         "accept",
     ] {
         assert!(
-            author
+            routine
                 .lines()
                 .any(|line| line.trim_start().starts_with(&format!("{action} "))),
             "missing {action}"
         );
     }
-    assert!(author.contains("--root DIR"));
-    assert!(author.contains("--json"));
-    assert!(author.contains("--output FILE"));
+    assert!(routine.contains("--root DIR"));
+    assert!(routine.contains("--json"));
+    assert!(routine.contains("--output FILE"));
 
     let advanced = invoke(&fixture, &["advanced", "--help"]);
     assert!(advanced.status.success());
@@ -81,37 +77,65 @@ fn help_points_to_one_everyday_surface_and_a_grouped_advanced_interface() {
     assert!(advanced.contains("Local work:"));
     assert!(advanced.contains("loop-prepare"));
     assert!(advanced.contains("git-adopt"));
-    for view in [&top, &author, &advanced] {
+    assert!(!advanced.contains("demo"));
+    let docs = include_str!("../../docs/README.md");
+    let guide = include_str!("../../docs/CLI_REFERENCE.md");
+    for group in [
+        "Workspace and discovery",
+        "Evidence and governance",
+        "Allium and context",
+        "Agent loop",
+        "Git adoption",
+        "Local work",
+    ] {
+        assert!(docs.contains(group), "documentation map is missing {group}");
+        let row = guide.lines().find(|line| line.starts_with(&format!("| {group} |")))
+            .unwrap_or_else(|| panic!("user guide is missing {group}"));
+        let commands = advanced.split(&format!("{group}:\n")).nth(1).unwrap();
+        for command in commands.lines().take_while(|line| line.starts_with("  "))
+            .flat_map(|line| line.trim().split(", ")) {
+            assert!(row.contains(&format!("`{command}`")),
+                "user guide is missing {command} in {group}");
+        }
+    }
+    for view in [&top, &routine, &advanced] {
         assert!(view.lines().all(|line| line.chars().count() <= 88));
     }
 }
 
 #[test]
-fn advanced_namespace_and_direct_compatibility_alias_share_the_same_result() {
-    let fixture = Fixture::new("cli-compat");
+fn retired_demo_is_not_a_command() {
+    let fixture = Fixture::new("cli-no-demo");
+    for args in [&["advanced", "demo"][..], &["demo"][..]] {
+        let result = invoke(&fixture, args);
+        assert_eq!(result.status.code(), Some(2));
+        assert!(String::from_utf8_lossy(&result.stderr).contains("Unknown command"));
+    }
+}
+
+#[test]
+fn advanced_namespace_owns_lower_level_commands() {
+    let fixture = Fixture::new("cli-boundary");
     let root = fixture.root.to_str().unwrap();
-    let direct = invoke(&fixture, &["discover", "--root", root]);
     let advanced = invoke(&fixture, &["advanced", "discover", "--root", root]);
     assert!(
-        direct.status.success(),
+        advanced.status.success(),
         "{}",
-        String::from_utf8_lossy(&direct.stderr)
+        String::from_utf8_lossy(&advanced.stderr)
     );
-    assert_eq!(direct.status.code(), advanced.status.code());
-    assert_eq!(direct.stdout, advanced.stdout);
-    assert_eq!(direct.stderr, advanced.stderr);
-
-    let direct_error = invoke(&fixture, &["discover", "--root", root, "--unknown", "x"]);
+    let direct = invoke(&fixture, &["discover", "--root", root]);
+    assert_eq!(direct.status.code(), Some(2));
+    assert!(String::from_utf8_lossy(&direct.stderr).contains("Unknown command: discover"));
     let advanced_error = invoke(
         &fixture,
         &["advanced", "discover", "--root", root, "--unknown", "x"],
     );
-    assert_eq!(direct_error.status.code(), Some(2));
-    assert_eq!(direct_error.status.code(), advanced_error.status.code());
-    assert_eq!(direct_error.stdout, advanced_error.stdout);
-    assert_eq!(direct_error.stderr, advanced_error.stderr);
-
-    let author = invoke(&fixture, &["advanced", "author", "status", "--root", root]);
-    assert_eq!(author.status.code(), Some(2));
-    assert!(String::from_utf8_lossy(&author.stderr).contains("intent author"));
+    assert_eq!(advanced_error.status.code(), Some(2));
+    for args in [&["author", "status", "--root", root][..],
+                 &["author", "--help"][..],
+                 &["advanced", "author", "--help"][..],
+                 &["advanced", "author", "status", "--root", root][..]] {
+        let rejected = invoke(&fixture, args);
+        assert_eq!(rejected.status.code(), Some(2));
+    }
 }

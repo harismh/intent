@@ -496,7 +496,7 @@ fn source_relocation_cannot_replace_an_admitted_non_identity_record_at_its_opera
         .map(std::path::PathBuf::from)
         .unwrap_or_else(|| std::path::PathBuf::from(env!("CARGO_BIN_EXE_intent")));
     let record = std::process::Command::new(binary)
-        .args(["core", "record", "--store"])
+        .args(["advanced", "core", "record", "--store"])
         .arg(f.root.join("intent-records"))
         .arg("--input")
         .arg(f.root.join(".boundary-core-request.json"))

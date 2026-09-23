@@ -111,7 +111,7 @@ fn selected_behavior_without_a_target_points_to_target_setup() {
     ]);
     let status = f.success("status", &[]);
     assert!(status["next_action"].as_str().unwrap().contains("Configure an implementation target"));
-    assert_eq!(status["details"]["workflow"]["activity"], "in_progress");
+    assert_eq!(status["details"]["workflow"]["activity"], "needs_target");
 }
 
 fn questions(a: &str, b: &str, c: Option<&str>) -> String {
