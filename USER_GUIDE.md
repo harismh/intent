@@ -93,6 +93,9 @@ scope; use repeated `--spec path/to/file.allium` to choose an explicit initial
 scope. An ambiguous project, source name or target produces concrete choices.
 The first executable target needs an explicit command, artifacts and adapter;
 setup does not guess or run a command. Once configured, reuse it on later changes.
+If no Allium source exists yet, `author status` asks you to author one and name it
+with `--spec PATH`; it does not print a setup command that would fail. A source-only
+setup says that target evidence is still pending.
 When reconfiguring an existing target, supply its complete `--artifact` list; omit
 that option to retain the current declaration.
 
@@ -107,16 +110,39 @@ evidence or claim completion. The skill routes
 elicitation, distillation, tending, propagation, weeding and witnessing; these
 remain skill phases rather than separate author commands.
 
+Use `--output FILE` to save the handoff. The result names the pinned skill, saved
+request path and host action; pass that file to the agent host. For elicitation,
+ground the Allium behavior in a source boundary, one input and expected result,
+the native test that observes it, and any unresolved meaning. These are prompts
+for the Allium skill and independent reviewer, not a second specification format.
+
 `author status` includes a derived workflow view for each candidate and target.
 It reports the current phase and run, whether current test review and phase
 evidence permit implementation, adoption state, retained evidence, blockers and
 next action from existing authorities. When the next operation can be determined
 without guessing a human decision or missing input, status also prints a copyable
 command and returns it as `details.next_command`; otherwise that field is null.
+It shows retained Allium phase summaries and exact result references separately
+for each target. A submitted phase record remains an observation, not proof that
+an agent ran the skill or that an implementation was adopted.
+
+Commands captured through `advanced core run` with the generic `exit_status`
+adapter appear separately as raw observations when tied to an authored behavior.
+They can help diagnose a target whose test framework has no mapped adapter, but
+their process success supplies no native case coverage and cannot satisfy the
+routine reviewed-test gate. Supply `advanced core run` with explicit `argv`,
+`cwd`, `timeout_ms`, `adapter: "exit_status"`, the candidate ID from status,
+and the source/test files to pin as inputs. Status shows the resulting target and
+record under `workflow.raw_observations` without inventing a coverage mapping.
+
 “Evidence ready” also requires a current
 passing test observation; review approval alone is not enough. An unconfigured
 workspace has no entries and points to setup. A recorded unsuccessful phase is
 shown as evidence, while malformed or invalid requests remain invocation errors.
+The headline distinguishes `needs-source`, `needs-setup`, `needs-selection`,
+`needs-target`, and `needs-evidence` from current evidence ready for assessment.
+Read the per-target blockers for the missing review, phase, or observation; none
+of these states implies adoption.
 
 A useful agent request is:
 

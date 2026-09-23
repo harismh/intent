@@ -42,14 +42,15 @@ The stable JSON envelope is:
 {
   "schema": "intent-authoring-result/1",
   "action": "status",
-  "state": "ready",
+  "state": "needs-choice",
   "summary": "Invoice total policy is awaiting a choice.",
   "next_action": "Choose one of the two invoice total policies.",
   "details": {}
 }
 ```
 
-`state` is `ready`, `needs-choice`, `needs-review`, `blocked`, `recorded`, `passed`,
+`state` is `ready`, `needs-source`, `needs-setup`, `needs-selection`, `needs-target`,
+`needs-evidence`, `needs-choice`, `needs-review`, `blocked`, `recorded`, `passed`,
 `failed` or `adopted`; `next_action` is a string or null. Extra diagnostic fields
 are allowed. Status adds `details.next_command`, a shell-quoted runnable command
 when the next operation can be determined without supplying a human judgment or
@@ -255,6 +256,9 @@ letters/digits separated by single hyphens. A blank goal is invalid input; an
 invalid slug returns a blocked result. The result identifies the pinned skill
 entry point and scope, and
 may include the sealed native loop request when a project scope is available.
+With `--output FILE`, it also gives the agent host that request path and a concrete
+host action. An `elicit` handoff asks for a source behavior, observable example,
+native test and unresolved meaning using Allium's existing skill.
 This command does not invoke the skill or an agent, execute a target, record phase
 evidence, or claim that work is done. A host follows the request using the pinned
 Allium skill, which owns elicitation, distillation, tending, propagation, weeding
@@ -267,6 +271,7 @@ does not resolve open decisions or grant review, acceptance or adoption authorit
 {
   "activity": "in_progress",
   "evidence": [],
+  "raw_observations": [],
   "blockers": [],
   "next_action": "...",
   "next_command": null,
@@ -275,9 +280,10 @@ does not resolve open decisions or grant review, acceptance or adoption authorit
     "candidate": {"id": "...", "selector": "path.allium#Contract:Name", "name": "Name"},
     "target": "unit-tests",
     "selected": true,
-    "phase": {"name": "implementation", "mode": "...", "run_id": "...", "current": true, "tick": 1},
+    "phase": {"name": "weed", "mode": "spec-first", "run_id": "...", "current": true, "tick": 1},
+    "phases": [{"phase": "propagate", "target": "unit-tests", "record": {"id": "...", "revision": "..."}, "result": {"digest": "..."}, "current": true}],
     "gates": {"implementation": "blocked", "adoption": "not_accepted"},
-    "evidence": [{"kind": "phase", "phase": "implementation", "record": "...", "current": true}],
+    "evidence": [{"kind": "phase", "phase": "propagate", "record": "...", "current": true}],
     "blockers": [],
     "next_action": "...",
     "next_command": null
@@ -290,7 +296,7 @@ none is configured) from current choices, review/test evidence, workflow records
 and Git acceptance state. Entry activity is `alternative`, `needs_target`,
 `evidence_ready`, `awaiting_observation` or `in_progress`; top-level activity is
 `not_configured`, `no_candidates`, `needs_choice`, `evidence_ready`,
-`awaiting_observation` or `in_progress`. `evidence_ready` requires a selected
+`awaiting_observation`, `needs_target` or `in_progress`. `evidence_ready` requires a selected
 candidate, configured target, approved current review, current passing test
 observation and no stale applicable phase evidence. `awaiting_observation` means
 the implementation gate permits work but current passing test evidence is missing,
@@ -303,7 +309,14 @@ selected candidate/target has a current approved test review and non-stale phase
 evidence that permit implementation; it does not claim passing execution. Gate values are
 `blocked`/`permitted` for implementation and `not_accepted`/`accepted` for
 adoption. Missing phase details
-are null; phase/evidence currentness is derived from the retained inputs. A
+are null; `phases` lists the latest retained typed result reference for each
+Allium phase in the target's active recorded run, including its summary, counts
+or verdict. Older runs remain in the canonical record history. This is
+provenance, not a second semantic decision. Phase/evidence currentness is derived
+from the retained inputs. `raw_observations` lists explicit `exit_status` core runs tied to a visible
+candidate, including their target, outcome and captured-input currentness. They
+have `coverage: "unverified"` and never fill a mapped case, review or adoption
+gate. A configured `author run` continues to use its native mapped adapter. A
 recorded unsuccessful phase or test outcome appears as evidence of that outcome
 and remains distinct from an invocation error such as invalid arguments or an
 invalid request. Status remains a successful read-only inspection when unresolved

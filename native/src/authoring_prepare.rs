@@ -4,6 +4,13 @@ use crate::{workflow, workspace, Result};
 use serde_json::{json, Value};
 use std::path::Path;
 
+const ELICITATION_FOCUS: [&str; 4] = [
+    "Name the source behavior and its actual target boundary.",
+    "Give one concrete input and expected result independent of the current implementation.",
+    "Identify the corresponding native test or the test still to write.",
+    "Record any unresolved meaning as an Allium question for review.",
+];
+
 fn result(state: &str, summary: &str, next: &str, details: Value) -> Value {
     json!({"schema":"intent-authoring-result/1", "action":"prepare", "state":state,
         "summary":summary, "next_action":next, "details":details})
@@ -79,8 +86,10 @@ pub(crate) fn prepare(
             "handoff":{
                 "root":root, "goal":goal, "slug":slug, "phase":"elicit",
                 "entrypoint":entrypoint,
+                "elicitation_focus":ELICITATION_FOCUS,
                 "host_contract":[
                     "Run the pinned upstream Allium skill in this workspace, beginning with elicit.",
+                    "Elicit one observable example: source behavior, input and expected result, an existing or intended native test, and any unresolved semantics. Keep these as Allium and review inputs, not a second harness specification.",
                     "Discover and discuss the intended graph and target manifest with the user; do not invent declarations or runner bindings.",
                     "After the user has authored and selected an Allium scope, prepare again with its canonical focus and target IDs.",
                     "This result grants no adoption, merge, or deployment authority."
@@ -130,7 +139,7 @@ pub(crate) fn prepare(
         }
     };
     let blocked = request["status"] == "blocked";
-    let details = json!({"phase":phase,"focus":focus,"targets":targets,"workflow":pin,
+    let mut details = json!({"phase":phase,"focus":focus,"targets":targets,"workflow":pin,
     "entrypoint":entrypoint,"request":request,
     "handoff":{"root":root,"goal":goal,"slug":slug,"phase":phase,"entrypoint":entrypoint,
         "host_contract":[
@@ -139,6 +148,9 @@ pub(crate) fn prepare(
             "Read the prepared context and relevant source and evidence before acting.",
             "Readiness grants no adoption, merge, or deployment authority."
         ]}});
+    if phase == "elicit" {
+        details["handoff"]["elicitation_focus"] = json!(ELICITATION_FOCUS);
+    }
     if blocked {
         Ok(result(
             "blocked",

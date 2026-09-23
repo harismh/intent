@@ -1,11 +1,11 @@
 //! Read-only workflow projection layered onto the established author status.
 //! Choices, reviews, observations and acceptance remain owned by their existing authorities.
 use crate::{
-    core::{self, store::Store, RecordData},
+    core::{self, store::Store, RecordData}, workspace,
     Result,
 };
 use serde_json::{json, Value};
-use std::path::Path;
+use std::{collections::{BTreeMap, BTreeSet}, path::Path};
 
 fn text(value: &Value) -> &str {
     value.as_str().unwrap_or("")
@@ -81,16 +81,50 @@ pub(crate) fn augment(
     target_filter: Option<&str>,
 ) -> Result<()> {
     if !root.join("intent-records/HEAD").is_file() {
-        let command = format!(
+        let discovery = workspace::discover(root, None, None)?;
+        let source_files = if discovery["project"].is_string() {
+            arr(&discovery["entry_files"])
+        } else {
+            arr(&discovery["project_draft"]["files"])
+        };
+        let ambiguity = arr(&discovery["warnings"])
+            .iter()
+            .find_map(|warning| {
+                match text(&warning["code"]) {
+                    "project-selection-required" => Some("project"),
+                    "target-selection-required" => Some("manifest"),
+                    _ => None,
+                }
+            });
+        let can_setup = !source_files.is_empty() && ambiguity.is_none();
+        let command = can_setup.then(|| format!(
             "intent author setup --root {}",
             shell_quote(&root.display().to_string())
-        );
+        ));
+        let next_action = if ambiguity == Some("project") {
+            "Choose the intended project with author setup --project PATH."
+        } else if ambiguity == Some("manifest") {
+            "Choose the intended target manifest with author setup --manifest PATH."
+        } else if can_setup {
+            "Run author setup to configure the discovered Allium sources."
+        } else {
+            "Author an Allium source, then run author setup --spec PATH."
+        };
         author_status["details"]["workflow"] = json!({
-            "activity":"not_configured", "entries":[], "evidence":[], "blockers":["Allium authoring is not configured."],
-            "next_action":"Run author setup to discover sources and configure a target when needed.",
+            "activity":"not_configured", "entries":[], "evidence":[], "raw_observations":[],
+            "blockers":["Allium authoring is not configured."],
+            "next_action":next_action,
             "next_command":command
         });
         author_status["details"]["next_command"] = json!(command);
+        author_status["details"]["next_actions"] = json!([next_action]);
+        author_status["next_action"] = json!(next_action);
+        author_status["state"] = json!(if !source_files.is_empty() { "needs-setup" } else { "needs-source" });
+        author_status["summary"] = json!(if !source_files.is_empty() {
+            "Allium sources are discoverable; authoring setup is still needed."
+        } else {
+            "No ready Allium source is configured for authoring."
+        });
         return Ok(());
     }
 
@@ -101,10 +135,15 @@ pub(crate) fn augment(
     let accepted = &details["accepted"];
     let (targets, graph) = workspace_context(root)?;
     let authority = Store::load(&root.join("intent-records"))?;
-    let records = authority.records()?;
+    let mut sequenced = authority.records()?.into_iter()
+        .map(|record| Ok((authority.publication_sequence(&record.reference())?, record)))
+        .collect::<Result<Vec<_>>>()?;
+    sequenced.sort_by_key(|(sequence, _)| *sequence);
+    let records: Vec<_> = sequenced.into_iter().map(|(_, record)| record).collect();
     let mut entries = Vec::new();
     let mut top_evidence = Vec::new();
     let mut top_blockers = Vec::new();
+    let mut visible_candidates = BTreeSet::new();
 
     for choice in choices {
         let candidate_values = arr(&choice["candidates"]);
@@ -116,6 +155,22 @@ pub(crate) fn augment(
             }
             let selected = !choice["selected"].is_null()
                 && choice["selected"]["selector"] == candidate["selector"];
+            let candidate_id = graph["nodes"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .find(|node| {
+                    format!(
+                        "{}#{}",
+                        text(&node["source"]["file"]),
+                        text(&node["source"]["selector"])
+                    ) == text(&candidate["selector"])
+                })
+                .and_then(|node| node["id"].as_str())
+                .unwrap_or("");
+            if !candidate_id.is_empty() {
+                visible_candidates.insert(candidate_id.to_owned());
+            }
             let scoped_targets: Vec<String> = targets
                 .iter()
                 .filter(|target| target_filter.is_none_or(|filter| filter == target.as_str()))
@@ -131,19 +186,6 @@ pub(crate) fn augment(
             }
             for target in candidate_targets {
                 let target_matches = |value: &Value| value["target"].as_str() == target.as_deref();
-                let candidate_id = graph["nodes"]
-                    .as_array()
-                    .into_iter()
-                    .flatten()
-                    .find(|node| {
-                        format!(
-                            "{}#{}",
-                            text(&node["source"]["file"]),
-                            text(&node["source"]["selector"])
-                        ) == text(&candidate["selector"])
-                    })
-                    .and_then(|node| node["id"].as_str())
-                    .unwrap_or("");
                 let review = reviews.iter().find(|item| {
                     item["candidate"]["selector"] == candidate["selector"] && target_matches(item)
                 });
@@ -220,18 +262,45 @@ pub(crate) fn augment(
                                 && matches!(record.content.payload, RecordData::PhaseResult(_))
                         })
                     });
+                // Present each pinned upstream phase independently. The record body keeps
+                // Allium's typed result; this view only projects provenance and a few
+                // navigational fields, without reinterpreting its semantic verdict.
+                let mut phases = Vec::new();
+                let active_run = phase_record.and_then(|record| {
+                    if let RecordData::PhaseResult(data) = &record.content.payload {
+                        Some(data.run_id.as_str())
+                    } else {
+                        None
+                    }
+                });
+                for phase_name in ["distill", "tend", "propagate", "weed", "witness"] {
+                    let matching = |record: &&core::Record| {
+                        record.content.subject == candidate_id
+                            && matches!(&record.content.payload,
+                                RecordData::PhaseResult(data) if data.phase.name() == phase_name
+                                    && active_run == Some(data.run_id.as_str()))
+                    };
+                    let record = records.iter().rev()
+                        .find(|record| matching(record) && record.content.target.as_deref() == target.as_deref())
+                        .or_else(|| records.iter().rev().find(|record| matching(record) && record.content.target.is_none()));
+                    if let Some(record) = record {
+                        let RecordData::PhaseResult(data) = &record.content.payload else { unreachable!() };
+                        let native: Value = serde_json::from_slice(&authority.body(&data.result)?)?;
+                        let current = core::inputs_current(root, &record.content.inputs)?.is_empty();
+                        let item = json!({"kind":"phase","phase":phase_name,"run_id":data.run_id,
+                            "tick":data.tick,"target":record.content.target,"record":record.reference(),
+                            "current":current,"result":data.result,
+                            "summary":native["summary"],"obligations":native["obligations"],
+                            "verdict":native["verdict"]});
+                        phases.push(item.clone());
+                        evidence.push(item);
+                    }
+                }
                 let phase = if let Some(record) = phase_record {
                     let RecordData::PhaseResult(data) = &record.content.payload else {
                         unreachable!()
                     };
                     let current = core::inputs_current(root, &record.content.inputs)?.is_empty();
-                    evidence.push(json!({"kind":"phase","phase":data.phase.name(),"record":record.reference(),"current":current}));
-                    if !current {
-                        push_unique(
-                            &mut blockers,
-                            format!("{} phase evidence is stale.", data.phase.name()),
-                        );
-                    }
                     json!({"name":data.phase.name(),"mode":data.mode,"run_id":data.run_id,"current":current,"tick":data.tick})
                 } else {
                     json!({"name":null,"mode":null,"run_id":null,"current":null,"tick":null})
@@ -240,7 +309,13 @@ pub(crate) fn augment(
                     && arr(&accepted["selections"])
                         .iter()
                         .any(|s| s["candidate"]["selector"] == candidate["selector"]);
-                let phase_current = phase["current"].as_bool().unwrap_or(true);
+                for item in &phases {
+                    if item["current"] == false {
+                        push_unique(&mut blockers, format!("{} phase evidence is stale.", text(&item["phase"])));
+                    }
+                }
+                let phase_current = phases.iter().all(|item| item["current"] == true)
+                    && phase["current"].as_bool().unwrap_or(true);
                 let implementation_ready =
                     selected && target.is_some() && review_state == "approved" && phase_current;
                 let adoption_ready =
@@ -261,11 +336,11 @@ pub(crate) fn augment(
                     "Configure an implementation target with author setup."
                 } else if review_state != "approved" {
                     "Prepare or independently review current tests for this candidate and target."
+                } else if !phase_current {
+                    "Refresh stale Allium phase evidence for this candidate and target."
                 } else if observation_current && observation_state == "passed" && accepted_candidate
                 {
                     "Inspect the accepted source and its retained evidence."
-                } else if observation_current && observation_state == "passed" && !phase_current {
-                    "Refresh stale implementation-phase evidence before considering acceptance."
                 } else if observation_current && observation_state == "passed" {
                     "Review the current evidence, commit the candidate, then explicitly accept it if ready."
                 } else if observation_current && observation_state == "failed" {
@@ -298,6 +373,7 @@ pub(crate) fn augment(
                     "activity":entry_activity,
                     "candidate":{"id":candidate_id,"selector":candidate["selector"],"name":candidate["name"]},
                     "target":target,"selected":selected,"phase":phase,
+                    "phases":phases,
                     "gates":{"implementation":implementation_gate,"adoption":adoption_gate},
                     "evidence":evidence,"blockers":blockers,"next_action":next_action,
                     "next_command":null
@@ -310,13 +386,39 @@ pub(crate) fn augment(
         }
     }
     let selected_entries: Vec<_> = entries.iter().filter(|e| e["selected"] == true).collect();
+    let mut raw_latest = BTreeMap::new();
+    for record in &records {
+        let RecordData::TestObservation(data) = &record.content.payload else { continue };
+        if data.adapter != core::Adapter::ExitStatus
+            || !visible_candidates.contains(&record.content.subject)
+            || target_filter.is_some_and(|target| record.content.target.as_deref() != Some(target))
+        {
+            continue;
+        }
+        let value = json!({
+            "kind":"raw_command", "subject":record.content.subject,
+            "target":record.content.target, "record":record.reference(),
+            "outcome":data.outcome, "captured_inputs_current":
+                core::inputs_current(root, &record.content.inputs)?.is_empty(),
+            "captured_input_count":record.content.inputs.len(),
+            "coverage":"unverified"
+        });
+        let key = (record.content.subject.clone(), record.content.target.clone());
+        let sequence = authority.publication_sequence(&record.reference())?;
+        if raw_latest.get(&key).is_none_or(|(previous, _): &(u64, Value)| sequence > *previous) {
+            raw_latest.insert(key, (sequence, value));
+        }
+    }
+    let raw_observations: Vec<_> = raw_latest.into_values().map(|(_, value)| value).collect();
     let activity = if entries.is_empty() {
         "no_candidates"
     } else if selected_entries.is_empty() {
         "needs_choice"
+    } else if selected_entries.iter().any(|e| e["activity"] == "needs_target") {
+        "needs_target"
     } else if selected_entries
         .iter()
-        .any(|e| e["activity"] == "evidence_ready")
+        .all(|e| e["activity"] == "evidence_ready")
     {
         "evidence_ready"
     } else if selected_entries
@@ -347,9 +449,19 @@ pub(crate) fn augment(
     };
     author_status["details"]["workflow"] = json!({
         "activity":activity,"entries":entries,"evidence":top_evidence,"blockers":top_blockers,"next_action":next_action,
-        "next_command":next_command
+        "next_command":next_command,"raw_observations":raw_observations
     });
     author_status["details"]["next_command"] = json!(next_command);
+    if author_status["state"] == "ready" {
+        let (state, summary) = match activity {
+            "no_candidates" => ("needs-selection", "Allium sources are configured; select a behavior to work on."),
+            "needs_target" => ("needs-target", "Allium behavior is selected; no implementation target is configured."),
+            "evidence_ready" => ("ready", "Current target evidence is ready for assessment; adoption remains explicit."),
+            _ => ("needs-evidence", "Allium behavior is configured; implementation evidence is still pending."),
+        };
+        author_status["state"] = json!(state);
+        author_status["summary"] = json!(summary);
+    }
     if direct_single && author_status["state"] != "blocked" {
         author_status["details"]["next_actions"] = json!([next_action]);
         author_status["next_action"] = json!(next_action);

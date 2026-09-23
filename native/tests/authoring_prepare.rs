@@ -94,6 +94,7 @@ fn stale_focus_is_reported_as_blocked_scope() {
 #[test]
 fn selected_scope_returns_pinned_propagation_request() {
     let f = Fixture::new("prepare-selected");
+    let output_path = f.root.join("propagation-handoff.json");
     let setup = f.author(
         "setup",
         &[
@@ -124,6 +125,8 @@ fn selected_scope_returns_pinned_propagation_request() {
             "propagate",
             "--focus",
             "specs/round_each.allium#Contract:RoundEachLine",
+            "--output",
+            output_path.to_str().unwrap(),
         ],
     );
     assert_eq!(value["state"], "ready", "{value}");
@@ -140,4 +143,8 @@ fn selected_scope_returns_pinned_propagation_request() {
         .as_str()
         .unwrap()
         .ends_with("skills/allium/SKILL.md"));
+    assert_eq!(value["details"]["handoff"]["request_file"], output_path.to_str().unwrap());
+    assert!(value["details"]["handoff"]["host_action"].as_str().unwrap()
+        .contains(output_path.to_str().unwrap()));
+    assert_eq!(serde_json::from_slice::<Value>(&std::fs::read(output_path).unwrap()).unwrap(), value);
 }

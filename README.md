@@ -29,6 +29,8 @@ describe discovery, agent handoffs and retained workflow observations.
 [Test-design review](TEST_REVIEW.md) describes the reviewed baseline before implementation.
 The [readiness and review trial](reports/test-review/README.md) retains independent reviews,
 counterexamples and red/green evidence.
+[The Allium-first two-target exercise](reports/allium-first-two-target/README.md) checks one
+behavior across Python and JavaScript and records the remaining semantic review boundary.
 
 The optional [requirements and review governance profile](REVIEW_GOVERNANCE.md) retains
 requirement revisions, scoped decisions, test baselines and review records. After

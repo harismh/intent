@@ -75,6 +75,7 @@ fn status(f: &Fixture) -> Value {
 fn unconfigured_status_has_actionable_workflow_guidance() {
     let f = Fixture::new("journey-unconfigured");
     let result = status(&f);
+    assert_eq!(result["state"], "needs-setup");
     assert_eq!(result["details"]["workflow"]["activity"], "not_configured");
     assert_eq!(result["details"]["workflow"]["entries"], json!([]));
     assert!(result["details"]["workflow"]["next_action"]
@@ -89,6 +90,200 @@ fn unconfigured_status_has_actionable_workflow_guidance() {
     let invoked = std::process::Command::new("sh").args(["-c", &expected]).current_dir(&f.root)
         .env("PATH", path).env("INTENT_HOME", Fixture::home()).output().unwrap();
     assert!(invoked.status.success(), "emitted setup command failed: {}", String::from_utf8_lossy(&invoked.stderr));
+}
+
+#[test]
+fn unconfigured_workspace_without_allium_source_does_not_emit_a_failing_command() {
+    use std::{fs, process::Command};
+    let root = std::env::temp_dir().join(format!("intent-no-allium-{}", std::process::id()));
+    fs::create_dir_all(&root).unwrap();
+    let output = Command::new(env!("CARGO_BIN_EXE_intent"))
+        .args(["author", "status", "--root", root.to_str().unwrap(), "--json"])
+        .env("INTENT_HOME", Fixture::home())
+        .output().unwrap();
+    assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+    let value: Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(value["state"], "needs-source");
+    assert!(value["details"]["next_command"].is_null());
+    assert!(value["details"]["workflow"]["next_command"].is_null());
+    assert!(value["next_action"].as_str().unwrap().contains("--spec PATH"));
+    fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
+fn source_setup_without_a_target_reports_what_is_ready() {
+    let f = Fixture::new("journey-needs-target");
+    let setup = f.success("setup", &[]);
+    assert_eq!(setup["details"]["targets"], json!([]));
+    assert!(setup["summary"].as_str().unwrap().contains("no implementation target"));
+    f.success("select", &[
+        "--source", EACH, "--by", "trial-agent", "--kind", "agent",
+        "--reason", "Exercise one declared behavior without inventing a target.",
+    ]);
+    let result = status(&f);
+    assert_eq!(result["state"], "needs-target");
+    assert_eq!(result["details"]["workflow"]["activity"], "needs_target");
+    assert!(result["summary"].as_str().unwrap().contains("no implementation target"));
+}
+
+#[test]
+fn elicitation_handoff_names_the_host_action_and_example_inputs() {
+    let f = Fixture::new("journey-elicit-handoff");
+    let path = f.root.join("allium-handoff.json");
+    let value = f.success("prepare", &[
+        "--goal", "Describe invoice rounding", "--phase", "elicit",
+        "--output", path.to_str().unwrap(),
+    ]);
+    assert_eq!(value["state"], "ready");
+    assert_eq!(value["details"]["handoff"]["request_file"], path.to_str().unwrap());
+    let action = value["details"]["handoff"]["host_action"].as_str().unwrap();
+    assert!(action.contains(path.to_str().unwrap()));
+    assert!(action.contains("skills/allium/SKILL.md"));
+    assert!(action.contains("has not run the skill"));
+    assert!(value["details"]["handoff"]["host_contract"].to_string().contains("expected result"));
+    assert_eq!(value["details"]["handoff"]["elicitation_focus"].as_array().unwrap().len(), 4);
+    assert_eq!(serde_json::from_slice::<Value>(&std::fs::read(path).unwrap()).unwrap(), value);
+    let human = f.author("prepare", &[
+        "--goal", "Describe invoice rounding", "--phase", "elicit",
+    ], false);
+    assert!(human.status.success());
+    let human = String::from_utf8_lossy(&human.stdout);
+    assert!(human.contains("Host action:"));
+    assert!(human.contains("Elicit: Give one concrete input and expected result"));
+}
+
+#[test]
+fn status_exposes_each_retained_allium_phase_without_treating_it_as_adoption() {
+    use std::{fs, process::Command};
+    let f = Fixture::new("journey-phase-evidence");
+    configure(&f, &["python"]);
+    f.success("select", &[
+        "--source", EACH, "--by", "trial-agent", "--kind", "agent",
+        "--reason", "Exercise native phase provenance for one target.",
+    ]);
+    let before = status(&f);
+    let subject = before["details"]["workflow"]["entries"][0]["candidate"]["id"]
+        .as_str().unwrap();
+    for (phase, value) in [
+        ("propagate", json!({"phase":"propagate", "obligations":{"total":0,"covered":0,"uncovered":0},
+            "uncovered_obligations":[],"generated_tests":[],"test_paths":[],"open_questions":[],
+            "summary":"0 obligations, 0 covered, 0 uncovered"})),
+        ("weed", json!({"phase":"weed","mode":"check","verdict":"clean",
+            "divergences":[],"open_questions":[],"artefacts":[],"summary":"Synthetic source-alignment record"})),
+    ] {
+        let result_path = f.root.join(format!("{phase}-result.json"));
+        fs::write(&result_path, serde_json::to_vec(&value).unwrap()).unwrap();
+        let request_path = f.root.join(format!("{phase}-request.json"));
+        let request = json!({"id":format!("trial-{phase}"),"run_id":"phase-projection-trial",
+            "goal":"Project native Allium records","mode":"spec-first","tick":1,
+            "phase":phase,"reason":"Inspect retained phase results","subject":subject,
+            "target":"python","result_path":result_path,"evidence":[]});
+        fs::write(&request_path, serde_json::to_vec(&request).unwrap()).unwrap();
+        let output = Command::new(env!("CARGO_BIN_EXE_intent"))
+            .args(["core", "phase", "--store", f.root.join("intent-records").to_str().unwrap(),
+                "--input", request_path.to_str().unwrap()])
+            .env("INTENT_HOME", Fixture::home()).output().unwrap();
+        assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+    }
+    let result = status(&f);
+    let entry = &result["details"]["workflow"]["entries"][0];
+    let phases = entry["phases"].as_array().unwrap();
+    assert_eq!(phases.len(), 2);
+    assert!(phases.iter().any(|item| item["phase"] == "propagate" &&
+        item["obligations"]["total"] == 0 && item["result"]["digest"].is_string()));
+    assert!(phases.iter().any(|item| item["phase"] == "weed" && item["verdict"] == "clean"));
+    assert!(phases.iter().all(|item| item["target"] == "python" && item["current"] == true));
+    assert_eq!(entry["gates"]["adoption"], "not_accepted");
+    let human = f.author("status", &[], false);
+    assert!(human.status.success());
+    let human = String::from_utf8_lossy(&human.stdout);
+    assert!(human.contains("Allium propagate / phase-projection-trial"));
+    assert!(human.contains("Allium weed / phase-projection-trial"));
+    fs::write(f.root.join("propagate-result.json"), "{}\n").unwrap();
+    let changed = status(&f);
+    let phases = changed["details"]["workflow"]["entries"][0]["phases"].as_array().unwrap();
+    assert!(phases.iter().any(|item| item["phase"] == "propagate" && item["current"] == false));
+    assert!(phases.iter().any(|item| item["phase"] == "weed" && item["current"] == true));
+}
+
+#[test]
+fn raw_exit_status_is_visible_but_cannot_fill_the_mapped_test_gate() {
+    use std::{fs, process::Command};
+    let f = Fixture::new("journey-raw-command");
+    f.success("setup", &[]);
+    f.success("select", &[
+        "--source", EACH, "--by", "trial-agent", "--kind", "agent",
+        "--reason", "Observe a native command without claiming case coverage.",
+    ]);
+    let before = status(&f);
+    let subject = before["details"]["workflow"]["entries"][0]["candidate"]["id"]
+        .as_str().unwrap();
+    let request_path = f.root.join("raw-request.json");
+    let request = json!({"id":"raw-native-probe","subject":subject,"target":"native-smoke",
+        "argv":["python3","-c","print('process ran')"],"cwd":f.root,
+        "timeout_ms":5000,"adapter":"exit_status",
+        "inputs":[{"kind":"test","key":"named-native-test",
+            "path":"implementations/test_round_each.py"}]});
+    fs::write(&request_path, serde_json::to_vec(&request).unwrap()).unwrap();
+    let output = Command::new(env!("CARGO_BIN_EXE_intent"))
+        .args(["core", "run", "--store", f.root.join("intent-records").to_str().unwrap(),
+            "--input", request_path.to_str().unwrap()])
+        .env("INTENT_HOME", Fixture::home()).output().unwrap();
+    assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+    let after = status(&f);
+    assert_eq!(after["state"], "needs-target");
+    let raw = &after["details"]["workflow"]["raw_observations"][0];
+    assert_eq!(raw["target"], "native-smoke");
+    assert_eq!(raw["outcome"], "succeeded");
+    assert_eq!(raw["coverage"], "unverified");
+    assert_eq!(raw["captured_inputs_current"], true);
+    assert_eq!(after["details"]["workflow"]["entries"][0]["gates"]["adoption"], "not_accepted");
+    let human = f.author("status", &[], false);
+    assert!(String::from_utf8_lossy(&human.stdout).contains("case coverage unverified"));
+}
+
+#[test]
+fn native_phase_results_stay_separate_for_two_targets_of_one_behavior() {
+    use std::{fs, process::Command};
+    let f = Fixture::new("journey-two-target-phases");
+    configure(&f, &["alpha"]);
+    configure(&f, &["beta"]);
+    f.success("select", &[
+        "--source", EACH, "--by", "trial-agent", "--kind", "agent",
+        "--reason", "Check independent target phase provenance.",
+    ]);
+    let before = status(&f);
+    let subject = before["details"]["workflow"]["entries"][0]["candidate"]["id"]
+        .as_str().unwrap();
+    for target in ["alpha", "beta"] {
+        let result_path = f.root.join(format!("{target}-weed.json"));
+        let result = json!({"phase":"weed","mode":"check","verdict":"clean",
+            "divergences":[],"open_questions":[],"artefacts":[],
+            "summary":format!("Reviewed {target} target")});
+        fs::write(&result_path, serde_json::to_vec(&result).unwrap()).unwrap();
+        let request_path = f.root.join(format!("{target}-request.json"));
+        let request = json!({"id":format!("weed-{target}"),"run_id":format!("run-{target}"),
+            "goal":"Inspect one behavior in two targets","mode":"spec-first","tick":1,
+            "phase":"weed","reason":"Retain each native verdict","subject":subject,
+            "target":target,"result_path":result_path,"evidence":[]});
+        fs::write(&request_path, serde_json::to_vec(&request).unwrap()).unwrap();
+        let output = Command::new(env!("CARGO_BIN_EXE_intent"))
+            .args(["core", "phase", "--store", f.root.join("intent-records").to_str().unwrap(),
+                "--input", request_path.to_str().unwrap()])
+            .env("INTENT_HOME", Fixture::home()).output().unwrap();
+        assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+    }
+    let after = status(&f);
+    let entries = after["details"]["workflow"]["entries"].as_array().unwrap();
+    assert_eq!(entries.len(), 2);
+    for target in ["alpha", "beta"] {
+        let entry = entries.iter().find(|entry| entry["target"] == target).unwrap();
+        let phases = entry["phases"].as_array().unwrap();
+        assert_eq!(phases.len(), 1);
+        assert_eq!(phases[0]["target"], target);
+        assert_eq!(phases[0]["summary"], format!("Reviewed {target} target"));
+        assert_eq!(entry["gates"]["adoption"], "not_accepted");
+    }
 }
 
 #[test]

@@ -44,7 +44,8 @@ Examples:
   intent author select --source specs/example.allium#Rule:Behavior
     --by NAME --kind human --reason TEXT
   intent author status --root DIR
-  intent author prepare --root DIR --goal "Implement invoice totals"
+  intent author prepare --root DIR --goal "Implement invoice totals" \
+    --output handoff.json
 
 Review actual tests before approving them. Choosing an interpretation and
 accepting a committed implementation are separate decisions.
@@ -928,13 +929,22 @@ fn setup(root: &Path, args: &Args) -> Result<(i32, Value)> {
     if review::load(root)?.is_none() {
         review::initialize(root)?;
     }
+    let configured_targets = a(&manifest["targets"]).len();
     Ok((
         0,
         result(
             "setup",
             "ready",
-            "Allium sources and target configuration are ready.",
-            Some("Select one authored behavior or relate competing alternatives; inspect author status for the next gate."),
+            if configured_targets == 0 {
+                "Allium sources are configured; no implementation target is configured."
+            } else {
+                "Allium sources and implementation targets are configured."
+            },
+            Some(if configured_targets == 0 {
+                "Select one authored behavior, then configure an implementation target before test review."
+            } else {
+                "Select one authored behavior or relate competing alternatives; inspect author status for the next gate."
+            }),
             json!({"project":project_name,"manifest":if a(&manifest["targets"]).is_empty(){Value::Null}else{json!(manifest_name)},"targets":a(&manifest["targets"]).iter().map(|t|t["id"].clone()).collect::<Vec<_>>(),"choices":[],"executed_commands":0}),
         ),
     ))
@@ -2214,9 +2224,13 @@ fn render(v: &Value) -> String {
             text.push_str(&format!("Phase: {phase}\n"));
         }
         if v["details"]["request"].is_object() {
-            text.push_str(
-                "Prepared scoped loop request; use --json or --output to pass it to the host.\n",
-            );
+            text.push_str("Prepared scoped loop request.\n");
+        }
+        if let Some(action) = v["details"]["handoff"]["host_action"].as_str() {
+            text.push_str(&format!("Host action: {action}\n"));
+        }
+        for cue in a(&v["details"]["handoff"]["elicitation_focus"]) {
+            text.push_str(&format!("Elicit: {}\n", s(cue)));
         }
         if let Some(diagnostic) = v["details"]["diagnostic"].as_str() {
             text.push_str(&format!("Preparation blocked: {diagnostic}\n"));
@@ -2278,12 +2292,27 @@ fn render(v: &Value) -> String {
             let target = entry["target"].as_str().unwrap_or("no target");
             let activity = s(&entry["activity"]);
             text.push_str(&format!("{candidate} / {target}: {activity}\n"));
+            for phase in a(&entry["phases"]) {
+                let meaning = phase["summary"].as_str()
+                    .or_else(|| phase["verdict"].as_str()).unwrap_or("recorded");
+                text.push_str(&format!(
+                    "  Allium {} / {}: {} (inputs {})\n",
+                    s(&phase["phase"]), s(&phase["run_id"]), meaning,
+                    if phase["current"] == true { "current" } else { "stale" }
+                ));
+            }
             if let Some(next) = entry["next_action"].as_str() {
                 text.push_str(&format!("  Next: {next}\n"));
             }
             if let Some(command) = entry["next_command"].as_str() {
                 text.push_str(&format!("  Command: {command}\n"));
             }
+        }
+        for raw in a(&v["details"]["workflow"]["raw_observations"]) {
+            text.push_str(&format!(
+                "Raw command / {}: {} (case coverage unverified)\n",
+                raw["target"].as_str().unwrap_or("unscoped"), s(&raw["outcome"])
+            ));
         }
         let accepted = &v["details"]["accepted"];
         if accepted["state"] == "accepted" {
@@ -2367,7 +2396,7 @@ pub fn execute(argv: &[String]) -> (i32, String, String) {
         } else {
             None
         };
-        let (code, value) = match args.action.as_str() {
+        let (code, mut value) = match args.action.as_str() {
             "setup" => setup(&root, &args),
             "select" => select(&root, &args),
             "alternatives" => alternatives(&root, &args),
@@ -2389,6 +2418,27 @@ pub fn execute(argv: &[String]) -> (i32, String, String) {
             _ => unreachable!(),
         }?;
         drop(lock);
+        if args.action == "prepare" && value["state"] == "ready" {
+            let entrypoint = s(&value["details"]["entrypoint"]).to_owned();
+            let phase = s(&value["details"]["phase"]).to_owned();
+            let request_file = args.get("output").map(|output| {
+                let path = Path::new(output);
+                if path.is_absolute() {
+                    path.to_path_buf()
+                } else {
+                    std::env::current_dir().unwrap_or_else(|_| root.clone()).join(path)
+                }
+            });
+            let request_step = request_file.as_ref().map_or_else(
+                || "save this JSON with --output FILE and give that file to the host".to_string(),
+                |path| format!("read the prepared request at {}", path.display()),
+            );
+            value["details"]["handoff"]["request_file"] = json!(request_file);
+            value["details"]["handoff"]["host_action"] = json!(format!(
+                "In {}, have the agent host read the pinned Allium skill at {entrypoint}, {request_step}, and begin {phase}. This preparation has not run the skill.",
+                root.display()
+            ));
+        }
         if let Some(output) = args.get("output") {
             write_json(Path::new(output), &value)?;
         }
