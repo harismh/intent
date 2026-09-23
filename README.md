@@ -9,6 +9,7 @@ and records accepted revisions in Git. There is no second behavioral DSL or expr
 
 [The user's guide](USER_GUIDE.md) covers common commands and day-to-day agentic workflows.
 [Rebuild release notes](RELEASE_NOTES.md) describe the evidence core, migration, fixes, and validation.
+[The Allium-first design rule](design/ALLIUM_FIRST.md) guides future harness changes and keeps semantic loop ownership with Allium.
 The [Allium-first authoring path](design/authoring/README.md) makes specification editing and test-design review the primary engineer experience. `intent author` maintains supporting configuration and records through the existing evidence and Git interfaces, prepares scoped handoffs to the pinned Allium skill, and derives workflow status from existing authorities.
 
 `intent author` is the routine CLI. Lower-level host, graph, evidence and Git

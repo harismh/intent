@@ -7,6 +7,8 @@ Service profile 0.7. Normative requirements are in [SPEC.md](SPEC.md).
 Allium owns elicitation, distillation, tending, propagation, drift checking, routing,
 decomposition, caps, its native ledger/trace and the independent witness. The harness supplies
 workspace discovery, scoped context, revision provenance, retained observations and Git adoption.
+[The Allium-first design rule](design/ALLIUM_FIRST.md) applies this ownership boundary to future
+commands, records, and integrations.
 
 The official CLI remains pinned to Tools 3.6.1. Separately, [allium-workflow.lock.json](allium-workflow.lock.json)
 pins the [JUXT Allium workflow](https://github.com/juxt/allium/tree/4870af97e4d742c66158e82a44fabec00d7a120a)
