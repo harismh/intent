@@ -1,5 +1,13 @@
 # Allium evidence-core rebuild
 
+## Authoring CLI migration — 23 September 2026
+
+`intent author` is the documented routine path. Lower-level workspace, graph,
+host, evidence, work and Git commands are grouped under `intent advanced`.
+Their former direct spellings remain quiet compatibility aliases with the same
+arguments, output, exit codes and effects. They are deprecated for a future
+breaking release; no command behavior or authority was moved in this step.
+
 ## In-progress Allium authoring checkpoint — 23 September 2026
 
 Adds `intent author` setup, alternatives, choice, test preparation, independent

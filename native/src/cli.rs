@@ -1456,11 +1456,32 @@ pub fn execute(argv: &[String]) -> (i32, String, String) {
     if argv.first().is_some_and(|arg| arg == "author") {
         return crate::authoring::execute(&argv[1..]);
     }
+    if argv.first().is_some_and(|arg| arg == "advanced") {
+        if argv.len() == 1
+            || argv[1..]
+                .iter()
+                .any(|arg| matches!(arg.as_str(), "--help" | "-h"))
+        {
+            return (0, "Advanced Intent commands (use: intent advanced COMMAND [flags]):\nWorkspace: workspace-init, discover, workspace-view, workspace-graph.\nEvidence: init, status, run, query, complete, core, authority, review-init, review-record, review-baseline, review-check.\nAllium and context: lower, allium-lower, module-check, module-graph, requirements, verify, check, plan, graph, graph-check, trace, context, context-read, context-check.\nAgent loop: loop-prepare, loop-read, loop-checkpoint, loop-ingest, loop-check.\nGit: git-init, git-show, git-propose, git-verify, git-review, git-adopt, git-graph.\nLocal work: work-create, work-show, work-status, work-launch, work-resume, work-cancel, work-hold, work-release, work-recover, work-candidate, work-complete.\nExample: demo.\nDirect command spellings remain compatibility aliases during migration. Use intent author for routine authoring.\n".to_string(), String::new());
+        }
+        if matches!(argv[1].as_str(), "author" | "advanced") {
+            let error = IntentError::new(
+                "invalid_input",
+                "Choose a lower-level command after advanced; use intent author for routine authoring",
+            );
+            return (
+                2,
+                String::new(),
+                util::pretty(&json!({"error": error.detail})),
+            );
+        }
+        return execute(&argv[1..]);
+    }
     if argv
         .iter()
         .any(|arg| matches!(arg.as_str(), "--help" | "-h"))
     {
-        return (0, "Allium-driven development with explicit evidence and Git adoption.\nEveryday: init, status, run, query, complete. Use --root DIR and --input JSON where needed.\nAuthority: authority --root DIR --check. Advanced records: core OP --store DIR --input JSON.\nAdvanced commands: authority, allium-lower, lower, module-check, module-graph, graph, graph-check, trace, context, context-read, context-check, workspace-init, discover, workspace-view, workspace-graph, loop-prepare, loop-read, loop-checkpoint, loop-ingest, loop-check, requirements, verify, check, plan, review-init, review-record, review-baseline, review-check, git-init, git-show, git-propose, git-verify, git-review, git-adopt, git-graph, work-create, work-show, work-status, work-launch, work-resume, work-cancel, work-hold, work-release, work-recover, work-candidate, work-complete, demo.\n".to_string(), String::new());
+        return (0, "Allium-driven development with explicit evidence and Git adoption.\nRoutine work: intent author {setup|alternatives|choose|tests|review|prepare|run|status|accept}. Use intent author --help for flags.\nLower-level interfaces: intent advanced COMMAND. Use intent advanced --help for the command groups.\nLegacy direct command spellings remain compatibility aliases during migration.\n".to_string(), String::new());
     }
     let normalized;
     let argv = if argv.first().is_some_and(|v| v == "core")

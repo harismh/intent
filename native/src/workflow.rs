@@ -708,7 +708,11 @@ pub fn prepare_selected(
         .iter()
         .filter(|t| a(target_ids).contains(&t["id"]))
         .collect::<Vec<_>>());
-    if phase == "implementation" || require_review || crate::review::required(&root)? {
+    let review_required = crate::review::required(&root)?;
+    // Preparatory Allium phases can be targetless. The review assessment below
+    // requires target IDs even though its preparatory branch adds no gate.
+    if phase == "implementation" || require_review || (review_required && !a(target_ids).is_empty())
+    {
         let review = crate::review::assess(
             &root,
             &linked,
@@ -716,7 +720,7 @@ pub fn prepare_selected(
             focus,
             target_ids,
             phase,
-            require_review || crate::review::required(&root)?,
+            require_review || review_required,
         )?;
         if review["status"] == "blocked" {
             return Ok(review);

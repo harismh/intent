@@ -2,7 +2,8 @@
 //! in the existing core/review/Git authorities. Local support is only navigation.
 use crate::core::{store::Store, Record, RecordData};
 use crate::{
-    allium, core, frontend, git_registry, review, util::*, verification, workspace, Result,
+    allium, authoring_journey, authoring_prepare, core, frontend, git_registry, review, util::*,
+    verification, workspace, Result,
 };
 use serde_json::{json, Map, Value};
 use std::{
@@ -91,6 +92,7 @@ fn parse(argv: &[String]) -> Result<Args> {
             "judgment",
         ],
         "run" => &["candidate", "target"],
+        "prepare" => &["goal", "slug", "phase", "focus", "target"],
         "status" => &["intent", "candidate", "target", "history"],
         "accept" => &["commit", "reason", "loop-receipt"],
         _ => {
@@ -134,6 +136,7 @@ fn parse(argv: &[String]) -> Result<Args> {
                 })?
         };
         let repeated = ["spec", "arg", "artifact", "test", "helper", "case"].contains(&k)
+            || (args.action == "prepare" && ["focus", "target"].contains(&k))
             || (k == "candidate" && args.action == "alternatives");
         if repeated {
             args.values.entry(k.into()).or_default().push(value);
@@ -1503,8 +1506,16 @@ fn status(root: &Path, args: &Args) -> Result<(i32, Value)> {
         }
         details["reviews"].as_array_mut().unwrap().push(json!({"candidate":source(root,node(&graph,s(&plan["candidate"]))?)?,"target":plan["target"],"state":state}));
     }
-    let records = authority.records()?;
+    let mut records = authority.records()?;
+    let sequences = records
+        .iter()
+        .map(|r| authority.publication_sequence(&r.reference()))
+        .collect::<Result<Vec<_>>>()?;
+    let mut ordered = records.into_iter().zip(sequences).collect::<Vec<_>>();
+    ordered.sort_by_key(|(_, sequence)| std::cmp::Reverse(*sequence));
+    records = ordered.into_iter().map(|(record, _)| record).collect();
     let mut failed_current = false;
+    let mut assessed_observations = BTreeSet::new();
     let uncertain_cessation = records.iter().any(|r|matches!(&r.content.payload,RecordData::TestObservation(d) if d.cessation==core::Cessation::Unknown));
     for r in &records {
         if let RecordData::TestObservation(d) = &r.content.payload {
@@ -1527,13 +1538,15 @@ fn status(root: &Path, args: &Args) -> Result<(i32, Value)> {
                     .iter()
                     .any(|l| l.starts_with("Input changed"));
             let name = s(&node(&graph, &r.content.subject)?["name"]);
-            if !fresh {
-                actions.insert(format!(
-                    "Run current reviewed tests for {name} again; prior evidence is stale."
-                ));
-            } else if d.outcome != core::RunOutcome::Succeeded {
-                failed_current = true;
-                actions.insert(format!("Inspect the failed test output for {name} / {}; fix the behavior or execution error and rerun reviewed tests.",r.content.target.as_deref().unwrap_or("")));
+            if assessed_observations.insert((r.content.subject.clone(), r.content.target.clone())) {
+                if !fresh {
+                    actions.insert(format!(
+                        "Run current reviewed tests for {name} again; prior evidence is stale."
+                    ));
+                } else if d.outcome != core::RunOutcome::Succeeded {
+                    failed_current = true;
+                    actions.insert(format!("Inspect the failed test output for {name} / {}; fix the behavior or execution error and rerun reviewed tests.",r.content.target.as_deref().unwrap_or("")));
+                }
             }
             details["observations"].as_array_mut().unwrap().push(json!({"candidate":source(root,node(&graph,&r.content.subject)?)?,"target":r.content.target,"outcome":outcome(d),"currentness":if fresh{"current"}else{"stale"},"record":r.reference()}));
         }
@@ -1658,6 +1671,52 @@ fn status(root: &Path, args: &Args) -> Result<(i32, Value)> {
             details,
         ),
     ))
+}
+fn prepare(root: &Path, args: &Args) -> Result<(i32, Value)> {
+    let goal = args.required("goal")?;
+    let slug = if let Some(value) = args.get("slug") {
+        value.to_owned()
+    } else {
+        let words = goal
+            .split(|c: char| !c.is_ascii_alphanumeric())
+            .filter(|part| !part.is_empty())
+            .map(|part| part.to_ascii_lowercase())
+            .collect::<Vec<_>>()
+            .join("-");
+        if words.is_empty() {
+            format!("goal-{}", &digest(&json!(goal))[..8])
+        } else {
+            words
+                .chars()
+                .take(64)
+                .collect::<String>()
+                .trim_end_matches('-')
+                .to_owned()
+        }
+    };
+    let focus = if args.many("focus").is_empty() {
+        Vec::new()
+    } else if root.join("intent-records/HEAD").is_file() {
+        let (_, _, graph, _) = frame(root)?;
+        args.many("focus")
+            .iter()
+            .map(|selector| {
+                resolve_source(root, &graph, selector).map(|node| s(&node["id"]).to_owned())
+            })
+            .collect::<Result<Vec<_>>>()?
+    } else {
+        args.many("focus")
+    };
+    let value = authoring_prepare::prepare(
+        root,
+        goal,
+        &slug,
+        args.get("phase"),
+        &focus,
+        &args.many("target"),
+    )?;
+    let code = if value["state"] == "blocked" { 1 } else { 0 };
+    Ok((code, value))
 }
 fn accept(root: &Path, args: &Args) -> Result<(i32, Value)> {
     let source_commit = git_registry::commit(root, args.required("commit")?)?;
@@ -1885,6 +1944,22 @@ fn preflight(root: &Path, args: &Args) -> Result<()> {
 }
 fn render(v: &Value) -> String {
     let mut text = format!("{}\n", s(&v["summary"]));
+    if v["action"] == "prepare" {
+        if let Some(entrypoint) = v["details"]["entrypoint"].as_str() {
+            text.push_str(&format!("Pinned Allium skill: {entrypoint}\n"));
+        }
+        if let Some(phase) = v["details"]["phase"].as_str() {
+            text.push_str(&format!("Phase: {phase}\n"));
+        }
+        if v["details"]["request"].is_object() {
+            text.push_str(
+                "Prepared scoped loop request; use --json or --output to pass it to the host.\n",
+            );
+        }
+        if let Some(diagnostic) = v["details"]["diagnostic"].as_str() {
+            text.push_str(&format!("Preparation blocked: {diagnostic}\n"));
+        }
+    }
     if let Some(choices) = v["details"]["choices"].as_array() {
         for choice in choices {
             if choice["intent"].is_null() {
@@ -1936,6 +2011,15 @@ fn render(v: &Value) -> String {
         }
     }
     if v["action"] == "status" {
+        for entry in a(&v["details"]["workflow"]["entries"]) {
+            let candidate = s(&entry["candidate"]["name"]);
+            let target = entry["target"].as_str().unwrap_or("no target");
+            let activity = s(&entry["activity"]);
+            text.push_str(&format!("{candidate} / {target}: {activity}\n"));
+            if let Some(next) = entry["next_action"].as_str() {
+                text.push_str(&format!("  Next: {next}\n"));
+            }
+        }
         let accepted = &v["details"]["accepted"];
         if accepted["state"] == "accepted" {
             text.push_str(&format!(
@@ -1992,7 +2076,7 @@ fn render(v: &Value) -> String {
 }
 pub fn execute(argv: &[String]) -> (i32, String, String) {
     if argv.is_empty() || argv.iter().any(|a| a == "--help" || a == "-h") {
-        return(0,"Allium-first authoring: intent author ACTION --root DIR [--json]\nActions: setup, alternatives, choose, tests, review, run, status, accept.\nUse source file#Contract:Name selectors. Review actual tests before approving; choose an interpretation separately from accepting a committed implementation.\n".into(),String::new());
+        return(0,"Allium-first authoring: intent author ACTION --root DIR [--json]\nActions: setup, alternatives, choose, tests, review, prepare, run, status, accept.\nPrepare a pinned Allium handoff with --goal and optional --focus file#Contract:Name, --target ID, --phase, --slug. Review actual tests before approving; choose an interpretation separately from accepting a committed implementation.\n".into(),String::new());
     }
     match parse(argv).and_then(|args| {
         let root = resolve(Path::new(args.get("root").unwrap_or(".")))?;
@@ -2017,8 +2101,17 @@ pub fn execute(argv: &[String]) -> (i32, String, String) {
             "choose" => choose(&root, &args),
             "tests" => tests(&root, &args),
             "review" => review_action(&root, &args),
+            "prepare" => prepare(&root, &args),
             "run" => run_action(&root, &args),
-            "status" => status(&root, &args),
+            "status" => status(&root, &args).and_then(|(code, mut value)| {
+                authoring_journey::augment(
+                    &root,
+                    &mut value,
+                    args.get("candidate"),
+                    args.get("target"),
+                )?;
+                Ok((code, value))
+            }),
             "accept" => accept(&root, &args),
             _ => unreachable!(),
         }?;

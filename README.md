@@ -9,7 +9,13 @@ and records accepted revisions in Git. There is no second behavioral DSL or expr
 
 [The user's guide](USER_GUIDE.md) covers common commands and day-to-day agentic workflows.
 [Rebuild release notes](RELEASE_NOTES.md) describe the evidence core, migration, fixes, and validation.
-The [Allium-first authoring path](design/authoring/README.md) makes specification editing and test-design review the primary engineer experience. `intent author` maintains supporting configuration and records through the existing evidence and Git interfaces.
+The [Allium-first authoring path](design/authoring/README.md) makes specification editing and test-design review the primary engineer experience. `intent author` maintains supporting configuration and records through the existing evidence and Git interfaces, prepares scoped handoffs to the pinned Allium skill, and derives workflow status from existing authorities.
+
+`intent author` is the routine CLI. Lower-level host, graph, evidence and Git
+operations live under `intent advanced COMMAND`; run `intent advanced --help` to
+see those groups. Existing direct forms such as `intent loop-prepare` and
+`intent git-adopt` remain compatibility aliases during migration, with the same
+arguments, output and exit codes. New usage should use `author` or `advanced`.
 
 [The specification](SPEC.md) is a generated view of the [canonical Allium service](specs/harness/service.allium). The [authority inventory](AUTHORITY.md) identifies behavioral owners and interfaces. The [rebuilt evidence core](REBUILD.md) adds durable findings, purpose-specific tasks, deterministic recording and shared currentness; its behavior is in [core.allium](specs/harness/rebuild/core.allium). [Allium integration](ALLIUM_SPEC.md)
 and [graph interfaces](GRAPH_SPEC.md) describe its implementation boundaries.
@@ -25,7 +31,7 @@ counterexamples and red/green evidence.
 
 The optional [requirements and review governance profile](REVIEW_GOVERNANCE.md) retains
 requirement revisions, scoped decisions, test baselines and review records. After
-`intent init`, `intent-records` owns these judgments and `review-governance.json`
+`intent advanced init`, `intent-records` owns these judgments and `review-governance.json`
 is its checked compatibility projection; core reviews need no duplicate approval. Its canonical behavior is specified in
 [review-governance.allium](specs/harness/review-governance.allium). Enabling the profile adds
 implementation-entry, witness-checkpoint and committed-adoption checks; preparatory
@@ -80,11 +86,26 @@ Other Allium files describe invoice creation/issuance and an independent telemet
 
 ## Explore or start a workspace
 
+The routine path follows one loop. Test design is reviewed before implementation;
+an assessment can send the behavior back for revision.
+
+```mermaid
+flowchart LR
+    describe["Describe behavior"] --> context["Select context"]
+    context -->|"review tests"| implement["Implement"]
+    implement --> observe["Observe"]
+    observe --> review["Review result"]
+    review --> assess["Assess"]
+    assess -->|"ready"| adopt["Adopt"]
+    assess -->|"revise"| describe
+```
+
 For ordinary work, begin with existing Allium files:
 
 ```sh
 bin/intent author setup --root /path/to/project
 bin/intent author status --root /path/to/project
+bin/intent author prepare --root /path/to/project --goal "Implement invoice totals"
 ```
 
 Setup asks for concrete scope or execution configuration when it is needed. The
@@ -96,21 +117,23 @@ keeps implementations in their native language folders. Linked guides, runtime r
 and decisions provide human discovery. Tools infer locations and offer alternate graph views.
 
 ```sh
-bin/intent discover --root examples/billing
-bin/intent workspace-view --root examples/billing --by lifecycle
-bin/intent workspace-graph --root examples/billing --output /tmp/workspace-graph.json
-bin/intent workspace-init --root /tmp/new-allium-project --namespace commerce
+bin/intent advanced discover --root examples/billing
+bin/intent advanced workspace-view --root examples/billing --by lifecycle
+bin/intent advanced workspace-graph --root examples/billing --output /tmp/workspace-graph.json
+bin/intent advanced workspace-init --root /tmp/new-allium-project --namespace commerce
 ```
 
 Existing layouts work through optional `allium-workspace.json` overrides. Discovery does not
 execute guessed commands or decide whether a specification has been adopted.
 
 The upstream Allium skills and phase schemas are pinned separately from the CLI and vendored
-unchanged. `loop-prepare` emits a scoped request for an agent host; `loop-checkpoint`,
-`loop-ingest` and `loop-check` bind its native ledger/trace/witness to current source and target
-revisions. [Follow the host contract](WORKFLOW_SPEC.md) to run this flow. `loop-prepare`
-prepares a request; `work-launch` provides the optional local Codex execution path.
-An optional `git-init --require-loop` policy makes retained current
+unchanged. For exact host control, `advanced loop-prepare` emits a scoped request;
+`advanced loop-checkpoint`, `advanced loop-ingest` and `advanced loop-check`
+bind its native ledger, trace and witness to current source and target revisions.
+[Follow the host contract](WORKFLOW_SPEC.md) to run this flow. `author prepare`
+prepares the routine handoff; `advanced work-launch` provides the optional local
+Codex execution path.
+An optional `advanced git-init --require-loop` policy makes retained current
 loop evidence an additional adoption gate. Tests passing, witness PASS and adoption remain
 separate states.
 
@@ -125,17 +148,17 @@ Running upstream semantic phases requires an agent host.
 
 ```sh
 sh scripts/setup_native.sh
-bin/intent lower --project examples/billing/project.json --output /tmp/billing-module.json
-bin/intent requirements --project examples/billing/project.json --output /tmp/billing-requirements.json
+bin/intent advanced lower --project examples/billing/project.json --output /tmp/billing-module.json
+bin/intent advanced requirements --project examples/billing/project.json --output /tmp/billing-requirements.json
 ```
 
 To exercise the optional Python and JavaScript billing implementations, install their
 runtimes and then run:
 
 ```sh
-bin/intent verify --project examples/billing/project.json --manifest examples/billing/targets.json --output /tmp/billing-evidence.json
-bin/intent check --project examples/billing/project.json --manifest examples/billing/targets.json --evidence /tmp/billing-evidence.json
-bin/intent plan --project examples/billing/project.json --manifest examples/billing/targets.json --evidence /tmp/billing-evidence.json
+bin/intent advanced verify --project examples/billing/project.json --manifest examples/billing/targets.json --output /tmp/billing-evidence.json
+bin/intent advanced check --project examples/billing/project.json --manifest examples/billing/targets.json --evidence /tmp/billing-evidence.json
+bin/intent advanced plan --project examples/billing/project.json --manifest examples/billing/targets.json --evidence /tmp/billing-evidence.json
 ```
 
 Setup builds both tools from source and keeps them in the ignored `.tools` directory.
@@ -165,13 +188,13 @@ not prove that the tests are exhaustive or that a prose goal has been achieved.
 ## Inspect the graph and scoped agent context
 
 ```sh
-bin/intent graph --project examples/billing/project.json --manifest examples/billing/targets.json --evidence /tmp/billing-evidence.json --output /tmp/billing-graph.json
-bin/intent graph-check --graph /tmp/billing-graph.json
-bin/intent trace --graph /tmp/billing-graph.json --intent billing.issue
-bin/intent context --graph /tmp/billing-graph.json --focus billing.issue --purpose implementation --output /tmp/billing-context.json
-bin/intent context-check --graph /tmp/billing-graph.json --packet /tmp/billing-context.json
-bin/intent context-read --graph /tmp/billing-graph.json --packet /tmp/billing-context.json --resource index --max-bytes 8192
-bin/intent context-read --graph /tmp/billing-graph.json --packet /tmp/billing-context.json --resource scope
+bin/intent advanced graph --project examples/billing/project.json --manifest examples/billing/targets.json --evidence /tmp/billing-evidence.json --output /tmp/billing-graph.json
+bin/intent advanced graph-check --graph /tmp/billing-graph.json
+bin/intent advanced trace --graph /tmp/billing-graph.json --intent billing.issue
+bin/intent advanced context --graph /tmp/billing-graph.json --focus billing.issue --purpose implementation --output /tmp/billing-context.json
+bin/intent advanced context-check --graph /tmp/billing-graph.json --packet /tmp/billing-context.json
+bin/intent advanced context-read --graph /tmp/billing-graph.json --packet /tmp/billing-context.json --resource index --max-bytes 8192
+bin/intent advanced context-read --graph /tmp/billing-graph.json --packet /tmp/billing-context.json --resource scope
 ```
 
 Contexts retain the relevant import component, source anchors, observations, and outstanding
@@ -203,10 +226,10 @@ when every implementation test passes. Implementation-only changes can retain th
 ## Reproduce the checks
 
 ```sh
-bin/intent verify --project examples/billing/project.json --manifest examples/billing/targets.json --output /tmp/billing-evidence.json
-bin/intent check --project examples/billing/project.json --manifest examples/billing/targets.json --evidence /tmp/billing-evidence.json
+bin/intent advanced verify --project examples/billing/project.json --manifest examples/billing/targets.json --output /tmp/billing-evidence.json
+bin/intent advanced check --project examples/billing/project.json --manifest examples/billing/targets.json --evidence /tmp/billing-evidence.json
 # Choose a fresh directory; existing reports are preserved.
-bin/intent demo --output /tmp/intent-allium-demo
+bin/intent advanced demo --output /tmp/intent-allium-demo
 ```
 
 The native rebuild tests run with `cargo test --locked --manifest-path native/Cargo.toml`.

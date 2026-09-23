@@ -33,8 +33,12 @@ Allium, use `sh scripts/setup_allium.sh` (also accepts `--offline` and
 | Run the existing contributor conformance suite | Python 3.11+ and its fixture target tools; see the final section. |
 | Run agent workflows | An installed, authenticated Codex CLI or another compatible agent host. |
 
-Agent calls need their host's usual access. `--help` currently lists commands globally, including
-when placed after a command; use the linked reference documents for arguments.
+Agent calls need their host's usual access. `intent author --help` lists the
+routine actions; `intent advanced --help` groups the lower-level commands.
+The direct lower-level spellings used by older scripts remain compatibility
+aliases with the same arguments, output and exit codes. New usage should call
+`intent advanced COMMAND`; the direct spellings are deprecated for a future
+breaking release.
 
 The supported executable is `bin/intent`, or the compiled Rust binary directly.
 `python3 -m intent` and the former Python reference engine are retired. Python
@@ -57,9 +61,27 @@ you. Use the same path in an agent workflow: the engineer edits the specificatio
 reviews the meaning of actual tests and makes the policy or acceptance decisions
 that remain open.
 
+```mermaid
+flowchart LR
+    describe["Describe behavior"] --> context["Select context"]
+    context -->|"review tests"| implement["Implement"]
+    implement --> observe["Observe"]
+    observe --> review["Review result"]
+    review --> assess["Assess"]
+    assess -->|"ready"| adopt["Adopt"]
+    assess -->|"revise"| describe
+```
+
+Edit Allium to describe behavior; use `author choose` and `author prepare` to
+select context. `author tests` and `author review` establish the test-design gate
+before an agent implements. `author run` retains observations, Allium weed and
+witness support result review, `author status` assesses current evidence, and
+`author accept` explicitly adopts a committed candidate.
+
 ```sh
 bin/intent author setup --root /path/to/project
 bin/intent author status --root /path/to/project
+bin/intent author prepare --root /path/to/project --goal "Implement invoice totals"
 ```
 
 Setup reuses existing configuration. For a new project it discovers the Allium
@@ -69,6 +91,25 @@ The first executable target needs an explicit command, artifacts and adapter;
 setup does not guess or run a command. Once configured, reuse it on later changes.
 When reconfiguring an existing target, supply its complete `--artifact` list; omit
 that option to retain the current declaration.
+
+Use `author prepare --goal TEXT` to prepare a handoff to the pinned Allium skill.
+Add repeated `--focus SOURCE` and `--target NAME` options to scope work in an
+existing project; `--phase` can select elicitation, propagation, review or
+implementation. Without a project or focus, the default is a targetless, focusless
+elicit handoff. The
+command prepares the request and points the host to the pinned skill; the host and
+skill perform the work. Preparation does not run an agent or target, record phase
+evidence or claim completion. The skill routes
+elicitation, distillation, tending, propagation, weeding and witnessing; these
+remain skill phases rather than separate author commands.
+
+`author status` includes a derived workflow view for each candidate and target.
+It reports the current phase and run, whether current test review and phase
+evidence permit implementation, adoption state, retained evidence, blockers and
+next action from existing authorities. “Evidence ready” also requires a current
+passing test observation; review approval alone is not enough. An unconfigured
+workspace has no entries and points to setup. A recorded unsuccessful phase is
+shown as evidence, while malformed or invalid requests remain invocation errors.
 
 A useful agent request is:
 
@@ -84,6 +125,7 @@ The available actions correspond to that work:
 | Action | When to use it |
 | --- | --- |
 | `author setup` | Discover or explicitly configure source and target scope. |
+| `author prepare --goal TEXT` | Prepare a request for the pinned Allium skill, with optional focus, phase and targets. |
 | `author alternatives` | Record a reviewed relationship between an intent contract and candidate contracts. |
 | `author choose` | Select a candidate for work and see the consequences for existing support. |
 | `author tests` | Prepare real test files, helpers and case mappings for review. |
@@ -125,8 +167,8 @@ Use `workspace-init` for new Allium folders, then `init` once to add a tracked
 local evidence store. Existing projects keep their native folder layout.
 
 ```sh
-bin/intent init --root /path/to/project --project project.json
-bin/intent status --root /path/to/project
+bin/intent advanced init --root /path/to/project --project project.json
+bin/intent advanced status --root /path/to/project
 ```
 
 Commit `intent-records/` with the source it describes. Its records, captured command
@@ -158,7 +200,7 @@ For example, save a run request inside your project:
 }
 ```
 
-Run it with `bin/intent run --root /path/to/project --input /path/to/run.json`.
+Run it with `bin/intent advanced run --root /path/to/project --input /path/to/run.json`.
 Choose IDs, paths and the adapter for your actual project. A retained failed run
 is a successful recording operation, so inspect `record.data.outcome`; the core
 command's exit status alone does not mean the tests passed. Unknown counts remain
@@ -231,13 +273,13 @@ to later examples; every run gets its own output directory.
 ```sh
 RUN_DIR="$(mktemp -d)"
 
-bin/intent discover --root examples/billing
-bin/intent workspace-view --root examples/billing --by context
+bin/intent advanced discover --root examples/billing
+bin/intent advanced workspace-view --root examples/billing --by context
 
-bin/intent lower --project examples/billing/project.json \
+bin/intent advanced lower --project examples/billing/project.json \
   --output "$RUN_DIR/module.json"
-bin/intent module-check --module "$RUN_DIR/module.json"
-bin/intent requirements --project examples/billing/project.json \
+bin/intent advanced module-check --module "$RUN_DIR/module.json"
+bin/intent advanced requirements --project examples/billing/project.json \
   --output "$RUN_DIR/requirements.json"
 ```
 
@@ -250,11 +292,11 @@ This example has Python and JavaScript targets. Install Python 3.11+ and Node.js
 18+ to run their checks or the demo below. Keep the same `RUN_DIR` from inspection.
 
 ```sh
-bin/intent verify --project examples/billing/project.json \
+bin/intent advanced verify --project examples/billing/project.json \
   --manifest examples/billing/targets.json --output "$RUN_DIR/evidence.json"
-bin/intent check --project examples/billing/project.json \
+bin/intent advanced check --project examples/billing/project.json \
   --manifest examples/billing/targets.json --evidence "$RUN_DIR/evidence.json"
-bin/intent plan --project examples/billing/project.json \
+bin/intent advanced plan --project examples/billing/project.json \
   --manifest examples/billing/targets.json --evidence "$RUN_DIR/evidence.json"
 ```
 
@@ -269,7 +311,7 @@ expected: successful tests do not choose or adopt a policy.
 For an end-to-end demonstration in a separate fictional Git repository:
 
 ```sh
-bin/intent demo --output "$RUN_DIR/demo"
+bin/intent advanced demo --output "$RUN_DIR/demo"
 ```
 
 Read the generated `REPORT.md`. The demo exercises a defect, a correction, stale
@@ -292,7 +334,7 @@ preserved.
 | `implementations/` or your existing source layout | Target code and ordinary tests in their own languages. |
 | `targets.json` | Tool-maintained runner configuration, artifacts and reviewed test mappings. |
 | `decisions/` | Explanations and decisions useful to people finding their way around. |
-| `review-governance.json` | Checked compatibility projection after `intent init`; use review commands rather than editing it. |
+| `review-governance.json` | Checked compatibility projection after `intent advanced init`; use review commands rather than editing it. |
 | `.allium-loop/` | The agent loop's local ledger, trace and witness artifacts. |
 
 Generated modules, graphs, context packets and evidence are outputs. Change the
@@ -303,8 +345,8 @@ behavioral specification. Existing project layouts can use optional
 To start a workspace at a new path:
 
 ```sh
-bin/intent workspace-init --root "$RUN_DIR/new-project" --namespace commerce
-bin/intent discover --root "$RUN_DIR/new-project"
+bin/intent advanced workspace-init --root "$RUN_DIR/new-project" --namespace commerce
+bin/intent advanced discover --root "$RUN_DIR/new-project"
 ```
 
 This creates a starter spec, project/workspace files, navigation guides and an
@@ -314,19 +356,20 @@ target configuration.
 
 ## A normal working day
 
-1. **Orient.** Read the spec map and relevant Allium files. Use `discover` and
-   `workspace-view` to locate their implementation and lifecycle context.
-2. **Describe the change.** Tend existing Allium, or elicit new behavior. Keep
-   unresolved decisions visible. Update durable requirement/decision records
-   when the governance profile is enabled.
-3. **Design and review tests.** Use `requirements` and Allium propagation. An
-   independent reviewer checks actual assertions, fixtures and source mappings.
-   Resolve blocking judgments and freeze the approved test baseline.
-4. **Implement.** Observe a meaningful failure for new behavior, change the
-   target, then run `verify`, `check` and `plan`. Preserve red/green observations.
-5. **Close the loop.** Run Allium weed and its independent witness with a harness
-   checkpoint and receipt. Review the committed candidate and explicitly adopt
-   it when ready.
+1. **Orient and describe.** Read the Allium files and run `author status`. Use
+   `author setup` for new scope, and `author alternatives` when multiple
+   interpretations need to remain visible.
+2. **Choose context.** Record an explicit policy with `author choose`, then use
+   `author prepare` to hand the goal and selected scope to the pinned Allium skill.
+3. **Design and review tests.** Propagate real cases, register them with
+   `author tests`, and have an independent reviewer inspect them with
+   `author review` before implementation.
+4. **Implement and observe.** Change the target through the agent host or normal
+   development tools. Use `author run` to retain red and green observations;
+   `author status` shows current evidence and blockers.
+5. **Assess and accept.** Complete the Allium witness when policy requires it.
+   Review the committed candidate and use `author accept` for explicit Git
+   acceptance.
 
 If code changes, regenerate evidence. If selected Allium meaning changes, review
 the affected tests and their `against` mappings before verification can treat
@@ -342,16 +385,16 @@ The billing runners accept the harness's JSON input protocol. Invoke them throug
 Using the evidence from the first run:
 
 ```sh
-bin/intent graph --project examples/billing/project.json \
+bin/intent advanced graph --project examples/billing/project.json \
   --manifest examples/billing/targets.json --evidence "$RUN_DIR/evidence.json" \
   --output "$RUN_DIR/graph.json"
-bin/intent graph-check --graph "$RUN_DIR/graph.json"
-bin/intent trace --graph "$RUN_DIR/graph.json" --intent billing.issue
+bin/intent advanced graph-check --graph "$RUN_DIR/graph.json"
+bin/intent advanced trace --graph "$RUN_DIR/graph.json" --intent billing.issue
 
-bin/intent context --graph "$RUN_DIR/graph.json" \
+bin/intent advanced context --graph "$RUN_DIR/graph.json" \
   --focus billing.issue --purpose implementation --output "$RUN_DIR/context.json"
-bin/intent context-check --graph "$RUN_DIR/graph.json" --packet "$RUN_DIR/context.json"
-bin/intent context-read --graph "$RUN_DIR/graph.json" \
+bin/intent advanced context-check --graph "$RUN_DIR/graph.json" --packet "$RUN_DIR/context.json"
+bin/intent advanced context-read --graph "$RUN_DIR/graph.json" \
   --packet "$RUN_DIR/context.json" --resource scope
 ```
 
@@ -367,7 +410,11 @@ hashes. Read retrieved source before changing or reviewing behavior.
 
 See [retrieval](RETRIEVAL_SPEC.md) and [graph interfaces](GRAPH_SPEC.md).
 
-## Agent workflows
+## Advanced agent workflows
+
+Use `author prepare` for the ordinary skill handoff. The commands below expose
+the exact host request, checkpoint and witness boundaries when an integration
+needs direct control.
 
 ### Prepare work for an agent host
 
@@ -375,12 +422,12 @@ Select existing Allium IDs and targets. Preparation is a CLI action; elicitation
 propagation, tending, weed and witness are agent skills.
 
 ```sh
-bin/intent loop-prepare --root examples/billing \
+bin/intent advanced loop-prepare --root examples/billing \
   --goal "Implement the reviewed billing and exact-total behavior" \
   --slug billing-totals --phase propagate \
   --focus billing.refinement.issue --focus arithmetic.refinement.sum \
   --target python --target javascript --output "$RUN_DIR/request.json"
-bin/intent loop-read --root examples/billing \
+bin/intent advanced loop-read --root examples/billing \
   --request "$RUN_DIR/request.json" --resource scope
 ```
 
@@ -414,7 +461,7 @@ adoption, commit the candidate inputs before checkpointing. Archive any previous
 witness, then run:
 
 ```sh
-bin/intent loop-checkpoint --root examples/billing \
+bin/intent advanced loop-checkpoint --root examples/billing \
   --request "$RUN_DIR/request.json" --output "$RUN_DIR/checkpoint.json"
 ```
 
@@ -423,9 +470,9 @@ code, ledger and trace during that pass; its only write is the new witness file.
 In particular, do not add the verdict to the ledger before ingestion.
 
 ```sh
-bin/intent loop-ingest --root examples/billing \
+bin/intent advanced loop-ingest --root examples/billing \
   --checkpoint "$RUN_DIR/checkpoint.json" --output "$RUN_DIR/receipt.json"
-bin/intent loop-check --root examples/billing --receipt "$RUN_DIR/receipt.json"
+bin/intent advanced loop-check --root examples/billing --receipt "$RUN_DIR/receipt.json"
 ```
 
 Ingestion checks the frozen inputs and native artifacts and reruns declared
@@ -435,8 +482,9 @@ immediately after preparation is not a shortcut to a PASS. See
 
 ### Enforce requirements and test review
 
-Opt in with `review-init --root WORKSPACE`. After `intent init`, these commands
-write through the canonical record authority and maintain a checked compatibility
+Opt in with `intent advanced review-init --root WORKSPACE`. After
+`intent advanced init`, these commands write through the canonical record
+authority and maintain a checked compatibility
 projection. One core test review can satisfy the same implementation gate;
 it does not approve tests. Use `review-record` to append requirement, decision,
 baseline and review records with the store's current `--expected` fingerprint.
@@ -463,12 +511,12 @@ your work records. The first work-store revision is `none`; subsequent mutations
 must use the latest returned `revision`.
 
 ```text
-bin/intent work-create --repository REPO --definition work.json --expected-revision REV
-bin/intent work-show --repository REPO --work WORK_ID
-bin/intent work-launch --repository REPO --work WORK_ID --attempt ATTEMPT_ID --expected-revision REV
-bin/intent work-status --repository REPO --work WORK_ID
-bin/intent work-recover --repository REPO --work WORK_ID --fence FENCE --expected-revision REV
-bin/intent work-resume --repository REPO --work WORK_ID --from-attempt STOPPED_ID --attempt NEW_ID --expected-revision REV
+bin/intent advanced work-create --repository REPO --definition work.json --expected-revision REV
+bin/intent advanced work-show --repository REPO --work WORK_ID
+bin/intent advanced work-launch --repository REPO --work WORK_ID --attempt ATTEMPT_ID --expected-revision REV
+bin/intent advanced work-status --repository REPO --work WORK_ID
+bin/intent advanced work-recover --repository REPO --work WORK_ID --fence FENCE --expected-revision REV
+bin/intent advanced work-resume --repository REPO --work WORK_ID --from-attempt STOPPED_ID --attempt NEW_ID --expected-revision REV
 ```
 
 `work-launch` supervises in the foreground. Inspect from another terminal.
@@ -497,7 +545,10 @@ it. Perform the ordinary witness/review/adoption flow separately. `work-complete
 checks the exact accepted outcome; a successful host exit never completes work
 by itself.
 
-## Review and adopt a committed candidate
+## Advanced Git review and adoption
+
+`author accept` is the ordinary acceptance request. The sequence below exposes
+each Git authority step for integrations that need to inspect them separately.
 
 Use your project's repository, with Allium, catalog, target and review inputs
 committed. Git commands evaluate committed blobs, not uncommitted edits.
@@ -519,11 +570,14 @@ dedicated ref while preserving the user's checkout and index. It does not merge
 or deploy the implementation. If the accepted basis changes, make and review a
 new attempt; an old attempt cannot be replayed.
 
-## Command reference by job
+## Advanced command reference by job
+
+Each command in this table is invoked as `bin/intent advanced COMMAND`. For
+ordinary work, use the `author` actions above.
 
 | Job | Commands |
 | --- | --- |
-| Retain everyday evidence | `init`, `status`, `run`, `query`, `complete`, `core` |
+| Operate evidence records directly | `init`, `status`, `run`, `query`, `complete`, `core` |
 | Check canonical ownership | `authority --root DIR --check` |
 | Set up and find a workspace | `workspace-init`, `discover`, `workspace-view` |
 | Read Allium as structured data | `lower` / `allium-lower`, `module-check`, `module-graph`, `requirements` |

@@ -13,6 +13,13 @@ support; retained tests and the trial establish what is implemented.
 intent author ACTION --root DIR [--json] [--output FILE] ...
 ```
 
+This is the routine command surface. The lower-level graph, host, evidence and
+Git operations are available as `intent advanced COMMAND` for explicit control
+and automation. Their older direct spellings remain compatibility aliases with
+identical arguments, output and exit codes during migration; they are deprecated
+for a future breaking release. `author` continues to use the same underlying
+authorities rather than creating separate records or acceptance rules.
+
 `--root` defaults to `.`. Ordinary output is readable text, including the source,
 meaning, result and next action. `--json` emits one result object on stdout.
 `--output FILE` writes that same object, independent of display mode. Existing
@@ -203,11 +210,79 @@ and includes `review_state` equal to its verdict. Diagnostic hashes are optional
 ## Execute, inspect and accept
 
 ```text
+intent author prepare --goal TEXT [--slug SLUG]
+  [--phase elicit|propagate|review|implementation]
+  [--focus SOURCE ...] [--target NAME ...]
 intent author run [--candidate SOURCE] [--target NAME]
 intent author status [--intent SOURCE] [--candidate SOURCE] [--target NAME]
   [--history]
 intent author accept --commit GIT_REF --reason TEXT [--loop-receipt PATH]
 ```
+
+`prepare` creates a handoff request for the pinned upstream Allium skill. Each
+`--focus` names a source in the current workspace; each `--target` names a
+configured target. When the project or focus is absent, preparation defaults to a
+pinned `elicit` handoff, which may be targetless and focusless. With an existing
+project and nonempty focus, the default is `implementation`; other phases require
+the scope they need. An explicit non-`elicit` phase without a configured project
+and focus returns a blocked result. Unknown or ambiguous focus selectors are
+invalid invocations; target selectors must resolve in the current workspace.
+An omitted slug is derived from the goal; a supplied slug must be lowercase
+letters/digits separated by single hyphens. A blank goal is invalid input; an
+invalid slug returns a blocked result. The result identifies the pinned skill
+entry point and scope, and
+may include the sealed native loop request when a project scope is available.
+This command does not invoke the skill or an agent, execute a target, record phase
+evidence, or claim that work is done. A host follows the request using the pinned
+Allium skill, which owns elicitation, distillation, tending, propagation, weeding
+and witnessing. These are skill phases, not additional CLI actions. Preparation
+does not resolve open decisions or grant review, acceptance or adoption authority.
+
+`status` also exposes a derived `details.workflow` view:
+
+```json
+{
+  "activity": "in_progress",
+  "evidence": [],
+  "blockers": [],
+  "next_action": "...",
+  "entries": [{
+    "activity": "in_progress",
+    "candidate": {"id": "...", "selector": "path.allium#Contract:Name", "name": "Name"},
+    "target": "unit-tests",
+    "selected": true,
+    "phase": {"name": "implementation", "mode": "...", "run_id": "...", "current": true, "tick": 1},
+    "gates": {"implementation": "blocked", "adoption": "not_accepted"},
+    "evidence": [{"kind": "phase", "phase": "implementation", "record": "...", "current": true}],
+    "blockers": [],
+    "next_action": "..."
+  }]
+}
+```
+
+Each entry is derived per candidate and configured target (or `target: null` if
+none is configured) from current choices, review/test evidence, workflow records
+and Git acceptance state. Entry activity is `alternative`, `needs_target`,
+`evidence_ready`, `awaiting_observation` or `in_progress`; top-level activity is
+`not_configured`, `no_candidates`, `needs_choice`, `evidence_ready`,
+`awaiting_observation` or `in_progress`. `evidence_ready` requires a selected
+candidate, configured target, approved current review, current passing test
+observation and no stale applicable phase evidence. `awaiting_observation` means
+the implementation gate permits work but current passing test evidence is missing,
+stale or unsuccessful. The top-level state summarizes selected entries, so review
+approval alone never produces `evidence_ready`. With no
+configured project, entries are empty and the object explains setup through its
+blockers and next action. This is not a mutable current-stage field or an
+independent source of approval. The implementation gate reports whether the
+selected candidate/target has a current approved test review and non-stale phase
+evidence that permit implementation; it does not claim passing execution. Gate values are
+`blocked`/`permitted` for implementation and `not_accepted`/`accepted` for
+adoption. Missing phase details
+are null; phase/evidence currentness is derived from the retained inputs. A
+recorded unsuccessful phase or test outcome appears as evidence of that outcome
+and remains distinct from an invocation error such as invalid arguments or an
+invalid request. Status remains a successful read-only inspection when unresolved
+work or blockers exist.
 
 `run` resolves an omitted candidate from the current explicit selection and an
 omitted target from an unambiguous configured target. It applies existing scoped
