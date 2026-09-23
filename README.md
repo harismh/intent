@@ -9,6 +9,7 @@ and records accepted revisions in Git. There is no second behavioral DSL or expr
 
 [The user's guide](USER_GUIDE.md) covers common commands and day-to-day agentic workflows.
 [Rebuild release notes](RELEASE_NOTES.md) describe the evidence core, migration, fixes, and validation.
+The proposed [Allium-first authoring trial](design/authoring/README.md) makes specification editing and test-design review the primary engineer experience.
 
 [The specification](SPEC.md) is a generated view of the [canonical Allium service](specs/harness/service.allium). The [authority inventory](AUTHORITY.md) identifies behavioral owners and interfaces. The [rebuilt evidence core](REBUILD.md) adds durable findings, purpose-specific tasks, deterministic recording and shared currentness; its behavior is in [core.allium](specs/harness/rebuild/core.allium). [Allium integration](ALLIUM_SPEC.md)
 and [graph interfaces](GRAPH_SPEC.md) describe its implementation boundaries.

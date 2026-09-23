@@ -1,0 +1,96 @@
+-- allium: 3
+-- Scope: the engineer-facing authoring experience for the next harness trial.
+-- Status: proposed behavior; this module does not certify existing runtime support.
+-- Origin: engineers should work in Allium specifications and test-design review;
+-- the harness should surface catalogs and other machinery only when necessary.
+-- Uses the upstream Allium language and loop; introduces no additional DSL.
+
+contract AlliumFirstAuthoring {
+    @invariant PrimaryAuthoringSurface
+        -- Routine engineer-authored inputs are Allium specifications and semantic
+        -- review actions. Completing an ordinary change requires no manual JSON
+        -- request construction, catalog editing, identity-map maintenance, test
+        -- binding serialization, ledger repair, receipt assembly or hash copying.
+        -- Native tests and implementation source remain accessible for inspection
+        -- and deliberate editing; the primary workflow does not require engineers
+        -- to perform bookkeeping for the harness or its agents.
+
+    @invariant OneBehavioralAuthority
+        -- Behavior, constraints and unresolved domain questions remain anchored
+        -- in official Allium constructs and source locations. Prose contracts and
+        -- guidance retain their upstream distinctions. The harness introduces no
+        -- private comment grammar, new annotation keywords or independently
+        -- authoritative behavioral restatements in catalogs or review forms.
+        -- Tests implement verification of the authored behavior. Interpreting
+        -- prose remains a reviewable judgment with explicit limits.
+
+    @invariant MeaningBeforeRepresentation
+        -- The ordinary view explains the affected specification, the question or
+        -- proposed change, relevant observations and the next meaningful action.
+        -- It uses domain names and source locations before record IDs, hashes,
+        -- schema names or transport fields. Exact records and command details are
+        -- available on demand through the existing diagnostic interfaces.
+
+    @invariant ToolMaintainedSupportingRecords
+        -- The harness maintains project configuration, stable identities,
+        -- organizational projections, reviewed target mappings and execution
+        -- records from authored source, existing configuration and explicit
+        -- judgments. Every semantic relationship identifies its source or reviewed
+        -- rationale. Inferred interpretations remain proposals until reviewed.
+        -- Existing authored catalog meaning must be retained and reconciled;
+        -- migration cannot silently replace it with a generated guess.
+
+    @invariant BoundedOnboarding
+        -- Discovery supplies structural defaults when unambiguous. Target commands,
+        -- working directories, scope and adapters are configured when necessary
+        -- and reused while their approved inputs remain current. Existing layouts
+        -- and explicit overrides remain supported. Discovery never executes a
+        -- guessed command or invents domain policy, equivalence or adoption.
+
+    @invariant JudgmentAtItsPointOfUse
+        -- An unresolved policy, ambiguous identity or ambiguous target selection
+        -- appears beside the affected source and concrete consequences. Existing
+        -- answers and authorizations remain usable within their current scope.
+        -- The engineer can resolve, request changes or leave the question open
+        -- without editing a machinery file. Opening a question does not prevent
+        -- independent discovery or test-design work that does not depend on it.
+
+    @invariant ReviewActualTestMeaning
+        -- Test-design review connects each selected Allium obligation to the
+        -- proposed actual assertions, distinguishing examples, counterexamples,
+        -- expected results, assumptions and remaining human judgment. Source,
+        -- helpers, runner configuration and uncovered behavior are inspectable.
+        -- A summary or planner count cannot replace review of the actual tests.
+        -- The harness records the reviewed revision and mappings automatically;
+        -- changes that affect the review basis are surfaced for scoped review.
+
+    @invariant VisibleInterpretationChoice
+        -- Competing candidate behaviors remain visible against their shared
+        -- intent, with assumptions, distinguishing examples and selection scope.
+        -- An explicit choice of interpretation for implementation is distinct
+        -- from acceptance of an implemented revision. The harness retains both
+        -- judgments and connects them to exact source and evidence revisions.
+        -- Passing tests or selecting a candidate never silently adopts it.
+
+    @invariant ExplainedSelectionChange
+        -- Changing a selected interpretation explains affected tests, approvals,
+        -- target implementations and pending work. Prior observations and accepted
+        -- decisions remain valid history with their original scope and inputs.
+        -- The ordinary view distinguishes a failing behavior from stale support,
+        -- an unselected alternative and a question awaiting judgment.
+
+    @invariant ReliableAutomationRemainsVisible
+        -- Agents and the harness perform implementation and mechanical recording
+        -- through the retained Allium loop and existing authority. Interruptions,
+        -- conflicting updates and uncertain cessation produce one actionable
+        -- explanation, preserving existing fences and currentness checks. Recovery
+        -- cannot require the engineer to repair control files or invent evidence.
+        -- Accepted decisions and review history are durable authority, even when
+        -- their storage is hidden from the ordinary authoring view.
+
+    @invariant ProgressiveDisclosure
+        -- Everyday views prioritize specification changes, test meaning, judgments
+        -- and delivery state. Configuration and diagnostics appear when a relevant
+        -- choice, failure or investigation needs them. Expert access remains
+        -- available without making internal representation the default workflow.
+}
