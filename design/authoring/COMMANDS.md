@@ -29,9 +29,9 @@ paths and symlink traversal reject. Executable argv is passed directly, not
 interpreted as shell text. Repeated `--arg` preserves order; `--arg=--flag` passes
 a literal leading-dash value. Unknown actions or flags reject.
 
-A source selector is `path.allium#Contract:Name` or an unambiguous contract name.
-The intent and candidate relationship operations in this slice accept contracts;
-other official Allium constructs remain available through existing interfaces.
+A source selector is `path.allium#Contract:Name`, `path.allium#Rule:Name`,
+`path.allium#Surface:Name`, or an unambiguous declaration name. The routine
+selection and candidate/test review path accepts these behavior declarations.
 Named candidates need not share a file or imports. An ambiguous short name lists
 full source selectors; it does not choose a declaration. Names and proximity
 never infer a semantic relationship.
@@ -51,7 +51,17 @@ The stable JSON envelope is:
 
 `state` is `ready`, `needs-choice`, `needs-review`, `blocked`, `recorded`, `passed`,
 `failed` or `adopted`; `next_action` is a string or null. Extra diagnostic fields
-are allowed. Invalid invocations may use the established CLI error envelope.
+are allowed. Status adds `details.next_command`, a shell-quoted runnable command
+when the next operation can be determined without supplying a human judgment or
+inventing required inputs; it is null otherwise. Each workflow entry carries its
+own `next_command`, and the workflow-level command is set only when a single
+distinct command applies. A selected candidate with current independent test
+approval receives an implementation handoff command until a current implementation
+phase is recorded; only then can status suggest running its target. A current
+failure, passing observation awaiting adoption, unresolved choice, missing target
+or test mapping, and decisions requiring contributor identity have no guessed
+command. Text output prints available commands. Invalid
+invocations may use the established CLI error envelope.
 Every `Source` below is `{selector,path,line,name,text}`: the canonical full
 selector, relative path, positive declaration line, declaration name and exact
 Allium declaration text. Do not strip `@guidance` into normative prose.
@@ -83,6 +93,10 @@ is unchanged; retain its stable identity and make source-dependent review stale.
 Multiple matches block with full selectors, and a simultaneous meaning change is
 not automatically treated as identity preservation. Without an explicit file list,
 missing old entries prompt the concrete setup action rather than silent deletion. Allium syntax must validate before publication.
+Removing a declaration from a still-present file retires its current locator
+without deleting retained history. Indexed declarations such as open questions
+are matched to a unique retained definition when their positions change;
+ambiguous matches block rather than attaching history to a different question.
 The defaults for newly generated files are `project.json` and `targets.json`.
 An explicit existing project/manifest is preserved, including authored catalog
 meaning and declaration identities. Repeated unchanged setup is idempotent.
@@ -119,14 +133,23 @@ authority or discard history merely because a generated support file is absent.
 Details: `project` and `manifest` (relative paths or null), `targets` (names),
 `choices` (objects with `kind` and string `options`), `executed_commands: 0`.
 
-## Relate alternatives and choose an interpretation
+## Select one behavior or relate alternatives
 
 ```text
+intent author select --source SOURCE
+  --by CONTRIBUTOR --kind human|agent --reason TEXT
 intent author alternatives --intent SOURCE --candidate SOURCE ...
   --by CONTRIBUTOR --kind human|agent --reason TEXT
 intent author choose --intent SOURCE --candidate SOURCE
   --by CONTRIBUTOR --kind human|agent --reason TEXT
 ```
+
+`select` records one explicit authored contract, rule or surface as the selected
+candidate. It creates the same source-backed goal, refinement and resolved
+decision used by the test-review path. The contributor and rationale are retained.
+Repeating an unchanged selection is idempotent. Selection is not test approval,
+execution evidence or Git adoption. Use `alternatives` when there are genuinely
+competing behaviors; a second candidate is not required for ordinary work.
 
 `alternatives` explicitly registers at least two candidates against the authored
 intent. Repeat registration may add candidates; omission never removes an
@@ -170,7 +193,7 @@ intent author review --candidate SOURCE --target NAME
 
 `tests` prepares a proposed baseline and binding using the actual named files and
 case identifiers. Supplied test/helper paths must be declared target artifacts;
-otherwise explain the missing setup declaration. The candidate contract is one
+otherwise explain the missing setup declaration. The candidate behavior is one
 review unit: its provided cases are proposed against its obligations as a group.
 An independent reviewer must assess that grouping. No successful execution,
 approval, complete formal proof or semantic equivalence follows from preparation.
@@ -246,6 +269,7 @@ does not resolve open decisions or grant review, acceptance or adoption authorit
   "evidence": [],
   "blockers": [],
   "next_action": "...",
+  "next_command": null,
   "entries": [{
     "activity": "in_progress",
     "candidate": {"id": "...", "selector": "path.allium#Contract:Name", "name": "Name"},
@@ -255,7 +279,8 @@ does not resolve open decisions or grant review, acceptance or adoption authorit
     "gates": {"implementation": "blocked", "adoption": "not_accepted"},
     "evidence": [{"kind": "phase", "phase": "implementation", "record": "...", "current": true}],
     "blockers": [],
-    "next_action": "..."
+    "next_action": "...",
+    "next_command": null
   }]
 }
 ```

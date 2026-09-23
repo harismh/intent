@@ -24,13 +24,14 @@ Usage: intent author ACTION [options]
 
 Actions:
   setup          Discover Allium sources and configure a workspace or target
+  select         Select one authored behavior for test review
   alternatives   Relate candidate behaviors to an intent
   choose         Record the selected interpretation
   tests          Map real tests and expected cases to a candidate and target
   review         Inspect tests and record an independent verdict
   prepare        Prepare a pinned Allium handoff for an agent host
   run            Execute a target and retain its observation
-  status         Show choices, evidence, currentness, and next actions
+  status         Show choices, evidence, currentness, and the next command
   accept         Explicitly adopt a reviewed Git commit
 
 Common options:
@@ -40,6 +41,8 @@ Common options:
 
 Examples:
   intent author setup --root DIR
+  intent author select --source specs/example.allium#Rule:Behavior
+    --by NAME --kind human --reason TEXT
   intent author status --root DIR
   intent author prepare --root DIR --goal "Implement invoice totals"
 
@@ -97,6 +100,7 @@ fn parse(argv: &[String]) -> Result<Args> {
             "timeout-ms",
         ],
         "alternatives" | "choose" => &["intent", "candidate", "by", "kind", "reason"],
+        "select" => &["source", "by", "kind", "reason"],
         "tests" => &[
             "candidate",
             "target",
@@ -274,7 +278,7 @@ fn resolve_source(root: &Path, graph: &Value, selector: &str) -> Result<Value> {
     let candidates: Vec<_> = a(&graph["nodes"])
         .iter()
         .filter(|n| {
-            n["kind"] == "contract"
+            ["contract", "rule", "surface"].contains(&s(&n["kind"]))
                 && (n["name"] == selector
                     || format!(
                         "{}#{}",
@@ -297,7 +301,7 @@ fn resolve_source(root: &Path, graph: &Value, selector: &str) -> Result<Value> {
             .collect::<Vec<_>>()
             .join(", ");
         return Err(invalid(format!(
-            "Choose one Allium contract for {selector}: {}",
+            "Choose one Allium behavior for {selector}: {}",
             if options.is_empty() {
                 "no matching declaration"
             } else {
@@ -333,7 +337,7 @@ fn group_for(graph: &Value, candidate: &str) -> Result<Value> {
     let refinement = node(graph, &rid)?;
     require(
         refinement["kind"] == "refinement",
-        "Register this contract as an alternative first",
+        "Select this behavior with author select or register alternatives first",
         "invalid_authoring",
     )?;
     Ok(refinement.clone())
@@ -608,7 +612,155 @@ fn setup(root: &Path, args: &Args) -> Result<(i32, Value)> {
     } else {
         None
     };
-    let missing_files: BTreeSet<String> = old_mappings
+    // Positional selectors (notably OpenQuestion:0, OpenQuestion:1, ...) can
+    // change when a sibling is removed or reordered. Match their retained
+    // definition basis before assigning any old identity to a new position.
+    let positional = |locator: &str| {
+        locator
+            .split_once('#')
+            .and_then(|(_, selector)| selector.rsplit_once(':'))
+            .is_some_and(|(_, index)| {
+                !index.is_empty() && index.bytes().all(|c| c.is_ascii_digit())
+            })
+    };
+    let file_present = |file: &str| {
+        available
+            .keys()
+            .any(|locator| locator.starts_with(&format!("{file}#")))
+    };
+    let positioned: Vec<_> = old_mappings
+        .iter()
+        .filter(|(old, _)| {
+            old.split_once('#')
+                .is_some_and(|(file, _)| positional(old) && file_present(file))
+        })
+        .collect();
+    for (old, _) in &positioned {
+        mappings.remove(*old);
+    }
+    let retained = authority.as_ref().map(Store::records).transpose()?;
+    for (old, id) in positioned {
+        let (file, selector) = old.split_once('#').unwrap();
+        let prefix = selector.rsplit_once(':').unwrap().0;
+        let candidates: Vec<_> = available
+            .keys()
+            .filter(|new| {
+                new.split_once('#').is_some_and(|(new_file, new_selector)| {
+                    new_file == file
+                        && new_selector
+                            .rsplit_once(':')
+                            .is_some_and(|(new_prefix, _)| new_prefix == prefix)
+                })
+            })
+            .collect();
+        let old_count = old_mappings
+            .keys()
+            .filter(|key| {
+                key.split_once('#').is_some_and(|(f, sel)| {
+                    f == file && sel.rsplit_once(':').is_some_and(|(p, _)| p == prefix)
+                })
+            })
+            .count();
+        let mut matches = Vec::new();
+        if let Some(authority) = &authority {
+            let mut bases = BTreeSet::new();
+            if let Some(basis) = authority
+                .head
+                .initial_identities
+                .get(s(id))
+                .filter(|basis| basis.locator == *old)
+            {
+                bases.insert(basis.definition.clone());
+            }
+            for record in retained.as_ref().unwrap() {
+                for input in &record.content.inputs {
+                    if input.kind == core::InputKind::Definition
+                        && input.key == format!("own:{}", s(id))
+                        && input.resolver == "canonical:workspace"
+                    {
+                        bases.insert(input.digest.clone());
+                    }
+                }
+            }
+            // A declaration added after initial authority setup has no retained
+            // definition basis yet. Its existing locator remains stable on an
+            // unchanged rerun; a later positional shift cannot claim the old
+            // identity without independent evidence.
+            if !bases.is_empty() {
+                for new in &candidates {
+                    if mappings.contains_key(*new) {
+                        continue;
+                    }
+                    let mut trial = project.clone();
+                    let mut trial_map: Map<String, Value> = mappings
+                        .iter()
+                        .filter(|(locator, _)| available.contains_key(*locator))
+                        .map(|(locator, id)| (locator.clone(), id.clone()))
+                        .collect();
+                    for candidate in &candidates {
+                        trial_map.entry((*candidate).clone()).or_insert_with(|| {
+                            json!(format!("author.probe:{}", digest(&json!(candidate))))
+                        });
+                    }
+                    trial_map.insert((*new).clone(), id.clone());
+                    trial["identities"] = Value::Object(trial_map);
+                    let (_, graph) = lower_plan(project_base, &trial)?;
+                    if let Ok(candidate) = node(&graph, s(id)) {
+                        let hash = s(&candidate["own_hash"]);
+                        if bases.contains(hash) {
+                            matches.push(((*new).clone(), hash.to_owned()));
+                        }
+                    }
+                }
+            }
+        }
+        require(
+            matches.len() <= 1,
+            &format!(
+                "Ambiguous positional identity {old}; matching declarations: {}",
+                matches
+                    .iter()
+                    .map(|(new, _)| new.as_str())
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            ),
+            "invalid_authoring",
+        )?;
+        if let Some((new, definition)) = matches.pop() {
+            mappings.insert(new.clone(), id.clone());
+            if new != *old {
+                moves.push((s(id).to_owned(), old.clone(), new, definition));
+            }
+        } else if (authority.is_none() || old_count == candidates.len())
+            && available.contains_key(old)
+            && !mappings.contains_key(old)
+            && match s(id).rsplit_once(":new:") {
+                Some((_, suffix)) => {
+                    let fingerprint = suffix.split_once(':').map(|(hash, _)| hash).unwrap_or("");
+                    let current = source(root, &available[old])?;
+                    digest(&json!(current["text"])) == fingerprint
+                }
+                None => true,
+            }
+        {
+            // With no retained basis, or an unchanged positional cardinality,
+            // keep a same-selector edit. A removed sibling instead retires an
+            // unmatched old identity rather than binding it to a shifted peer.
+            mappings.insert(old.clone(), id.clone());
+        }
+    }
+    // A declaration removed from a still-present file has no current locator.
+    // Historical identity bases remain retained in the core store.
+    for old in old_mappings.keys() {
+        if old
+            .split_once('#')
+            .is_some_and(|(file, _)| file_present(file))
+            && !available.contains_key(old)
+        {
+            mappings.remove(old);
+        }
+    }
+    let missing_files: BTreeSet<String> = mappings
         .keys()
         .filter(|old| !available.contains_key(*old))
         .filter_map(|old| old.split_once('#').map(|(file, _)| file.to_owned()))
@@ -718,9 +870,25 @@ fn setup(root: &Path, args: &Args) -> Result<(i32, Value)> {
         }
     }
     for (locator, d) in &available {
-        mappings
-            .entry(locator.clone())
-            .or_insert_with(|| d["id"].clone());
+        if !mappings.contains_key(locator) {
+            let default_id = d["id"].clone();
+            let previously_used = old_mappings.values().any(|id| id == &default_id)
+                || mappings.values().any(|id| id == &default_id);
+            mappings.insert(
+                locator.clone(),
+                if positional(locator) && previously_used {
+                    let excerpt = source(root, d)?;
+                    json!(format!(
+                        "{}:new:{}:{}",
+                        s(&default_id),
+                        digest(&json!(excerpt["text"])),
+                        unique_id()
+                    ))
+                } else {
+                    default_id
+                },
+            );
+        }
     }
     project["identities"] = Value::Object(mappings);
     let (_, graph) = lower_plan(project_base, &project)?;
@@ -766,7 +934,7 @@ fn setup(root: &Path, args: &Args) -> Result<(i32, Value)> {
             "setup",
             "ready",
             "Allium sources and target configuration are ready.",
-            Some("Relate candidate contracts or inspect author status."),
+            Some("Select one authored behavior or relate competing alternatives; inspect author status for the next gate."),
             json!({"project":project_name,"manifest":if a(&manifest["targets"]).is_empty(){Value::Null}else{json!(manifest_name)},"targets":a(&manifest["targets"]).iter().map(|t|t["id"].clone()).collect::<Vec<_>>(),"choices":[],"executed_commands":0}),
         ),
     ))
@@ -776,20 +944,31 @@ fn alternatives(root: &Path, args: &Args) -> Result<(i32, Value)> {
     let actor = args.actor()?;
     let reason = args.required("reason")?;
     let (ws, _, graph, _) = frame(root)?;
-    let intent = resolve_source(root, &graph, args.required("intent")?)?;
-    let mut candidates = Vec::new();
-    for selector in args.many("candidate") {
-        candidates.push(resolve_source(root, &graph, &selector)?);
-    }
-    require(
-        candidates.len() >= 2,
-        "Register at least two candidate contracts",
-        "invalid_authoring",
+    let direct = args.action == "select";
+    let intent = resolve_source(
+        root,
+        &graph,
+        args.required(if direct { "source" } else { "intent" })?,
     )?;
+    let mut candidates = if direct {
+        vec![intent.clone()]
+    } else {
+        Vec::new()
+    };
+    if !direct {
+        for selector in args.many("candidate") {
+            candidates.push(resolve_source(root, &graph, &selector)?);
+        }
+        require(
+            candidates.len() >= 2,
+            "Register at least two candidate behaviors; use author select for one behavior",
+            "invalid_authoring",
+        )?;
+    }
     let ids: BTreeSet<_> = candidates.iter().map(|n| s(&n["id"])).collect();
     require(
-        ids.len() == candidates.len() && !ids.contains(s(&intent["id"])),
-        "Candidates must be distinct contracts other than the desired intent",
+        ids.len() == candidates.len() && (direct || !ids.contains(s(&intent["id"]))),
+        "Candidates must be distinct behaviors other than the desired intent",
         "invalid_authoring",
     )?;
     let p = root.join(s(&ws["project"]));
@@ -861,14 +1040,33 @@ fn alternatives(root: &Path, args: &Args) -> Result<(i32, Value)> {
     }
     let decision = format!("{CHOICE}{}", s(&intent["id"]));
     if store(root)?.head_record(&decision)?.is_none() {
+        let sole_refinement = format!("{REFINEMENT}{}", s(&candidates[0]["id"]));
+        let inputs = if direct {
+            json!([{"kind":"definition","key":intent["id"]},{"kind":"definition","key":sole_refinement}])
+        } else {
+            json!([{"kind":"definition","key":intent["id"]}])
+        };
+        let question = if direct {
+            format!("Is {} selected for implementation?", s(&intent["name"]))
+        } else {
+            format!("Which candidate behavior should implement {}?", s(&intent["name"]))
+        };
+        let decision_data = json!({
+            "status":if direct{"resolved"}else{"open"},
+            "question":question,
+            "rationale":reason,
+            "supplier":actor,
+            "choice":if direct{json!(sole_refinement)}else{Value::Null},
+            "human_required":false
+        });
         record(
             root,
             &decision,
             "decision",
             &goal,
             None,
-            json!([{"kind":"definition","key":intent["id"]}]),
-            json!({"status":"open","question":format!("Which candidate contract should implement {}?",s(&intent["name"])),"rationale":reason,"supplier":actor,"choice":null,"human_required":false}),
+            inputs,
+            decision_data,
         )?;
     }
     let selected = selected_ref(root, s(&intent["id"]))?;
@@ -882,6 +1080,42 @@ fn alternatives(root: &Path, args: &Args) -> Result<(i32, Value)> {
         .map(|id| source(root, node(&graph, s(&node(&graph, id)?["obligations"][0]))?))
         .transpose()?;
     Ok((0,result("alternatives",if chosen.is_some(){"ready"}else{"needs-choice"},"Candidate behaviors are retained against their authored intent.",Some("Inspect the alternatives and choose an interpretation, or prepare tests while the choice remains open."),json!({"intent":source(root,&intent)?,"candidates":all,"selected":chosen,"decision_status":if chosen.is_some(){"resolved"}else{"open"}}))))
+}
+fn select(root: &Path, args: &Args) -> Result<(i32, Value)> {
+    let selector = args.required("source")?.to_owned();
+    let (_, _, graph, _) = frame(root)?;
+    let behavior = resolve_source(root, &graph, &selector)?;
+    let previous = selected_ref(root, s(&behavior["id"]))?
+        .as_deref()
+        .map(|id| source(root, node(&graph, s(&node(&graph, id)?["obligations"][0]))?))
+        .transpose()?;
+    alternatives(root, args)?;
+    let mut choice = Args {
+        action: "choose".into(),
+        ..Args::default()
+    };
+    for (key, value) in [
+        ("intent", selector.as_str()),
+        ("candidate", selector.as_str()),
+        ("by", args.required("by")?),
+        ("kind", args.required("kind")?),
+        ("reason", args.required("reason")?),
+    ] {
+        choice.values.insert(key.into(), vec![value.into()]);
+    }
+    let (_, chosen) = choose(root, &choice)?;
+    let mut details = chosen["details"].clone();
+    details["previous"] = previous.unwrap_or(Value::Null);
+    Ok((
+        0,
+        result(
+            "select",
+            "recorded",
+            "This authored behavior is selected for test review; adoption remains separate.",
+            Some("Configure a target, then prepare and independently review actual tests."),
+            details,
+        ),
+    ))
 }
 fn choose(root: &Path, args: &Args) -> Result<(i32, Value)> {
     let actor = args.actor()?;
@@ -941,7 +1175,7 @@ fn choose(root: &Path, args: &Args) -> Result<(i32, Value)> {
             &goal,
             None,
             json!([{"kind":"definition","key":intent["id"]},{"kind":"definition","key":refinement["id"]}]),
-            json!({"status":"resolved","question":format!("Which candidate contract should implement {}?",s(&intent["name"])),"rationale":reason,"supplier":actor,"choice":refinement["id"],"human_required":false}),
+            json!({"status":"resolved","question":format!("Which candidate behavior should implement {}?",s(&intent["name"])),"rationale":reason,"supplier":actor,"choice":refinement["id"],"human_required":false}),
         )?;
     }
     let old_source = old
@@ -1664,7 +1898,7 @@ fn status(root: &Path, args: &Args) -> Result<(i32, Value)> {
     }
     if actions.is_empty() {
         actions.insert(if a(&details["choices"]).is_empty() {
-            "Relate authored intent and candidate contracts with author alternatives.".into()
+            "Select one authored behavior with author select --source, or relate competing behaviors with author alternatives.".into()
         } else {
             "Inspect current passing evidence and explicitly accept a committed candidate when ready.".into()
         });
@@ -2047,6 +2281,9 @@ fn render(v: &Value) -> String {
             if let Some(next) = entry["next_action"].as_str() {
                 text.push_str(&format!("  Next: {next}\n"));
             }
+            if let Some(command) = entry["next_command"].as_str() {
+                text.push_str(&format!("  Command: {command}\n"));
+            }
         }
         let accepted = &v["details"]["accepted"];
         if accepted["state"] == "accepted" {
@@ -2071,6 +2308,13 @@ fn render(v: &Value) -> String {
                 s(&event["kind"]),
                 s(&event["summary"])
             ));
+        }
+    }
+    if v["action"] == "status" {
+        if let Some(command) = v["details"]["next_command"].as_str() {
+            if !text.contains(command) {
+                text.push_str(&format!("\nNext command: {command}\n"));
+            }
         }
     }
     if v["action"] == "run" && v["details"]["observation"].is_object() {
@@ -2125,6 +2369,7 @@ pub fn execute(argv: &[String]) -> (i32, String, String) {
         };
         let (code, value) = match args.action.as_str() {
             "setup" => setup(&root, &args),
+            "select" => select(&root, &args),
             "alternatives" => alternatives(&root, &args),
             "choose" => choose(&root, &args),
             "tests" => tests(&root, &args),

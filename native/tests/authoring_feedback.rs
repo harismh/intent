@@ -172,6 +172,12 @@ fn historical_stale_failure_does_not_require_rerun_when_current_passing_support_
     assert!(has_observation(&supported, "passed", true));
     assert!(has_observation(&supported, "failed", false));
     assert_event_retained(&supported, &failed_event);
+    assert!(supported["details"]["next_command"].is_null(),
+        "a real current passing observation awaiting adoption must not suggest prepare or run: {supported}");
+    let supported_entry = supported["details"]["workflow"]["entries"].as_array().unwrap()
+        .iter().find(|entry| entry["selected"] == true).unwrap();
+    assert!(supported_entry["next_command"].is_null());
+    assert!(supported_entry["next_action"].as_str().unwrap().contains("explicitly accept"));
     let passed_event = retained_event(&supported, "passed");
     assert_ne!(failed_event["record"], passed_event["record"]);
     assert_review_and_selection_unchanged(&supported);

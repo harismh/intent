@@ -81,6 +81,14 @@ fn unconfigured_status_has_actionable_workflow_guidance() {
         .as_str()
         .unwrap()
         .contains("author setup"));
+    let expected = format!("intent author setup --root '{}'", f.root.canonicalize().unwrap().display());
+    assert_eq!(result["details"]["next_command"], expected);
+    assert_eq!(result["details"]["workflow"]["next_command"], expected);
+    let executable_dir = std::path::Path::new(env!("CARGO_BIN_EXE_intent")).parent().unwrap();
+    let path = format!("{}:{}", executable_dir.display(), std::env::var("PATH").unwrap_or_default());
+    let invoked = std::process::Command::new("sh").args(["-c", &expected]).current_dir(&f.root)
+        .env("PATH", path).env("INTENT_HOME", Fixture::home()).output().unwrap();
+    assert!(invoked.status.success(), "emitted setup command failed: {}", String::from_utf8_lossy(&invoked.stderr));
 }
 
 #[test]
@@ -157,6 +165,7 @@ fn choosing_candidate_does_not_satisfy_review_or_observation_gates() {
     assert_eq!(selected["activity"], "in_progress");
     assert_eq!(selected["gates"]["implementation"], "blocked");
     assert_eq!(selected["gates"]["adoption"], "not_accepted");
+    assert!(selected["next_command"].is_null(), "status must not invent reviewer identity or test setup inputs");
     assert!(selected["blockers"]
         .as_array()
         .unwrap()
@@ -264,6 +273,13 @@ fn reviewed_implementation_can_proceed_while_adoption_waits_for_observation() {
     assert_eq!(selected["gates"]["implementation"], "permitted");
     assert_eq!(selected["activity"], "awaiting_observation");
     assert_eq!(selected["gates"]["adoption"], "not_accepted");
+    let expected_command = format!(
+        "intent author prepare --root '{}' --goal 'Implement RoundEachLine' --phase implementation --focus '{}' --target 'python'",
+        f.root.canonicalize().unwrap().display(), EACH);
+    assert_eq!(selected["next_command"], expected_command);
+    assert_eq!(status(&f)["details"]["next_command"], expected_command);
+    let human = f.author("status", &[], false);
+    assert!(String::from_utf8_lossy(&human.stdout).contains(&format!("Command: {expected_command}")));
     assert!(selected["blockers"]
         .as_array()
         .unwrap()

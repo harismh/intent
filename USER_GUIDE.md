@@ -72,8 +72,9 @@ flowchart LR
     assess -->|"revise"| describe
 ```
 
-Edit Allium to describe behavior; use `author choose` and `author prepare` to
-select context. `author tests` and `author review` establish the test-design gate
+Edit Allium to describe behavior; use `author select` for one behavior or
+`author alternatives` and `author choose` for a real policy choice. Use
+`author prepare` to select context. `author tests` and `author review` establish the test-design gate
 before an agent implements. `author run` retains observations, Allium weed and
 witness support result review, `author status` assesses current evidence, and
 `author accept` explicitly adopts a committed candidate.
@@ -82,6 +83,9 @@ witness support result review, `author status` assesses current evidence, and
 bin/intent author setup --root /path/to/project
 bin/intent author status --root /path/to/project
 bin/intent author prepare --root /path/to/project --goal "Implement invoice totals"
+bin/intent author select --root /path/to/project \
+  --source specs/invoice.allium#Contract:InvoiceTotals \
+  --by engineer --kind human --reason "Use this authored behavior for test review"
 ```
 
 Setup reuses existing configuration. For a new project it discovers the Allium
@@ -106,7 +110,10 @@ remain skill phases rather than separate author commands.
 `author status` includes a derived workflow view for each candidate and target.
 It reports the current phase and run, whether current test review and phase
 evidence permit implementation, adoption state, retained evidence, blockers and
-next action from existing authorities. “Evidence ready” also requires a current
+next action from existing authorities. When the next operation can be determined
+without guessing a human decision or missing input, status also prints a copyable
+command and returns it as `details.next_command`; otherwise that field is null.
+“Evidence ready” also requires a current
 passing test observation; review approval alone is not enough. An unconfigured
 workspace has no entries and points to setup. A recorded unsuccessful phase is
 shown as evidence, while malformed or invalid requests remain invocation errors.
@@ -126,7 +133,8 @@ The available actions correspond to that work:
 | --- | --- |
 | `author setup` | Discover or explicitly configure source and target scope. |
 | `author prepare --goal TEXT` | Prepare a request for the pinned Allium skill, with optional focus, phase and targets. |
-| `author alternatives` | Record a reviewed relationship between an intent contract and candidate contracts. |
+| `author select --source SOURCE` | Select one authored contract, rule or surface for test review, without creating a false alternative. |
+| `author alternatives` | Record competing authored behaviors and keep the interpretation choice open. |
 | `author choose` | Select a candidate for work and see the consequences for existing support. |
 | `author tests` | Prepare real test files, helpers and case mappings for review. |
 | `author review` | Inspect exact source, assertions, helpers and runner; then record a separate reviewer's judgment. |
@@ -263,6 +271,10 @@ When relocating source, move it and update imports/project entries first. Then
 identity mapping. Changed meaning, collisions and stale old locators are rejected.
 It does not infer equivalence from similar names. Reading contexts become stale
 when source navigation changes even when the behavioral identity is preserved.
+For declaration removal or reordering within an existing Allium file, rerun
+`author setup`: it retires removed locators, keeps their historical identity
+bases, and preserves a shifted positional declaration only when its retained
+definition matches uniquely.
 
 
 ## First run: inspect the billing specification
@@ -357,9 +369,9 @@ target configuration.
 ## A normal working day
 
 1. **Orient and describe.** Read the Allium files and run `author status`. Use
-   `author setup` for new scope, and `author alternatives` when multiple
-   interpretations need to remain visible.
-2. **Choose context.** Record an explicit policy with `author choose`, then use
+   `author setup` for new scope. Select one behavior with `author select`, or
+   register competing interpretations with `author alternatives`.
+2. **Choose context.** For alternatives, record a policy with `author choose`; then use
    `author prepare` to hand the goal and selected scope to the pinned Allium skill.
 3. **Design and review tests.** Propagate real cases, register them with
    `author tests`, and have an independent reviewer inspect them with

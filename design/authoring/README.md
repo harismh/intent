@@ -71,7 +71,8 @@ source-anchored alternatives, explicit choice, actual-test preparation and
 independent review, execution, readable status, and explicit Git acceptance. It
 reuses existing authorities rather than creating another permission store.
 
-This slice supports contract declarations and the existing unittest/intent_json
+This slice supports direct selection of contract, rule and surface declarations,
+and the existing unittest/intent_json
 target adapters. General-purpose semantic equivalence, arbitrary review editing,
 new target adapters and autonomous host scheduling are outside it. The trial must
 separate those limits from any failure of the path it actually exercises.

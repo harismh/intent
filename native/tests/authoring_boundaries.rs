@@ -699,6 +699,15 @@ fn intent_json_preserves_actual_case_ids_and_rejects_failed_missing_or_wrong_res
         &["--candidate", "RoundEachLine", "--target", "python"],
     );
     assert_eq!(run["details"]["observation"]["outcome"], "passed");
+    let after_pass = f.success(
+        "status",
+        &["--candidate", "RoundEachLine", "--target", "python"],
+    );
+    assert!(after_pass["details"]["next_command"].is_null(),
+        "a real passing observation must not send status back to prepare or run: {after_pass}");
+    let entry = after_pass["details"]["workflow"]["entries"].as_array().unwrap().first().unwrap();
+    assert!(entry["next_command"].is_null());
+    assert!(entry["next_action"].as_str().unwrap().contains("explicitly accept"));
     let observed: Value = serde_json::from_str(&f.read("protocol-observed.txt")).unwrap();
     assert_eq!(observed["mode"], "correct");
     let expected: std::collections::BTreeSet<_> = EACH_PROTOCOL_CASES

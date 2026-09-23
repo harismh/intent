@@ -11,12 +11,16 @@ contract EverydayAuthoring {
         -- produce named choices without choosing one. Setup validates the complete
         -- requested configuration before publishing it and never runs a target.
         -- Repeating unchanged setup preserves identities, relationships and history.
+        -- When a declaration is removed, its historical identity remains retained
+        -- while current navigation drops its locator. Positional declarations
+        -- that shift or reorder preserve identity only when a unique retained
+        -- definition basis justifies the new locator; ambiguity blocks setup.
         -- The bounded path uses workspace-relative paths and a target command as
         -- an argv vector, never shell text. Existing runner configuration is reused.
 
     @invariant ReviewedAlternativeRelationship
         -- A contributor explicitly associates one authored intent declaration with
-        -- at least two authored candidate contracts and supplies a rationale. Each
+        -- at least two authored candidate behaviors and supplies a rationale. Each
         -- relationship retains the contributor and exact source basis. A catalog
         -- projection contains source references and navigation, not a second copy
         -- of behavioral requirements. Existing catalog meanings remain authoritative
@@ -24,6 +28,14 @@ contract EverydayAuthoring {
         -- Registering alternatives creates an open canonical decision, makes every
         -- candidate inspectable and selects none. Same words, names or source
         -- proximity never establish equivalence or a refinement relationship.
+
+    @invariant DirectBehaviorSelection
+        -- A contributor can explicitly select one authored contract, rule or
+        -- surface with a rationale, without inventing a competing behavior or
+        -- treating the declaration as an alternative to itself. The canonical
+        -- graph retains its source-backed goal, candidate and resolved decision
+        -- so actual tests can enter the same independent review path. Selection
+        -- neither claims test success nor adopts an implementation revision.
 
     @invariant ExplicitScopedChoice
         -- Choosing a registered candidate resolves the canonical decision for that
@@ -42,7 +54,7 @@ contract EverydayAuthoring {
         -- The harness retains that exact proposed basis and source-to-test mapping,
         -- including runner configuration, authored scope and current requirements
         -- and decisions. It does not approve the author's proposal. For this bounded
-        -- path a candidate contract is reviewed as one unit with its supplied cases;
+        -- path a candidate behavior is reviewed as one unit with its supplied cases;
         -- this grouping is visible and never claimed as automatically inferred proof.
         -- Machine-planned obligations and prose obligations remain distinguishable.
         -- Zero machine-planned obligations cannot establish coverage of prose.

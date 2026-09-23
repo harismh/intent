@@ -249,7 +249,7 @@ pub(crate) fn reconcile_project(
         store::require(
             config["identities"][old] == *id
                 && proposed["identities"][new] == *id
-                && proposed["identities"].get(old).is_none(),
+                && proposed["identities"].get(old) != Some(&Value::String(id.clone())),
             "Identity reconciliation changed its original mapping",
         )?;
         let matches: Vec<_> = util::a(&graph["nodes"])
