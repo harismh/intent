@@ -1455,12 +1455,13 @@ Usage:
   intent advanced COMMAND [options]    Lower-level interfaces
 
 Actions: setup, select, alternatives, choose, tests, review,
-         prepare, run, status, accept
+         prepare, run, status, accept, explore
 
 Start here:
   intent setup --root DIR
   intent status --root DIR
   intent prepare --root DIR --goal GOAL
+  intent explore --root DIR
 
 Run `intent setup --help` for action options and `intent advanced --help` for
 lower-level groups.

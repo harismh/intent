@@ -94,14 +94,22 @@ The routine commands match `bin/intent --help`:
 | `run` | Execute the configured target and retain its observation. |
 | `status` | Show choices, currentness, evidence and the next action. |
 | `accept` | Request explicit acceptance of a reviewed Git commit. |
+| `explore` | Browse spec relationships and open declared source or target files. |
 
-All actions accept `--root DIR`; readable output is the default. Use `--json`
-or `--output FILE` for tooling. [The command contract](design/authoring/COMMANDS.md)
-documents flags, target setup, review inputs and acceptance gates. When
-`status` cannot choose an action without a human judgment, it explains the
-blocker instead of inventing a command.
+The authoring actions accept `--root DIR`; readable output is the default. Use
+`--json` or `--output FILE` for tooling. `explore` uses `--root DIR` to start a
+local browser view; see `intent explore --help` for its options. [The command
+contract](design/authoring/COMMANDS.md) documents authoring flags, target
+setup, review inputs and acceptance gates. When `status` cannot choose an
+action without a human judgment, it explains the blocker instead of inventing
+a command.
 
 ## Project shape and authority
+
+Use `bin/intent explore --root DIR` to view the current graph in a local browser.
+Select a spec to follow related behavior, target bindings, mapped checks and
+clickable source, code, and runner files. The [explorer guide](docs/GRAPH_EXPLORER.md)
+explains how to choose an IDE and how to interpret shared target files.
 
 ```text
 README.md                 First edit and project reading path

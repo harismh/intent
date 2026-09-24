@@ -8,6 +8,7 @@ The CLI help is the command inventory: `bin/intent --help` and
 | Need | Start here |
 | --- | --- |
 | Install, edit Allium, review tests and adopt work | [User guide](../USER_GUIDE.md) |
+| Browse spec-to-target relationships and open files | [Graph explorer](GRAPH_EXPLORER.md) |
 | Find every lower-level command and lesser workflow | [Advanced CLI reference](CLI_REFERENCE.md) |
 | Start a new workspace and organize its files | [Workspace conventions](../WORKSPACE_SPEC.md) |
 | Configure routine actions and flags | [Routine command contract](../design/authoring/COMMANDS.md) |
@@ -16,11 +17,13 @@ The CLI help is the command inventory: `bin/intent --help` and
 | See what changed | [Changelog](../RELEASE_NOTES.md) |
 
 `intent` follows the same actions as its help: `setup`, `select`,
-`alternatives`, `choose`, `tests`, `review`, `prepare`, `run`, `status`, and
-`accept`. The [user guide](../USER_GUIDE.md#work-in-allium) develops them in
-workflow order: describe behavior in Allium → select context → propagate and
-review tests → implement → observe → weed and assess → adopt. Allium `/tend`
-returns to the specification when observations expose a gap in meaning.
+`alternatives`, `choose`, `tests`, `review`, `prepare`, `run`, `status`,
+`accept`, and `explore`. The [user guide](../USER_GUIDE.md#work-in-allium) develops the
+authoring actions in workflow order: describe behavior in Allium → select
+context → propagate and review tests → implement → observe → weed and assess →
+adopt. The [graph explorer](GRAPH_EXPLORER.md) covers optional navigation.
+Allium `/tend` returns to the specification when observations expose a gap in
+meaning.
 
 For lower-level control, `intent advanced --help` groups commands as
 **Workspace and discovery**, **Evidence and governance**, **Allium and context**,

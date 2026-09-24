@@ -11,6 +11,9 @@ fn main() {
         println!("intent {} (Rust)", env!("CARGO_PKG_VERSION"));
         return;
     }
+    if args.first().is_some_and(|arg| arg == "explore") {
+        std::process::exit(intent_harness::explorer::run_cli(&args[1..]));
+    }
     let (code, stdout, stderr) = intent_harness::cli::execute(&args);
     print!("{stdout}");
     eprint!("{stderr}");

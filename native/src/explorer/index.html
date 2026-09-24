@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intent graph explorer</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">◈</span><span>INTENT<span class="brand-muted"> / GRAPH</span></span></div>
+    <div class="top-context"><span class="live-dot"></span><span id="projectName">Loading workspace…</span><span class="divider"></span><span class="top-label">LOCAL EXPLORER</span></div>
+  </header>
+  <main>
+    <section class="hero" aria-label="Explorer overview">
+      <div><p class="eyebrow">TRACE THE SPECIFICATION</p><h1>From intent to implementation.</h1><p class="hero-copy">Follow authored behavior through related specs, target bindings, declared files, and reviewed check mappings.</p></div>
+      <div class="hero-stats"><div><strong id="specCount">—</strong><span>spec nodes</span></div><div><strong id="targetCount">—</strong><span>targets</span></div><div><strong id="bindingCount">—</strong><span>bindings</span></div></div>
+    </section>
+    <section id="loadError" class="load-error" role="alert" hidden><strong>Could not load the intent graph.</strong><span id="loadErrorMessage"></span><button id="retryLoad" type="button">Retry</button></section>
+    <section class="workspace" aria-label="Graph explorer">
+      <aside class="panel index-panel" aria-label="Specification index">
+        <div class="panel-heading"><div><p class="eyebrow">01 / BROWSE</p><h2>Specifications</h2></div><span id="visibleCount" class="count-badge">—</span></div>
+        <label class="search-wrap"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Search specs, paths, IDs" aria-label="Search specifications"><kbd>/</kbd></label>
+        <div class="filters"><label><span>Context</span><select id="contextFilter" aria-label="Filter by context"><option value="">All contexts</option></select></label><label><span>Target</span><select id="targetFilter" aria-label="Filter by target"><option value="">All targets</option></select></label></div>
+        <nav id="specList" class="spec-list" aria-label="Specifications"></nav>
+      </aside>
+      <section class="panel graph-panel" aria-label="Relationship map">
+        <div class="panel-heading graph-heading"><div><p class="eyebrow">02 / EXPLORE</p><h2>Relationship map</h2></div><span class="graph-key"><i></i> current candidate</span></div>
+        <div class="graph-intro" id="graphIntro">Select a specification to trace its relationships.</div>
+        <div id="selectionNotice" class="selection-notice" hidden><span>The selected spec is outside the current filters.</span><button id="clearFilters" type="button">Clear filters</button></div>
+        <div id="graphStage" class="graph-stage"><svg id="graphLines" aria-hidden="true"></svg><div id="graphColumns" class="graph-columns"></div></div>
+        <div class="map-footer"><span>Edges come from the current intent graph.</span><span id="graphFingerprint"></span></div>
+      </section>
+      <aside class="panel detail-panel" aria-label="Selected specification details">
+        <div class="panel-heading"><div><p class="eyebrow">03 / INSPECT</p><h2>Details &amp; files</h2></div></div>
+        <div id="details" class="details"><p class="empty">Select a spec to inspect its source and target files.</p></div>
+      </aside>
+    </section>
+    <p class="disclaimer" id="dataNote"></p>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

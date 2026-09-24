@@ -15,6 +15,15 @@ implementations, retained observations and an accepted Git revision. These
 entries describe changes to that boundary; [the user guide](USER_GUIDE.md)
 describes the current daily workflow.
 
+## 25 September 2026 — Local graph explorer
+
+- `intent explore` shows current spec relationships, target bindings, check
+  mappings and clickable declared files in a loopback browser view. File clicks
+  open in the default app or an explicitly selected editor. The view preserves
+  the distinction between target-wide artifacts and per-check coverage. The
+  responsive map groups shared endpoints, exposes observation freshness, and
+  supports browser history and keyboard navigation.
+
 ## 23 September 2026 — Allium-first authoring and a smaller CLI
 
 - `intent` is the routine interface for setup, behavior selection,

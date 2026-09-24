@@ -32,6 +32,7 @@ fn help_points_to_one_everyday_surface_and_a_grouped_advanced_interface() {
     assert!(top.contains("Usage:\n  intent ACTION"));
     assert!(top.contains("intent prepare --root DIR --goal"));
     assert!(top.contains("intent advanced COMMAND"));
+    assert!(top.contains("intent explore --root DIR"));
     assert!(!top.contains("compatibility alias"));
     assert!(!top.contains("Advanced commands:"));
 
@@ -60,6 +61,10 @@ fn help_points_to_one_everyday_surface_and_a_grouped_advanced_interface() {
     assert!(routine.contains("--root DIR"));
     assert!(routine.contains("--json"));
     assert!(routine.contains("--output FILE"));
+
+    let explore = invoke(&fixture, &["explore", "--help"]);
+    assert!(explore.status.success());
+    assert!(String::from_utf8_lossy(&explore.stdout).contains("Usage: intent explore"));
 
     let advanced = invoke(&fixture, &["advanced", "--help"]);
     assert!(advanced.status.success());

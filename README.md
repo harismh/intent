@@ -214,6 +214,16 @@ not prove that the tests are exhaustive or that a prose goal has been achieved.
 
 ## Inspect the graph and scoped agent context
 
+Explore spec relationships and their declared Python/JavaScript target files in a
+local browser. Source, implementation and test paths open in the default app:
+
+```sh
+bin/intent explore --root examples/billing
+```
+
+The [graph explorer guide](docs/GRAPH_EXPLORER.md) explains editor selection,
+the candidate snapshot, and what target check mappings do and do not claim.
+
 ```sh
 bin/intent advanced graph --project examples/billing/project.json --manifest examples/billing/targets.json --evidence /tmp/billing-evidence.json --output /tmp/billing-graph.json
 bin/intent advanced graph-check --graph /tmp/billing-graph.json

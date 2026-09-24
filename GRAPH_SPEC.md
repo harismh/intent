@@ -128,3 +128,15 @@ remain available without attesting to revised meaning. These node kinds extend p
 `intent-context-graph/2`; older consumers that do not support them must reject them explicitly.
 
 See [workspace discovery](WORKSPACE_SPEC.md) and [workflow provenance](WORKFLOW_SPEC.md).
+
+## 7. Local visual explorer
+
+`intent explore` projects the current candidate `intent-context-graph/2` into
+an interactive, read-only view. It follows existing semantic edges, source
+anchors, `implements` bindings and assessments. Target check IDs come from the
+reviewed manifest; target files are shared declared artifacts, not inferred
+per-check provenance. The browser may request that a source or declared target
+file open in the user's default app. A loopback-only server validates the
+session, origin and workspace-relative path before that request. The explorer
+does not run tests, modify the graph or grant adoption authority. See the
+[usage guide](docs/GRAPH_EXPLORER.md).
