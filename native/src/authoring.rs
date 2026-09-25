@@ -529,6 +529,9 @@ fn setup(root: &Path, args: &Args) -> Result<(i32, Value)> {
         )?;
         let position = a(&manifest["targets"]).iter().position(|t| t["id"] == id);
         let mut target=position.map(|n|manifest["targets"][n].clone()).unwrap_or_else(||json!({"id":id,"command":[],"artifacts":[],"bindings":{},"checks":[],"runner":{"adapter":"unittest","timeout_ms":10000}}));
+        if position.is_none() && manifest["schema"] == "intent-targets/4" {
+            target["artifact_links"] = json!([]);
+        }
         if let Some(command) = args.get("command") {
             let mut argv = vec![command.to_owned()];
             argv.extend(args.many("arg"));
@@ -1343,6 +1346,15 @@ fn tests(root: &Path, args: &Args) -> Result<(i32, Value)> {
         .as_array_mut()
         .unwrap()
         .extend(mappings.clone());
+    let current_checks: BTreeMap<_, _> = a(&declaration["checks"])
+        .iter()
+        .map(|check| (s(&check["id"]).to_owned(), s(&check["intent_id"]).to_owned()))
+        .collect();
+    if let Some(links) = declaration.get_mut("artifact_links").and_then(Value::as_array_mut) {
+        links.retain(|link| link["role"] != "test"
+            || current_checks.get(s(&link["check_id"]))
+                .is_some_and(|intent| intent == s(&link["intent_id"])));
+    }
     save(root, &manifest_name, &manifest)?;
     let key = plan_key(s(&candidate["id"]), tid);
     let reconciliation = format!(".intent/authoring/reconciliation/{key}.md");
@@ -1507,7 +1519,17 @@ fn review_action(root: &Path, args: &Args) -> Result<(i32, Value)> {
         .map(|r| r.reference());
     let inspection_key = digest(&json!([key, actor]));
     let state = review_state(root, &graph, &targets, &plan)?;
-    let details = json!({"candidate":source(root,&candidate)?,"target":tid,"review_state":state,"author":plan["author"],"reviewer":actor,"sources":inspect_files(root,&json!([candidate["source"]["file"]]))?,"tests":inspect_files(root,&plan["tests"] )?,"helpers":inspect_files(root,&plan["helpers"] )?,"cases":plan["cases"],"runner":{"argv":target["command"],"cwd":target["cwd"],"adapter":target["runner"]["adapter"],"timeout_ms":target["runner"]["timeout_ms"]},"mapping":plan["mappings"],"assumptions":["Prose interpretation and grouping require this independent review; finite cases are not a general proof."],"uncovered":[],"baseline":plan["baseline"]});
+    let mut details = json!({"candidate":source(root,&candidate)?,"target":tid,"review_state":state,"author":plan["author"],"reviewer":actor,"sources":inspect_files(root,&json!([candidate["source"]["file"]]))?,"tests":inspect_files(root,&plan["tests"] )?,"helpers":inspect_files(root,&plan["helpers"] )?,"cases":plan["cases"],"runner":{"argv":target["command"],"cwd":target["cwd"],"adapter":target["runner"]["adapter"],"timeout_ms":target["runner"]["timeout_ms"]},"mapping":plan["mappings"],"assumptions":["Prose interpretation and grouping require this independent review; finite cases are not a general proof."],"uncovered":[],"baseline":plan["baseline"]});
+    if let Some(links) = target.get("artifact_links") {
+        let mapped: BTreeSet<_> = a(&plan["mappings"])
+            .iter()
+            .map(|mapping| s(&mapping["intent_id"]))
+            .collect();
+        details["artifact_links"] = json!(a(links)
+            .iter()
+            .filter(|link| mapped.contains(s(&link["intent_id"])))
+            .collect::<Vec<_>>());
+    }
     let Some(verdict) = args.get("verdict") else {
         if state == "stale" {
             return Ok(blocked(

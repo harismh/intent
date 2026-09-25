@@ -277,6 +277,11 @@ reviewed `checks`. Each target additionally has
 `runner:{adapter,timeout_ms}`. A positive timeout is measured in milliseconds;
 version 2 retains the compatibility adapter and its 10-second default.
 
+`intent-targets/4` adds explicit per-binding and per-check `artifact_links` for
+navigation to reviewed code and test locations. It retains the earlier runner
+profiles and may omit `runner` for the version 2 protocol. Links must point to
+declared artifacts; they do not change Allium obligations or runner results.
+
 For `unittest`, every check additionally names a nonempty unique `cases` array
 of exact native IDs printed by the configured verbose runner, for example
 `__main__.CurrencyTests.test_empty_currency`. A case may explicitly support more

@@ -75,6 +75,20 @@ fn ordinary_target_verification_maps_each_real_native_case_and_retains_source_co
 }
 
 #[test]
+fn linked_target_keeps_native_case_verification_separate_from_navigation() {
+    let (f, mut manifest) = fixture("native-target-links");
+    manifest["schema"] = json!("intent-targets/4");
+    let check_id = manifest["targets"][0]["checks"][0]["id"].clone();
+    manifest["targets"][0]["artifact_links"] = json!([
+        {"role":"implementation","intent_id":"money.value","path":"model.py","line":2},
+        {"role":"test","intent_id":"money.value","check_id":check_id,"path":"native_tests.py","line":4}
+    ]);
+    f.json("targets.json", &manifest);
+    let result = verify(&f, "linked", 0);
+    assert_eq!(result["summary"], json!({"blocked":0,"failing":0,"passing-tests":1}));
+}
+
+#[test]
 fn aggregate_success_missing_duplicate_skipped_malformed_or_failed_native_cases_cannot_fill_mapped_coverage(
 ) {
     for defect in [

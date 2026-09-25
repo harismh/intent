@@ -1,5 +1,5 @@
 {
-  "schema": "intent-targets/2",
+  "schema": "intent-targets/4",
   "targets": [
     {
       "id": "python",
@@ -140,6 +140,151 @@
             "surface-provides.Metrics"
           ],
           "against": "b68f5eff769cbc38e3d9053055ddacd64a4b34701460970ea4122f5469e7d8ce"
+        }
+      ],
+      "artifact_links": [
+        {
+          "role": "implementation",
+          "intent_id": "arithmetic.sum",
+          "path": "implementations/python/python_app.py",
+          "line": 26
+        },
+        {
+          "role": "implementation",
+          "intent_id": "arithmetic.surface",
+          "path": "implementations/python/python_app.py",
+          "line": 38
+        },
+        {
+          "role": "implementation",
+          "intent_id": "arithmetic.total",
+          "path": "implementations/python/python_app.py",
+          "line": 26
+        },
+        {
+          "role": "implementation",
+          "intent_id": "billing.create",
+          "path": "implementations/python/python_app.py",
+          "line": 14
+        },
+        {
+          "role": "implementation",
+          "intent_id": "billing.invoice",
+          "path": "implementations/python/python_app.py",
+          "line": 14
+        },
+        {
+          "role": "implementation",
+          "intent_id": "billing.issue",
+          "path": "implementations/python/python_app.py",
+          "line": 18
+        },
+        {
+          "role": "implementation",
+          "intent_id": "billing.surface",
+          "path": "implementations/python/python_app.py",
+          "line": 37
+        },
+        {
+          "role": "implementation",
+          "intent_id": "money.value",
+          "path": "implementations/python/python_app.py",
+          "line": 7
+        },
+        {
+          "role": "implementation",
+          "intent_id": "telemetry.metric",
+          "path": "implementations/python/python_app.py",
+          "line": 33
+        },
+        {
+          "role": "implementation",
+          "intent_id": "telemetry.record",
+          "path": "implementations/python/python_app.py",
+          "line": 33
+        },
+        {
+          "role": "implementation",
+          "intent_id": "telemetry.surface",
+          "path": "implementations/python/python_app.py",
+          "line": 39
+        },
+        {
+          "role": "test",
+          "intent_id": "arithmetic.sum",
+          "check_id": "arithmetic.sum",
+          "path": "implementations/python/python_tests.py",
+          "line": 50
+        },
+        {
+          "role": "test",
+          "intent_id": "arithmetic.surface",
+          "check_id": "arithmetic.surface",
+          "path": "implementations/python/python_tests.py",
+          "line": 61
+        },
+        {
+          "role": "test",
+          "intent_id": "arithmetic.total",
+          "check_id": "arithmetic.total",
+          "path": "implementations/python/python_tests.py",
+          "line": 50
+        },
+        {
+          "role": "test",
+          "intent_id": "billing.create",
+          "check_id": "billing.create",
+          "path": "implementations/python/python_tests.py",
+          "line": 22
+        },
+        {
+          "role": "test",
+          "intent_id": "billing.invoice",
+          "check_id": "billing.invoice",
+          "path": "implementations/python/python_tests.py",
+          "line": 39
+        },
+        {
+          "role": "test",
+          "intent_id": "billing.issue",
+          "check_id": "billing.issue",
+          "path": "implementations/python/python_tests.py",
+          "line": 29
+        },
+        {
+          "role": "test",
+          "intent_id": "billing.surface",
+          "check_id": "billing.surface",
+          "path": "implementations/python/python_tests.py",
+          "line": 45
+        },
+        {
+          "role": "test",
+          "intent_id": "money.value",
+          "check_id": "money.value",
+          "path": "implementations/python/python_tests.py",
+          "line": 16
+        },
+        {
+          "role": "test",
+          "intent_id": "telemetry.metric",
+          "check_id": "telemetry.metric",
+          "path": "implementations/python/python_tests.py",
+          "line": 66
+        },
+        {
+          "role": "test",
+          "intent_id": "telemetry.record",
+          "check_id": "telemetry.record",
+          "path": "implementations/python/python_tests.py",
+          "line": 66
+        },
+        {
+          "role": "test",
+          "intent_id": "telemetry.surface",
+          "check_id": "telemetry.surface",
+          "path": "implementations/python/python_tests.py",
+          "line": 70
         }
       ]
     },
@@ -282,6 +427,151 @@
             "surface-provides.Metrics"
           ],
           "against": "b68f5eff769cbc38e3d9053055ddacd64a4b34701460970ea4122f5469e7d8ce"
+        }
+      ],
+      "artifact_links": [
+        {
+          "role": "implementation",
+          "intent_id": "arithmetic.sum",
+          "path": "implementations/javascript/javascript_app.mjs",
+          "line": 20
+        },
+        {
+          "role": "implementation",
+          "intent_id": "arithmetic.surface",
+          "path": "implementations/javascript/javascript_app.mjs",
+          "line": 29
+        },
+        {
+          "role": "implementation",
+          "intent_id": "arithmetic.total",
+          "path": "implementations/javascript/javascript_app.mjs",
+          "line": 20
+        },
+        {
+          "role": "implementation",
+          "intent_id": "billing.create",
+          "path": "implementations/javascript/javascript_app.mjs",
+          "line": 15
+        },
+        {
+          "role": "implementation",
+          "intent_id": "billing.invoice",
+          "path": "implementations/javascript/javascript_app.mjs",
+          "line": 15
+        },
+        {
+          "role": "implementation",
+          "intent_id": "billing.issue",
+          "path": "implementations/javascript/javascript_app.mjs",
+          "line": 16
+        },
+        {
+          "role": "implementation",
+          "intent_id": "billing.surface",
+          "path": "implementations/javascript/javascript_app.mjs",
+          "line": 28
+        },
+        {
+          "role": "implementation",
+          "intent_id": "money.value",
+          "path": "implementations/javascript/javascript_app.mjs",
+          "line": 11
+        },
+        {
+          "role": "implementation",
+          "intent_id": "telemetry.metric",
+          "path": "implementations/javascript/javascript_app.mjs",
+          "line": 27
+        },
+        {
+          "role": "implementation",
+          "intent_id": "telemetry.record",
+          "path": "implementations/javascript/javascript_app.mjs",
+          "line": 27
+        },
+        {
+          "role": "implementation",
+          "intent_id": "telemetry.surface",
+          "path": "implementations/javascript/javascript_app.mjs",
+          "line": 30
+        },
+        {
+          "role": "test",
+          "intent_id": "arithmetic.sum",
+          "check_id": "arithmetic.sum",
+          "path": "implementations/javascript/javascript_tests.mjs",
+          "line": 19
+        },
+        {
+          "role": "test",
+          "intent_id": "arithmetic.surface",
+          "check_id": "arithmetic.surface",
+          "path": "implementations/javascript/javascript_tests.mjs",
+          "line": 24
+        },
+        {
+          "role": "test",
+          "intent_id": "arithmetic.total",
+          "check_id": "arithmetic.total",
+          "path": "implementations/javascript/javascript_tests.mjs",
+          "line": 19
+        },
+        {
+          "role": "test",
+          "intent_id": "billing.create",
+          "check_id": "billing.create",
+          "path": "implementations/javascript/javascript_tests.mjs",
+          "line": 9
+        },
+        {
+          "role": "test",
+          "intent_id": "billing.invoice",
+          "check_id": "billing.invoice",
+          "path": "implementations/javascript/javascript_tests.mjs",
+          "line": 17
+        },
+        {
+          "role": "test",
+          "intent_id": "billing.issue",
+          "check_id": "billing.issue",
+          "path": "implementations/javascript/javascript_tests.mjs",
+          "line": 10
+        },
+        {
+          "role": "test",
+          "intent_id": "billing.surface",
+          "check_id": "billing.surface",
+          "path": "implementations/javascript/javascript_tests.mjs",
+          "line": 18
+        },
+        {
+          "role": "test",
+          "intent_id": "money.value",
+          "check_id": "money.value",
+          "path": "implementations/javascript/javascript_tests.mjs",
+          "line": 4
+        },
+        {
+          "role": "test",
+          "intent_id": "telemetry.metric",
+          "check_id": "telemetry.metric",
+          "path": "implementations/javascript/javascript_tests.mjs",
+          "line": 25
+        },
+        {
+          "role": "test",
+          "intent_id": "telemetry.record",
+          "check_id": "telemetry.record",
+          "path": "implementations/javascript/javascript_tests.mjs",
+          "line": 25
+        },
+        {
+          "role": "test",
+          "intent_id": "telemetry.surface",
+          "check_id": "telemetry.surface",
+          "path": "implementations/javascript/javascript_tests.mjs",
+          "line": 26
         }
       ]
     }

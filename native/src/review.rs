@@ -384,6 +384,29 @@ fn validate_inputs(i: &Value) -> Result<()> {
                             "checks",
                             "runner",
                         ],
+                    )
+                    || exact_keys(
+                        t,
+                        &[
+                            "cwd",
+                            "command",
+                            "artifacts",
+                            "bindings",
+                            "checks",
+                            "artifact_links",
+                        ],
+                    )
+                    || exact_keys(
+                        t,
+                        &[
+                            "cwd",
+                            "command",
+                            "artifacts",
+                            "bindings",
+                            "checks",
+                            "runner",
+                            "artifact_links",
+                        ],
                     ))
                 && normalized_cwd(s(&t["cwd"]))
                 && t["command"].is_array()
@@ -391,7 +414,8 @@ fn validate_inputs(i: &Value) -> Result<()> {
                 && a(&t["command"]).iter().all(text)
                 && strings(&t["artifacts"], true)
                 && t["bindings"].is_object()
-                && t["checks"].is_array(),
+                && t["checks"].is_array()
+                && t.get("artifact_links").is_none_or(Value::is_array),
             "Invalid baseline target declaration",
         )?;
     }
@@ -778,6 +802,13 @@ fn inputs(
         let mut declaration = json!({"cwd":target_cwd(root, t)?,"command":t["command"],"artifacts":artifacts,"bindings":bindings,"checks":checks});
         if let Some(runner) = t.get("runner") {
             declaration["runner"] = runner.clone();
+        }
+        if let Some(links) = t.get("artifact_links") {
+            declaration["artifact_links"] = json!(a(links)
+                .iter()
+                .filter(|link| scope.get(s(&link["intent_id"])).is_some())
+                .cloned()
+                .collect::<Vec<_>>());
         }
         ts.insert(s(&t["id"]).into(), declaration);
     }

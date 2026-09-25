@@ -121,8 +121,9 @@ identifies a specific export, including its provenance. These hashes serve diffe
 ### 5.1 Target manifest
 
 **[TEST-01]** Implementations MUST declare their bindings and ordinary test commands in
-`intent-targets/2`. Test mappings MUST reference Allium obligation identities and generated
-coverage IDs. They MUST contain no executable assertions or behavioral expressions.
+a versioned `intent-targets` manifest. Test mappings MUST reference Allium obligation
+identities and generated coverage IDs. They MUST contain no executable assertions or
+behavioral expressions.
 
 The top-level object contains exactly `schema` and a nonempty `targets` array. Each target
 contains exactly `id`, `command`, `artifacts`, `bindings`, and `checks`:
@@ -152,6 +153,16 @@ within that directory. Bindings are declared code references, not inspected conf
 Target fingerprints cover manifest configuration and the bytes of declared artifacts.
 The service cannot discover undeclared runtime dependencies; authors must include them or
 accept that limitation when reviewing evidence.
+`intent-targets/4` adds a required `artifact_links` array to each target. A link
+declares `role: "implementation"` with `intent_id`, `path`, and one-based `line`,
+or `role: "test"` with those fields plus `check_id`. The path MUST be a declared
+target artifact, and the referenced binding or check MUST exist in that target.
+Version 4 may also include the version 3 native `runner`. Links are explicit
+navigation declarations included in the target fingerprint and in a captured
+test baseline; they do not assert conformance or test adequacy. Allium propagation
+supplies generated test paths and hashes, but not a per-obligation location. A reviewer
+must explicitly map exact code and test locations when they are known; the
+harness MUST NOT infer them from filenames or symbol spelling.
 
 **[TEST-03]** Each check MUST pin the Allium closure reviewed by its author in `against`.
 Verification MUST block mismatched pins and MUST NOT refresh them automatically. A generated

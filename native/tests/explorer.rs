@@ -1,5 +1,5 @@
 //! The browser explorer presents graph relations and opens only declared local files.
-use intent_harness::explorer;
+use intent_harness::{context_graph, explorer, verification, workspace};
 use serde_json::{json, Value};
 use std::{
     fs,
@@ -108,6 +108,20 @@ fn projection_follows_existing_source_binding_and_semantic_edges() {
     assert!(bindings
         .iter()
         .any(|item| item["target_id"] == "python" && item["checks"][0]["id"] == "billing.issue"));
+    let python_binding = bindings
+        .iter()
+        .find(|item| item["target_id"] == "python")
+        .unwrap();
+    assert_eq!(
+        python_binding["implementation_links"][0]["path"],
+        "implementations/python/python_app.py"
+    );
+    assert_eq!(python_binding["implementation_links"][0]["line"], 18);
+    assert_eq!(
+        python_binding["checks"][0]["links"][0]["path"],
+        "implementations/python/python_tests.py"
+    );
+    assert_eq!(python_binding["checks"][0]["links"][0]["line"], 29);
     let python = model["targets"]
         .as_array()
         .unwrap()
@@ -134,6 +148,61 @@ fn projection_follows_existing_source_binding_and_semantic_edges() {
         .unwrap()
         .iter()
         .any(|edge| edge["from"] == "billing.issue" && edge["relation"] == "depends-on"));
+
+    let (workspace, _, linked, targets) = workspace::load(&billing(), None, None, None).unwrap();
+    let graph = context_graph::build_with_workspace(
+        &linked,
+        &targets,
+        None,
+        Some((&workspace, &billing())),
+    )
+    .unwrap();
+    context_graph::validate(&graph).unwrap();
+    assert!(graph["nodes"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|node| node["kind"] == "binding"
+            && node["data"]["intent_id"] == "billing.issue"
+            && node["data"]["target_id"] == "python"
+            && node["data"]["artifact_links"].as_array().unwrap().len() == 2));
+}
+
+#[test]
+fn artifact_links_require_declared_files_matching_checks_and_real_lines() {
+    let directory = temp("links");
+    let original: Value =
+        serde_json::from_slice(&fs::read(billing().join("targets.json")).unwrap()).unwrap();
+    for target in original["targets"].as_array().unwrap() {
+        for artifact in target["artifacts"].as_array().unwrap() {
+            let name = artifact.as_str().unwrap();
+            let destination = directory.join(name);
+            fs::create_dir_all(destination.parent().unwrap()).unwrap();
+            fs::copy(billing().join(name), destination).unwrap();
+        }
+    }
+    let (_, _, linked, _) = workspace::load(&billing(), None, None, None).unwrap();
+    let manifest = directory.join("targets.json");
+    fs::write(&manifest, serde_json::to_vec(&original).unwrap()).unwrap();
+    verification::load_manifest(&manifest, &linked).unwrap();
+    let test_lines = fs::read_to_string(directory.join("implementations/python/python_tests.py"))
+        .unwrap()
+        .lines()
+        .count() as u64;
+    for (key, value) in [
+        ("path", json!("../outside.py")),
+        ("check_id", json!("another.check")),
+        ("line", json!(test_lines + 1)),
+    ] {
+        let mut changed = original.clone();
+        changed["targets"][0]["artifact_links"][11][key] = value;
+        fs::write(&manifest, serde_json::to_vec(&changed).unwrap()).unwrap();
+        assert!(
+            verification::load_manifest(&manifest, &linked).is_err(),
+            "{key} must be rejected"
+        );
+    }
+    let _ = fs::remove_dir_all(directory);
 }
 
 #[test]
@@ -202,6 +271,24 @@ fn localhost_server_opens_only_declared_paths_after_a_same_origin_click() {
             billing().join("specs/billing/invoices.allium").display()
         )
     );
+    let code = json!({"token":token,"path":"implementations/python/python_app.py","line":18});
+    assert_eq!(
+        request(port, "POST", "/open", Some(&code), Some(url)).0,
+        200
+    );
+    let expected = format!(
+        "{}:18",
+        billing()
+            .join("implementations/python/python_app.py")
+            .display()
+    );
+    for _ in 0..30 {
+        if fs::read_to_string(&marker).ok().as_deref() == Some(expected.as_str()) {
+            break;
+        }
+        thread::sleep(Duration::from_millis(25));
+    }
+    assert_eq!(fs::read_to_string(&marker).unwrap(), expected);
     let test = json!({"token":token,"path":"implementations/python/python_tests.py","line":1});
     assert_eq!(
         request(port, "POST", "/open", Some(&test), Some(url)).0,

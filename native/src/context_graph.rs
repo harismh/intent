@@ -2,8 +2,8 @@
 use crate::linked::{authored_body, semantic_hash};
 use crate::service;
 use crate::util::{
-    a, argument, digest, exact_keys, hash_string, optional_usize, path_arg, require, s,
-    strings, text, IntentError, Result,
+    a, argument, digest, exact_keys, hash_string, optional_usize, path_arg, require, s, strings,
+    text, IntentError, Result,
 };
 use crate::verification;
 use serde_json::{json, Map, Value};
@@ -546,7 +546,15 @@ pub fn build_full(
         builder.edge(&candidate, &target_node, "contains", &candidate);
         if let Some(bindings) = target["bindings"].as_object() {
             for (identity, symbol) in bindings {
-                let binding = builder.node("binding",json!({"intent_id":identity,"target_id":target["id"],"fingerprint":target["fingerprint"],"symbol":symbol,"command":target["command"],"artifacts":target["artifacts"]}))?;
+                let mut data = json!({"intent_id":identity,"target_id":target["id"],"fingerprint":target["fingerprint"],"symbol":symbol,"command":target["command"],"artifacts":target["artifacts"]});
+                if let Some(links) = target.get("artifact_links") {
+                    data["artifact_links"] = json!(a(links)
+                        .iter()
+                        .filter(|link| link["intent_id"] == *identity)
+                        .cloned()
+                        .collect::<Vec<_>>());
+                }
+                let binding = builder.node("binding", data)?;
                 builder.edge(&candidate, &binding, "contains", &candidate);
                 builder.edge(&binding, &target_node, "on-target", &candidate);
                 if let Some(definition) = builder.definitions[&candidate].get(identity).cloned() {
@@ -661,14 +669,26 @@ pub fn validate_data(kind: &str, data: &Value) -> Result<()> {
         "loop_run" => Some(&["receipt", "freshness"]),
         "concept" => Some(&["intent_id"]),
         "definition" => Some(&["intent_id", "own_hash", "profile", "body"]),
-        "binding" => Some(&[
-            "intent_id",
-            "target_id",
-            "fingerprint",
-            "symbol",
-            "command",
-            "artifacts",
-        ]),
+        "binding" => Some(if data.get("artifact_links").is_some() {
+            &[
+                "intent_id",
+                "target_id",
+                "fingerprint",
+                "symbol",
+                "command",
+                "artifacts",
+                "artifact_links",
+            ]
+        } else {
+            &[
+                "intent_id",
+                "target_id",
+                "fingerprint",
+                "symbol",
+                "command",
+                "artifacts",
+            ]
+        }),
         "resolution" => Some(&[
             "intent_id",
             "definition",
@@ -818,13 +838,38 @@ pub fn validate_data(kind: &str, data: &Value) -> Result<()> {
                 "Invalid authored body",
             )?;
         }
-        "binding" => check(
-            data["command"].is_array()
-                && !a(&data["command"]).is_empty()
-                && a(&data["command"]).iter().all(text)
-                && strings(&data["artifacts"], false),
-            "Invalid binding artifacts/command",
-        )?,
+        "binding" => {
+            check(
+                data["command"].is_array()
+                    && !a(&data["command"]).is_empty()
+                    && a(&data["command"]).iter().all(text)
+                    && strings(&data["artifacts"], false),
+                "Invalid binding artifacts/command",
+            )?;
+            if let Some(links) = data.get("artifact_links") {
+                check(links.is_array(), "Invalid binding artifact links")?;
+                let artifacts: BTreeSet<_> = a(&data["artifacts"]).iter().map(s).collect();
+                for link in a(links) {
+                    let role = s(&link["role"]);
+                    check(
+                        matches!(role, "implementation" | "test")
+                            && exact_keys(
+                                link,
+                                if role == "test" {
+                                    &["role", "intent_id", "check_id", "path", "line"]
+                                } else {
+                                    &["role", "intent_id", "path", "line"]
+                                },
+                            )
+                            && link["intent_id"] == data["intent_id"]
+                            && artifacts.contains(s(&link["path"]))
+                            && link["line"].as_u64().is_some_and(|line| line > 0)
+                            && (role != "test" || text(&link["check_id"])),
+                        "Invalid binding artifact link",
+                    )?;
+                }
+            }
+        }
         "resolution" => check(
             ["resolved", "unresolved", "conflicting"].contains(&s(&data["meaning"]))
                 && strings(&data["closure"], false)

@@ -142,8 +142,8 @@ pub(crate) fn load_manifest_context(
     let data = read_json(&path)?;
     check(
         exact_keys(&data, &["schema", "targets"])
-            && matches!(s(&data["schema"]), "intent-targets/2" | "intent-targets/3"),
-        "Expected intent-targets/2 or intent-targets/3; legacy expression adapters are archived",
+            && matches!(s(&data["schema"]), "intent-targets/2" | "intent-targets/3" | "intent-targets/4"),
+        "Expected intent-targets/2, intent-targets/3 or intent-targets/4; legacy expression adapters are archived",
     )?;
     check(
         data["targets"].is_array() && !a(&data["targets"]).is_empty(),
@@ -157,8 +157,29 @@ pub(crate) fn load_manifest_context(
     let mut result = Vec::new();
     let mut ids = BTreeSet::new();
     for source in a(&data["targets"]) {
-        let native = data["schema"] == "intent-targets/3";
-        let fields: &[&str] = if native {
+        let linked = data["schema"] == "intent-targets/4";
+        let native =
+            data["schema"] == "intent-targets/3" || (linked && source.get("runner").is_some());
+        let fields: &[&str] = if linked && native {
+            &[
+                "id",
+                "command",
+                "artifacts",
+                "bindings",
+                "checks",
+                "runner",
+                "artifact_links",
+            ]
+        } else if linked {
+            &[
+                "id",
+                "command",
+                "artifacts",
+                "bindings",
+                "checks",
+                "artifact_links",
+            ]
+        } else if native {
             &["id", "command", "artifacts", "bindings", "checks", "runner"]
         } else {
             &["id", "command", "artifacts", "bindings", "checks"]
@@ -244,6 +265,72 @@ pub(crate) fn load_manifest_context(
                 hash_string(&case["against"]),
                 "Test mappings must pin the reviewed Allium closure",
             )?;
+        }
+        if linked {
+            check(
+                source["artifact_links"].is_array(),
+                "Artifact links must be an array",
+            )?;
+            let declared: BTreeSet<_> = a(&source["artifacts"]).iter().map(s).collect();
+            let checks: BTreeMap<_, _> = a(&source["checks"])
+                .iter()
+                .map(|case| (s(&case["id"]), case))
+                .collect();
+            let mut seen = BTreeSet::new();
+            let mut line_counts = BTreeMap::new();
+            for link in a(&source["artifact_links"]) {
+                let role = s(&link["role"]);
+                let expected: &[&str] = if role == "test" {
+                    &["role", "intent_id", "check_id", "path", "line"]
+                } else {
+                    &["role", "intent_id", "path", "line"]
+                };
+                let intent_id = s(&link["intent_id"]);
+                let check_id = s(&link["check_id"]);
+                let path = s(&link["path"]);
+                let line = link["line"].as_u64().unwrap_or(0);
+                check(
+                    matches!(role, "implementation" | "test")
+                        && exact_keys(link, expected)
+                        && text(&link["intent_id"])
+                        && text(&link["path"])
+                        && line > 0
+                        && source["bindings"].get(intent_id).is_some()
+                        && declared.contains(path)
+                        && (role != "test"
+                            || checks
+                                .get(check_id)
+                                .is_some_and(|case| case["intent_id"] == intent_id))
+                        && seen.insert((
+                            role.to_owned(),
+                            intent_id.to_owned(),
+                            check_id.to_owned(),
+                            path.to_owned(),
+                            line,
+                        )),
+                    "Artifact link must name a unique declared file and matching binding or check",
+                )?;
+                let artifact = resolve(&parent.join(path))?;
+                check(
+                    artifact.starts_with(parent),
+                    "Artifact link leaves the target project directory",
+                )?;
+                if artifact.is_file() {
+                    let lines = if let Some(lines) = line_counts.get(path) {
+                        *lines
+                    } else {
+                        let bytes = fs::read(&artifact)?;
+                        let count = bytes.iter().filter(|byte| **byte == b'\n').count() as u64
+                            + u64::from(bytes.last().is_some_and(|byte| *byte != b'\n'));
+                        line_counts.insert(path.to_owned(), count);
+                        count
+                    };
+                    check(
+                        line <= lines,
+                        "Artifact link line exceeds its declared file",
+                    )?;
+                }
+            }
         }
         let mut hashes = Map::new();
         let mut missing = Vec::new();

@@ -653,6 +653,19 @@ main {
   line-height:1.45;
   margin:8px 1px 0
 }
+.target-files-disclosure {
+  margin:13px 0 0;
+  border-top:1px solid #2c4140;
+  padding-top:10px
+}
+.target-files-disclosure>summary {
+  cursor:pointer;
+  color:#9bacaa;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase
+}
 .check-detail {
   border-top:1px solid #2c4140;
   font-size:11px;

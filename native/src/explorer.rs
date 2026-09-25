@@ -225,14 +225,38 @@ pub fn snapshot(root: &Path) -> Result<(Value, BTreeSet<String>)> {
         let mut attached = Vec::new();
         for binding in bindings.get(definition_id).into_iter().flatten() {
             let target_id = s(&binding["target_id"]);
-            let checks: Vec<Value> = a(&targets).iter().filter(|target| target["id"] == target_id)
+            let links = a(&binding["artifact_links"]);
+            let mut location = |link: &Value| -> Result<Value> {
+                let path = root_relative(&root, &manifest_base, s(&link["path"]))?;
+                let exists = workspace::relative(&root, &path, false)?.is_file();
+                if exists {
+                    allowed.insert(path.clone());
+                }
+                Ok(json!({"path":path,"line":link["line"],"exists":exists}))
+            };
+            let implementation_links = links
+                .iter()
+                .filter(|link| link["role"] == "implementation")
+                .map(&mut location)
+                .collect::<Result<Vec<_>>>()?;
+            let mut checks = Vec::new();
+            for check in a(&targets)
+                .iter()
+                .filter(|target| target["id"] == target_id)
                 .flat_map(|target| a(&target["checks"]).iter())
                 .filter(|check| check["intent_id"] == *intent_id)
-                .map(|check| json!({"id":check["id"],"covers":check["covers"],"cases":check.get("cases").cloned().unwrap_or(Value::Null)}))
-                .collect();
+            {
+                let test_links = links
+                    .iter()
+                    .filter(|link| link["role"] == "test" && link["check_id"] == check["id"])
+                    .map(&mut location)
+                    .collect::<Result<Vec<_>>>()?;
+                checks.push(json!({"id":check["id"],"covers":check["covers"],
+                    "cases":check.get("cases").cloned().unwrap_or(Value::Null),"links":test_links}));
+            }
             let assessment = assessments.get(&(*intent_id, target_id));
             attached.push(
-                json!({"target_id":target_id,"symbol":binding["symbol"],"checks":checks,
+                json!({"target_id":target_id,"symbol":binding["symbol"],"implementation_links":implementation_links,"checks":checks,
                 "evidence":assessment.map(|a| &a["evidence"]).unwrap_or(&Value::Null),
                 "freshness":assessment.map(|a| &a["freshness"]).unwrap_or(&Value::Null)}),
             );
@@ -252,7 +276,7 @@ pub fn snapshot(root: &Path) -> Result<(Value, BTreeSet<String>)> {
     Ok((
         json!({"schema":"intent-explorer/1","project":workspace["namespace"],
         "fingerprint":graph["fingerprint"],"specs":specs,"relations":relations,"targets":targets,
-        "note":"Target files are declared at target scope; a check-to-file link is not asserted without an explicit mapping."}),
+        "note":"Code and test locations are explicit manifest declarations. Other files are declared only at target scope."}),
         allowed,
     ))
 }

@@ -260,6 +260,9 @@ function checkDetails(check) {
   const details = node("details", "check-detail"), summary = node("summary", "", check.id);
   summary.append(node("small", "", `${check.covers.length} reviewed obligation${check.covers.length === 1 ? "" : "s"}`));
   details.append(summary);
+  if (check.links && check.links.length) {
+    for (const link of check.links) details.append(fileButton(link, link.line, "OPEN TEST ↗"));
+  } else details.append(node("p", "scope-note", "No exact test location declared for this check."));
   const list = node("ul", "obligation-list");
   for (const obligation of check.covers) list.append(node("li", "", obligation));
   details.append(list);
@@ -292,13 +295,20 @@ function renderDetails() {
     const status = evidenceView(binding);
     heading.append(node("strong", "", binding.target_id), node("span", `evidence-status ${status.tone}`, status.label));
     card.append(heading, node("div", "target-symbol", binding.symbol));
-    card.append(node("h4", "", "Declared target files"));
+    card.append(node("h4", "", "Implementation"));
+    if (binding.implementation_links && binding.implementation_links.length) {
+      for (const link of binding.implementation_links) card.append(fileButton(link, link.line, "OPEN CODE ↗"));
+    } else card.append(node("p", "scope-note", "No exact code location declared for this binding."));
+    const files = node("details", "target-files-disclosure");
+    files.open = !(binding.implementation_links?.length && binding.checks.some((check) => check.links?.length));
+    files.append(node("summary", "", `Declared target files · ${target?.files.length || 0}`));
     if (target && target.files.length) {
       for (const file of target.files) {
-        card.append(fileButton(file, 1, file.role === "runner entry" ? "OPEN RUNNER FILE ↗" : "OPEN FILE ↗"));
+        files.append(fileButton(file, 1, file.role === "runner entry" ? "OPEN RUNNER FILE ↗" : "OPEN FILE ↗"));
       }
-    } else card.append(node("p", "muted", "No target files declared."));
-    card.append(node("p", "scope-note", "Files belong to this target; no check-to-file location is recorded."));
+    } else files.append(node("p", "muted", "No target files declared."));
+    files.append(node("p", "scope-note", "These files belong to the target; exact links are declared per binding or check."));
+    card.append(files);
     card.append(node("h4", "", `Mapped checks · ${binding.checks.length}`));
     if (!binding.checks.length) card.append(node("p", "muted", "No check mapping declared."));
     for (const check of binding.checks) card.append(checkDetails(check));
