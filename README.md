@@ -68,7 +68,8 @@ adoption remain separate gates; host success alone does not complete work.
 
 Engineers and agents edit Allium, implementation code and actual tests. Reviewers
 assess the test design; policy owners resolve open choices and explicitly accept
-a committed result. Supporting records are maintained by commands.
+a committed result. Commands generate and maintain the supporting JSON,
+including exact source and test links recorded with `intent link`.
 
 | Artifact | Responsibility |
 | --- | --- |

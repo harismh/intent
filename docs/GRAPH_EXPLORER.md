@@ -36,20 +36,25 @@ appears explicitly in the target command. No tests run when you browse.
 
 Allium `propagate` reports generated test paths and hashes, but not the exact
 code or test location for each obligation. After reviewing the actual tests,
-declare navigation links in `targets.json` using `intent-targets/4`:
+record navigation links through the CLI. Use the intent ID and mapped check ID
+shown in the explorer, and workspace-relative paths already registered as
+target artifacts:
 
-```json
-"artifact_links": [
-  {"role":"implementation","intent_id":"billing.issue","path":"implementations/python/python_app.py","line":18},
-  {"role":"test","intent_id":"billing.issue","check_id":"billing.issue","path":"implementations/python/python_tests.py","line":29}
-]
+```sh
+bin/intent link --root DIR --target TARGET --intent INTENT_ID \
+  --role implementation --path CODE_FILE --line CODE_LINE
+bin/intent link --root DIR --target TARGET --intent INTENT_ID \
+  --role test --check CHECK_ID --path TEST_FILE --line TEST_LINE
 ```
 
-Each path must already appear in that target's `artifacts`. The manifest and
-file bytes enter the target fingerprint; a captured review baseline retains
-the scoped links. A link is an explicit navigation declaration to inspect
-during test review, not proof that the test is adequate. When no link is
-declared, the explorer offers the target files
+Run `intent tests` again after changing links so its new review baseline
+captures the target declaration, then inspect it with `intent review`. To
+remove a link, repeat its command with `--remove`. The CLI updates the target
+manifest and checks that each path is a declared, existing artifact and the
+line exists. The manifest and file bytes enter the target fingerprint; a
+captured review baseline retains the scoped links. A link is an explicit
+navigation declaration to inspect during test review, not proof that the test
+is adequate. When no link is declared, the explorer offers the target files
 without guessing a location.
 
 File opening requires a click from the local page. The server binds only to

@@ -45,6 +45,7 @@ fn help_points_to_one_everyday_surface_and_a_grouped_advanced_interface() {
         "alternatives",
         "choose",
         "tests",
+        "link",
         "review",
         "prepare",
         "run",

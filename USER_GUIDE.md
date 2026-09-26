@@ -71,6 +71,8 @@ bin/intent prepare --root DIR --goal GOAL \
 Allium skill. Preparation does not run the agent or tests. Before implementation,
 register actual cases with `intent tests` and have a distinct reviewer inspect
 their assertions, helpers, coverage and counterexamples with `intent review`.
+Use `intent link` to record optional exact code or test locations for graph
+navigation; run `intent tests` again afterward to refresh the review baseline.
 Then implement in the target's normal language and test layout, and use
 `intent run` to retain current observations.
 
@@ -89,6 +91,7 @@ The routine commands match `bin/intent --help`:
 | `alternatives` | Relate competing authored behaviors to one intent. |
 | `choose` | Record the selected interpretation. |
 | `tests` | Map real test files and case identities to behavior and target. |
+| `link` | Record or remove an exact code or test location in a target. |
 | `review` | Record an independent judgment on exact test inputs. |
 | `prepare` | Prepare a scoped handoff to the pinned Allium skill. |
 | `run` | Execute the configured target and retain its observation. |

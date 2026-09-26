@@ -28,6 +28,7 @@ Actions:
   alternatives   Relate candidate behaviors to an intent
   choose         Record the selected interpretation
   tests          Map real tests and expected cases to a candidate and target
+  link           Record an exact code or test location for graph navigation
   review         Inspect tests and record an independent verdict
   prepare        Prepare a pinned Allium handoff for an agent host
   run            Execute a target and retain its observation
@@ -43,12 +44,16 @@ Examples:
   intent setup --root DIR
   intent select --source SOURCE
     --by NAME --kind KIND --reason REASON
+  intent link --target TARGET --intent INTENT_ID \
+    --role implementation --path FILE --line LINE
   intent status --root DIR
   intent prepare --root DIR --goal GOAL \
     --output handoff.json
 
 Review actual tests before approving them. Choosing an interpretation and
 accepting a committed implementation are separate decisions.
+Links use declared target files and one-based lines. Add --remove to delete
+an exact link, then rerun intent tests before review.
 "#;
 
 #[derive(Default)]
@@ -112,6 +117,9 @@ fn parse(argv: &[String]) -> Result<Args> {
             "kind",
             "reason",
         ],
+        "link" => &[
+            "target", "intent", "role", "check", "path", "line", "remove",
+        ],
         "review" => &[
             "candidate",
             "target",
@@ -154,7 +162,7 @@ fn parse(argv: &[String]) -> Result<Args> {
             &format!("Unknown argument --{k}"),
             "invalid_input",
         )?;
-        let value = if ["json", "history"].contains(&k) {
+        let value = if ["json", "history", "remove"].contains(&k) {
             require(v.is_none(), "Flag takes no value", "invalid_input")?;
             "true".into()
         } else if let Some(v) = v {
@@ -519,7 +527,7 @@ fn setup(root: &Path, args: &Args) -> Result<(i32, Value)> {
     let mut manifest = if manifest_path.is_file() {
         read_json(&manifest_path)?
     } else {
-        json!({"schema":"intent-targets/3","targets":[]})
+        json!({"schema":"intent-targets/4","targets":[]})
     };
     if let Some(id) = args.get("target") {
         require(
@@ -1408,6 +1416,123 @@ fn tests(root: &Path, args: &Args) -> Result<(i32, Value)> {
                 "Inspect the actual tests with intent review, then record an independent verdict.",
             ),
             json!({"candidate":source,"target":tid,"review_state":"pending","tests":tests,"cases":cases,"coverage":{"machine_obligations":machine,"prose_obligations":prose,"claim":"proposed"}}),
+        ),
+    ))
+}
+
+fn link(root: &Path, args: &Args) -> Result<(i32, Value)> {
+    let (workspace, _, graph, targets) = frame(root)?;
+    let target_id = args.required("target")?;
+    let target = target(&targets, Some(target_id))?;
+    let intent_id = args.required("intent")?;
+    node(&graph, intent_id)?;
+    require(
+        target["bindings"].get(intent_id).is_some(),
+        "Map this behavior to the target with intent tests before linking its files",
+        "invalid_authoring",
+    )?;
+    let role = args.required("role")?;
+    require(
+        matches!(role, "implementation" | "test"),
+        "--role must be implementation or test",
+        "invalid_input",
+    )?;
+    let check_id = args.get("check");
+    if role == "test" {
+        let check_id = check_id.ok_or_else(|| invalid("Test links require --check ID"))?;
+        require(
+            a(&target["checks"])
+                .iter()
+                .any(|check| check["id"] == check_id && check["intent_id"] == intent_id),
+            "--check must name a mapped test for this behavior and target",
+            "invalid_authoring",
+        )?;
+    } else {
+        require(
+            check_id.is_none(),
+            "--check is only valid for test links",
+            "invalid_input",
+        )?;
+    }
+    let remove = args.get("remove").is_some();
+    let path = inside_base(
+        root,
+        Path::new(s(&target["cwd"])),
+        args.required("path")?,
+        !remove,
+    )?;
+    require(
+        a(&target["artifacts"]).contains(&json!(path)),
+        "Link path must be a declared target artifact; add it with intent setup --artifact",
+        "invalid_authoring",
+    )?;
+    if !remove {
+        require(
+            workspace::relative(root, args.required("path")?, true)?.is_file(),
+            "Link path must be an existing regular file",
+            "invalid_authoring",
+        )?;
+    }
+    let line = args
+        .required("line")?
+        .parse::<u64>()
+        .map_err(|_| invalid("--line must be a positive one-based line number"))?;
+    require(
+        line > 0,
+        "--line must be a positive one-based line number",
+        "invalid_input",
+    )?;
+    let mut location = json!({"role":role,"intent_id":intent_id,"path":path,"line":line});
+    if let Some(check_id) = check_id {
+        location["check_id"] = json!(check_id);
+    }
+
+    let manifest_name = s(&workspace["manifest"]);
+    let manifest_path = workspace::relative(root, manifest_name, true)?;
+    let mut manifest = read_json(&manifest_path)?;
+    let position = a(&manifest["targets"])
+        .iter()
+        .position(|item| item["id"] == target_id)
+        .ok_or_else(|| invalid("Selected target disappeared from its manifest"))?;
+    let present = a(&manifest["targets"][position]["artifact_links"]).contains(&location);
+    let changed = if remove { present } else { !present };
+    if changed {
+        if manifest["schema"] != "intent-targets/4" {
+            manifest["schema"] = json!("intent-targets/4");
+            for item in manifest["targets"].as_array_mut().unwrap() {
+                item["artifact_links"] = json!([]);
+            }
+        }
+        let links = manifest["targets"][position]["artifact_links"]
+            .as_array_mut()
+            .unwrap();
+        if remove {
+            links.retain(|item| item != &location);
+        } else {
+            links.push(location.clone());
+        }
+        let trial = TempFile(
+            manifest_path
+                .parent()
+                .unwrap()
+                .join(format!(".intent-author-links-{}.json", unique_id())),
+        );
+        fs::write(&trial.0, pretty(&manifest))?;
+        verification::load_manifest(&trial.0, &graph)?;
+        save(root, manifest_name, &manifest)?;
+    }
+    Ok((
+        0,
+        result(
+            "link",
+            if changed { "updated" } else { "unchanged" },
+            if changed {
+                "Target navigation link updated; prior test reviews no longer cover this exact target declaration."
+            } else {
+                "Target navigation link is already in the requested state."
+            },
+            changed.then_some("Run intent tests again to capture the links in a fresh baseline, then inspect them with intent review."),
+            json!({"target":target_id,"link":location,"removed":remove,"manifest":manifest_name}),
         ),
     ))
 }
@@ -2424,6 +2549,7 @@ pub fn execute(argv: &[String]) -> (i32, String, String) {
             "alternatives" => alternatives(&root, &args),
             "choose" => choose(&root, &args),
             "tests" => tests(&root, &args),
+            "link" => link(&root, &args),
             "review" => review_action(&root, &args),
             "prepare" => prepare(&root, &args),
             "run" => run_action(&root, &args),

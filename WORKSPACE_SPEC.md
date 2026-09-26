@@ -14,9 +14,9 @@ readiness, acceptance, or implementation correctness.
 
 ```text
 README.md                       # First edit and routine workflow
-project.json                    # Entry points, stable IDs, catalog references
-targets.json                    # Reviewed target bindings and coverage
-allium-workspace.json            # Optional discovery overrides
+project.json                    # Generated entry points, stable IDs, catalog references
+targets.json                    # Generated target bindings and coverage
+allium-workspace.json           # Tool-maintained discovery overrides
 specs/
   README.md                     # Context map and reading guide
   billing/
@@ -90,7 +90,8 @@ discovered below the workspace root. Generated, dependency and hidden directorie
 
 At the workspace root, `project.json` and `targets.json` take precedence. Otherwise exactly one
 discovered candidate can be selected. Multiple candidates remain an explicit selection warning.
-Without a project, discovery emits an advisory `project_draft`; review and save it before use.
+Without a project, discovery emits an advisory `project_draft`; use `intent setup`
+to validate and save the selected Allium files and identities before use.
 An empty draft is not a valid behavioral project. Native configuration files are runner hints,
 not reviewed commands or bindings; execution still requires `targets.json`.
 

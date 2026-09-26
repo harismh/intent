@@ -1454,7 +1454,7 @@ Usage:
   intent ACTION [options]              Routine authoring workflow
   intent advanced COMMAND [options]    Lower-level interfaces
 
-Actions: setup, select, alternatives, choose, tests, review,
+Actions: setup, select, alternatives, choose, tests, link, review,
          prepare, run, status, accept, explore
 
 Start here:
@@ -1496,7 +1496,7 @@ Use `intent --help` for routine work.
     }
     if argv.first().is_some_and(|arg| arg == "advanced") {
         if argv.len() > 1 && matches!(argv[1].as_str(), "author" | "advanced" | "setup" | "select"
-            | "alternatives" | "choose" | "tests" | "review" | "prepare" | "accept") {
+            | "alternatives" | "choose" | "tests" | "link" | "review" | "prepare" | "accept") {
             let error = IntentError::new(
                 "invalid_input",
                 "Choose a lower-level command after advanced; use intent ACTION for routine authoring",
@@ -1517,7 +1517,7 @@ Use `intent --help` for routine work.
         return execute_lower(&argv[1..]);
     }
     if argv.first().is_some_and(|arg| matches!(arg.as_str(),
-        "setup" | "select" | "alternatives" | "choose" | "tests" | "review"
+        "setup" | "select" | "alternatives" | "choose" | "tests" | "link" | "review"
         | "prepare" | "run" | "status" | "accept")) {
         return crate::authoring::execute(argv);
     }

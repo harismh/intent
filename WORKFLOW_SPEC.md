@@ -81,8 +81,10 @@ records remain insufficient to establish semantic test adequacy or historical ex
 order on their own.
 
 For a greenfield target, use discovery and `requirements` first, author its intended native
-interface/tests and target manifest, then select it with `loop-prepare`. Preparation selects
-existing target IDs; it does not invent commands or bindings. `requirements` lists eligibility
+interface/tests, then register its command and artifacts with `intent setup` and map actual
+tests with `intent tests`. The harness generates the target manifest. Select it with
+`loop-prepare`, which uses existing target IDs rather than inventing commands or
+bindings. `requirements` lists eligibility
 for every graph subject. Actors stay in the source/context but their predicates are reviewed
 through governing rules/surfaces, rather than listed as standalone behavioral obligations.
 

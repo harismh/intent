@@ -80,10 +80,7 @@ impl Fixture {
             .map(PathBuf::from)
             .unwrap_or_else(|| PathBuf::from(env!("CARGO_BIN_EXE_intent")));
         let mut command = Command::new(binary);
-        command
-            .arg(action)
-            .arg("--root")
-            .arg(&self.root);
+        command.arg(action).arg("--root").arg(&self.root);
         command.args(arguments);
         if diagnostic {
             command.arg("--json");
@@ -161,10 +158,12 @@ impl Fixture {
     }
     pub fn ordinary_inputs_only(&self) {
         assert!(
-            self.authored
-                .borrow()
-                .iter()
-                .all(|p| p.ends_with(".allium") || p.ends_with(".py") || p.ends_with(".md")),
+            self.authored.borrow().iter().all(|p| {
+                p.ends_with(".allium")
+                    || p.ends_with(".py")
+                    || p.ends_with(".js")
+                    || p.ends_with(".md")
+            }),
             "ordinary caller authored only specifications, actual tests and implementation source"
         );
     }

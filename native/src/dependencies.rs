@@ -39,7 +39,10 @@ pub(crate) fn review(value: &Value) -> Vec<RetainedInput> {
                     out.push(pin(InputKind::Runner, format!("{id}:{field}"), v));
                 }
             }
-            for field in ["artifacts", "bindings", "checks"] {
+            for field in ["artifacts", "bindings", "checks", "artifact_links"] {
+                if field == "artifact_links" && target.get(field).is_none() {
+                    continue;
+                }
                 out.push(pin(
                     InputKind::Target,
                     format!("{id}:{field}"),

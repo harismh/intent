@@ -19,6 +19,14 @@ One Allium behavior can govern several targets. Allium's `propagate` phase deriv
 
 Independent test-design review examines the produced tests and their mapping to Allium before implementation. The harness retains that decision and its file revisions; it does not introduce a second test language or a competing test planner. If finer coverage links are needed, first seek them from Allium's output or an explicit mapping artifact, rather than inferring semantics from test names or reimplementing propagation.
 
+Allium files are the authored behavioral source. The harness generates its JSON
+catalogs, target manifests, graph and evidence from those files plus explicit
+workspace, mapping and review actions. Do not require a user to hand-edit JSON
+to add an implementation target or a source/test link. When Allium does not
+provide an exact location or a human decision, collect it through a command or
+UI action and retain its provenance; do not guess it from names or copy target
+details into Allium syntax.
+
 ## Review a proposed addition
 
 A proposal should name the Allium capability examined, the observed gap, the smallest new harness contract, and the authority for every resulting judgment. Demonstrate the gap with a real spec and at least two implementation targets when the feature claims portability. A successful addition leaves behavior in Allium, implementation and tests in their native targets, and adoption as an explicit decision tied to current evidence.

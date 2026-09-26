@@ -96,7 +96,8 @@ Removing a declaration from a still-present file retires its current locator
 without deleting retained history. Indexed declarations such as open questions
 are matched to a unique retained definition when their positions change;
 ambiguous matches block rather than attaching history to a different question.
-The defaults for newly generated files are `project.json` and `targets.json`.
+The defaults for newly generated files are `project.json` and `targets.json`;
+new target manifests use `intent-targets/4` with empty navigation links.
 An explicit existing project/manifest is preserved, including authored catalog
 meaning and declaration identities. Repeated unchanged setup is idempotent.
 
@@ -182,6 +183,9 @@ Neither `stale` nor `unselected` means an earlier observed test failed.
 intent tests --candidate SOURCE --target NAME
   --test FILE ... [--helper FILE ...] --case NATIVE_CASE_ID ...
   --by AUTHOR --kind human|agent --reason TEXT
+intent link --target NAME --intent INTENT_ID
+  --role implementation|test [--check CHECK_ID]
+  --path FILE --line NUMBER [--remove]
 intent review --candidate SOURCE --target NAME
   --by REVIEWER --kind human|agent
 intent review --candidate SOURCE --target NAME
@@ -200,6 +204,14 @@ The tool records current source/requirements/decisions, mapping, runner and file
 bytes through existing baseline mechanisms. Existing configured mappings outside
 this candidate scope are preserved. Changing tests or selection does not update
 a previously approved baseline in place.
+
+`link` adds or removes an exact navigation location for an already mapped
+behavior and target. Test locations require a matching mapped check ID. Paths
+are workspace-relative, must name declared target artifacts, and added links
+must point to existing files and one-based lines. The command validates and
+updates the generated target manifest without inferring coverage or test
+adequacy. Changing a link stales the prior review baseline; repeat `tests` to
+capture the new declaration before an independent `review`.
 
 A `review` with no verdict shows the retained baseline's actual Allium, tests,
 helpers, runner, proposed mapping, expected scope and currentness. It remembers
