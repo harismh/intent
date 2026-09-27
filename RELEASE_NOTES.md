@@ -15,6 +15,16 @@ implementations, retained observations and an accepted Git revision. These
 entries describe changes to that boundary; [the user guide](USER_GUIDE.md)
 describes the current daily workflow.
 
+## 27 September 2026 — Live-trial workflow corrections
+
+- Daily status, implementation preparation and run share the effective gate;
+  readable blockers include Allium question locations and dependency paths.
+- Review and prepared handoffs expose scope exclusions without resolving questions.
+  Handoffs include templates for existing phase-submission/projection APIs.
+- A host-side Rust example and conformance checks document the existing JSON test
+  protocol. No new daily command or language-specific semantic adapter was added.
+- Process cessation/recovery behavior is unchanged.
+
 ## 27 September 2026 — Traceable support across implementations
 
 - Allium requirements expose revision-pinned obligation references. `tests`

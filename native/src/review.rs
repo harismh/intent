@@ -730,6 +730,72 @@ fn projection(graph: &Value, focus: &Value) -> Result<Value> {
             .collect(),
     ))
 }
+/// Explain existing conservative dependency edges; never infer semantic relationships.
+pub(crate) fn scope_context(root: &Path, graph: &Value, focus: &Value) -> Result<Value> {
+    let scope = projection(graph, focus)?;
+    let nodes: BTreeMap<_, _> = a(&graph["nodes"])
+        .iter()
+        .map(|n| (s(&n["id"]), n))
+        .collect();
+    let mut paths = BTreeMap::<String, Vec<String>>::new();
+    let mut pending = std::collections::VecDeque::new();
+    for id in a(focus) {
+        paths.insert(s(id).to_owned(), vec![s(id).to_owned()]);
+        pending.push_back(s(id).to_owned());
+    }
+    while let Some(id) = pending.pop_front() {
+        for dependency in a(&nodes[id.as_str()]["dependencies"]) {
+            let next = s(dependency);
+            if !paths.contains_key(next) {
+                let mut path = paths[&id].clone();
+                path.push(next.to_owned());
+                paths.insert(next.to_owned(), path);
+                pending.push_back(next.to_owned());
+            }
+        }
+    }
+    let describe = |node: &&Value| {
+        json!({"subject":node["id"],"source":node["source"],
+        "meaning":node["meaning"],"questions":node["questions"],
+        "dependency_path":paths.get(s(&node["id"])).cloned().unwrap_or_default()})
+    };
+    let discovery = crate::workspace::discover(root, None, None)?;
+    let loaded_files: BTreeSet<_> = a(&graph["nodes"])
+        .iter()
+        .filter_map(|n| n["source"]["file"].as_str())
+        .collect();
+    let unloaded: Vec<_> = a(&discovery["files"])
+        .iter()
+        .filter(|f| f["role"] == "spec" && !loaded_files.contains(s(&f["path"])))
+        .map(|f| f["path"].clone())
+        .collect();
+    Ok(
+        json!({"focus":focus,"closure":keys(&scope),"unloaded_sources":unloaded,
+        "unresolved":a(&graph["nodes"]).iter()
+            .filter(|n| scope.get(s(&n["id"])).is_some() && n["meaning"] != "resolved")
+            .map(|n| describe(&n)).collect::<Vec<_>>(),
+        "excluded":a(&graph["nodes"]).iter()
+            .filter(|n| scope.get(s(&n["id"])).is_none() && n["source"].is_object())
+            .map(|n| describe(&n)).collect::<Vec<_>>(),
+        "policy":"Scope follows existing conservative Allium module/import dependencies. Exclusion is not resolution or approval; never drop an in-scope question to unlock execution."}),
+    )
+}
+
+pub(crate) fn diagnostic_text(diagnostic: &Value) -> String {
+    let mut text = s(&diagnostic["message"]).to_owned();
+    if let Some(file) = diagnostic["source"]["file"].as_str() {
+        text.push_str(&format!(" at {}:{}", file, diagnostic["source"]["line"]));
+    }
+    for question in a(&diagnostic["questions"]) {
+        text.push_str(&format!(" Question: {}", s(question)));
+    }
+    let path: Vec<_> = a(&diagnostic["dependency_path"]).iter().map(s).collect();
+    if !path.is_empty() {
+        text.push_str(&format!(" Scope: {}", path.join(" -> ")));
+    }
+    text
+}
+
 fn relevant(record: &Value, scope: &Value, graph: &Value) -> bool {
     let mut effective = keys(&record["definitions"]);
     for root in a(&record["scope"]) {
@@ -1083,6 +1149,7 @@ pub fn assess(
     )?;
     let store = load(root)?;
     let mut result = json!({"schema":"intent-review-check/1","status":"permitted","phase":phase,"focus":names(focus),"scope":scope,"targets":names(target_ids),"requirements":{},"decisions":{},"baselines":[],"reviews":[],"diagnostics":[]});
+    result["scope_context"] = scope_context(root, graph, focus)?;
     let mut diagnostics = Vec::new();
     let protected = phase == "implementation" || phase == "adoption";
     if protected {
@@ -1159,12 +1226,21 @@ pub fn assess(
             .iter()
             .filter(|n| scope.get(s(&n["id"])).is_some() && n["meaning"] != "resolved")
         {
-            diagnostics.push(diagnostic(
+            let mut item = diagnostic(
                 "requirement_stale",
                 &scope,
                 target_ids,
                 &format!("Unresolved Allium meaning: {}", s(&n["id"])),
-            ));
+            );
+            if let Some(context) = a(&result["scope_context"]["unresolved"])
+                .iter()
+                .find(|item| item["subject"] == n["id"])
+            {
+                for key in ["subject", "source", "questions", "dependency_path"] {
+                    item[key] = context[key].clone();
+                }
+            }
+            diagnostics.push(item);
         }
         let subjects: BTreeSet<_> = a(&graph["nodes"])
             .iter()

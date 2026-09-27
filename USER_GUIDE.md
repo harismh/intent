@@ -92,6 +92,12 @@ or dependency mappings block approval; a green suite cannot fill them in. After
 an interrupted mapping publication, repeat the same `tests` command to recover.
 Do not remove its journal to bypass the blocker.
 
+Status, implementation preparation and execution consult the same implementation
+gate. A blocker names the source question and the existing dependency path that
+brings it into scope. Review and prepared handoffs show exclusions explicitly;
+keep unrelated uncertainty in a separate Allium context only when that reflects
+the real boundary. Exclusion does not resolve a question.
+
 The routine commands match `bin/intent --help`:
 
 | Action | Use |

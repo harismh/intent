@@ -38,6 +38,34 @@ review and observation pins. Daily `intent accept` checks that support before th
 existing exact-commit Git and enabled loop gates. The lower-level APIs below
 remain available for host integrations; preparation itself runs no skill or test.
 
+## Retain phase results from a daily handoff
+
+A scoped `intent prepare --output FILE` includes `handoff.phase_admission`.
+For each selected subject and target it supplies a request template, exact result
+path, pinned phase schema and argv for the existing `advanced core phase` API.
+It also supplies per-scope `projections` requests and argv for the same run.
+
+The host runs the pinned skill, writes its actual typed result, fills the actual
+phase, tick, mode and evidence references, writes the request to `request_file`,
+and invokes its argv from the supplied `cwd`. Templates start at tick 1 in
+`spec-first` mode; use `code-first` for extraction and preserve the chosen run's
+goal/mode. Later submissions need their actual phase/tick and unique record IDs.
+Elicitation decisions can use the pinned `tend` result. Preparation and review are
+not extra phase-result schemas.
+
+An empty `evidence` list records only `submitted_result` provenance. Attach exact
+retained host/test record references when available; a model's narrative cannot
+substitute for observed host execution. Projection reports missing evidence and
+may remain incomplete. It does not create a witness or adopt a candidate. See
+[the existing phase contract](REBUILD.md) and
+[native test transport](docs/NATIVE_TEST_TRANSPORT.md).
+
+The handoff and review inspection also show selected closure, dependency paths to
+unresolved questions, loaded declarations outside the closure, and discovered
+Allium files outside the configured project. These are scope explanations, not
+new semantic relationships. Excluding a module neither resolves its questions nor
+approves them. In-scope questions remain blocking for implementation.
+
 ## Host request
 
 ```sh

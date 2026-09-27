@@ -28,7 +28,10 @@ fn shell_quote(value: &str) -> String {
 }
 
 fn entry_command(root_arg: &str, entry: &Value) -> Option<String> {
-    if entry["selected"] != true || entry["target"].is_null() {
+    if entry["selected"] != true
+        || entry["target"].is_null()
+        || entry["gates"]["implementation"] != "permitted"
+    {
         return None;
     }
     let candidate = text(&entry["candidate"]["selector"]);
@@ -151,7 +154,7 @@ pub(crate) fn augment(
     let reviews = arr(&details["reviews"]);
     let observations = arr(&details["observations"]);
     let accepted = &details["accepted"];
-    let (targets, graph) = workspace_context(root)?;
+    let (targets, graph, configured_targets) = workspace_context(root)?;
     let authority = Store::load(&root.join("intent-records"))?;
     let mut sequenced = authority
         .records()?
@@ -352,11 +355,21 @@ pub(crate) fn augment(
                 }
                 let phase_current = phases.iter().all(|item| item["current"] == true)
                     && phase["current"].as_bool().unwrap_or(true);
-                let implementation_ready = selected
-                    && target.is_some()
-                    && review_state == "approved"
-                    && phase_current
-                    && details["publication"] != "incomplete";
+                let implementation_check = if let Some(target) = &target {
+                    crate::authoring::implementation_gate(
+                        root,
+                        &graph,
+                        &configured_targets,
+                        candidate_id,
+                        target,
+                    )?
+                } else {
+                    json!({"status":"blocked","diagnostics":[]})
+                };
+                for diagnostic in arr(&implementation_check["diagnostics"]) {
+                    push_unique(&mut blockers, crate::review::diagnostic_text(diagnostic));
+                }
+                let implementation_ready = implementation_check["status"] == "permitted";
                 let support_rows: Vec<_> = arr(&details["assessment"]["rows"])
                     .iter()
                     .filter(|row| {
@@ -387,6 +400,8 @@ pub(crate) fn augment(
                     "Prepare or independently review current tests for this candidate and target."
                 } else if !phase_current {
                     "Refresh stale Allium phase evidence for this candidate and target."
+                } else if !implementation_ready {
+                    "Resolve the listed implementation gate diagnostics, then prepare again."
                 } else if observation_current && observation_state == "passed" && accepted_candidate
                 {
                     "Inspect the accepted source and its retained evidence."
@@ -424,6 +439,7 @@ pub(crate) fn augment(
                     "target":target,"selected":selected,"phase":phase,
                     "phases":phases,
                     "gates":{"implementation":implementation_gate,"adoption":adoption_gate},
+                    "implementation_check":implementation_check,
                     "evidence":evidence,"blockers":blockers,"next_action":next_action,
                     "next_command":null
                 });
@@ -539,6 +555,19 @@ pub(crate) fn augment(
         author_status["state"] = json!(state);
         author_status["summary"] = json!(summary);
     }
+    if entries.iter().any(|entry| {
+        entry["selected"] == true
+            && entry["implementation_check"]["status"] == "blocked"
+            && arr(&entry["evidence"])
+                .iter()
+                .any(|item| item["kind"] == "review" && item["state"] == "approved")
+    }) {
+        author_status["state"] = json!("blocked");
+        author_status["summary"] = json!(
+            "Selected implementation is blocked; inspect the source and review gate diagnostics."
+        );
+        author_status["next_action"] = json!(next_action);
+    }
     if direct_single && author_status["state"] != "blocked" {
         author_status["details"]["next_actions"] = json!([next_action]);
         author_status["next_action"] = json!(next_action);
@@ -546,14 +575,14 @@ pub(crate) fn augment(
     Ok(())
 }
 
-fn workspace_context(root: &Path) -> Result<(Vec<String>, Value)> {
+fn workspace_context(root: &Path) -> Result<(Vec<String>, Value, Value)> {
     // Reuse configured targets and canonical linked source identities; never infer targets.
     let (_, _, graph, targets) = crate::workspace::load(root, None, None, None)?;
-    let targets = arr(&targets)
+    let target_ids = arr(&targets)
         .iter()
         .filter_map(|target| target["id"].as_str().map(str::to_owned))
         .collect();
-    Ok((targets, graph))
+    Ok((target_ids, graph, targets))
 }
 
 #[cfg(test)]
@@ -586,10 +615,11 @@ mod tests {
 
         let mut stale = entry.clone();
         stale["phase"]["current"] = json!(false);
-        stale["gates"]["implementation"] = json!("blocked");
         assert!(entry_command("", &stale)
             .unwrap()
             .starts_with("intent prepare "));
+        stale["gates"]["implementation"] = json!("blocked");
+        assert_eq!(entry_command("", &stale), None);
 
         let mut missing_phase = entry.clone();
         missing_phase["phase"] = json!({"name":null,"current":null});

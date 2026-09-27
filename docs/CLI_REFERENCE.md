@@ -107,6 +107,9 @@ context. The agent host then follows the pinned Allium skill. At convergence,
 `loop-checkpoint` freezes source, tests, implementation, native ledger and trace
 for an independent witness. `loop-ingest` validates and retains the witness and
 reruns declared target suites; `loop-check` validates the resulting receipt.
+The scoped daily handoff supplies `phase_admission` templates for the existing
+`core phase` and `core projection` APIs, plus pinned schemas and exact scope.
+Templates are not evidence; only actual submissions carry result provenance.
 Preparing a request does not run the skill or prove convergence. See the
 [host contract](../WORKFLOW_SPEC.md) for commands, phase schemas and freshness.
 
@@ -190,3 +193,5 @@ need explicit mappings before approval. Native support plans survive cache loss;
 `status` reports the shared current mapping/review/observation assessment.
 `advanced link` only records clickable locations and cannot establish coverage.
 No additional daily command or per-language semantic adapter is required.
+[Native test transport](NATIVE_TEST_TRANSPORT.md) supplies an executable Rust
+example of the existing JSON protocol and a conformance checklist for host runners.

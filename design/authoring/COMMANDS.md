@@ -373,6 +373,10 @@ Status details are always lists/objects, including when empty:
 - `observations`: `{candidate: Source,target,outcome,currentness}` entries;
   currentness is `current`, `stale` or `historical`, separate from the original
   observed outcome. An unselected candidate can retain a passing observation.
+- Each workflow entry has an `implementation_check` from the same effective gate
+  used by daily `run` and implementation `prepare`. Its diagnostics include source
+  locations, retained questions and existing dependency paths where applicable.
+  A blocked entry emits no executable implementation next command.
 - `assessment`: `intent-support-assessment/1`, with exact store/graph/target pins,
   obligation/target rows, publication state and retained relationships. Rows keep
   mapping, review, observation and current passing support separate. A publication
@@ -447,3 +451,9 @@ crash, torn write or concurrent publication race; those require separate evidenc
 The user-visible retry and existing concurrency/fence guarantees still apply.
 
 See [the Allium support handoff](../ALLIUM_SUPPORT.md) for the typed reconciliation contract, native retention and cross-target assessment.
+
+Scoped handoffs include `scope_context`, discovered exclusions, and
+`phase_admission`: request templates and argv for existing `core phase` and
+`projection`, using actual goal/run/subject/target values and pinned result schemas.
+The host supplies actual results and retained evidence. These templates grant no
+execution or adoption claim. See [the host contract](../../WORKFLOW_SPEC.md).

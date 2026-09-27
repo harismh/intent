@@ -159,7 +159,19 @@ contract EverydayAuthoring {
         -- Authoring status derives per-candidate and per-target activity, current
         -- evidence, blockers and next action from the canonical authoring, test,
         -- execution, workflow and Git authorities. The derived view is not a new
-        -- mutable stage, ledger or approval authority. A recorded unsuccessful
+        -- mutable stage, ledger or approval authority. Status, implementation
+        -- preparation and execution share the effective implementation gate;
+        -- status cannot recommend execution that the same current gate blocks.
+        -- Diagnostics retain source locations, questions and existing dependency
+        -- paths into the selected closure. Review and handoffs expose exclusions;
+        -- exclusion never resolves a question or silently drops an in-scope blocker.
+        -- Scoped handoffs provide request templates for existing phase admission
+        -- and projection APIs with pinned schemas and actual scope. Only actual
+        -- submitted results and retained evidence establish their stated provenance;
+        -- templates neither run phases nor fabricate witness or adoption evidence.
+        -- Native result transport preserves actual case identity and distinguishes
+        -- nonzero assertions from empty, missing, failed or skipped execution.
+        -- A recorded unsuccessful
         -- phase or test outcome remains distinct from an invocation/validation
         -- error. Neither a host handoff nor a recorded failure silently approves,
         -- adopts or erases prior evidence.

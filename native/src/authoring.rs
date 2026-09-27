@@ -1784,6 +1784,7 @@ fn review_action(root: &Path, args: &Args) -> Result<(i32, Value)> {
     let refinement = group_for(&graph, s(&candidate["id"]))?;
     let uncovered = uncovered_mappings(&graph, &target["checks"], &refinement["closure"])?;
     let mut details = json!({"candidate":source(root,&candidate)?,"target":tid,"review_state":state,"author":plan["author"],"reviewer":actor,"sources":inspect_files(root,&json!([candidate["source"]["file"]]))?,"tests":inspect_files(root,&plan["tests"] )?,"helpers":inspect_files(root,&plan["helpers"] )?,"cases":plan["cases"],"runner":{"argv":target["command"],"cwd":target["cwd"],"adapter":target["runner"]["adapter"],"timeout_ms":target["runner"]["timeout_ms"]},"mapping":plan["mappings"],"assumptions":["Prose interpretation and grouping require this independent review; finite cases are not a general proof."],"uncovered":uncovered,"baseline":plan["baseline"]});
+    details["scope_context"] = review::scope_context(root, &graph, &json!([refinement["id"]]))?;
     if let Some(links) = target.get("artifact_links") {
         let mapped: BTreeSet<_> = a(&plan["mappings"])
             .iter()
@@ -1869,30 +1870,97 @@ fn review_action(root: &Path, args: &Args) -> Result<(i32, Value)> {
     ))
 }
 
+/// One effective daily implementation gate for status, prepare and execution.
+pub(crate) fn implementation_gate(
+    root: &Path,
+    graph: &Value,
+    targets: &Value,
+    candidate: &str,
+    target: &str,
+) -> Result<Value> {
+    let refinement = group_for(graph, candidate)?;
+    let mut gate = review::assess(
+        root,
+        graph,
+        targets,
+        &json!([refinement["id"]]),
+        &json!([target]),
+        "implementation",
+        true,
+    )?;
+    let mut extra = Vec::new();
+    let intent = s(&refinement["goal"]).strip_prefix(GOAL).unwrap_or("");
+    if selected_ref(root, intent)?.as_deref() != refinement["id"].as_str() {
+        extra.push(json!({"code":"choice_required", "message":"Select this candidate before implementation."}));
+    }
+    let support = support(root)?;
+    let plan = &support["plans"][plan_key(candidate, target)];
+    if plan.is_null() || review_state(root, graph, targets, plan)? != "approved" {
+        extra.push(json!({"code":"review_required", "message":"Prepare and independently review current tests before execution."}));
+    }
+    if root.join(PENDING_MAPPING).exists() {
+        extra.push(json!({"code":"publication_incomplete", "message":"Repeat the interrupted tests command to finish mapping publication."}));
+    }
+    // Preserve the existing workflow currentness floor in every daily entry point.
+    let authority = store(root)?;
+    let mut phases = authority
+        .records()?
+        .into_iter()
+        .filter(|r| {
+            r.content.subject == candidate
+                && (r.content.target.is_none() || r.content.target.as_deref() == Some(target))
+                && matches!(r.content.payload, RecordData::PhaseResult(_))
+        })
+        .map(|r| Ok((authority.publication_sequence(&r.reference())?, r)))
+        .collect::<Result<Vec<_>>>()?;
+    phases.sort_by_key(|(seq, _)| *seq);
+    let active = phases
+        .iter()
+        .rev()
+        .find(|(_, r)| r.content.target.as_deref() == Some(target))
+        .or_else(|| phases.last());
+    if let Some((_, active)) = active {
+        let RecordData::PhaseResult(active_data) = &active.content.payload else {
+            unreachable!()
+        };
+        for name in ["distill", "tend", "propagate", "weed", "witness"] {
+            let matching = |r: &Record| {
+                matches!(&r.content.payload, RecordData::PhaseResult(d)
+                if d.run_id == active_data.run_id && d.phase.name() == name)
+            };
+            let latest = phases
+                .iter()
+                .rev()
+                .find(|(_, r)| matching(r) && r.content.target.as_deref() == Some(target))
+                .or_else(|| {
+                    phases
+                        .iter()
+                        .rev()
+                        .find(|(_, r)| matching(r) && r.content.target.is_none())
+                });
+            if let Some((_, record)) = latest {
+                if !core::inputs_current(root, &record.content.inputs)?.is_empty() {
+                    extra.push(json!({"code":"phase_stale", "message":format!("Refresh stale {name} phase evidence before implementation.")}));
+                }
+            }
+        }
+    }
+    gate["diagnostics"].as_array_mut().unwrap().extend(extra);
+    gate["status"] = json!(if a(&gate["diagnostics"]).is_empty() {
+        "permitted"
+    } else {
+        "blocked"
+    });
+    Ok(gate)
+}
+
 fn run_action(root: &Path, args: &Args) -> Result<(i32, Value)> {
     let (_, _, graph, targets) = frame(root)?;
     let candidate = candidate(root, &graph, args.get("candidate"))?;
     let refinement = group_for(&graph, s(&candidate["id"]))?;
     let target = target(&targets, args.get("target"))?;
     let tid = s(&target["id"]);
-    let support = support(root)?;
-    let plan = &support["plans"][plan_key(s(&candidate["id"]), tid)];
-    if plan.is_null() || review_state(root, &graph, &targets, plan)? != "approved" {
-        return Ok(blocked(
-            "run",
-            "Prepare and independently review current tests before execution.",
-            json!({"candidate":source(root,&candidate)?,"target":tid,"adopted":false}),
-        ));
-    }
-    let gate = review::assess(
-        root,
-        &graph,
-        &targets,
-        &json!([refinement["id"]]),
-        &json!([tid]),
-        "implementation",
-        true,
-    )?;
+    let gate = implementation_gate(root, &graph, &targets, s(&candidate["id"]), tid)?;
     if gate["status"] != "permitted" {
         return Ok(blocked(
             "run",
@@ -2560,11 +2628,39 @@ fn render(v: &Value) -> String {
         if let Some(action) = v["details"]["handoff"]["host_action"].as_str() {
             text.push_str(&format!("Host action: {action}\n"));
         }
+        if v["details"]["handoff"]["phase_admission"].is_object() {
+            text.push_str("Phase results: use handoff.phase_admission request templates for existing core phase/projection APIs; templates are not evidence.\n");
+        }
         for cue in a(&v["details"]["handoff"]["elicitation_focus"]) {
             text.push_str(&format!("Elicit: {}\n", s(cue)));
         }
         if let Some(diagnostic) = v["details"]["diagnostic"].as_str() {
             text.push_str(&format!("Preparation blocked: {diagnostic}\n"));
+        }
+    }
+    for scope in [
+        &v["details"]["scope_context"],
+        &v["details"]["handoff"]["scope_context"],
+    ] {
+        for file in a(&scope["unloaded_sources"]) {
+            text.push_str(&format!(
+                "Outside configured project: {} (not resolved or approved)\n",
+                s(file)
+            ));
+        }
+        for excluded in a(&scope["excluded"]) {
+            text.push_str(&format!(
+                "Outside selected closure: {}\n",
+                s(&excluded["subject"])
+            ));
+        }
+    }
+    for gate in [&v["details"]["gate"], &v["details"]["request"]] {
+        for diagnostic in a(&gate["diagnostics"]) {
+            text.push_str(&format!(
+                "Blocked: {}\n",
+                review::diagnostic_text(diagnostic)
+            ));
         }
     }
     if let Some(choices) = v["details"]["choices"].as_array() {
@@ -2633,6 +2729,12 @@ fn render(v: &Value) -> String {
             let target = entry["target"].as_str().unwrap_or("no target");
             let activity = s(&entry["activity"]);
             text.push_str(&format!("{candidate} / {target}: {activity}\n"));
+            for diagnostic in a(&entry["implementation_check"]["diagnostics"]) {
+                text.push_str(&format!(
+                    "  Blocked: {}\n",
+                    review::diagnostic_text(diagnostic)
+                ));
+            }
             for phase in a(&entry["phases"]) {
                 let meaning = phase["summary"]
                     .as_str()
