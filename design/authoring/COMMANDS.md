@@ -10,7 +10,7 @@ support; retained tests and the trial establish what is implemented.
 ## Common boundary
 
 ```text
-intent ACTION --root DIR [--json] [--output FILE] ...
+intent ACTION [--root DIR] [--json] [--output FILE] ...
 ```
 
 This is the routine command surface. The lower-level graph, host, evidence and
@@ -18,8 +18,11 @@ Git operations are available as `intent advanced COMMAND` for explicit control
 and automation. Routine actions use the same underlying authorities rather than
 creating separate records or acceptance rules.
 
-`--root` defaults to `.`. Ordinary output is readable text, including the source,
-meaning, result and next action. `--json` emits one result object on stdout.
+Without `--root`, use the nearest configured Intent workspace in the current
+directory or its ancestors; with no configured ancestor, use the current
+directory. An explicit `--root` takes precedence. Ordinary output is readable
+text, including the source, meaning, result and next action. `--json` emits one
+result object on stdout.
 `--output FILE` writes that same object, independent of display mode. Existing
 protected-output checks run before every possible effect. Paths supplied as
 source, tests, helpers or artifacts are workspace relative; unsafe or escaping
@@ -183,9 +186,6 @@ Neither `stale` nor `unselected` means an earlier observed test failed.
 intent tests --candidate SOURCE --target NAME
   --test FILE ... [--helper FILE ...] --case NATIVE_CASE_ID ...
   --by AUTHOR --kind human|agent --reason TEXT
-intent link --target NAME --intent INTENT_ID
-  --role implementation|test [--check CHECK_ID]
-  --path FILE --line NUMBER [--remove]
 intent review --candidate SOURCE --target NAME
   --by REVIEWER --kind human|agent
 intent review --candidate SOURCE --target NAME
@@ -205,8 +205,16 @@ bytes through existing baseline mechanisms. Existing configured mappings outside
 this candidate scope are preserved. Changing tests or selection does not update
 a previously approved baseline in place.
 
-`link` adds or removes an exact navigation location for an already mapped
-behavior and target. Test locations require a matching mapped check ID. Paths
+The optional `intent advanced link` command adds or removes an exact navigation
+location for an already mapped behavior and target:
+
+```text
+intent advanced link --target NAME --intent INTENT_ID
+  --role implementation|test [--check CHECK_ID]
+  --path FILE --line NUMBER [--remove]
+```
+
+Test locations require a matching mapped check ID. Paths
 are workspace-relative, must name declared target artifacts, and added links
 must point to existing files and one-based lines. The command validates and
 updates the generated target manifest without inferring coverage or test

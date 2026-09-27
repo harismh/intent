@@ -1,8 +1,11 @@
-//! Exact graph navigation is recorded through the routine CLI, not JSON editing.
+//! Exact graph navigation is recorded through the advanced CLI, not JSON editing.
 mod authoring_support;
 use authoring_support::Fixture;
 use serde_json::{json, Value};
-use std::fs;
+use std::{
+    fs,
+    process::{Command, Output},
+};
 
 const SOURCE: &str = "specs/round_each.allium#Contract:RoundEachLine";
 const SPEC: &str = "specs/round_each.allium";
@@ -20,6 +23,40 @@ fn target<'a>(manifest: &'a Value, id: &str) -> &'a Value {
         .iter()
         .find(|item| item["id"] == id)
         .unwrap()
+}
+
+fn link_output(f: &Fixture, args: &[&str]) -> Output {
+    Command::new(env!("CARGO_BIN_EXE_intent"))
+        .args(["advanced", "link", "--root"])
+        .arg(&f.root)
+        .args(args)
+        .arg("--json")
+        .current_dir(&f.root)
+        .env("INTENT_HOME", Fixture::home())
+        .output()
+        .unwrap()
+}
+
+fn link(f: &Fixture, args: &[&str]) -> Value {
+    let output = link_output(f, args);
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let value: Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(value["action"], "link");
+    value
+}
+
+fn rejected_link(f: &Fixture, args: &[&str]) -> String {
+    let output = link_output(f, args);
+    assert!(!output.status.success());
+    format!(
+        "{}{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    )
 }
 
 fn map_tests(f: &Fixture, target: &str, test: &str, case: &str) {
@@ -154,16 +191,16 @@ fn links_are_cli_generated_checked_and_reviewed_across_independent_targets() {
         "--line",
         "7",
     ];
-    let invalid = f.rejected(
-        "link",
+    let invalid = rejected_link(
+        &f,
         &[
             "--target", "python", "--intent", &intent_id, "--role", "test", "--check", "unmapped",
             "--path", TEST, "--line", "7",
         ],
     );
     assert!(invalid.contains("mapped test"), "{invalid}");
-    let invalid = f.rejected(
-        "link",
+    let invalid = rejected_link(
+        &f,
         &[
             "--target",
             "python",
@@ -178,8 +215,8 @@ fn links_are_cli_generated_checked_and_reviewed_across_independent_targets() {
         ],
     );
     assert!(invalid.contains("line exceeds"), "{invalid}");
-    let invalid = f.rejected(
-        "link",
+    let invalid = rejected_link(
+        &f,
         &[
             "--target",
             "python",
@@ -196,8 +233,10 @@ fn links_are_cli_generated_checked_and_reviewed_across_independent_targets() {
     assert!(invalid.contains("declared target artifact"), "{invalid}");
     assert_eq!(fs::read(f.root.join("targets.json")).unwrap(), before);
 
-    assert_eq!(f.success("link", &add_code)["state"], "updated");
-    assert_eq!(f.success("link", &add_test)["state"], "updated");
+    let direct = f.rejected("link", &add_code);
+    assert!(direct.contains("Unknown command: link"), "{direct}");
+    assert_eq!(link(&f, &add_code)["state"], "updated");
+    assert_eq!(link(&f, &add_test)["state"], "updated");
     let javascript_test = [
         "--target",
         "javascript",
@@ -212,7 +251,7 @@ fn links_are_cli_generated_checked_and_reviewed_across_independent_targets() {
         "--line",
         "2",
     ];
-    assert_eq!(f.success("link", &javascript_test)["state"], "updated");
+    assert_eq!(link(&f, &javascript_test)["state"], "updated");
     let linked = manifest(&f);
     assert_eq!(linked["schema"], "intent-targets/4");
     assert_eq!(
@@ -230,7 +269,7 @@ fn links_are_cli_generated_checked_and_reviewed_across_independent_targets() {
         1
     );
     let stable = fs::read(f.root.join("targets.json")).unwrap();
-    assert_eq!(f.success("link", &add_code)["state"], "unchanged");
+    assert_eq!(link(&f, &add_code)["state"], "unchanged");
     assert_eq!(fs::read(f.root.join("targets.json")).unwrap(), stable);
 
     let stale = f.author(
@@ -279,7 +318,7 @@ fn links_are_cli_generated_checked_and_reviewed_across_independent_targets() {
 
     let mut remove_code = add_code.to_vec();
     remove_code.push("--remove");
-    assert_eq!(f.success("link", &remove_code)["state"], "updated");
+    assert_eq!(link(&f, &remove_code)["state"], "updated");
     let after_removal = manifest(&f);
     assert_eq!(
         target(&after_removal, "python")["artifact_links"],

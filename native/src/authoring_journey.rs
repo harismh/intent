@@ -24,7 +24,7 @@ fn shell_quote(value: &str) -> String {
     format!("'{}'", value.replace('\'', "'\\''"))
 }
 
-fn entry_command(root: &Path, entry: &Value) -> Option<String> {
+fn entry_command(root_arg: &str, entry: &Value) -> Option<String> {
     if entry["selected"] != true || entry["target"].is_null() {
         return None;
     }
@@ -51,11 +51,10 @@ fn entry_command(root: &Path, entry: &Value) -> Option<String> {
     }) {
         return None;
     }
-    let root = shell_quote(&root.display().to_string());
     if entry["phase"]["name"] != "implementation" || entry["phase"]["current"] != true {
         let goal = format!("Implement {}", text(&entry["candidate"]["name"]));
         Some(format!(
-            "intent prepare --root {root} --goal {} --phase implementation --focus {} --target {}",
+            "intent prepare{root_arg} --goal {} --phase implementation --focus {} --target {}",
             shell_quote(&goal),
             shell_quote(candidate),
             shell_quote(target)
@@ -64,7 +63,7 @@ fn entry_command(root: &Path, entry: &Value) -> Option<String> {
         && entry["activity"] == "awaiting_observation"
     {
         Some(format!(
-            "intent run --root {root} --candidate {} --target {}",
+            "intent run{root_arg} --candidate {} --target {}",
             shell_quote(candidate),
             shell_quote(target)
         ))
@@ -80,6 +79,11 @@ pub(crate) fn augment(
     candidate_filter: Option<&str>,
     target_filter: Option<&str>,
 ) -> Result<()> {
+    let root_arg = if workspace::default_root(Path::new("."))? == root {
+        String::new()
+    } else {
+        format!(" --root {}", shell_quote(&root.display().to_string()))
+    };
     if !root.join("intent-records/HEAD").is_file() {
         let discovery = workspace::discover(root, None, None)?;
         let source_files = if discovery["project"].is_string() {
@@ -102,10 +106,7 @@ pub(crate) fn augment(
             && std::fs::read_to_string(&starter_source)?.trim()
                 == "-- allium: 3\n\nopen question \"Which domain behavior should this workspace specify?\"";
         let can_setup = !source_files.is_empty() && ambiguity.is_none() && !starter_only;
-        let command = can_setup.then(|| format!(
-            "intent setup --root {}",
-            shell_quote(&root.display().to_string())
-        ));
+        let command = can_setup.then(|| format!("intent setup{root_arg}"));
         let next_action = if starter_only {
             "Start in specs/main.allium: replace the starter question with one concrete behavior, then run intent setup."
         } else if ambiguity == Some("project") {
@@ -393,7 +394,7 @@ pub(crate) fn augment(
                     "evidence":evidence,"blockers":blockers,"next_action":next_action,
                     "next_command":null
                 });
-                if let Some(command) = entry_command(root, &entry) {
+                if let Some(command) = entry_command(&root_arg, &entry) {
                     entry["next_command"] = json!(command);
                 }
                 entries.push(entry);
@@ -506,7 +507,6 @@ fn workspace_context(root: &Path) -> Result<(Vec<String>, Value)> {
 mod tests {
     use super::entry_command;
     use serde_json::json;
-    use std::path::Path;
 
     fn implementation_entry() -> serde_json::Value {
         json!({
@@ -520,35 +520,37 @@ mod tests {
 
     #[test]
     fn run_command_requires_permitted_current_implementation_and_no_current_failure() {
-        let root = Path::new("/tmp/project with spaces");
         let entry = implementation_entry();
-        assert_eq!(entry_command(root, &entry).as_deref(), Some(
+        assert_eq!(entry_command("", &entry).as_deref(), Some(
+            "intent run --candidate 'specs/invoice.allium#Contract:InvoiceTotals' --target 'python'"));
+
+        assert_eq!(entry_command(" --root '/tmp/project with spaces'", &entry).as_deref(), Some(
             "intent run --root '/tmp/project with spaces' --candidate 'specs/invoice.allium#Contract:InvoiceTotals' --target 'python'"));
 
         let mut blocked = entry.clone();
         blocked["gates"]["implementation"] = json!("blocked");
-        assert_eq!(entry_command(root, &blocked), None);
+        assert_eq!(entry_command("", &blocked), None);
 
         let mut stale = entry.clone();
         stale["phase"]["current"] = json!(false);
         stale["gates"]["implementation"] = json!("blocked");
-        assert!(entry_command(root, &stale)
+        assert!(entry_command("", &stale)
             .unwrap()
             .starts_with("intent prepare "));
 
         let mut missing_phase = entry.clone();
         missing_phase["phase"] = json!({"name":null,"current":null});
-        assert!(entry_command(root, &missing_phase)
+        assert!(entry_command("", &missing_phase)
             .unwrap()
             .starts_with("intent prepare "));
 
         let mut failed = entry.clone();
         failed["evidence"] = json!([{"kind":"observation","current":true,"outcome":"failed"}]);
-        assert_eq!(entry_command(root, &failed), None);
+        assert_eq!(entry_command("", &failed), None);
 
         let mut passed = entry;
         passed["activity"] = json!("evidence_ready");
         passed["evidence"] = json!([{"kind":"observation","current":true,"outcome":"passed"}]);
-        assert_eq!(entry_command(root, &passed), None);
+        assert_eq!(entry_command("", &passed), None);
     }
 }

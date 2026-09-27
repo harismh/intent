@@ -1454,15 +1454,16 @@ Usage:
   intent ACTION [options]              Routine authoring workflow
   intent advanced COMMAND [options]    Lower-level interfaces
 
-Actions: setup, select, alternatives, choose, tests, link, review,
+Actions: setup, select, alternatives, choose, tests, review,
          prepare, run, status, accept, explore
 
 Start here:
-  intent setup --root DIR
-  intent status --root DIR
-  intent prepare --root DIR --goal GOAL
-  intent explore --root DIR
+  intent setup
+  intent status
+  intent prepare --goal GOAL
+  intent explore
 
+Omitted --root uses the nearest configured workspace or current directory.
 Run `intent setup --help` for action options and `intent advanced --help` for
 lower-level groups.
 "#;
@@ -1478,7 +1479,7 @@ Evidence and governance:
 Allium and context:
   allium-lower, lower, module-check, module-graph, requirements
   verify, check, plan, graph, graph-check, trace
-  context, context-read, context-check
+  link, context, context-read, context-check
 Agent loop:
   loop-prepare, loop-read, loop-checkpoint, loop-ingest, loop-check
 Git adoption:
@@ -1496,7 +1497,7 @@ Use `intent --help` for routine work.
     }
     if argv.first().is_some_and(|arg| arg == "advanced") {
         if argv.len() > 1 && matches!(argv[1].as_str(), "author" | "advanced" | "setup" | "select"
-            | "alternatives" | "choose" | "tests" | "link" | "review" | "prepare" | "accept") {
+            | "alternatives" | "choose" | "tests" | "review" | "prepare" | "accept") {
             let error = IntentError::new(
                 "invalid_input",
                 "Choose a lower-level command after advanced; use intent ACTION for routine authoring",
@@ -1514,10 +1515,13 @@ Use `intent --help` for routine work.
         {
             return (0, ADVANCED_HELP.to_string(), String::new());
         }
+        if argv[1] == "link" {
+            return crate::authoring::execute(&argv[1..]);
+        }
         return execute_lower(&argv[1..]);
     }
     if argv.first().is_some_and(|arg| matches!(arg.as_str(),
-        "setup" | "select" | "alternatives" | "choose" | "tests" | "link" | "review"
+        "setup" | "select" | "alternatives" | "choose" | "tests" | "review"
         | "prepare" | "run" | "status" | "accept")) {
         return crate::authoring::execute(argv);
     }

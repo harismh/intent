@@ -55,15 +55,15 @@ Keep unresolved questions visible. Use `intent select` for one authored
 behavior, or `intent alternatives` and `intent choose` for a real choice.
 
 For an existing authored behavior, use the same commands regardless of domain
-or target language. Replace the uppercase values with your workspace, a source
-selector reported by `status`, and the actor and goal for this change:
+or target language. Replace the uppercase values with a source selector
+reported by `status`, and the actor and goal for this change:
 
 ```text
-bin/intent setup --root DIR
-bin/intent status --root DIR
-bin/intent select --root DIR --source SOURCE \
+bin/intent setup
+bin/intent status
+bin/intent select --source SOURCE \
   --by ACTOR --kind KIND --reason REASON
-bin/intent prepare --root DIR --goal GOAL \
+bin/intent prepare --goal GOAL \
   --phase propagate --focus SOURCE
 ```
 
@@ -71,8 +71,6 @@ bin/intent prepare --root DIR --goal GOAL \
 Allium skill. Preparation does not run the agent or tests. Before implementation,
 register actual cases with `intent tests` and have a distinct reviewer inspect
 their assertions, helpers, coverage and counterexamples with `intent review`.
-Use `intent link` to record optional exact code or test locations for graph
-navigation; run `intent tests` again afterward to refresh the review baseline.
 Then implement in the target's normal language and test layout, and use
 `intent run` to retain current observations.
 
@@ -91,7 +89,6 @@ The routine commands match `bin/intent --help`:
 | `alternatives` | Relate competing authored behaviors to one intent. |
 | `choose` | Record the selected interpretation. |
 | `tests` | Map real test files and case identities to behavior and target. |
-| `link` | Record or remove an exact code or test location in a target. |
 | `review` | Record an independent judgment on exact test inputs. |
 | `prepare` | Prepare a scoped handoff to the pinned Allium skill. |
 | `run` | Execute the configured target and retain its observation. |
@@ -99,9 +96,13 @@ The routine commands match `bin/intent --help`:
 | `accept` | Request explicit acceptance of a reviewed Git commit. |
 | `explore` | Browse spec relationships and open declared source or target files. |
 
-The authoring actions accept `--root DIR`; readable output is the default. Use
-`--json` or `--output FILE` for tooling. `explore` uses `--root DIR` to start a
-local browser view; see `intent explore --help` for its options. [The command
+Run these commands from the project directory. After setup, an omitted `--root`
+finds the nearest configured Intent workspace in the current directory or its
+ancestors. With no configured ancestor, it uses the current directory. Pass
+`--root DIR` to select another workspace explicitly. Readable output is the
+default; use `--json` or `--output FILE` for tooling. `explore` uses the same
+workspace default and starts a local browser view; see `intent explore --help`
+for its options. [The command
 contract](design/authoring/COMMANDS.md) documents authoring flags, target
 setup, review inputs and acceptance gates. When `status` cannot choose an
 action without a human judgment, it explains the blocker instead of inventing

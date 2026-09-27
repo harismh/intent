@@ -28,7 +28,6 @@ Actions:
   alternatives   Relate candidate behaviors to an intent
   choose         Record the selected interpretation
   tests          Map real tests and expected cases to a candidate and target
-  link           Record an exact code or test location for graph navigation
   review         Inspect tests and record an independent verdict
   prepare        Prepare a pinned Allium handoff for an agent host
   run            Execute a target and retain its observation
@@ -36,24 +35,20 @@ Actions:
   accept         Explicitly adopt a reviewed Git commit
 
 Common options:
-  --root DIR      Workspace root (default: current directory)
+  --root DIR      Workspace root (nearest configured ancestor or current directory)
   --json          Emit the result as JSON
   --output FILE   Also write the JSON result to a file
 
 Examples:
-  intent setup --root DIR
+  intent setup
   intent select --source SOURCE
     --by NAME --kind KIND --reason REASON
-  intent link --target TARGET --intent INTENT_ID \
-    --role implementation --path FILE --line LINE
-  intent status --root DIR
-  intent prepare --root DIR --goal GOAL \
+  intent status
+  intent prepare --goal GOAL \
     --output handoff.json
 
 Review actual tests before approving them. Choosing an interpretation and
 accepting a committed implementation are separate decisions.
-Links use declared target files and one-based lines. Add --remove to delete
-an exact link, then rerun intent tests before review.
 "#;
 
 #[derive(Default)]
@@ -2527,7 +2522,11 @@ pub fn execute(argv: &[String]) -> (i32, String, String) {
         return (0, AUTHOR_HELP.into(), String::new());
     }
     match parse(argv).and_then(|args| {
-        let root = resolve(Path::new(args.get("root").unwrap_or(".")))?;
+        let root = if let Some(explicit) = args.get("root") {
+            resolve(Path::new(explicit))?
+        } else {
+            workspace::default_root(Path::new("."))?
+        };
         require(
             root.is_dir(),
             "Authoring workspace must exist",

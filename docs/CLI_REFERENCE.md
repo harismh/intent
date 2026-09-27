@@ -9,7 +9,7 @@ argument and record contracts live in the linked interface documents.
 | --- | --- |
 | Workspace and discovery | `workspace-init`, `discover`, `workspace-view`, `workspace-graph` |
 | Evidence and governance | `init`, `status`, `run`, `query`, `complete`, `core`, `authority`, `review-init`, `review-record`, `review-baseline`, `review-check` |
-| Allium and context | `allium-lower`, `lower`, `module-check`, `module-graph`, `requirements`, `verify`, `check`, `plan`, `graph`, `graph-check`, `trace`, `context`, `context-read`, `context-check` |
+| Allium and context | `allium-lower`, `lower`, `module-check`, `module-graph`, `requirements`, `verify`, `check`, `plan`, `graph`, `graph-check`, `trace`, `link`, `context`, `context-read`, `context-check` |
 | Agent loop | `loop-prepare`, `loop-read`, `loop-checkpoint`, `loop-ingest`, `loop-check` |
 | Git adoption | `git-init`, `git-show`, `git-propose`, `git-verify`, `git-review`, `git-adopt`, `git-graph` |
 | Local work | `work-create`, `work-show`, `work-status`, `work-launch`, `work-resume`, `work-cancel`, `work-hold`, `work-release`, `work-recover`, `work-candidate`, `work-complete` |
@@ -75,7 +75,9 @@ scheduling an agent. See [Allium integration](../ALLIUM_SPEC.md) and the
 `graph` builds a candidate/provenance graph; `graph-check` checks its integrity;
 `trace` follows an intent through it. `context` exports a bounded agent slice,
 `context-read` retrieves pages or nodes, and `context-check` validates a packet.
-See [graph interfaces](../GRAPH_SPEC.md) and [retrieval](../RETRIEVAL_SPEC.md).
+`link` records exact code or test locations for the optional graph explorer.
+See [graph interfaces](../GRAPH_SPEC.md), [explorer navigation](GRAPH_EXPLORER.md)
+and [retrieval](../RETRIEVAL_SPEC.md).
 
 For the maintained billing example, keep outputs in a fresh directory:
 

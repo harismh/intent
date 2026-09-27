@@ -325,3 +325,24 @@ fn localhost_server_opens_only_declared_paths_after_a_same_origin_click() {
     drop(server);
     let _ = fs::remove_dir_all(directory);
 }
+
+#[test]
+fn omitted_root_finds_the_nearest_workspace_for_explorer() {
+    let mut child = Command::new(env!("CARGO_BIN_EXE_intent"))
+        .args(["explore", "--no-open"])
+        .current_dir(billing().join("implementations/python"))
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .unwrap();
+    let mut line = String::new();
+    BufReader::new(child.stdout.take().unwrap())
+        .read_line(&mut line)
+        .unwrap();
+    let server = Server(child);
+    assert!(
+        line.starts_with("Explorer ready: http://127.0.0.1:"),
+        "{line}"
+    );
+    drop(server);
+}

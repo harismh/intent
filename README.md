@@ -20,10 +20,13 @@ see those groups.
 The CLI's starting sequence is:
 
 ```sh
-bin/intent setup --root DIR
-bin/intent status --root DIR
-bin/intent prepare --root DIR --goal GOAL
+bin/intent setup
+bin/intent status
+bin/intent prepare --goal GOAL
 ```
+
+Run `setup` from the intended project directory. Later commands find its
+configuration from subdirectories; `--root DIR` explicitly selects another workspace.
 
 Run `bin/intent --help` for routine actions and
 `bin/intent advanced --help` for the grouped lower-level interfaces. For a new
@@ -69,7 +72,7 @@ adoption remain separate gates; host success alone does not complete work.
 Engineers and agents edit Allium, implementation code and actual tests. Reviewers
 assess the test design; policy owners resolve open choices and explicitly accept
 a committed result. Commands generate and maintain the supporting JSON,
-including exact source and test links recorded with `intent link`.
+including exact source and test links recorded with `intent advanced link`.
 
 | Artifact | Responsibility |
 | --- | --- |
@@ -131,9 +134,9 @@ decision.
 For ordinary work, begin with existing Allium files:
 
 ```sh
-bin/intent setup --root /path/to/project
-bin/intent status --root /path/to/project
-bin/intent prepare --root /path/to/project --goal GOAL
+bin/intent setup
+bin/intent status
+bin/intent prepare --goal GOAL
 ```
 
 Setup asks for concrete scope or execution configuration when it is needed. The

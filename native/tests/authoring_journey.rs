@@ -82,9 +82,21 @@ fn unconfigured_status_has_actionable_workflow_guidance() {
         .as_str()
         .unwrap()
         .contains("intent setup"));
-    let expected = format!("intent setup --root '{}'", f.root.canonicalize().unwrap().display());
+    let expected = "intent setup";
     assert_eq!(result["details"]["next_command"], expected);
     assert_eq!(result["details"]["workflow"]["next_command"], expected);
+    let from_elsewhere = std::process::Command::new(env!("CARGO_BIN_EXE_intent"))
+        .args(["status", "--root", f.root.to_str().unwrap(), "--json"])
+        .current_dir(std::env::temp_dir())
+        .env("INTENT_HOME", Fixture::home())
+        .output()
+        .unwrap();
+    assert!(from_elsewhere.status.success());
+    let from_elsewhere: Value = serde_json::from_slice(&from_elsewhere.stdout).unwrap();
+    assert_eq!(
+        from_elsewhere["details"]["next_command"],
+        format!("intent setup --root '{}'", f.root.canonicalize().unwrap().display())
+    );
     let executable_dir = std::path::Path::new(env!("CARGO_BIN_EXE_intent")).parent().unwrap();
     let path = format!("{}:{}", executable_dir.display(), std::env::var("PATH").unwrap_or_default());
     let invoked = std::process::Command::new("sh").args(["-c", &expected]).current_dir(&f.root)
@@ -121,7 +133,7 @@ fn scaffold_points_to_first_behavior_before_setup() {
     assert!(create.status.success(), "{}", String::from_utf8_lossy(&create.stderr));
     let readme = fs::read_to_string(root.join("README.md")).unwrap();
     assert!(readme.contains("specs/main.allium"));
-    assert!(readme.contains("intent setup --root ."));
+    assert!(readme.contains("intent setup\n"));
     assert!(readme.contains("intent --help"));
     let status = Command::new(env!("CARGO_BIN_EXE_intent"))
         .args(["status", "--root", root.to_str().unwrap(), "--json"])
@@ -493,8 +505,8 @@ fn reviewed_implementation_can_proceed_while_adoption_waits_for_observation() {
     assert_eq!(selected["activity"], "awaiting_observation");
     assert_eq!(selected["gates"]["adoption"], "not_accepted");
     let expected_command = format!(
-        "intent prepare --root '{}' --goal 'Implement RoundEachLine' --phase implementation --focus '{}' --target 'python'",
-        f.root.canonicalize().unwrap().display(), EACH);
+        "intent prepare --goal 'Implement RoundEachLine' --phase implementation --focus '{}' --target 'python'",
+        EACH);
     assert_eq!(selected["next_command"], expected_command);
     assert_eq!(status(&f)["details"]["next_command"], expected_command);
     let human = f.author("status", &[], false);

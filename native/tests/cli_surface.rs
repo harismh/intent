@@ -30,9 +30,9 @@ fn help_points_to_one_everyday_surface_and_a_grouped_advanced_interface() {
         String::from_utf8(invoke(&fixture, &["-h"]).stdout).unwrap()
     );
     assert!(top.contains("Usage:\n  intent ACTION"));
-    assert!(top.contains("intent prepare --root DIR --goal"));
+    assert!(top.contains("intent prepare --goal GOAL"));
     assert!(top.contains("intent advanced COMMAND"));
-    assert!(top.contains("intent explore --root DIR"));
+    assert!(top.contains("intent explore\n"));
     assert!(!top.contains("compatibility alias"));
     assert!(!top.contains("Advanced commands:"));
 
@@ -45,7 +45,6 @@ fn help_points_to_one_everyday_surface_and_a_grouped_advanced_interface() {
         "alternatives",
         "choose",
         "tests",
-        "link",
         "review",
         "prepare",
         "run",
@@ -60,6 +59,10 @@ fn help_points_to_one_everyday_surface_and_a_grouped_advanced_interface() {
         );
     }
     assert!(routine.contains("--root DIR"));
+    assert!(routine.contains("nearest configured ancestor"));
+    assert!(!routine
+        .lines()
+        .any(|line| line.trim_start().starts_with("link ")));
     assert!(routine.contains("--json"));
     assert!(routine.contains("--output FILE"));
 
@@ -78,6 +81,7 @@ fn help_points_to_one_everyday_surface_and_a_grouped_advanced_interface() {
     assert!(advanced.contains("Workspace and discovery:"));
     assert!(advanced.contains("Evidence and governance:"));
     assert!(advanced.contains("Allium and context:"));
+    assert!(advanced.contains("  link, context, context-read, context-check"));
     assert!(advanced.contains("Agent loop:"));
     assert!(advanced.contains("Git adoption:"));
     assert!(advanced.contains("Local work:"));
@@ -132,6 +136,9 @@ fn advanced_namespace_owns_lower_level_commands() {
     let direct = invoke(&fixture, &["discover", "--root", root]);
     assert_eq!(direct.status.code(), Some(2));
     assert!(String::from_utf8_lossy(&direct.stderr).contains("Unknown command: discover"));
+    let direct_link = invoke(&fixture, &["link", "--root", root]);
+    assert_eq!(direct_link.status.code(), Some(2));
+    assert!(String::from_utf8_lossy(&direct_link.stderr).contains("Unknown command: link"));
     let advanced_error = invoke(
         &fixture,
         &["advanced", "discover", "--root", root, "--unknown", "x"],

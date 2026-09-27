@@ -28,11 +28,12 @@ line numbers, for example:
     --editor-arg='{file}:{line}'
 
 Use --no-open to start the server without launching a browser.
+Without --root, use the nearest configured Intent workspace.
 "#;
 
 #[derive(Default)]
 struct Options {
-    root: PathBuf,
+    root: Option<PathBuf>,
     port: u16,
     no_open: bool,
     editor: Option<String>,
@@ -44,10 +45,7 @@ fn invalid(message: impl Into<String>) -> IntentError {
 }
 
 fn options(argv: &[String]) -> Result<Options> {
-    let mut parsed = Options {
-        root: PathBuf::from("."),
-        ..Options::default()
-    };
+    let mut parsed = Options::default();
     let mut index = 0;
     while index < argv.len() {
         let (key, inline) = argv[index]
@@ -70,7 +68,7 @@ fn options(argv: &[String]) -> Result<Options> {
                     return Err(invalid(format!("Empty value for {key}")));
                 }
                 match key {
-                    "--root" => parsed.root = PathBuf::from(value),
+                    "--root" => parsed.root = Some(PathBuf::from(value)),
                     "--port" => {
                         parsed.port = value
                             .parse()
@@ -502,7 +500,11 @@ pub fn run_cli(argv: &[String]) -> i32 {
     }
     let result = (|| -> Result<()> {
         let options = options(argv)?;
-        let root = resolve(&options.root)?;
+        let root = if let Some(explicit) = options.root {
+            resolve(&explicit)?
+        } else {
+            workspace::default_root(Path::new("."))?
+        };
         let (model, allowed) = snapshot(&root)?;
         let listener = TcpListener::bind(("127.0.0.1", options.port))?;
         let url = format!("http://127.0.0.1:{}", listener.local_addr()?.port());

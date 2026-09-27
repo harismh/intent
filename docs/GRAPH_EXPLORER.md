@@ -1,7 +1,7 @@
 # Local graph explorer
 
 ```sh
-bin/intent explore --root /path/to/project
+bin/intent explore
 ```
 
 The command builds a current candidate graph from the selected Allium project and
@@ -18,7 +18,7 @@ that file type, it opens there.
 For an explicit editor with line navigation, pass a command template:
 
 ```sh
-bin/intent explore --root /path/to/project --editor code \
+bin/intent explore --editor code \
   --editor-arg=--goto --editor-arg='{file}:{line}'
 ```
 
@@ -41,9 +41,9 @@ shown in the explorer, and workspace-relative paths already registered as
 target artifacts:
 
 ```sh
-bin/intent link --root DIR --target TARGET --intent INTENT_ID \
+bin/intent advanced link --root DIR --target TARGET --intent INTENT_ID \
   --role implementation --path CODE_FILE --line CODE_LINE
-bin/intent link --root DIR --target TARGET --intent INTENT_ID \
+bin/intent advanced link --root DIR --target TARGET --intent INTENT_ID \
   --role test --check CHECK_ID --path TEST_FILE --line TEST_LINE
 ```
 
