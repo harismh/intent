@@ -1121,7 +1121,7 @@ fn run(args: &Arguments) -> Result<(i32, Value)> {
                         "covers": a(requirements).iter().map(|r| r["id"].clone()).collect::<Vec<_>>(), "against": nodes[id.as_str()]["closure_hash"]})).collect();
                     Ok((
                         0,
-                        json!({"schema": "intent-coverage-plan/1", "graph_fingerprint": linked["fingerprint"], "requirements": needed,
+                        json!({"schema": "intent-coverage-plan/1", "graph_fingerprint": linked["fingerprint"], "requirements": needed,"obligation_refs":crate::traceability::obligations(&linked)?,
                         "subjects": crate::verification::subjects(&linked)?, "review_template": template,
                         "assurance": "template for reviewed test mappings; not implemented tests or evidence"}),
                     ))

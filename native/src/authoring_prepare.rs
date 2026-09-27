@@ -4,11 +4,12 @@ use crate::{workflow, workspace, Result};
 use serde_json::{json, Value};
 use std::path::Path;
 
-const ELICITATION_FOCUS: [&str; 4] = [
+const ELICITATION_FOCUS: [&str; 5] = [
     "Name the source behavior and its actual target boundary.",
     "Give one concrete input and expected result independent of the current implementation.",
     "Identify the corresponding native test or the test still to write.",
     "Record any unresolved meaning as an Allium question for review.",
+    "Elicit observable precision, rounding, ordering, text normalization, time and error boundaries in Allium when relevant; do not assume host-language defaults.",
 ];
 
 fn result(state: &str, summary: &str, next: &str, details: Value) -> Value {
@@ -146,8 +147,23 @@ pub(crate) fn prepare(
             "Run the pinned upstream Allium skill for this goal in the selected workspace or worktree.",
             "Follow Allium's own native routing and phase schemas; this host preparation does not route or run agents.",
             "Read the prepared context and relevant source and evidence before acting.",
+            "Reuse propagate reconciliation and existing tests. Export exact subject, closure revision, obligation and native case links as intent-reconciliation/1 for intent tests --reconciliation; aggregate phase counts are not those links.",
+            "Keep observable cross-language precision, ordering, text, time and errors in Allium. Native runners report observations and infrastructure gaps, never infer business semantics.",
             "Readiness grants no adoption, merge, or deployment authority."
         ]}});
+    let (_, _, graph, _) = workspace::load(&root, None, None, None)?;
+    let selected: std::collections::BTreeSet<_> = focus.iter().map(String::as_str).collect();
+    let closure: std::collections::BTreeSet<_> = crate::util::a(&graph["nodes"])
+        .iter()
+        .filter(|node| selected.contains(crate::util::s(&node["id"])))
+        .flat_map(|node| crate::util::a(&node["closure"]).iter().map(crate::util::s))
+        .collect();
+    details["handoff"]["obligation_refs"] =
+        json!(crate::util::a(&crate::traceability::obligations(&graph)?)
+            .iter()
+            .filter(|reference| closure.contains(crate::util::s(&reference["subject"])))
+            .collect::<Vec<_>>());
+    details["handoff"]["reconciliation_schema"] = json!("intent-reconciliation/1");
     if phase == "elicit" {
         details["handoff"]["elicitation_focus"] = json!(ELICITATION_FOCUS);
     }

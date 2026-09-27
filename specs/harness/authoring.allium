@@ -54,10 +54,30 @@ contract EverydayAuthoring {
         -- The harness retains that exact proposed basis and source-to-test mapping,
         -- including runner configuration, authored scope and current requirements
         -- and decisions. It does not approve the author's proposal. For this bounded
-        -- path a candidate behavior is reviewed as one unit with its supplied cases;
-        -- this grouping is visible and never claimed as automatically inferred proof.
+        -- path supplied cases without finer links propose only the selected
+        -- declaration's behavior review. They never automatically cover planner
+        -- obligations or other declarations in its dependency closure.
+        -- Explicit propagation reconciliation maps each source revision and
+        -- obligation to native cases; unknown, stale or out-of-scope links fail.
+        -- Incomplete proposals remain inspectable but cannot receive approval.
+        -- Plans are retained in the native authority; local navigation is a cache.
         -- Machine-planned obligations and prose obligations remain distinguishable.
         -- Zero machine-planned obligations cannot establish coverage of prose.
+
+    @invariant AlliumFirstTraceability
+        -- Allium discovers meaning, derives obligations, propagates native tests,
+        -- classifies drift and routes its loop. The harness indexes these outputs
+        -- with exact source references, not a second planner or testing language.
+        -- Explicit relationships can connect many behaviors to many authored
+        -- outcomes under authored assumptions. Source similarity is not evidence
+        -- of equivalence. Decisions explain relationships without copying behavior.
+        -- Status and explorer use the same pinned support assessment. Mapping,
+        -- independent review, observation, currentness and adoption stay distinct.
+        -- An interrupted mapping publication blocks other mutations until the
+        -- same mapping action finishes. It never leaves partially published
+        -- support eligible for adoption.
+        -- Observable precision, text, time, order and error semantics belong in
+        -- Allium. Native targets supply their own tests and observed results.
 
     @invariant InspectBeforeIndependentVerdict
         -- Review first presents the exact retained baseline: candidate source,

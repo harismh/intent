@@ -164,7 +164,7 @@ fn links_are_cli_generated_checked_and_reviewed_across_independent_targets() {
     let project: Value =
         serde_json::from_slice(&fs::read(f.root.join("project.json")).unwrap()).unwrap();
     let intent_id = project["identities"][SOURCE].as_str().unwrap().to_owned();
-    let python_check = format!("author.check:{intent_id}");
+    let python_check = target(&manifest(&f), "python")["checks"][0]["id"].as_str().unwrap().to_owned();
     let add_code = [
         "--target",
         "python",

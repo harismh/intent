@@ -177,7 +177,7 @@ fn elicitation_handoff_names_the_host_action_and_example_inputs() {
     assert!(action.contains("skills/allium/SKILL.md"));
     assert!(action.contains("has not run the skill"));
     assert!(value["details"]["handoff"]["host_contract"].to_string().contains("expected result"));
-    assert_eq!(value["details"]["handoff"]["elicitation_focus"].as_array().unwrap().len(), 4);
+    assert!(value["details"]["handoff"]["elicitation_focus"].as_array().unwrap().iter().any(|item| item.as_str().is_some_and(|text| text.contains("rounding") && text.contains("error"))));
     assert_eq!(serde_json::from_slice::<Value>(&std::fs::read(path).unwrap()).unwrap(), value);
     let human = f.author("prepare", &[
         "--goal", "Describe invoice rounding", "--phase", "elicit",

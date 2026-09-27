@@ -142,3 +142,9 @@ discovery**, **Evidence and governance**, **Allium and context**, **Agent loop**
 for every command, billing inspection, host checkpoints, Git gates, recovery and
 contributor checks. The [documentation map](docs/README.md) links the detailed
 interface specs and retained reports.
+
+Test mappings distinguish proposed links, independent review and observed results.
+`tests --covers OBLIGATION=CASE` records a precise link; agent hosts can import
+propagation mappings with `tests --reconciliation FILE`. Without finer links,
+cases propose only the selected declaration’s behavior review. See the
+[support handoff](design/ALLIUM_SUPPORT.md) for advanced details.

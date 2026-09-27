@@ -30,6 +30,8 @@ struct Request {
 struct RequirementInput {
     summary: String,
     references: Vec<RecordSelection>,
+    #[serde(default)]
+    relationships: Vec<IntentRelationship>,
 }
 
 pub(crate) fn execute(store: &Store, value: &Value) -> Result<Value> {
@@ -44,6 +46,7 @@ pub(crate) fn execute(store: &Store, value: &Value) -> Result<Value> {
             RecordData::Requirement(RequirementData {
                 summary: data.summary,
                 references: store.evidence(&data.references)?,
+                relationships: data.relationships,
             })
         }
         "question" => RecordData::Question(serde_json::from_value(request.data)?),
@@ -82,6 +85,18 @@ pub(crate) fn execute(store: &Store, value: &Value) -> Result<Value> {
     match &payload {
         RecordData::Requirement(data) => {
             store::nonempty(&data.summary, "Requirement summary")?;
+            for relation in &data.relationships {
+                for subject in std::iter::once(&relation.behavior)
+                    .chain(std::iter::once(&relation.outcome))
+                    .chain(relation.assumptions.iter())
+                {
+                    captured.push(authority::capture_canonical(
+                        &store.context()?,
+                        &InputKind::Definition,
+                        subject.as_str(),
+                    )?);
+                }
+            }
             for reference in &data.references {
                 store.record(reference)?;
             }

@@ -1,11 +1,14 @@
 //! Read-only workflow projection layered onto the established intent status.
 //! Choices, reviews, observations and acceptance remain owned by their existing authorities.
 use crate::{
-    core::{self, store::Store, RecordData}, workspace,
-    Result,
+    core::{self, store::Store, RecordData},
+    workspace, Result,
 };
 use serde_json::{json, Value};
-use std::{collections::{BTreeMap, BTreeSet}, path::Path};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    path::Path,
+};
 
 fn text(value: &Value) -> &str {
     value.as_str().unwrap_or("")
@@ -91,15 +94,14 @@ pub(crate) fn augment(
         } else {
             arr(&discovery["project_draft"]["files"])
         };
-        let ambiguity = arr(&discovery["warnings"])
-            .iter()
-            .find_map(|warning| {
-                match text(&warning["code"]) {
+        let ambiguity =
+            arr(&discovery["warnings"])
+                .iter()
+                .find_map(|warning| match text(&warning["code"]) {
                     "project-selection-required" => Some("project"),
                     "target-selection-required" => Some("manifest"),
                     _ => None,
-                }
-            });
+                });
         let starter_source = root.join("specs/main.allium");
         let starter_only = source_files.len() == 1
             && starter_source.is_file()
@@ -151,7 +153,9 @@ pub(crate) fn augment(
     let accepted = &details["accepted"];
     let (targets, graph) = workspace_context(root)?;
     let authority = Store::load(&root.join("intent-records"))?;
-    let mut sequenced = authority.records()?.into_iter()
+    let mut sequenced = authority
+        .records()?
+        .into_iter()
         .map(|record| Ok((authority.publication_sequence(&record.reference())?, record)))
         .collect::<Result<Vec<_>>>()?;
     sequenced.sort_by_key(|(sequence, _)| *sequence);
@@ -296,13 +300,26 @@ pub(crate) fn augment(
                                 RecordData::PhaseResult(data) if data.phase.name() == phase_name
                                     && active_run == Some(data.run_id.as_str()))
                     };
-                    let record = records.iter().rev()
-                        .find(|record| matching(record) && record.content.target.as_deref() == target.as_deref())
-                        .or_else(|| records.iter().rev().find(|record| matching(record) && record.content.target.is_none()));
+                    let record = records
+                        .iter()
+                        .rev()
+                        .find(|record| {
+                            matching(record)
+                                && record.content.target.as_deref() == target.as_deref()
+                        })
+                        .or_else(|| {
+                            records
+                                .iter()
+                                .rev()
+                                .find(|record| matching(record) && record.content.target.is_none())
+                        });
                     if let Some(record) = record {
-                        let RecordData::PhaseResult(data) = &record.content.payload else { unreachable!() };
+                        let RecordData::PhaseResult(data) = &record.content.payload else {
+                            unreachable!()
+                        };
                         let native: Value = serde_json::from_slice(&authority.body(&data.result)?)?;
-                        let current = core::inputs_current(root, &record.content.inputs)?.is_empty();
+                        let current =
+                            core::inputs_current(root, &record.content.inputs)?.is_empty();
                         let item = json!({"kind":"phase","phase":phase_name,"run_id":data.run_id,
                             "tick":data.tick,"target":record.content.target,"record":record.reference(),
                             "current":current,"result":data.result,
@@ -327,15 +344,31 @@ pub(crate) fn augment(
                         .any(|s| s["candidate"]["selector"] == candidate["selector"]);
                 for item in &phases {
                     if item["current"] == false {
-                        push_unique(&mut blockers, format!("{} phase evidence is stale.", text(&item["phase"])));
+                        push_unique(
+                            &mut blockers,
+                            format!("{} phase evidence is stale.", text(&item["phase"])),
+                        );
                     }
                 }
                 let phase_current = phases.iter().all(|item| item["current"] == true)
                     && phase["current"].as_bool().unwrap_or(true);
-                let implementation_ready =
-                    selected && target.is_some() && review_state == "approved" && phase_current;
-                let adoption_ready =
-                    implementation_ready && observation_current && observation_state == "passed";
+                let implementation_ready = selected
+                    && target.is_some()
+                    && review_state == "approved"
+                    && phase_current
+                    && details["publication"] != "incomplete";
+                let support_rows: Vec<_> = arr(&details["assessment"]["rows"])
+                    .iter()
+                    .filter(|row| {
+                        row["reference"]["subject"] == candidate_id
+                            && target.as_ref().is_some_and(|id| row["target"] == *id)
+                    })
+                    .collect();
+                let adoption_ready = implementation_ready
+                    && observation_current
+                    && observation_state == "passed"
+                    && !support_rows.is_empty()
+                    && support_rows.iter().all(|row| row["passing"] == true);
                 let implementation_gate = if implementation_ready {
                     "permitted"
                 } else {
@@ -404,7 +437,9 @@ pub(crate) fn augment(
     let selected_entries: Vec<_> = entries.iter().filter(|e| e["selected"] == true).collect();
     let mut raw_latest = BTreeMap::new();
     for record in &records {
-        let RecordData::TestObservation(data) = &record.content.payload else { continue };
+        let RecordData::TestObservation(data) = &record.content.payload else {
+            continue;
+        };
         if data.adapter != core::Adapter::ExitStatus
             || !visible_candidates.contains(&record.content.subject)
             || target_filter.is_some_and(|target| record.content.target.as_deref() != Some(target))
@@ -419,9 +454,15 @@ pub(crate) fn augment(
             "captured_input_count":record.content.inputs.len(),
             "coverage":"unverified"
         });
-        let key = (record.content.subject.clone(), record.content.target.clone());
+        let key = (
+            record.content.subject.clone(),
+            record.content.target.clone(),
+        );
         let sequence = authority.publication_sequence(&record.reference())?;
-        if raw_latest.get(&key).is_none_or(|(previous, _): &(u64, Value)| sequence > *previous) {
+        if raw_latest
+            .get(&key)
+            .is_none_or(|(previous, _): &(u64, Value)| sequence > *previous)
+        {
             raw_latest.insert(key, (sequence, value));
         }
     }
@@ -430,7 +471,10 @@ pub(crate) fn augment(
         "no_candidates"
     } else if selected_entries.is_empty() {
         "needs_choice"
-    } else if selected_entries.iter().any(|e| e["activity"] == "needs_target") {
+    } else if selected_entries
+        .iter()
+        .any(|e| e["activity"] == "needs_target")
+    {
         "needs_target"
     } else if selected_entries
         .iter()
@@ -479,9 +523,18 @@ pub(crate) fn augment(
                 "needs-behavior",
                 "Allium sources are configured; author a selectable behavior to work on.",
             ),
-            "needs_target" => ("needs-target", "Allium behavior is selected; no implementation target is configured."),
-            "evidence_ready" => ("ready", "Current target evidence is ready for assessment; adoption remains explicit."),
-            _ => ("needs-evidence", "Allium behavior is configured; implementation evidence is still pending."),
+            "needs_target" => (
+                "needs-target",
+                "Allium behavior is selected; no implementation target is configured.",
+            ),
+            "evidence_ready" => (
+                "ready",
+                "Current target evidence is ready for assessment; adoption remains explicit.",
+            ),
+            _ => (
+                "needs-evidence",
+                "Allium behavior is configured; implementation evidence is still pending.",
+            ),
         };
         author_status["state"] = json!(state);
         author_status["summary"] = json!(summary);

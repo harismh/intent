@@ -10,7 +10,7 @@ default browser. Select a spec to trace its authored source, semantic neighbors,
 target bindings, mapped check IDs, and declared target files. A version 4 target
 manifest can declare exact implementation and test locations for each binding
 or check; these appear as direct links. Expand a mapped check to inspect its
-reviewed obligations, any native case IDs, and its declared test locations.
+mapped obligations, any native case IDs, and its declared test locations.
 Click a source or target file to open it
 with the operating system's default app. If your IDE is the default app for
 that file type, it opens there.
@@ -30,7 +30,7 @@ editing specs or target configuration.
 The view projects existing `intent-context-graph/2` relationships and target
 metadata. It adds no behavioral language or semantic judgment. A target binding
 is a declared symbol, and its files are shared target artifacts. A mapped check
-ID names reviewed obligations; it identifies a particular test location only
+ID names proposed obligation links; it identifies a particular test location only
 when `artifact_links` supplies that link. The runner entry file is marked when it
 appears explicitly in the target command. No tests run when you browse.
 
@@ -62,3 +62,9 @@ loopback, checks same-origin requests and an unguessable session token, and
 opens only graph source or declared target files still inside the workspace.
 It does not serve file contents to the browser beyond the selected Allium
 excerpt already present in the graph view.
+
+For workspaces with retained native records, the explorer uses the same support
+assessment as `intent status`: obligation links, review state, observed outcome
+and currentness are shown separately. Intent/assumption panels link authored
+behaviors and outcomes to the retained rationale. The accepted workspace commit
+is historical context; current passing tests do not imply a new adoption.

@@ -185,6 +185,7 @@ Neither `stale` nor `unselected` means an earlier observed test failed.
 ```text
 intent tests --candidate SOURCE --target NAME
   --test FILE ... [--helper FILE ...] --case NATIVE_CASE_ID ...
+  [--covers OBLIGATION=CASE ... | --reconciliation FILE]
   --by AUTHOR --kind human|agent --reason TEXT
 intent review --candidate SOURCE --target NAME
   --by REVIEWER --kind human|agent
@@ -196,9 +197,13 @@ intent review --candidate SOURCE --target NAME
 
 `tests` prepares a proposed baseline and binding using the actual named files and
 case identifiers. Supplied test/helper paths must be declared target artifacts;
-otherwise explain the missing setup declaration. The candidate behavior is one
-review unit: its provided cases are proposed against its obligations as a group.
-An independent reviewer must assess that grouping. No successful execution,
+otherwise explain the missing setup declaration. Without explicit finer links,
+cases propose only the selected declaration's `behavior` review. They do not
+cover machine-planned or dependency obligations automatically. `--covers` names
+individual obligations and cases; `--reconciliation` imports the mapping already
+performed by propagation across the selected scope. Incomplete mappings remain
+inspectable, but approval requires the missing links. An independent reviewer
+must assess the actual assertions. No successful execution,
 approval, complete formal proof or semantic equivalence follows from preparation.
 The tool records current source/requirements/decisions, mapping, runner and file
 bytes through existing baseline mechanisms. Existing configured mappings outside
@@ -433,3 +438,5 @@ canonical history, and verify preservation and absence of invented support befor
 and after reconstruction. This finite fixture does not claim an observed process
 crash, torn write or concurrent publication race; those require separate evidence.
 The user-visible retry and existing concurrency/fence guarantees still apply.
+
+See [the Allium support handoff](../ALLIUM_SUPPORT.md) for the typed reconciliation contract, native retention and cross-target assessment.

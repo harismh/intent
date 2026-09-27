@@ -17,8 +17,20 @@ pub fn check(ok: bool, message: &str) -> Result<()> {
 pub fn provenance(kind: &str) -> Option<&'static str> {
     match kind {
         "definition" | "source" | "binding" | "attempt" | "workspace_file" => Some("authored"),
-        "concept" | "candidate" | "resolution" | "target" | "assessment" | "choice" | "work"
-        | "attempt_reference" | "review" | "workspace" => Some("derived"),
+        "concept"
+        | "candidate"
+        | "resolution"
+        | "target"
+        | "assessment"
+        | "choice"
+        | "work"
+        | "attempt_reference"
+        | "review"
+        | "workspace"
+        | "obligation"
+        | "support_mapping"
+        | "support_assessment"
+        | "intent_relationship" => Some("derived"),
         "evidence_run" | "observation" | "loop_run" => Some("observed"),
         "accepted_basis" | "adoption_decision" => Some("decided"),
         _ => None,
@@ -77,6 +89,14 @@ pub fn relation_endpoints(
         "has-workspace" => (&["candidate"], &["workspace"]),
         "contains-file" => (&["workspace"], &["workspace_file"]),
         "documents" | "explains" => (&["workspace_file"], &["definition"]),
+        "retains-support" => (&["candidate"], &["support_assessment"]),
+        "relates-behavior" | "toward-outcome" | "under-assumption" => {
+            (&["intent_relationship"], &["definition"])
+        }
+        "explained-by" => (&["support_assessment"], &["intent_relationship"]),
+        "requires-check" => (&["definition"], &["obligation"]),
+        "supports-obligation" => (&["support_mapping"], &["obligation"]),
+        "mapped-on-target" => (&["support_mapping"], &["target"]),
         "has-loop" => (&["candidate", "accepted_basis"], &["loop_run"]),
         "observes-definition" => (&["loop_run"], &["definition"]),
         _ => return None,
@@ -563,6 +583,27 @@ pub fn build_full(
             }
         }
     }
+    // Index Allium obligations and explicit native mappings; these edges assert
+    // traceability only. Assessment/review remains the evidence authority.
+    for reference in a(&crate::traceability::obligations(&graph)?) {
+        let subject = s(&reference["subject"]);
+        let obligation = builder.node("obligation", reference.clone())?;
+        let definition = builder.definitions[&candidate][subject].clone();
+        builder.edge(&definition, &obligation, "requires-check", &candidate);
+        for target in &targets {
+            for mapping in a(&target["checks"]).iter().filter(|m| {
+                m["intent_id"] == subject && a(&m["covers"]).contains(&reference["obligation"])
+            }) {
+                let support = builder.node(
+                    "support_mapping",
+                    json!({"target":target["id"],"mapping":mapping}),
+                )?;
+                let target_node = builder.target(s(&target["id"]), s(&target["fingerprint"]))?;
+                builder.edge(&support, &obligation, "supports-obligation", &candidate);
+                builder.edge(&support, &target_node, "mapped-on-target", &candidate);
+            }
+        }
+    }
     builder.evidence(evidence, &candidate)?;
     let report = service::analyze(
         &graph,
@@ -641,6 +682,39 @@ pub fn build_full(
     }
     if let Some((workspace, root)) = workspace {
         crate::workspace::decorate(&mut builder, &candidate, workspace, &graph, root)?;
+        let assessment = crate::authoring::assessment(root)?;
+        if !assessment.is_null() {
+            check(
+                assessment["snapshot"]["graph_fingerprint"] == graph["fingerprint"],
+                "Workspace changed while assessing graph support",
+            )?;
+            let retained = builder.node("support_assessment", assessment.clone())?;
+            builder.edge(&candidate, &retained, "retains-support", &candidate);
+            for record in a(&assessment["relationships"]) {
+                for relation in a(&record["relationships"]) {
+                    let explanation=builder.node("intent_relationship",json!({"record":record["record"],"rationale":record["rationale"],"current":record["current"],"relationship":relation}))?;
+                    builder.edge(&retained, &explanation, "explained-by", &candidate);
+                    for (key, edge) in [
+                        ("behavior", "relates-behavior"),
+                        ("outcome", "toward-outcome"),
+                    ] {
+                        if let Some(definition) = builder.definitions[&candidate]
+                            .get(s(&relation[key]))
+                            .cloned()
+                        {
+                            builder.edge(&explanation, &definition, edge, &candidate);
+                        }
+                    }
+                    for assumption in a(&relation["assumptions"]) {
+                        if let Some(definition) =
+                            builder.definitions[&candidate].get(s(assumption)).cloned()
+                        {
+                            builder.edge(&explanation, &definition, "under-assumption", &candidate);
+                        }
+                    }
+                }
+            }
+        }
     }
     for item in loops {
         check(
@@ -748,6 +822,41 @@ pub fn validate_data(kind: &str, data: &Value) -> Result<()> {
         )?;
     } else if let Some(fields) = fields {
         check(exact_keys(data, fields), &format!("Invalid {kind} fields"))?;
+    }
+    if kind == "support_assessment" {
+        let mut expected = data.clone();
+        expected.as_object_mut().unwrap().remove("fingerprint");
+        check(
+            data["schema"] == "intent-support-assessment/1"
+                && data["rows"].is_array()
+                && data["fingerprint"] == digest(&expected),
+            "Invalid retained support assessment",
+        )?;
+    }
+    if kind == "intent_relationship" {
+        let _: crate::core::IntentRelationship =
+            serde_json::from_value(data["relationship"].clone())?;
+        let _: crate::core::RecordReference = serde_json::from_value(data["record"].clone())?;
+        check(
+            exact_keys(data, &["record", "rationale", "current", "relationship"])
+                && text(&data["rationale"])
+                && data["current"].is_boolean(),
+            "Invalid intent relationship",
+        )?;
+    }
+    if kind == "obligation" {
+        let _: crate::traceability::ObligationRef = serde_json::from_value(data.clone())?;
+    }
+    if kind == "support_mapping" {
+        check(
+            exact_keys(data, &["target", "mapping"])
+                && text(&data["target"])
+                && text(&data["mapping"]["id"])
+                && text(&data["mapping"]["intent_id"])
+                && hash_string(&data["mapping"]["against"])
+                && strings(&data["mapping"]["covers"], true),
+            "Invalid support mapping",
+        )?;
     }
     if kind == "workspace" {
         check(
@@ -1339,6 +1448,27 @@ pub fn validate(graph: &Value) -> Result<()> {
             starts.contains(&s(&nodes[from]["kind"])) && ends.contains(&s(&nodes[to]["kind"])),
             &format!("Invalid endpoints for {relation}"),
         )?;
+        if relation == "requires-check" {
+            check(
+                nodes[from]["data"]["intent_id"] == nodes[to]["data"]["subject"]
+                    && nodes[from]["data"]["own_hash"] == nodes[to]["data"]["definition"],
+                "Obligation refers to another definition",
+            )?;
+        }
+        if relation == "supports-obligation" {
+            check(
+                nodes[from]["data"]["mapping"]["intent_id"] == nodes[to]["data"]["subject"]
+                    && a(&nodes[from]["data"]["mapping"]["covers"])
+                        .contains(&nodes[to]["data"]["obligation"]),
+                "Mapping refers to another obligation",
+            )?;
+        }
+        if relation == "mapped-on-target" {
+            check(
+                nodes[from]["data"]["target"] == nodes[to]["data"]["target_id"],
+                "Mapping target mismatch",
+            )?;
+        }
         if relation == "selects" {
             check(
                 nodes[context]["kind"] == "accepted_basis"
@@ -1409,6 +1539,16 @@ pub fn trace(graph: &Value, identity: &str) -> Result<Value> {
     );
     fn envelope(kind: &str, relation: &str) -> bool {
         match kind {
+            "obligation" => ["requires-check", "supports-obligation"].contains(&relation),
+            "support_mapping" => ["supports-obligation", "mapped-on-target"].contains(&relation),
+            "intent_relationship" => [
+                "relates-behavior",
+                "toward-outcome",
+                "under-assumption",
+                "explained-by",
+            ]
+            .contains(&relation),
+            "support_assessment" => relation == "retains-support",
             "workspace_file" => relation == "contains-file",
             "loop_run" => relation == "has-loop",
             "observation" => [

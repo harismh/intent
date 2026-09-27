@@ -431,3 +431,17 @@ an independent intent decision, reviewed native tests, stale support after a pol
 change, interruption and continuation, and exact adoption. It also records manual
 interventions, defects, invalidations, bytes read and blocker explanation time.
 Missing measurements or user-outcome evidence remain explicit limits.
+
+## Retained mapping plans and intent relationships
+
+`intent tests` publishes producer-owned `support_plan` records and immutable plan
+bodies. Callers cannot forge these through `core record`; local authoring JSON
+is navigation once native plan heads exist. Missing or edited cache entries do
+not replace canonical plans. The existing publication head provides revision
+preconditions and repeated identical plans do not add history.
+
+A native requirement may include `relationships`: a list of `{behavior, outcome,
+assumptions}` references to Allium subject IDs. All endpoints are captured as
+definition inputs. This supports many-to-many rationale without creating another
+behavioral language. Existing requirement records omit this optional field.
+[The support handoff](design/ALLIUM_SUPPORT.md) describes schema and recovery.

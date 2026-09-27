@@ -111,6 +111,19 @@ pub struct Contributor {
 pub struct RequirementData {
     pub summary: String,
     pub references: Vec<RecordReference>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub relationships: Vec<IntentRelationship>,
+}
+
+/// All behavioral meaning stays in the referenced Allium declarations. A
+/// requirement record explains the human judgment relating those declarations.
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct IntentRelationship {
+    pub behavior: crate::traceability::SubjectId,
+    pub outcome: crate::traceability::SubjectId,
+    #[serde(default)]
+    pub assumptions: Vec<crate::traceability::SubjectId>,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -389,6 +402,13 @@ pub struct IdentityData {
     pub project_after: BodyReference,
 }
 
+/// Producer-owned immutable mapping/navigation plan. Approval remains separate.
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct SupportPlanData {
+    pub body: BodyReference,
+}
+
 /// Producer-only compatibility projection. Its body is validated by the retained
 /// review wire adapter; callers cannot author this payload through `record`.
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -400,6 +420,8 @@ pub struct GovernanceProjectionData {
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(tag = "kind", content = "data", rename_all = "snake_case")]
 pub enum RecordData {
+    /// Producer-owned navigation/mapping artifact; never a semantic approval.
+    SupportPlan(SupportPlanData),
     GovernanceProjection(GovernanceProjectionData),
     Requirement(RequirementData),
     Question(QuestionData),
@@ -422,7 +444,9 @@ impl RecordData {
             | Self::ImplementationReview(_)
             | Self::Finding(_) => Category::Decided,
             Self::TestObservation(_) | Self::PhaseResult(_) => Category::Observed,
-            Self::Identity(_) | Self::GovernanceProjection(_) => Category::Derived,
+            Self::Identity(_) | Self::GovernanceProjection(_) | Self::SupportPlan(_) => {
+                Category::Derived
+            }
         }
     }
 }

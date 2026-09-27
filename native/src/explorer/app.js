@@ -249,6 +249,13 @@ function fileButton(file, line, role) {
 }
 
 function evidenceView(binding) {
+  if (binding.support?.length) {
+    const rows = binding.support;
+    if (rows.every((row) => row.passing)) return { tone: "current", label: "Reviewed mapped tests pass · current" };
+    if (rows.some((row) => row.mapping === "stale" || row.review === "stale" || row.observation?.currentness === "stale")) return { tone: "stale", label: "Support needs refresh" };
+    if (rows.some((row) => row.observation?.outcome === "failed")) return { tone: "adverse", label: "Observed failure" };
+    return { tone: "neutral", label: "Support incomplete · see obligations" };
+  }
   const evidence = binding.evidence || "none", freshness = binding.freshness || "not-applicable";
   const labels = { "passing-tests": "Passing tests", failing: "Failing tests", blocked: "Blocked", none: "No observation" };
   const tone = evidence === "none" ? "neutral" : freshness === "stale" ? "stale" : evidence === "passing-tests" ? "current" : "adverse";
@@ -258,7 +265,7 @@ function evidenceView(binding) {
 
 function checkDetails(check) {
   const details = node("details", "check-detail"), summary = node("summary", "", check.id);
-  summary.append(node("small", "", `${check.covers.length} reviewed obligation${check.covers.length === 1 ? "" : "s"}`));
+  summary.append(node("small", "", `${check.covers.length} mapped obligation${check.covers.length === 1 ? "" : "s"}`));
   details.append(summary);
   if (check.links && check.links.length) {
     for (const link of check.links) details.append(fileButton(link, link.line, "OPEN TEST ↗"));
@@ -285,6 +292,12 @@ function renderDetails() {
   badges.append(node("span", "badge neutral", spec.meaning || "authored"));
   details.append(badges);
   details.append(fileButton({ path: spec.source.path, exists: true }, spec.source.line, "OPEN SOURCE ↗"));
+  if (state.model.assessment) {
+    const accepted = state.model.assessment.accepted;
+    details.append(node("p", "muted", accepted?.state === "accepted"
+      ? `Workspace accepted commit: ${accepted.source_commit}. Current support is assessed separately.`
+      : "No workspace adoption recorded. Passing support does not adopt a candidate."));
+  }
 
   const targets = section(`Declared target bindings · ${spec.bindings.length}`);
   if (!spec.bindings.length) targets.append(node("p", "muted", "No target binding is declared for this spec."));
@@ -312,6 +325,14 @@ function renderDetails() {
     card.append(node("h4", "", `Mapped checks · ${binding.checks.length}`));
     if (!binding.checks.length) card.append(node("p", "muted", "No check mapping declared."));
     for (const check of binding.checks) card.append(checkDetails(check));
+    if (binding.support?.length) {
+      const obligations = node("details", "detail-disclosure");
+      obligations.append(node("summary", "", `Obligations · ${binding.support.length}`));
+      for (const row of binding.support) {
+        obligations.append(node("p", "muted", `${row.reference.obligation} (${row.reference.origin}): mapping ${row.mapping}; review ${row.review}; observation ${row.observation?.outcome || "missing"}${row.observation ? ` · ${row.observation.currentness}` : ""}.`));
+      }
+      card.append(obligations);
+    }
     targets.append(card);
   }
   details.append(targets);
@@ -321,6 +342,23 @@ function renderDetails() {
     source.append(node("summary", "", "Authored source excerpt"), node("pre", "code-block", spec.excerpt));
     details.append(source);
   }
+  const rationale = node("details", "detail-disclosure");
+  let explained = 0;
+  for (const record of state.model.assessment?.relationships || []) {
+    for (const relation of record.relationships) {
+      if (relation.behavior !== spec.id && relation.outcome !== spec.id && !relation.assumptions.includes(spec.id)) continue;
+      explained++;
+      rationale.append(node("p", "muted", `${record.rationale} (${record.current ? "current" : "stale"} judgment)`));
+      for (const [role, id] of [["Behavior", relation.behavior], ["Outcome", relation.outcome], ...relation.assumptions.map((id) => ["Assumption", id])]) {
+        const label = `${role}: ${state.byId.get(id)?.name || id}`;
+        if (state.byId.has(id)) {
+          const button = node("button", "file-button relation-button", label); button.type = "button";
+          button.addEventListener("click", () => select(id, { focus: "details" })); rationale.append(button);
+        } else rationale.append(node("p", "muted", `${label} · historical source unavailable`));
+      }
+    }
+  }
+  if (explained) { rationale.prepend(node("summary", "", `Intent and assumptions · ${explained}`)); details.append(rationale); }
   const related = state.model.relations.filter((edge) => edge.from === spec.id || edge.to === spec.id);
   const relationships = node("details", "detail-disclosure");
   relationships.append(node("summary", "", `Spec relationships · ${related.length}`));

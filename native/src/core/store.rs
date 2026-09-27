@@ -536,6 +536,9 @@ impl Store {
         for evidence in &record.content.evidence {
             self.validate_history(evidence, seen)?;
         }
+        if let RecordData::SupportPlan(data) = &record.content.payload {
+            self.body(&data.body)?;
+        }
         if let RecordData::GovernanceProjection(data) = &record.content.payload {
             self.body(&data.body)?;
         }

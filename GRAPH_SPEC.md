@@ -143,3 +143,17 @@ file open in the user's default app. A loopback-only server validates the
 session, origin and workspace-relative path before that request. The explorer
 does not run tests, modify the graph or grant adoption authority. See the
 [usage guide](docs/GRAPH_EXPLORER.md).
+
+## Allium support references
+
+Current candidate graphs include `obligation` nodes from Allium requirements and
+`support_mapping` nodes from explicit target mappings. `requires-check`,
+`supports-obligation` and `mapped-on-target` connect the source, obligation and
+native case. These links are proposals, not approval or execution evidence.
+
+Workspace graphs with native records additionally retain the shared
+`support_assessment` snapshot, connected by `retains-support`. Its exact store,
+graph and target pins make status and explorer findings comparable.
+`intent_relationship` nodes retain record-backed rationale, behavior/outcome
+references and assumptions through `relates-behavior`, `toward-outcome` and
+`under-assumption`. See [the support handoff](design/ALLIUM_SUPPORT.md).

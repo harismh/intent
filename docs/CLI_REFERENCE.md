@@ -66,7 +66,7 @@ disposable derived context.
 
 `allium-lower` and `lower` produce structured modules from the official Allium
 frontend. `module-check` validates their wire shape; `module-graph` builds the
-module graph. `requirements` exposes obligations and a review template. `verify`
+module graph. `requirements` exposes obligations, revision-pinned `obligation_refs`, and a review template. `verify`
 executes declared target tests; `check` combines those observations with meaning,
 coverage and freshness diagnostics; `plan` reports remaining work without
 scheduling an agent. See [Allium integration](../ALLIUM_SPEC.md) and the
@@ -176,3 +176,11 @@ with:
 cargo test --locked --manifest-path tools/bootstrap/Cargo.toml \
   --target-dir .tools/bootstrap/target
 ```
+
+## Detailed test mappings
+
+The daily command remains `intent tests`. Its optional `--covers OBLIGATION=CASE`
+and `--reconciliation FILE` arguments retain explicit propagation links. See
+[the support handoff](../design/ALLIUM_SUPPORT.md) for the artifact schema and
+recovery behavior. No additional daily command or per-language semantic adapter
+is required.

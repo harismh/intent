@@ -47,6 +47,12 @@ Examples:
   intent prepare --goal GOAL \
     --output handoff.json
 
+Test mapping options (intent tests):
+  --covers OBLIGATION=CASE ...  Explicit coverage for the selected declaration
+  --reconciliation FILE        Import exact propagation links across the scope
+Without these options, --case proposes only the declaration's behavior review.
+Planner and dependency obligations still need explicit mappings.
+
 Review actual tests before approving them. Choosing an interpretation and
 accepting a committed implementation are separate decisions.
 "#;
@@ -108,6 +114,8 @@ fn parse(argv: &[String]) -> Result<Args> {
             "test",
             "helper",
             "case",
+            "covers",
+            "reconciliation",
             "by",
             "kind",
             "reason",
@@ -171,7 +179,10 @@ fn parse(argv: &[String]) -> Result<Args> {
                     IntentError::new("invalid_input", format!("--{k} requires a value"))
                 })?
         };
-        let repeated = ["spec", "arg", "artifact", "test", "helper", "case"].contains(&k)
+        let repeated = [
+            "spec", "arg", "artifact", "test", "helper", "case", "covers",
+        ]
+        .contains(&k)
             || (args.action == "prepare" && ["focus", "target"].contains(&k))
             || (k == "candidate" && args.action == "alternatives");
         if repeated {
@@ -228,6 +239,45 @@ fn atomic(path: &Path, bytes: &[u8]) -> Result<()> {
     Ok(())
 }
 fn save(root: &Path, path: &str, value: &Value) -> Result<()> {
+    if path == SUPPORT {
+        for (key, plan) in value["plans"]
+            .as_object()
+            .ok_or_else(|| invalid("Missing support plans"))?
+        {
+            let authority = store(root)?;
+            let id = format!("author.plan:{key}");
+            let previous = authority.head_record(&id)?;
+            let bytes = core::store::canonical(plan)?;
+            let body = authority.put_body(&bytes, "application/json")?;
+            if previous.as_ref().is_some_and(
+                |r| matches!(&r.content.payload, RecordData::SupportPlan(d) if d.body == body),
+            ) {
+                continue;
+            }
+            require(
+                previous
+                    .as_ref()
+                    .is_none_or(|r| matches!(r.content.payload, RecordData::SupportPlan(_))),
+                "Plan identity has another authority",
+                "invalid_authoring",
+            )?;
+            authority.publish(core::RecordContent {
+                schema: core::store::RECORD_SCHEMA.into(),
+                id,
+                predecessor: previous.map(|r| r.revision),
+                category: core::Category::Derived,
+                subject: s(&plan["candidate"]).into(),
+                target: Some(s(&plan["target"]).into()),
+                inputs: vec![],
+                evidence: vec![],
+                limits: vec![
+                    "Proposed mapping; baseline and independent review determine current support."
+                        .into(),
+                ],
+                payload: RecordData::SupportPlan(core::SupportPlanData { body }),
+            })?;
+        }
+    }
     atomic(
         &workspace::relative(root, path, false)?,
         pretty(value).as_bytes(),
@@ -235,19 +285,63 @@ fn save(root: &Path, path: &str, value: &Value) -> Result<()> {
 }
 fn support(root: &Path) -> Result<Value> {
     let p = workspace::relative(root, SUPPORT, false)?;
-    if p.is_file() {
-        let v = read_json(&p)?;
-        require(
+    let cached = if p.is_file() {
+        read_json(&p).ok()
+    } else {
+        None
+    };
+    let mut value = cached
+        .clone()
+        .filter(|v| {
             v["schema"] == "intent-authoring-support/1"
                 && v["plans"].is_object()
-                && v["inspections"].is_object(),
-            "Invalid authoring navigation; canonical authority remains intact",
-            "invalid_authoring",
-        )?;
-        Ok(v)
-    } else {
-        Ok(json!({"schema":"intent-authoring-support/1","plans":{},"inspections":{}}))
+                && v["inspections"].is_object()
+        })
+        .unwrap_or_else(
+            || json!({"schema":"intent-authoring-support/1","plans":{},"inspections":{}}),
+        );
+    // Legacy caches are read only until the next explicit mapping action. Once
+    // native plans exist, the cache cannot add, remove or overwrite their authority.
+    if root.join("intent-records/HEAD").is_file() {
+        let authority = store(root)?;
+        let mut plans = Map::new();
+        for record in authority.records()? {
+            if let RecordData::SupportPlan(data) = record.content.payload {
+                let plan: Value = serde_json::from_slice(&authority.body(&data.body)?)?;
+                plans.insert(plan_key(s(&plan["candidate"]), s(&plan["target"])), plan);
+            }
+        }
+        if !plans.is_empty() {
+            value["plans"] = Value::Object(plans);
+        } else {
+            require(!p.is_file() || cached.as_ref().is_some_and(|v|v["schema"]=="intent-authoring-support/1" && v["plans"].is_object() && v["inspections"].is_object()), "Invalid legacy authoring navigation; restore its retained baseline before migration", "invalid_authoring")?;
+        }
     }
+    Ok(value)
+}
+const PENDING_MAPPING: &str = ".intent/authoring/pending-mapping.json";
+fn mapping_request(args: &Args) -> Value {
+    json!(args
+        .values
+        .iter()
+        .filter(|(key, _)| !["json", "output", "root"].contains(&key.as_str()))
+        .collect::<BTreeMap<_, _>>())
+}
+fn begin_mapping(root: &Path, args: &Args) -> Result<()> {
+    save(
+        root,
+        PENDING_MAPPING,
+        &json!({"schema":"intent-pending-mapping/1","request":mapping_request(args)}),
+    )
+}
+fn check_pending(root: &Path, args: &Args) -> Result<()> {
+    let path = workspace::relative(root, PENDING_MAPPING, false)?;
+    if path.is_file() && args.action != "status" {
+        let pending = read_json(&path)?;
+        require(args.action == "tests" && pending["request"] == mapping_request(args),
+            "An interrupted mapping publication needs recovery: repeat the same intent tests command before other changes.", "incomplete_publication")?;
+    }
+    Ok(())
 }
 fn plan_key(candidate: &str, target: &str) -> String {
     digest(&json!([candidate, target]))
@@ -1050,7 +1144,7 @@ fn alternatives(root: &Path, args: &Args) -> Result<(i32, Value)> {
                 &subject,
                 None,
                 json!([{"kind":"definition","key":intent["id"]}]),
-                json!({"summary":format!("{} interprets {}. {} ({}) supplied the relationship: {reason}. Source meanings remain in their Allium declarations.",s(&candidate["name"]),s(&intent["name"]),s(&actor["id"]),s(&actor["kind"])),"references":[]}),
+                json!({"summary":format!("{} interprets {}. {} ({}) supplied the relationship: {reason}. Source meanings remain in their Allium declarations.",s(&candidate["name"]),s(&intent["name"]),s(&actor["id"]),s(&actor["kind"])),"references":[],"relationships":[{"behavior":candidate["id"],"outcome":intent["id"],"assumptions":[]}]}),
             )?;
         }
     }
@@ -1065,7 +1159,10 @@ fn alternatives(root: &Path, args: &Args) -> Result<(i32, Value)> {
         let question = if direct {
             format!("Is {} selected for implementation?", s(&intent["name"]))
         } else {
-            format!("Which candidate behavior should implement {}?", s(&intent["name"]))
+            format!(
+                "Which candidate behavior should implement {}?",
+                s(&intent["name"])
+            )
         };
         let decision_data = json!({
             "status":if direct{"resolved"}else{"open"},
@@ -1251,6 +1348,25 @@ fn candidate(root: &Path, graph: &Value, selector: Option<&str>) -> Result<Value
     let refinement = node(graph, &chosen[0])?;
     Ok(node(graph, s(&refinement["obligations"][0]))?.clone())
 }
+fn uncovered_mappings(graph: &Value, checks: &Value, scope: &Value) -> Result<Vec<Value>> {
+    let required = verification::requirements(graph)?;
+    let mut missing = Vec::new();
+    for subject in a(scope) {
+        for obligation in a(&required[s(subject)]) {
+            if !a(checks).iter().any(|m| {
+                m["intent_id"] == *subject
+                    && m["against"]
+                        == node(graph, s(subject))
+                            .map(|n| n["closure_hash"].clone())
+                            .unwrap_or(Value::Null)
+                    && a(&m["covers"]).contains(&obligation["id"])
+            }) {
+                missing.push(json!({"subject":subject,"obligation":obligation["id"]}));
+            }
+        }
+    }
+    Ok(missing)
+}
 fn tests(root: &Path, args: &Args) -> Result<(i32, Value)> {
     let actor = args.actor()?;
     let reason = args.required("reason")?;
@@ -1288,44 +1404,45 @@ fn tests(root: &Path, args: &Args) -> Result<(i32, Value)> {
     )?;
     let requirements = verification::requirements(&graph)?;
     let scope: BTreeSet<_> = a(&refinement["closure"]).iter().map(s).collect();
-    let mut mappings = Vec::new();
-    let mut bindings = Map::new();
     let protocol = target["runner"]["adapter"] == "intent_json";
-    for (id, obligations) in requirements.as_object().unwrap() {
-        if !scope.contains(id.as_str()) {
-            continue;
-        }
-        if protocol && *id != candidate["id"] {
-            // Protocol check IDs are actual case identities, so one ID cannot
-            // be silently duplicated for other declaration scopes. Existing
-            // reviewed dependency mappings remain available and must be complete.
-            let covered: BTreeSet<_> = a(&target["checks"])
-                .iter()
-                .filter(|m| {
-                    m["intent_id"] == *id
-                        && m["against"]
-                            == node(&graph, id)
-                                .map(|n| n["closure_hash"].clone())
-                                .unwrap_or(Value::Null)
-                })
-                .flat_map(|m| a(&m["covers"]).iter().map(s))
-                .collect();
-            require(target["bindings"][id].as_str().is_some() && a(obligations).iter().all(|o|covered.contains(s(&o["id"]))), &format!("Prepare the dependency {} with its own actual protocol case IDs before preparing this candidate",s(&node(&graph,id)?["name"])), "invalid_authoring")?;
-            continue;
-        }
-        bindings.insert(id.clone(), json!(tests.join(", ")));
-        let mapping = json!({"id":format!("author.check:{id}"),"intent_id":id,"covers":a(obligations).iter().map(|o|o["id"].clone()).collect::<Vec<_>>(),"against":node(&graph,id)?["closure_hash"]});
-        if protocol {
+    let raw_covers = args.many("covers");
+    require(
+        args.get("reconciliation").is_none() || raw_covers.is_empty(),
+        "Use either --reconciliation or --covers",
+        "invalid_authoring",
+    )?;
+    let reconciliation_input = if let Some(path) = args.get("reconciliation") {
+        let path = workspace::relative(root, path, true)?;
+        serde_json::from_value::<crate::traceability::Reconciliation>(read_json(&path)?)?
+    } else {
+        let subject = s(&candidate["id"]);
+        let mut entries = Vec::new();
+        if raw_covers.is_empty() {
+            // The everyday shorthand proposes only this declaration's prose
+            // review. It never claims planner or dependency obligations.
             for case in &cases {
-                require(!a(&target["checks"]).iter().any(|m|m["id"]==*case && m["intent_id"]!=*id), &format!("Actual protocol case {case} already belongs to another candidate; preserve its mapping and choose distinct case IDs"), "invalid_authoring")?;
-                let mut mapping = mapping.clone();
-                mapping["id"] = json!(case);
-                mappings.push(mapping);
+                entries.push(json!({"subject":subject,"against":candidate["closure_hash"],"obligation":"behavior","case":case}));
             }
         } else {
-            let mut mapping = mapping;
-            mapping["cases"] = json!(cases);
-            mappings.push(mapping);
+            for item in raw_covers {
+                let (obligation, case) = item
+                    .split_once('=')
+                    .ok_or_else(|| invalid("--covers requires OBLIGATION=CASE"))?;
+                entries.push(json!({"subject":subject,"against":candidate["closure_hash"],"obligation":obligation,"case":case}));
+            }
+        }
+        serde_json::from_value(
+            json!({"schema":"intent-reconciliation/1","target":tid,"source":"explicit intent tests mapping action","mappings":entries}),
+        )?
+    };
+    let mappings =
+        crate::traceability::mappings(&graph, &target, &scope, &cases, &reconciliation_input)?;
+    let mut bindings = Map::new();
+    for mapping in &mappings {
+        let id = s(&mapping["intent_id"]);
+        bindings.insert(id.to_owned(), json!(tests.join(", ")));
+        if protocol {
+            require(!a(&target["checks"]).iter().any(|m|m["id"]==mapping["id"] && m["intent_id"]!=id), "Actual protocol case already belongs to another candidate; preserve its mapping and choose distinct case IDs", "invalid_authoring")?;
         }
     }
     let mapped_scope: BTreeSet<_> = bindings.keys().cloned().collect();
@@ -1351,13 +1468,26 @@ fn tests(root: &Path, args: &Args) -> Result<(i32, Value)> {
         .extend(mappings.clone());
     let current_checks: BTreeMap<_, _> = a(&declaration["checks"])
         .iter()
-        .map(|check| (s(&check["id"]).to_owned(), s(&check["intent_id"]).to_owned()))
+        .map(|check| {
+            (
+                s(&check["id"]).to_owned(),
+                s(&check["intent_id"]).to_owned(),
+            )
+        })
         .collect();
-    if let Some(links) = declaration.get_mut("artifact_links").and_then(Value::as_array_mut) {
-        links.retain(|link| link["role"] != "test"
-            || current_checks.get(s(&link["check_id"]))
-                .is_some_and(|intent| intent == s(&link["intent_id"])));
+    if let Some(links) = declaration
+        .get_mut("artifact_links")
+        .and_then(Value::as_array_mut)
+    {
+        links.retain(|link| {
+            link["role"] != "test"
+                || current_checks
+                    .get(s(&link["check_id"]))
+                    .is_some_and(|intent| intent == s(&link["intent_id"]))
+        });
     }
+    let uncovered = uncovered_mappings(&graph, &declaration["checks"], &refinement["closure"])?;
+    begin_mapping(root, args)?;
     save(root, &manifest_name, &manifest)?;
     let key = plan_key(s(&candidate["id"]), tid);
     let reconciliation = format!(".intent/authoring/reconciliation/{key}.md");
@@ -1368,26 +1498,32 @@ fn tests(root: &Path, args: &Args) -> Result<(i32, Value)> {
         &workspace::relative(root, &reconciliation, false)?,
         text.as_bytes(),
     )?;
-    let baseline = review::capture(
-        root,
-        &json!([refinement["id"]]),
-        &json!([tid]),
-        &json!(tests),
-        &json!(helpers),
-        &reconciliation,
-        &actor,
-        None,
-    )?;
+    let baseline = if uncovered.is_empty() {
+        review::capture(
+            root,
+            &json!([refinement["id"]]),
+            &json!([tid]),
+            &json!(tests),
+            &json!(helpers),
+            &reconciliation,
+            &actor,
+            None,
+        )?
+    } else {
+        Value::Null
+    };
     let governance = review::load(root)?.ok_or_else(|| invalid("Review governance unavailable"))?;
-    if !a(&governance.value["records"])
-        .iter()
-        .any(|r| r["schema"] == "intent-test-baseline/1" && r["id"] == baseline["id"])
+    if !baseline.is_null()
+        && !a(&governance.value["records"])
+            .iter()
+            .any(|r| r["schema"] == "intent-test-baseline/1" && r["id"] == baseline["id"])
     {
         review::append(root, &baseline, s(&governance.value["fingerprint"]), None)?;
     }
     let mut support = support(root)?;
-    support["plans"][&key] = json!({"candidate":candidate["id"],"goal":refinement["goal"],"focus":refinement["id"],"target":tid,"baseline":baseline["id"],"author":actor,"tests":tests,"helpers":helpers,"cases":cases,"reconciliation":reconciliation,"source":source,"mappings":mappings});
+    support["plans"][&key] = json!({"candidate":candidate["id"],"goal":refinement["goal"],"focus":refinement["id"],"target":tid,"baseline":baseline["id"],"author":actor,"tests":tests,"helpers":helpers,"cases":cases,"reconciliation":reconciliation,"source":source,"mappings":mappings,"propagation_reconciliation":reconciliation_input,"uncovered":uncovered});
     save(root, SUPPORT, &support)?;
+    fs::remove_file(workspace::relative(root, PENDING_MAPPING, true)?)?;
     let machine = requirements
         .as_object()
         .unwrap()
@@ -1410,7 +1546,7 @@ fn tests(root: &Path, args: &Args) -> Result<(i32, Value)> {
             Some(
                 "Inspect the actual tests with intent review, then record an independent verdict.",
             ),
-            json!({"candidate":source,"target":tid,"review_state":"pending","tests":tests,"cases":cases,"coverage":{"machine_obligations":machine,"prose_obligations":prose,"claim":"proposed"}}),
+            json!({"candidate":source,"target":tid,"review_state":"pending","tests":tests,"cases":cases,"coverage":{"machine_obligations":machine,"prose_obligations":prose,"uncovered":uncovered,"claim":"proposed"}}),
         ),
     ))
 }
@@ -1547,6 +1683,9 @@ fn count_prose(value: &Value) -> usize {
     }
 }
 fn canonical_plan(root: &Path, graph: &Value, targets: &Value, plan: &Value) -> Result<Value> {
+    if plan["baseline"].is_null() {
+        return Ok(plan.clone());
+    }
     let retained = review::baseline_inputs(root, graph, targets, s(&plan["baseline"]), false)?;
     let candidate = node(graph, s(&plan["candidate"]))?;
     let refinement = group_for(graph, s(&candidate["id"]))?;
@@ -1569,7 +1708,7 @@ fn canonical_plan(root: &Path, graph: &Value, targets: &Value, plan: &Value) -> 
             .collect()
     };
     Ok(
-        json!({"candidate":candidate["id"],"goal":refinement["goal"],"focus":refinement["id"],"target":tid,"baseline":plan["baseline"],"author":retained["test_author"],"tests":retained["test_files"],"helpers":retained["helper_files"],"cases":cases,"reconciliation":retained["reconciliation"],"source":plan["source"],"mappings":mappings}),
+        json!({"candidate":candidate["id"],"goal":refinement["goal"],"focus":refinement["id"],"target":tid,"baseline":plan["baseline"],"author":retained["test_author"],"tests":retained["test_files"],"helpers":retained["helper_files"],"cases":cases,"reconciliation":retained["reconciliation"],"source":plan["source"],"mappings":mappings,"propagation_reconciliation":plan["propagation_reconciliation"]}),
     )
 }
 fn baseline_current(root: &Path, graph: &Value, targets: &Value, plan: &Value) -> bool {
@@ -1583,6 +1722,9 @@ fn baseline_current(root: &Path, graph: &Value, targets: &Value, plan: &Value) -
             .is_ok_and(|current| current == plan["source"])
 }
 fn review_state(root: &Path, graph: &Value, targets: &Value, plan: &Value) -> Result<String> {
+    if plan["baseline"].is_null() {
+        return Ok("incomplete-mapping".into());
+    }
     if !baseline_current(root, graph, targets, plan) {
         return Ok("stale".into());
     }
@@ -1639,7 +1781,9 @@ fn review_action(root: &Path, args: &Args) -> Result<(i32, Value)> {
         .map(|r| r.reference());
     let inspection_key = digest(&json!([key, actor]));
     let state = review_state(root, &graph, &targets, &plan)?;
-    let mut details = json!({"candidate":source(root,&candidate)?,"target":tid,"review_state":state,"author":plan["author"],"reviewer":actor,"sources":inspect_files(root,&json!([candidate["source"]["file"]]))?,"tests":inspect_files(root,&plan["tests"] )?,"helpers":inspect_files(root,&plan["helpers"] )?,"cases":plan["cases"],"runner":{"argv":target["command"],"cwd":target["cwd"],"adapter":target["runner"]["adapter"],"timeout_ms":target["runner"]["timeout_ms"]},"mapping":plan["mappings"],"assumptions":["Prose interpretation and grouping require this independent review; finite cases are not a general proof."],"uncovered":[],"baseline":plan["baseline"]});
+    let refinement = group_for(&graph, s(&candidate["id"]))?;
+    let uncovered = uncovered_mappings(&graph, &target["checks"], &refinement["closure"])?;
+    let mut details = json!({"candidate":source(root,&candidate)?,"target":tid,"review_state":state,"author":plan["author"],"reviewer":actor,"sources":inspect_files(root,&json!([candidate["source"]["file"]]))?,"tests":inspect_files(root,&plan["tests"] )?,"helpers":inspect_files(root,&plan["helpers"] )?,"cases":plan["cases"],"runner":{"argv":target["command"],"cwd":target["cwd"],"adapter":target["runner"]["adapter"],"timeout_ms":target["runner"]["timeout_ms"]},"mapping":plan["mappings"],"assumptions":["Prose interpretation and grouping require this independent review; finite cases are not a general proof."],"uncovered":uncovered,"baseline":plan["baseline"]});
     if let Some(links) = target.get("artifact_links") {
         let mapped: BTreeSet<_> = a(&plan["mappings"])
             .iter()
@@ -1668,6 +1812,11 @@ fn review_action(root: &Path, args: &Args) -> Result<(i32, Value)> {
         "invalid_input",
     )?;
     let mut criteria = Vec::new();
+    require(
+        verdict != "approved" || uncovered.is_empty(),
+        "Complete the explicit obligation mapping before approving coverage",
+        "invalid_authoring",
+    )?;
     for name in ["expectations", "coverage", "observation", "judgment"] {
         criteria.push(json!({"name":name,"result":if verdict=="approved"{"pass"}else{"fail"},"evidence":args.required(name)?}));
     }
@@ -1918,7 +2067,7 @@ fn status(root: &Path, args: &Args) -> Result<(i32, Value)> {
                 s(&plan["target"])
             ));
         }
-        details["reviews"].as_array_mut().unwrap().push(json!({"candidate":source(root,node(&graph,s(&plan["candidate"]))?)?,"target":plan["target"],"state":state}));
+        details["reviews"].as_array_mut().unwrap().push(json!({"candidate":source(root,node(&graph,s(&plan["candidate"]))?)?,"target":plan["target"],"state":state,"subjects":a(&plan["mappings"]).iter().map(|m|s(&m["intent_id"])).collect::<BTreeSet<_>>()}));
     }
     let mut records = authority.records()?;
     let sequences = records
@@ -1962,9 +2111,10 @@ fn status(root: &Path, args: &Args) -> Result<(i32, Value)> {
                     actions.insert(format!("Inspect the failed test output for {name} / {}; fix the behavior or execution error and rerun reviewed tests.",r.content.target.as_deref().unwrap_or("")));
                 }
             }
-            details["observations"].as_array_mut().unwrap().push(json!({"candidate":source(root,node(&graph,&r.content.subject)?)?,"target":r.content.target,"outcome":outcome(d),"currentness":if fresh{"current"}else{"stale"},"record":r.reference()}));
+            details["observations"].as_array_mut().unwrap().push(json!({"candidate":source(root,node(&graph,&r.content.subject)?)?,"target":r.content.target,"outcome":outcome(d),"currentness":if fresh{"current"}else{"stale"},"record":r.reference(),"subjects":a(&support["plans"][plan_key(&r.content.subject,r.content.target.as_deref().unwrap_or(""))]["mappings"]).iter().map(|m|s(&m["intent_id"])).collect::<BTreeSet<_>>()}));
         }
     }
+    details["relationships"] = json!(records.iter().filter_map(|r| if let RecordData::Requirement(d) = &r.content.payload { Some(json!({"record":r.reference(),"rationale":d.summary,"relationships":d.relationships,"current":current(&authority,r)})) } else {None}).collect::<Vec<_>>());
     if args.get("history").is_some() {
         for r in all_history(&authority)? {
             if !r.content.id.starts_with("author.") {
@@ -2055,6 +2205,24 @@ fn status(root: &Path, args: &Args) -> Result<(i32, Value)> {
             "Inspect current passing evidence and explicitly accept a committed candidate when ready.".into()
         });
     }
+    if root.join(PENDING_MAPPING).is_file() {
+        actions.insert(
+            "Repeat the interrupted intent tests command to finish publishing its mapping.".into(),
+        );
+        details["publication"] = json!("incomplete");
+    } else {
+        details["publication"] = json!("complete");
+    }
+    let (_, _, after_graph, after_targets) = frame(root)?;
+    require(
+        digest(&after_graph) == digest(&graph)
+            && digest(&after_targets) == digest(&targets)
+            && store(root)?.revision == authority.revision,
+        "Workspace or evidence changed while assessing support; retry status",
+        "core_conflict",
+    )?;
+    details["snapshot"] = json!({"store_revision":authority.revision,"graph_fingerprint":graph["fingerprint"],"targets":a(&targets).iter().map(|t|json!({"target":t["id"],"revision":t["fingerprint"]})).collect::<Vec<_>>()});
+    details["assessment"] = crate::traceability::assess(&graph, &targets, &details)?;
     details["next_actions"] = json!(actions);
     let next = details["next_actions"][0]
         .as_str()
@@ -2064,7 +2232,7 @@ fn status(root: &Path, args: &Args) -> Result<(i32, Value)> {
         0,
         result(
             "status",
-            if uncertain_cessation {
+            if uncertain_cessation || details["publication"] == "incomplete" {
                 "blocked"
             } else if failed_current {
                 "failed"
@@ -2162,6 +2330,24 @@ fn accept(root: &Path, args: &Args) -> Result<(i32, Value)> {
                 }
             }
         }
+    }
+    let support_assessment = assessment(root)?;
+    let selected_scope: BTreeSet<_> = selections
+        .values()
+        .flat_map(|id| a(&node(&graph, s(id)).unwrap()["closure"]).iter().map(s))
+        .collect();
+    let incomplete: Vec<_> = a(&support_assessment["rows"])
+        .iter()
+        .filter(|row| {
+            selected_scope.contains(s(&row["reference"]["subject"])) && row["passing"] != true
+        })
+        .collect();
+    if !incomplete.is_empty() {
+        return Ok(blocked(
+            "accept",
+            "Complete current reviewed obligation support before acceptance.",
+            json!({"adoption":"blocked","assessment":support_assessment,"blockers":incomplete}),
+        ));
     }
     // Require the source commit to retain the exact authoring basis the caller saw.
     {
@@ -2286,6 +2472,9 @@ fn preflight(root: &Path, args: &Args) -> Result<()> {
             inputs.insert(root.join(name));
         }
         inputs.extend(review::protected_paths(root, None)?);
+        if let Some(path) = args.get("reconciliation") {
+            inputs.insert(workspace::relative(root, path, true)?);
+        }
         if let Some(receipt) = args.get("loop-receipt") {
             inputs.insert(resolve(Path::new(receipt))?);
         }
@@ -2417,6 +2606,16 @@ fn render(v: &Value) -> String {
             v["details"]["runner"], v["details"]["mapping"]
         ));
     }
+    for gap in a(&v["details"]["uncovered"])
+        .iter()
+        .chain(a(&v["details"]["coverage"]["uncovered"]).iter())
+    {
+        text.push_str(&format!(
+            "Missing mapping: {} / {}\n",
+            s(&gap["subject"]),
+            s(&gap["obligation"])
+        ));
+    }
     for field in ["reviews", "observations"] {
         for item in a(&v["details"][field]) {
             text.push_str(&format!(
@@ -2435,12 +2634,20 @@ fn render(v: &Value) -> String {
             let activity = s(&entry["activity"]);
             text.push_str(&format!("{candidate} / {target}: {activity}\n"));
             for phase in a(&entry["phases"]) {
-                let meaning = phase["summary"].as_str()
-                    .or_else(|| phase["verdict"].as_str()).unwrap_or("recorded");
+                let meaning = phase["summary"]
+                    .as_str()
+                    .or_else(|| phase["verdict"].as_str())
+                    .unwrap_or("recorded");
                 text.push_str(&format!(
                     "  Allium {} / {}: {} (inputs {})\n",
-                    s(&phase["phase"]), s(&phase["run_id"]), meaning,
-                    if phase["current"] == true { "current" } else { "stale" }
+                    s(&phase["phase"]),
+                    s(&phase["run_id"]),
+                    meaning,
+                    if phase["current"] == true {
+                        "current"
+                    } else {
+                        "stale"
+                    }
                 ));
             }
             if let Some(next) = entry["next_action"].as_str() {
@@ -2453,7 +2660,8 @@ fn render(v: &Value) -> String {
         for raw in a(&v["details"]["workflow"]["raw_observations"]) {
             text.push_str(&format!(
                 "Raw command / {}: {} (case coverage unverified)\n",
-                raw["target"].as_str().unwrap_or("unscoped"), s(&raw["outcome"])
+                raw["target"].as_str().unwrap_or("unscoped"),
+                s(&raw["outcome"])
             ));
         }
         let accepted = &v["details"]["accepted"];
@@ -2542,6 +2750,7 @@ pub fn execute(argv: &[String]) -> (i32, String, String) {
         } else {
             None
         };
+        check_pending(&root,&args)?;
         let (code, mut value) = match args.action.as_str() {
             "setup" => setup(&root, &args),
             "select" => select(&root, &args),
@@ -2601,4 +2810,17 @@ pub fn execute(argv: &[String]) -> (i32, String, String) {
         Ok((code, out)) => (code, out, String::new()),
         Err(error) => (2, String::new(), pretty(&json!({"error":error.detail}))),
     }
+}
+
+/// Read the same retained support projection used by daily status. No tests run.
+pub fn assessment(root: &Path) -> Result<Value> {
+    let root = resolve(root)?;
+    let (_, result) = status(
+        &root,
+        &Args {
+            action: "status".into(),
+            ..Args::default()
+        },
+    )?;
+    Ok(result["details"]["assessment"].clone())
 }

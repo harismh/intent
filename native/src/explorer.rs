@@ -125,6 +125,11 @@ pub fn snapshot(root: &Path) -> Result<(Value, BTreeSet<String>)> {
     let graph =
         context_graph::build_with_workspace(&linked, &targets, None, Some((&workspace, &root)))?;
     context_graph::validate(&graph)?;
+    let support_assessment = a(&graph["nodes"])
+        .iter()
+        .find(|n| n["kind"] == "support_assessment")
+        .map(|n| n["data"].clone())
+        .unwrap_or(Value::Null);
     let nodes: BTreeMap<&str, &Value> = a(&graph["nodes"])
         .iter()
         .map(|node| (s(&node["id"]), node))
@@ -256,7 +261,8 @@ pub fn snapshot(root: &Path) -> Result<(Value, BTreeSet<String>)> {
             attached.push(
                 json!({"target_id":target_id,"symbol":binding["symbol"],"implementation_links":implementation_links,"checks":checks,
                 "evidence":assessment.map(|a| &a["evidence"]).unwrap_or(&Value::Null),
-                "freshness":assessment.map(|a| &a["freshness"]).unwrap_or(&Value::Null)}),
+                "freshness":assessment.map(|a| &a["freshness"]).unwrap_or(&Value::Null),
+                "support":a(&support_assessment["rows"]).iter().filter(|r|r["reference"]["subject"] == *intent_id && r["target"] == target_id).collect::<Vec<_>>()}),
             );
         }
         attached.sort_by_key(|item| s(&item["target_id"]).to_owned());
@@ -273,7 +279,7 @@ pub fn snapshot(root: &Path) -> Result<(Value, BTreeSet<String>)> {
     targets.sort_by_key(|item| s(&item["id"]).to_owned());
     Ok((
         json!({"schema":"intent-explorer/1","project":workspace["namespace"],
-        "fingerprint":graph["fingerprint"],"specs":specs,"relations":relations,"targets":targets,
+        "fingerprint":graph["fingerprint"],"assessment":support_assessment,"specs":specs,"relations":relations,"targets":targets,
         "note":"Code and test locations are explicit manifest declarations. Other files are declared only at target scope."}),
         allowed,
     ))
