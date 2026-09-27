@@ -185,8 +185,9 @@ No receipt can select alternatives or advance the accepted ref by itself.
 
 ## Validation boundaries
 
-`tests/test_workflow.py` uses explicitly synthetic phase and witness records to test the host
-contract, while ingestion runs real Python/JavaScript processes. Those fixtures test plumbing,
+The current Rust integration tests under `native/tests/` use explicitly synthetic phase and
+witness records to test the host contract, while ingestion runs real Python/JavaScript target
+processes. Those fixtures test plumbing,
 contradiction rejection, freshness and Git retention. They are not evidence of a live agent
 loop or of semantic conformance judged by upstream weed. Historical integration
 trials tested the Allium CLI, ordinary test evidence and Git adoption independently.

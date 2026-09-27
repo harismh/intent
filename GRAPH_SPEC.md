@@ -110,8 +110,9 @@ and the explicit `--format full` compatibility mode.
 
 The context commands create packets without launching agents. This graph boundary requires
 no server or durable event store. The current implementation is in `native/src/context_graph.rs`,
-`native/src/query.rs` and `native/src/retrieval.rs`; regression checks include `tests/test_graph.py`,
-`tests/test_allium.py` and `tests/test_retrieval.py`.
+`native/src/query.rs` and `native/src/retrieval.rs`; current regression checks live in
+`native/tests/`. The original Python checks remain in `tests/` as historical
+migration sources.
 
 
 ## 6. Workspace and loop attachments (0.7)

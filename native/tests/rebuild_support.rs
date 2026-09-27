@@ -53,20 +53,6 @@ impl Fixture {
             .output()
             .expect("start actual native harness binary")
     }
-    /// Adapt frozen Python fixtures that still invoke lower-level verbs directly.
-    pub fn advanced_binary(&self) -> PathBuf {
-        let binary = env!("CARGO_BIN_EXE_intent").replace('\'', "'\\''");
-        let wrapper = self.write(
-            ".fixture-control/intent-advanced",
-            &format!("#!/bin/sh\nexec '{binary}' advanced \"$@\"\n"),
-        );
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::PermissionsExt;
-            fs::set_permissions(&wrapper, fs::Permissions::from_mode(0o755)).unwrap();
-        }
-        wrapper
-    }
     pub fn cli(&self, args: &[String], expected: i32) -> Value {
         let output = self.raw(args);
         assert_eq!(

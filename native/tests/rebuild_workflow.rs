@@ -1,48 +1,24 @@
 //! Source: SharedDependenciesAndGates; DurableFindingsAndCompletion;
 //! NativeWorkflowAndRetainedBoundaries.PreserveExactGitAdoption.
-//! The setup reuses existing public-process governance fixtures unchanged.
+//! Rust fixture setup uses the public CLI for governance records.
 mod rebuild_support;
+#[path = "support/review_fixture.rs"]
+mod review_fixture;
 use rebuild_support::{strings, Fixture};
 use serde_json::{json, Value};
 use std::process::Command;
 
-const PREPARE_REVIEW: &str = r#"import json, os, pathlib, sys
-root, home, binary = map(pathlib.Path, sys.argv[1:])
-sys.path.insert(0, str(home / 'tests'))
-from test_review_governance import ReviewGovernance, BILLING, ARITHMETIC, HELPER, RECONCILIATION
-c = ReviewGovernance()
-c.repo = root
-c.path = root / '.test-control'
-c.path.mkdir(exist_ok=True)
-c.binary = binary
-c.env = dict(os.environ, INTENT_HOME=str(home), PYTHONDONTWRITEBYTECODE='1')
-c.commands = []
-c.counter = 0
-(root / HELPER).write_text('# Existing public review helper, synthetic fixture.\n')
-(root / RECONCILIATION).write_text(json.dumps({'source':'Canonical billing source','scope':[BILLING,ARITHMETIC], 'limit':'Synthetic local governance fixture; no authenticated reviewer'}))
-baseline, review = c.approve(focus=(BILLING, ARITHMETIC), targets=('python','javascript'), identity='rebuild')
-print(json.dumps({'baseline':baseline,'review':review}))
-"#;
-
 fn setup_review(f: &Fixture) -> Value {
-    let script = f.write(".test-control/review_setup.py", PREPARE_REVIEW);
-    let output = Command::new("python3")
-        .arg("-I")
-        .arg("-B")
-        .arg(script)
-        .arg(&f.root)
-        .arg(Fixture::home())
-        .arg(f.advanced_binary())
-        .env("PYTHONDONTWRITEBYTECODE", "1")
-        .output()
-        .unwrap();
-    assert!(
-        output.status.success(),
-        "Public review fixture setup: {}{}",
-        String::from_utf8_lossy(&output.stdout),
-        String::from_utf8_lossy(&output.stderr)
+    review_fixture::prepare_files(f, true, review_fixture::RECONCILIATION);
+    let approved = review_fixture::approve(
+        f,
+        &[review_fixture::BILLING, review_fixture::ARITHMETIC],
+        &["python", "javascript"],
+        "rebuild",
+        Some(review_fixture::HELPER),
+        review_fixture::RECONCILIATION,
     );
-    serde_json::from_slice(&output.stdout).unwrap()
+    json!({"baseline":approved.baseline,"review":approved.review})
 }
 fn ordinary_verify(f: &Fixture) -> Value {
     let output = f.root.join(".test-control/ordinary-evidence.json");

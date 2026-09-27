@@ -1,24 +1,11 @@
 //! Source: SharedDependenciesAndGates.MethodOwnsMandatoryInputs,
 //! ThreeFreshnessBoundaries and SpecificClaimPolicies.
 mod rebuild_support;
+#[path = "support/review_fixture.rs"]
+mod review_fixture;
 use rebuild_support::{strings, Fixture};
 use serde_json::{json, Value};
-use std::process::Command;
 
-const REVIEW_SETUP: &str = r#"import json,os,pathlib,sys
-root,home,binary=map(pathlib.Path,sys.argv[1:4])
-focus,targets,label=json.loads(sys.argv[4]),json.loads(sys.argv[5]),sys.argv[6]
-sys.path.insert(0,str(home/'tests'))
-from test_review_governance import ReviewGovernance,HELPER,RECONCILIATION
-c=ReviewGovernance();c.repo=root;c.path=root/'.fixture-control';c.path.mkdir(exist_ok=True)
-c.binary=binary;c.env=dict(os.environ,INTENT_HOME=str(home),PYTHONDONTWRITEBYTECODE='1');c.commands=[];c.counter=0
-(root/HELPER).write_text('# Stable declared synthetic helper.\n')
-(root/RECONCILIATION).write_text('{"scope":"source-to-existing-assertion fixture mapping; synthetic review metadata"}\n')
-if not c.store_path.exists():
- c.cli('review-init','--root',root)
-baseline,review=c.approve(focus=tuple(focus),targets=tuple(targets),identity=label)
-print(json.dumps({'baseline':baseline,'review':review}))
-"#;
 fn fixture(label: &str) -> Fixture {
     let f = Fixture::new(label);
     f.copy_billing();
@@ -28,30 +15,20 @@ fn fixture(label: &str) -> Fixture {
     f
 }
 fn review(f: &Fixture, id: &str, subjects: &[&str], targets: &[&str]) -> Value {
-    let script = f.write(".fixture-control/review_setup.py", REVIEW_SETUP);
-    let output = Command::new("python3")
-        .args(["-I", "-B"])
-        .arg(script)
-        .arg(&f.root)
-        .arg(Fixture::home())
-        .arg(f.advanced_binary())
-        .arg(serde_json::to_string(subjects).unwrap())
-        .arg(serde_json::to_string(targets).unwrap())
-        .arg(id)
-        .output()
-        .unwrap();
-    assert!(
-        output.status.success(),
-        "Canonical review fixture: {}{}",
-        String::from_utf8_lossy(&output.stdout),
-        String::from_utf8_lossy(&output.stderr)
+    review_fixture::prepare_files(f, true, review_fixture::RECONCILIATION);
+    let approved = review_fixture::approve(
+        f,
+        subjects,
+        targets,
+        id,
+        Some(review_fixture::HELPER),
+        review_fixture::RECONCILIATION,
     );
-    let legacy: Value = serde_json::from_slice(&output.stdout).unwrap();
     // Optional declared dependencies are empty: the method must still capture its complete canonical basis.
     f.core("record",&json!({"id":id,"kind":"test_review","subject":subjects[0],"target":targets[0],"inputs":[],"evidence":[],
         "limits":["Synthetic local review identity validates gates, not reviewer authentication"],
-        "data":{"verdict":"approved","author":legacy["baseline"]["inputs"]["test_author"],"reviewer":legacy["review"]["reviewer"],
-        "criteria":legacy["review"]["checks"],"baseline":legacy["baseline"]["id"],"summary":"Exact existing canonical review baseline"}}))["record"].clone()
+        "data":{"verdict":"approved","author":approved.baseline["inputs"]["test_author"],"reviewer":approved.review["reviewer"],
+        "criteria":approved.review["checks"],"baseline":approved.baseline["id"],"summary":"Exact existing canonical review baseline"}}))["record"].clone()
 }
 fn gate(f: &Fixture, subject: &str, target: &str) -> Value {
     f.core(
@@ -214,30 +191,16 @@ fn canonical_baseline_reference_is_a_validated_id_string_and_never_an_ignored_ex
 #[test]
 fn one_canonical_core_test_review_serves_ordinary_gates_without_a_duplicate_legacy_approval() {
     let f = fixture("one-review-authority");
-    let needle =
-        "baseline,review=c.approve(focus=tuple(focus),targets=tuple(targets),identity=label)";
-    assert!(REVIEW_SETUP.contains(needle));
-    let script_text=REVIEW_SETUP.replace(needle,
-        "c.record(c.requirement(tuple(focus),'need.'+label))\nbaseline=c.record(c.baseline(tuple(focus),targets=tuple(targets)))\nreview=c.review(baseline,'metadata-only-not-a-legacy-approval')");
-    let script = f.write(".fixture-control/core_only_baseline.py", &script_text);
-    let result = Command::new("python3")
-        .args(["-I", "-B"])
-        .arg(script)
-        .arg(&f.root)
-        .arg(Fixture::home())
-        .arg(f.advanced_binary())
-        .arg("[\"billing.refinement.issue\"]")
-        .arg("[\"python\"]")
-        .arg("core-only")
-        .output()
-        .unwrap();
-    assert!(
-        result.status.success(),
-        "{}{}",
-        String::from_utf8_lossy(&result.stdout),
-        String::from_utf8_lossy(&result.stderr)
+    review_fixture::prepare_files(&f, true, review_fixture::RECONCILIATION);
+    let prepared = review_fixture::baseline_only(
+        &f,
+        &["billing.refinement.issue"],
+        &["python"],
+        "core-only",
+        Some(review_fixture::HELPER),
+        review_fixture::RECONCILIATION,
     );
-    let baseline: Value = serde_json::from_slice(&result.stdout).unwrap();
+    let baseline = json!({"baseline":prepared.baseline,"review":prepared.review});
     let ordinary = |expected| {
         f.cli(
             &strings(&[

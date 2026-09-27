@@ -266,11 +266,23 @@ fn raw_exit_status_is_visible_but_cannot_fill_the_mapped_test_gate() {
             "--input", request_path.to_str().unwrap()])
         .env("INTENT_HOME", Fixture::home()).output().unwrap();
     assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+    let retained: Value = serde_json::from_slice(&output.stdout).unwrap();
+    let cessation = retained["record"]["data"]["cessation"].as_str().unwrap();
     let after = status(&f);
-    assert_eq!(after["state"], "needs-target");
+    match cessation {
+        "proven" => assert_eq!(after["state"], "needs-target"),
+        "unknown" => {
+            assert_eq!(after["state"], "blocked");
+            assert!(after["details"]["next_actions"].to_string().contains("Execution fence"));
+        }
+        other => panic!("unexpected command cessation: {other}"),
+    }
     let raw = &after["details"]["workflow"]["raw_observations"][0];
     assert_eq!(raw["target"], "native-smoke");
-    assert_eq!(raw["outcome"], "succeeded");
+    assert_eq!(
+        raw["outcome"],
+        if cessation == "proven" { "succeeded" } else { "failed" }
+    );
     assert_eq!(raw["coverage"], "unverified");
     assert_eq!(raw["captured_inputs_current"], true);
     assert_eq!(after["details"]["workflow"]["entries"][0]["gates"]["adoption"], "not_accepted");

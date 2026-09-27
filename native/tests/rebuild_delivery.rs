@@ -1,130 +1,134 @@
-//! Source: CompletionMatchesPurpose, ExistingWorkflowUsesTheSameCore, and PreserveExactGitAdoption.
-//! Reuses the existing public-process host/work fixture; no implementation import or private RPC.
+//! Source: CompletionMatchesPurpose, ExistingWorkflowUsesTheSameCore, PreserveExactGitAdoption.
 mod rebuild_support;
-use rebuild_support::Fixture;
-use serde_json::Value;
-use std::process::Command;
+#[path = "support/review_fixture.rs"]
+mod review_fixture;
+#[path = "support/work_fixture.rs"]
+mod work_fixture;
+use rebuild_support::strings;
+use serde_json::{json, Value};
+use std::{fs, path::Path};
+use work_fixture::WorkFixture;
 
-const WORK_SCENARIO: &str = r#"import json,os,pathlib,sys
-home,binary,scenario=pathlib.Path(sys.argv[1]),pathlib.Path(sys.argv[2]),sys.argv[3]
-sys.path.insert(0,str(home/'tests'))
-os.environ['INTENT_WORK_TEST_BINARY']=str(binary)
-from work_execution_support import PublicWorkFixture,write_json
-c=PublicWorkFixture();c.setUp()
-serial=0
-def core(operation,value,rejected=False,root=None):
-    global serial
-    serial+=1;root=root or c.repo
-    path=c.path/f'core-request-{serial}.json';write_json(path,value)
-    args=['core',operation,'--store',root/'intent-records','--input',path]
-    if not rejected:return c.cli(*args)
-    result=c.raw(*args)
-    assert result.returncode in (1,2),(result.returncode,result.stdout,result.stderr)
-    assert 'panicked at' not in result.stderr
-    error=json.loads(result.stderr or result.stdout)
-    assert isinstance(error,dict) and isinstance(error.get('error'),dict),error
-    assert error['error'].get('code') and error['error'].get('message'),error
-    return error
-try:
-    core('init',{'root':str(c.repo),'project':'project.json'})
-    c.prepare_repository()
-    if scenario=='delivery':
-        earlier=c.adopt(c.base)
-        (c.repo/'planned-revision.txt').write_text('A distinct candidate with the same required behavior.\n')
-        c.base=c.commit('Exact later candidate for the delivery task')
-        c.create()
-        task=core('task',{'id':'deliver-change','purpose':'delivery','subject':'billing.refinement.issue','target':'python',
-            'requirements':[],'findings':[],'dependencies':[],'work_id':'work'})['record']
-        c.launch();c.handoff()
-        accepted=c.adopt(c.base)
-        work=c.complete(accepted)
-        assert work['status']=='completed'
-        assert work['completion']['source_commit']==c.base
-        assert work['completion']['accepted_basis']==accepted
-        assert accepted!=earlier
-        request={'id':'deliver-change','expected_revision':task['revision'],'deliverable':'accepted:'+earlier,'limits':[]}
-        core('complete',request,rejected=True)
-        request['deliverable']='accepted:'+accepted
-        complete=core('complete',request)['record']
-        assert complete['data']['status']=='completed',complete
-        assert complete['predecessor']==task['revision']
-        assert c.accepted_basis()==accepted,'Task completion must not manufacture another adoption'
-        request['expected_revision']=complete['revision']
-        core('complete',request,rejected=True)
-    elif scenario=='continuation':
-        c.create();c.launch()
-        c.configure_host(label='second')
-        c.launch(attempt='second',previous='first')
-        first_capture,second_capture=c.captured('first'),c.captured('second')
-        assert first_capture['stdin'].strip() and second_capture['stdin'].strip()
-        assert 'resume' in second_capture['argv'] and 'fixture-session-0001' in second_capture['argv'],second_capture
-        assert c.current(c.show())['observation']['outcome']=='succeeded'
-        before_workspace=pathlib.Path(c.current(c.show())['workspace'])
-        before_head=c.git('rev-parse','HEAD',root=before_workspace)
-        model=c.repo/'implementations/python/python_app.py'
-        model.write_text(model.read_text()+'''\n_original_money_for_fixture = money
-def money(amount, currency='USD'):
-    if currency == '': raise ValueError('Injected isolated fixture discrepancy')
-    return _original_money_for_fixture(amount, currency)
-''')
-        probe=c.repo/'.fixture-tests/empty_currency.py';probe.parent.mkdir()
-        probe.write_text('import sys,unittest\nsys.path.insert(0,'+repr(str(model.parent))+')\nfrom python_app import money\n'
-            'class CurrencyCase(unittest.TestCase):\n'
-            '    def test_positive_control(self): self.assertEqual(money(1,"USD")["currency"],"USD")\n'
-            '    def test_empty_currency(self): self.assertEqual(money(1,"")["currency"],"")\n'
-            'if __name__=="__main__": unittest.main(verbosity=2)\n')
-        run=core('run',{'id':'currency-counterexample','subject':'money.value','target':'python',
-            'argv':['python3','-B',str(probe)],'cwd':str(c.repo),'timeout_ms':5000,'adapter':'unittest',
-            'inputs':[{'kind':'test','key':'currency-probe','path':str(probe)},
-                {'kind':'implementation','key':'python-money','path':str(model)}]})['record']
-        assert run['data']['outcome']=='failed'
-        assert run['data']['tests']['passed']==1 and run['data']['tests']['failed']==1,run
-        finding=core('finding',{'action':'open','id':'authority-currency-finding','subject':'money.value','target':'python',
-            'observed_revision':c.pins()['money.value'],'evidence':[run['id']],
-            'counterexample':'Money currency is String without a nonempty constraint, but empty currency raises.','blocking':True})['record']
-        assert finding['data']['status']=='open'
-        evidence,_=c.output('verify','--project',c.repo/'project.json','--manifest',c.repo/'targets.json')
-        assert evidence['summary']['blocked']==0 and evidence['summary']['failing']==0,evidence
-        c.configure_host(label='blocked-third')
-        rejection=c.reject(c.launch_args(attempt='third',previous='second'))
-        assert 'authority-currency-finding' in json.dumps(rejection),rejection
-        assert c.git('rev-parse','HEAD',root=before_workspace)==before_head
-        assert c.show()['current_attempt']=='second'
-        assert not (c.path/'blocked-third-captured.json').exists(),'Rejected continuation must not deliver a host goal'
-    else:raise AssertionError(scenario)
-    print(json.dumps({'status':'passed','scenario':scenario}))
-finally:
-    c.doCleanups()
-"#;
-
-fn scenario(name: &str) {
-    let f = Fixture::new(name);
-    let script = f.write("work-scenario.py", WORK_SCENARIO);
-    let result = Command::new("python3")
-        .args(["-I", "-B"])
-        .arg(script)
-        .arg(Fixture::home())
-        .arg(f.advanced_binary())
-        .arg(name)
-        .output()
-        .unwrap();
+fn rejected_core(work: &WorkFixture, operation: &str, request: &Value) -> Value {
+    let output = work.repo.core_raw(operation, request);
     assert!(
-        result.status.success(),
-        "{name}: stdout={} stderr={}",
-        String::from_utf8_lossy(&result.stdout),
-        String::from_utf8_lossy(&result.stderr)
+        !output.status.success(),
+        "{operation} unexpectedly succeeded"
     );
-    let value: Value = serde_json::from_slice(&result.stdout).unwrap();
-    assert_eq!(value["status"], "passed");
-    assert_eq!(value["scenario"], name);
+    let body = if output.stderr.is_empty() {
+        &output.stdout
+    } else {
+        &output.stderr
+    };
+    let value: Value = serde_json::from_slice(body).unwrap();
+    assert!(value["error"]["code"].is_string(), "{value}");
+    assert!(value["error"]["message"].is_string(), "{value}");
+    value
 }
 
 #[test]
 fn delivery_task_requires_the_actual_matching_git_acceptance_for_its_bound_work() {
-    scenario("delivery");
+    let mut work = WorkFixture::new("delivery");
+    work.repo.core(
+        "init",
+        &json!({"root":work.repo.root,"project":"project.json"}),
+    );
+    work.prepare_repository();
+    let earlier = work.adopt(&work.base);
+    work.repo.write(
+        "planned-revision.txt",
+        "A distinct candidate with the same required behavior.\n",
+    );
+    work.base = work
+        .repo
+        .commit("Exact later candidate for the delivery task");
+    work.create("work");
+    let task = work.repo.core(
+        "task",
+        &json!({"id":"deliver-change","purpose":"delivery",
+        "subject":"billing.refinement.issue","target":"python","requirements":[],
+        "findings":[],"dependencies":[],"work_id":"work"}),
+    )["record"]
+        .clone();
+    work.launch("work", "first", None);
+    work.handoff("work");
+    let accepted = work.adopt(&work.base);
+    let completed_work = work.complete("work", &accepted);
+    assert_eq!(completed_work["status"], "completed");
+    assert_eq!(completed_work["completion"]["source_commit"], work.base);
+    assert_eq!(completed_work["completion"]["accepted_basis"], accepted);
+    assert_ne!(accepted, earlier);
+    let mut request = json!({"id":"deliver-change","expected_revision":task["revision"],
+        "deliverable":format!("accepted:{earlier}"),"limits":[]});
+    rejected_core(&work, "complete", &request);
+    request["deliverable"] = json!(format!("accepted:{accepted}"));
+    let complete = work.repo.core("complete", &request)["record"].clone();
+    assert_eq!(complete["data"]["status"], "completed");
+    assert_eq!(complete["predecessor"], task["revision"]);
+    assert_eq!(work.accepted_basis(), accepted);
+    request["expected_revision"] = complete["revision"].clone();
+    rejected_core(&work, "complete", &request);
 }
 
 #[test]
 fn existing_work_continuation_rechecks_durable_authority_findings_before_host_delivery() {
-    scenario("continuation");
+    let mut work = WorkFixture::new("continuation");
+    work.repo.core(
+        "init",
+        &json!({"root":work.repo.root,"project":"project.json"}),
+    );
+    work.prepare_repository();
+    work.create("work");
+    work.launch("work", "first", None);
+    work.configure_host("second");
+    work.launch("work", "second", Some("first"));
+    let first = work.captured("first");
+    let second = work.captured("second");
+    assert!(!first["stdin"].as_str().unwrap().trim().is_empty());
+    assert!(!second["stdin"].as_str().unwrap().trim().is_empty());
+    assert!(second["argv"].to_string().contains("resume"));
+    assert!(second["argv"].to_string().contains("fixture-session-0001"));
+    let before = work.show("work");
+    let current = work.current(&before);
+    assert_eq!(current["observation"]["outcome"], "succeeded");
+    let workspace = Path::new(current["workspace"].as_str().unwrap());
+    let before_head = work.git(workspace, &["rev-parse", "HEAD"]);
+    let model = work.repo.root.join("implementations/python/python_app.py");
+    let mut source = fs::read_to_string(&model).unwrap();
+    source.push_str("\n_original_money_for_fixture = money\ndef money(amount, currency='USD'):\n    if currency == '': raise ValueError('Injected isolated fixture discrepancy')\n    return _original_money_for_fixture(amount, currency)\n");
+    fs::write(&model, source).unwrap();
+    let probe = work.repo.write(".fixture-tests/empty_currency.py", &format!(
+        "import sys,unittest\nsys.path.insert(0,{:?})\nfrom python_app import money\nclass CurrencyCase(unittest.TestCase):\n    def test_positive_control(self): self.assertEqual(money(1,'USD')['currency'],'USD')\n    def test_empty_currency(self): self.assertEqual(money(1,'')['currency'],'')\nif __name__=='__main__': unittest.main(verbosity=2)\n",
+        model.parent().unwrap().to_str().unwrap()));
+    let run = work.repo.core(
+        "run",
+        &json!({"id":"currency-counterexample","subject":"money.value",
+        "target":"python","argv":["python3","-B",probe],"cwd":work.repo.root,"timeout_ms":5000,
+        "adapter":"unittest","inputs":[{"kind":"test","key":"currency-probe","path":probe},
+            {"kind":"implementation","key":"python-money","path":model}]}),
+    )["record"]
+        .clone();
+    assert_eq!(run["data"]["outcome"], "failed");
+    assert_eq!(run["data"]["tests"]["passed"], 1);
+    assert_eq!(run["data"]["tests"]["failed"], 1);
+    let pins = review_fixture::pins(&work.repo, &["money.value"]);
+    let finding = work.repo.core("finding", &json!({"action":"open","id":"authority-currency-finding",
+        "subject":"money.value","target":"python","observed_revision":pins["money.value"],
+        "evidence":[run["id"]],"counterexample":"Money currency is String without a nonempty constraint, but empty currency raises.","blocking":true}))["record"].clone();
+    assert_eq!(finding["data"]["status"], "open");
+    let (evidence, _) = work.output(&strings(&[
+        "verify",
+        "--project",
+        work.repo.root.join("project.json").to_str().unwrap(),
+        "--manifest",
+        work.repo.root.join("targets.json").to_str().unwrap(),
+    ]));
+    assert_eq!(evidence["summary"]["blocked"], 0);
+    assert_eq!(evidence["summary"]["failing"], 0);
+    work.configure_host("blocked-third");
+    let rejection = work.reject(&work.launch_args("work", "third", Some("second")));
+    assert!(rejection.to_string().contains("authority-currency-finding"));
+    assert_eq!(work.git(workspace, &["rev-parse", "HEAD"]), before_head);
+    assert_eq!(work.show("work")["current_attempt"], "second");
+    assert!(!work.captured_path("blocked-third").exists());
 }
