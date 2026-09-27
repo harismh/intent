@@ -15,6 +15,15 @@ implementations, retained observations and an accepted Git revision. These
 entries describe changes to that boundary; [the user guide](USER_GUIDE.md)
 describes the current daily workflow.
 
+## 28 September 2026 — Follow-up trial guidance
+
+- Prepared handoffs explain iteration numbering and link Allium's question
+  classification guidance and trace schema; unknown classification stays blocked.
+- Native transport review requires a real failing-case stdout/stderr smoke test.
+  The Rust example and subprocess regression exercise green, red and restored green.
+- Documented the upstream classification reuse boundary: aggregate trace counts
+  alone do not establish scoped question dispositions.
+
 ## 27 September 2026 — Live-trial workflow corrections
 
 - Daily status, implementation preparation and run share the effective gate;

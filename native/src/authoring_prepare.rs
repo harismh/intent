@@ -233,6 +233,7 @@ pub(crate) fn prepare(
         "guide":crate::util::root_path()?.join("docs/NATIVE_TEST_TRANSPORT.md"),
         "rules":["Run actual requested native cases; reject unknown identities, load failures and zero assertions.",
             "Report each observed case separately. Send runner noise to stderr and exactly one result JSON to stdout.",
+            "Before reviewing a new transport, run a real failing assertion as well as green: parse each entire stdout as one JSON value, confirm the failed case and stderr diagnostics, then restore green without weakening tests.",
             "A process exit, planned obligation count, native case group and assertion count are distinct evidence."]});
     if phase == "elicit" {
         details["handoff"]["elicitation_focus"] = json!(ELICITATION_FOCUS);
@@ -302,8 +303,13 @@ fn phase_admission(
         "instructions":[
             "Run the pinned skill and save its actual typed result at result_path. Do not manufacture a verdict or result from this template.",
             "This example starts a spec-first run at tick 1. Use code-first for distillation; retain that mode and goal for the run. Set the actual phase/tick and a unique record id for later submissions, using the matching pinned schema.",
+            "A tick is one loop iteration, not a phase counter: distill, propagate and weed in the same iteration all use tick 1; advance to tick 2 only when the loop begins its next iteration. Use distinct record IDs and result paths for every submission.",
             "Write each request to request_file, then execute its argv from cwd. Add exact retained host/test record references to evidence when available; an empty evidence list asserts only a submitted result, not independently observed execution.",
             "Project the retained run with the existing projection request. Incomplete projections name missing facts; neither submission nor projection creates witness approval or adoption."],
+        "question_classification":{"owner":"Allium loop host",
+            "guidance":skill_root.join("skills/allium/references/driving-the-loop.md"),
+            "trace_schema":skill_root.join("skills/allium/references/schemas/trace-entry.schema.json"),
+            "limits":"Phase question strings carry no per-question classification. Projection does not infer parked status or admit trace counts as decisions; in-scope meaning remains blocking."},
         "supported_phases":["distill","tend","propagate","weed","witness"],
         "submissions":submissions,"projections":projections})
 }

@@ -59,6 +59,30 @@ and `run`. Exact flags are in `intent setup --help` and `intent tests --help`.
 If a runner groups assertions, map the real group identity; do not invent a
 separate case for each assertion or treat an obligation count as an assertion count.
 
+## Required failing-case smoke test
+
+Before approving a new or changed transport, execute a real native assertion that
+fails, as well as one that passes. Parse the **entire stdout** of both processes
+as one JSON result object. Confirm the failing case is reported as failed, other
+cases retain their own outcomes, and framework failure diagnostics appear on
+stderr. Restore the implementation and observe green with unchanged tests. Keep
+the commands, exit codes, stdout and stderr as review evidence. A green-only smoke
+test does not validate the failure reporter.
+
+Redirect the framework's reporter stream as well as ordinary logging. In the
+Clojure trial, binding `*out*` alone left `clojure.test/*test-out*` writing failure
+reports to stdout. Framework-specific wiring belongs in the native runner; the
+harness protocol stays language-neutral.
+
+The example's `--smoke-failure` option deliberately fails a real assertion for
+`collection.empty`; it is a transport probe, not a business case or coverage claim.
+The Rust integration test executes green → failing assertion → restored green as
+separate processes and validates complete stdout plus stderr:
+
+```sh
+cargo test --locked --manifest-path native/Cargo.toml --test native_test_transport
+```
+
 ## Conformance checks for a host integration
 
 | Probe | Required observation |

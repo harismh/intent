@@ -42,3 +42,5 @@ are interface or profile references. [Design notes](../design/),
 [migration notes](../MIGRATION.md), and [retained reports](../reports/README.md)
 explain decisions and historical evidence; use current CLI help and the user
 guide for commands to run now.
+
+- [Question classification](QUESTION_CLASSIFICATION.md): upstream ownership, trace counts, and projection limits.

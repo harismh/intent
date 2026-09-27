@@ -110,7 +110,15 @@ fn main() {
         eprintln!("{error}");
         std::process::exit(2);
     }
-    match respond(&input, native_case) {
+    let smoke_failure = std::env::args().skip(1).any(|arg| arg == "--smoke-failure");
+    match respond(&input, |id| {
+        let counts = native_case(id)?;
+        if smoke_failure && id == "collection.empty" {
+            // Deliberate host-transport probe: exercise the actual assertion reporter.
+            assert_eq!(1, 2, "transport smoke assertion");
+        }
+        Ok(counts)
+    }) {
         Ok(value) => {
             let failed = value["results"]
                 .as_array()

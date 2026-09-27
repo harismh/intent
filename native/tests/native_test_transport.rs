@@ -71,3 +71,63 @@ fn invalid_requests_never_dispatch_tests() {
         .is_err());
     }
 }
+
+#[test]
+fn actual_failing_reporter_keeps_subprocess_stdout_valid_json() {
+    use std::{
+        io::Write,
+        process::{Command, Stdio},
+    };
+    let manifest = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+    let target = manifest.join("target");
+    let build = Command::new(env!("CARGO"))
+        .args([
+            "build",
+            "--locked",
+            "--offline",
+            "--example",
+            "native_test_transport",
+            "--manifest-path",
+        ])
+        .arg(manifest.join("Cargo.toml"))
+        .arg("--target-dir")
+        .arg(&target)
+        .output()
+        .unwrap();
+    assert!(
+        build.status.success(),
+        "{}",
+        String::from_utf8_lossy(&build.stderr)
+    );
+    for fail in [false, true, false] {
+        let mut command = Command::new(target.join("debug/examples/native_test_transport"));
+        if fail {
+            command.arg("--smoke-failure");
+        }
+        let mut child = command
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .unwrap();
+        child
+            .stdin
+            .take()
+            .unwrap()
+            .write_all(request(&["collection.empty", "collection.duplicates"]).as_bytes())
+            .unwrap();
+        let output = child.wait_with_output().unwrap();
+        let value: serde_json::Value = serde_json::from_slice(&output.stdout)
+            .expect("entire stdout must be one JSON value, including on failure");
+        assert_eq!(output.status.code(), Some(if fail { 1 } else { 0 }));
+        assert_eq!(value["request_id"], "fresh-request");
+        assert_eq!(
+            value["results"][0]["outcome"],
+            if fail { "failed" } else { "passed" }
+        );
+        assert_eq!(value["results"][1]["outcome"], "passed");
+        if fail {
+            assert!(String::from_utf8_lossy(&output.stderr).contains("transport smoke assertion"));
+        }
+    }
+}

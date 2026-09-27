@@ -413,10 +413,12 @@ pub(crate) fn projection(store: &Store, value: &Value) -> Result<Value> {
         let questions = known_questions.clone().unwrap_or_default();
         ledger.open_questions = questions.clone();
         if !questions.is_empty() {
-            diagnostics.push(diagnostic(
+            let mut missing = diagnostic(
                 anchor,
                 "String-only open questions do not establish blocking versus parked counts",
-            ));
+            );
+            missing.next_action = "Use the pinned Allium loop guidance §5 to classify questions and retain its native trace. Trace counts alone cannot identify question dispositions; this projection does not yet admit that classification and remains incomplete. Do not delete questions or infer that they are parked.".into();
+            diagnostics.push(missing);
         }
         if diagnostics.len() == start_diagnostics {
             let tests = TraceTests {

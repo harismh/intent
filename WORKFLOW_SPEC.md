@@ -53,6 +53,23 @@ goal/mode. Later submissions need their actual phase/tick and unique record IDs.
 Elicitation decisions can use the pinned `tend` result. Preparation and review are
 not extra phase-result schemas.
 
+A tick is a loop iteration, not a phase counter. For example, one code-first
+iteration can submit the following requests, keeping the same run, goal, mode,
+subject and target:
+
+| Record ID | Phase | Tick | Result path |
+| --- | --- | --- | --- |
+| `trial-distill-1` | `distill` | 1 | `.allium-loop/trial-distill-1.json` |
+| `trial-propagate-1` | `propagate` | 1 | `.allium-loop/trial-propagate-1.json` |
+| `trial-weed-1` | `weed` | 1 | `.allium-loop/trial-weed-1.json` |
+| `trial-propagate-2` | `propagate` | 2 | `.allium-loop/trial-propagate-2.json` |
+| `trial-weed-2` | `weed` | 2 | `.allium-loop/trial-weed-2.json` |
+
+The last two rows apply only if the host actually starts another iteration to
+address a test gap. This illustrates numbering, not a required phase sequence;
+Allium chooses the routing. Keep distinct IDs and result files so later work does
+not overwrite earlier evidence. Project the run after recording an iteration.
+
 An empty `evidence` list records only `submitted_result` provenance. Attach exact
 retained host/test record references when available; a model's narrative cannot
 substitute for observed host execution. Projection reports missing evidence and
@@ -64,7 +81,10 @@ The handoff and review inspection also show selected closure, dependency paths t
 unresolved questions, loaded declarations outside the closure, and discovered
 Allium files outside the configured project. These are scope explanations, not
 new semantic relationships. Excluding a module neither resolves its questions nor
-approves them. In-scope questions remain blocking for implementation.
+approves them. In-scope questions remain blocking for implementation. The prepared handoff links
+the pinned loop classification guidance and native trace schema. See
+[question classification and projection](docs/QUESTION_CLASSIFICATION.md) for the
+available upstream information and the remaining admission boundary.
 
 ## Host request
 

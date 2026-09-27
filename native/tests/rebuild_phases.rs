@@ -155,3 +155,28 @@ fn projections_are_deterministic_and_use_actual_test_counts_with_pinned_phase_re
         ])
     );
 }
+
+#[test]
+fn phase_question_strings_cannot_silently_become_parked_counts() {
+    let (f, request) = fixture();
+    let mut result: Value =
+        serde_json::from_slice(&std::fs::read(f.root.join("propagate.json")).unwrap()).unwrap();
+    result["open_questions"] = json!(["Parked: is this behavior intended?"]);
+    f.json("propagate.json", &result);
+    f.core("phase", &request);
+    let projection = f.core("projection", &json!({"run_id":"recorded-run"}));
+    assert_eq!(projection["complete"], false);
+    assert!(exact_body(&f, &projection["trace"]).is_empty());
+    let missing = projection["diagnostics"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|d| d["explanation"].as_str().unwrap().contains("String-only"))
+        .unwrap();
+    assert!(missing["next_action"]
+        .as_str()
+        .unwrap()
+        .contains("Allium loop guidance"));
+    let ledger: Value = serde_json::from_slice(&exact_body(&f, &projection["ledger"])).unwrap();
+    assert_eq!(ledger["open_questions"], result["open_questions"]);
+}
