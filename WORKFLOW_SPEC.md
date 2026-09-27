@@ -22,6 +22,22 @@ The loop operators are agent skills, not terminal CLI subcommands. An agent host
 pinned entry point in the selected workspace or worktree. This prototype emits the host
 request and ingests its artifacts; it does not implement an autonomous agent scheduler.
 
+## Routine handoff
+
+Use `intent prepare --goal GOAL` for daily work. The handoff includes scoped
+`obligation_refs` and the `intent-reconciliation/1` schema. The host runs the
+pinned Allium skills and exports actual obligation-to-case links after propagation;
+`intent tests --reconciliation FILE` retains those links and their provenance.
+The sidecar supplements the upstream phase artifact because aggregate coverage
+counts cannot reconstruct individual links. It does not replace the native ledger,
+phase submission or witness. See [the support handoff](design/ALLIUM_SUPPORT.md).
+
+An independent `intent review` approves the exact test basis before `intent run`.
+Status and workspace graph assess each obligation/target against current mapping,
+review and observation pins. Daily `intent accept` checks that support before the
+existing exact-commit Git and enabled loop gates. The lower-level APIs below
+remain available for host integrations; preparation itself runs no skill or test.
+
 ## Host request
 
 ```sh
@@ -186,7 +202,7 @@ No receipt can select alternatives or advance the accepted ref by itself.
 ## Validation boundaries
 
 The current Rust integration tests under `native/tests/` use explicitly synthetic phase and
-witness records to test the host contract, while ingestion runs real Python/JavaScript target
+witness records to test the host contract, while ingestion runs real configured target
 processes. Those fixtures test plumbing,
 contradiction rejection, freshness and Git retention. They are not evidence of a live agent
 loop or of semantic conformance judged by upstream weed. Historical integration

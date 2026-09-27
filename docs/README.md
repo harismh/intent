@@ -13,17 +13,17 @@ The CLI help is the command inventory: `bin/intent --help` and
 | Start a new workspace and organize its files | [Workspace conventions](../WORKSPACE_SPEC.md) |
 | Configure routine actions and flags | [Routine command contract](../design/authoring/COMMANDS.md) |
 | Understand Allium skill handoffs and retained phase evidence | [Workflow host contract](../WORKFLOW_SPEC.md) |
+| Understand obligation mappings, shared assessment and recovery | [Allium support handoff](../design/ALLIUM_SUPPORT.md) |
 | Work with the Rust runtime | [Native README](../native/README.md) |
 | See what changed | [Changelog](../RELEASE_NOTES.md) |
 
 `intent` follows the same actions as its help: `setup`, `select`,
 `alternatives`, `choose`, `tests`, `review`, `prepare`, `run`, `status`,
 `accept`, and `explore`. The [user guide](../USER_GUIDE.md#work-in-allium) develops the
-authoring actions in workflow order: describe behavior in Allium → select
-context → propagate and review tests → implement → observe → weed and assess →
-adopt. The [graph explorer](GRAPH_EXPLORER.md) covers optional navigation.
-Allium `/tend` returns to the specification when observations expose a gap in
-meaning.
+authoring actions in workflow order: `setup` → `select` → `prepare` →
+`tests` / `review` → `run` → `status` → `accept`. Revisit preparation or review
+when status exposes a gap. The [graph explorer](GRAPH_EXPLORER.md) provides
+optional navigation; Allium skills operate inside the prepared handoff.
 
 For lower-level control, `intent advanced --help` groups commands as
 **Workspace and discovery**, **Evidence and governance**, **Allium and context**,

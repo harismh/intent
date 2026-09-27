@@ -91,7 +91,8 @@ judgments; this change does not create a second review authority.
 
 Status and explorer consume `intent-support-assessment/1`: exact graph, target
 and store pins; obligation links; review state; observed outcome/currentness;
-relationships; and accepted history. Proposed, reviewed, passing and adopted are
+and relationships. Accepted history is reported separately by status and the
+explorer; the assessment points to that accepted basis. Proposed, reviewed, passing and adopted are
 separate dimensions. Acceptance checks this support view before the existing
 Git, governance and loop-receipt gates. Graph exports also carry obligation and
 support-mapping nodes. A source link remains navigation, not evidence of support.

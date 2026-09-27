@@ -5,11 +5,14 @@ an explicit review of test meaning before implementation. It does not replace an
 Allium phase, create a test-specification language, or make the native witness a
 second semantic reviewer. Allium remains the behavioral authority.
 
-The prototype enforces graph readiness at `loop-prepare` and `loop-checkpoint`.
-The review procedure below remains a host responsibility for projects without the
-optional [review governance profile](REVIEW_GOVERNANCE.md). That profile retains
-validated review records and enforces their currentness at implementation entry,
-witness checkpointing and Git review/adoption. A passing native receipt alone
+The daily path is `intent tests` → `intent review` → `intent run`. It retains
+actual mappings and an independent review of their exact basis. Missing links are
+inspectable but cannot be approved. Semantic adequacy remains the reviewer's work.
+The lower-level host also enforces graph readiness at `advanced loop-prepare`
+and `advanced loop-checkpoint`; its optional
+[governance profile](REVIEW_GOVERNANCE.md) adds retained review/currentness gates
+at implementation entry, witness checkpointing and Git review/adoption. A passing
+native receipt alone
 does not establish semantic test adequacy. The harness does not launch or
 authenticate reviewers.
 
@@ -62,10 +65,26 @@ For important rules, ask which plausible wrong implementation would still pass.
 A small deliberate counterexample can expose a weak assertion. Mutation checks
 are supplementary finite evidence; a mutation score is not a completeness proof.
 
-## Review record
+## Retaining the review
 
-Keep an ordinary JSON review record and its cited source/test evidence in Git or
-with retained trial artifacts. This is review metadata, not another behavioral
+Use `intent tests --covers OBLIGATION=CASE` for precise links on the selected
+behavior, or let the host export cross-declaration mappings and import them with
+`--reconciliation FILE`. The default whole-declaration `behavior` link does not
+claim machine or dependency coverage. Review actual assertions beyond the planner
+inventory, including language-sensitive boundaries expressed in Allium.
+
+`intent review` inspects and records the decision; native records retain the plan
+and judgment. Status distinguishes proposed, reviewed and currently observed
+support. Changing relevant inputs makes earlier support stale without erasing it.
+[The command contract](design/authoring/COMMANDS.md) defines review inputs;
+[the support handoff](design/ALLIUM_SUPPORT.md) defines mapping and recovery.
+
+## Historical review envelope
+
+The following documents the original trial format, not a daily file to author.
+Lower-level integrations use the current governance profile and native records.
+The original trial kept a JSON review record and its cited source/test evidence
+in Git or with retained trial artifacts. This is review metadata, not another behavioral
 source. The initial trial convention is `intent-test-design-review/1`. The enforced
 profile uses the stricter `intent-test-design-review/2` envelope defined in
 [REVIEW_GOVERNANCE.md](REVIEW_GOVERNANCE.md); historical records are not silently

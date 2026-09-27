@@ -15,7 +15,7 @@ flowchart TD
 
 Allium owns behavior and the semantic loop. Intent is a Rust harness that selects
 context, retains actual test and review evidence, and records explicit Git
-acceptance. A passing test, clean `/weed` result, witness, and adopted commit
+acceptance. A passing test, semantic review, witness, and adopted commit
 answer different questions. One Allium spec can drive independent implementations
 in different languages.
 
@@ -80,6 +80,18 @@ calls for a fix and another run. The host completes the skill's convergence and
 witness checks when required. `intent accept` requests adoption of an exact
 reviewed Git commit. Passing tests or a witness alone do not adopt a candidate.
 
+Test mappings distinguish proposed links, independent review and observed results.
+`tests --covers OBLIGATION=CASE` records a precise link; agent hosts can import
+propagation mappings with `tests --reconciliation FILE`. Without finer links,
+cases propose only the selected declaration’s behavior review. See the
+[support handoff](design/ALLIUM_SUPPORT.md) for advanced details.
+
+`status` distinguishes missing mappings, pending or stale review, and current
+passing or failing observations for each obligation and target. Missing machine
+or dependency mappings block approval; a green suite cannot fill them in. After
+an interrupted mapping publication, repeat the same `tests` command to recover.
+Do not remove its journal to bypass the blocker.
+
 The routine commands match `bin/intent --help`:
 
 | Action | Use |
@@ -122,11 +134,16 @@ specs/**/*.allium         Authored behavior, rules, invariants and questions
 implementations/          Native code and ordinary tests for each target
 decisions/                Human explanations and decision history
 project.json              Tool-maintained Allium entry points and identities
-targets.json              Tool-maintained target commands and reviewed mappings
-intent-records/           Retained evidence and judgments, committed with source
+targets.json              Tool-maintained target commands and proposed mappings
+intent-records/           Retained mapping plans, evidence and judgments
 .allium-loop/             Local Allium ledger, trace and witness artifacts
+.intent/                  Local handoffs, exports and recovery journals
 .intent/cache/            Disposable derived context
 ```
+
+Commands generate configuration and records from explicit actions; they cannot
+recreate decisions or execution history from Allium alone. Keep configuration and
+`intent-records/` with source. Native support-plan records survive local cache loss.
 
 This is a convention, not a mandatory migration. Existing source layouts work.
 Edit Allium, implementation code and tests; let the CLI maintain catalogs,
@@ -142,9 +159,3 @@ discovery**, **Evidence and governance**, **Allium and context**, **Agent loop**
 for every command, billing inspection, host checkpoints, Git gates, recovery and
 contributor checks. The [documentation map](docs/README.md) links the detailed
 interface specs and retained reports.
-
-Test mappings distinguish proposed links, independent review and observed results.
-`tests --covers OBLIGATION=CASE` records a precise link; agent hosts can import
-propagation mappings with `tests --reconciliation FILE`. Without finer links,
-cases propose only the selected declaration’s behavior review. See the
-[support handoff](design/ALLIUM_SUPPORT.md) for advanced details.

@@ -149,6 +149,8 @@ applicable adverse decisions are rechecked before continuation.
 | --- | --- |
 | Missing native binary or Allium tool | Run `sh scripts/setup_native.sh`, or select a compatible installed tool. |
 | Open meaning or incomplete closure | Resolve the selected Allium questions and imports. |
+| Missing obligation mapping | Inspect requirements and actual tests; retain explicit case links, then review. |
+| Interrupted mapping publication | Repeat the same `intent tests` command; retain the recovery journal until it completes. |
 | Stale mapping or test review | Inspect actual assertions and reconcile them against current Allium. |
 | Stale context or loop receipt | Regenerate it against current inputs. |
 | Changed work requirement or uncertain host status | Inspect retained records; create a reviewed work basis or establish process cessation before resuming. |
@@ -182,5 +184,9 @@ cargo test --locked --manifest-path tools/bootstrap/Cargo.toml \
 The daily command remains `intent tests`. Its optional `--covers OBLIGATION=CASE`
 and `--reconciliation FILE` arguments retain explicit propagation links. See
 [the support handoff](../design/ALLIUM_SUPPORT.md) for the artifact schema and
-recovery behavior. No additional daily command or per-language semantic adapter
-is required.
+recovery behavior. Without finer links, cases propose only the selected
+whole-declaration `behavior` review. Machine obligations and dependency subjects
+need explicit mappings before approval. Native support plans survive cache loss;
+`status` reports the shared current mapping/review/observation assessment.
+`advanced link` only records clickable locations and cannot establish coverage.
+No additional daily command or per-language semantic adapter is required.

@@ -368,10 +368,16 @@ Status details are always lists/objects, including when empty:
 
 - `choices`: `{intent: Source,candidates: [Source],selected: Source|null}` entries.
 - `reviews`: `{candidate: Source,target,state}` entries; state is `missing`,
-  `pending`, `approved`, `changes-requested`, `human-decision-required` or `stale`.
+  `pending`, `approved`, `changes-requested`, `human-decision-required`,
+  `incomplete-mapping` or `stale`.
 - `observations`: `{candidate: Source,target,outcome,currentness}` entries;
   currentness is `current`, `stale` or `historical`, separate from the original
   observed outcome. An unselected candidate can retain a passing observation.
+- `assessment`: `intent-support-assessment/1`, with exact store/graph/target pins,
+  obligation/target rows, publication state and retained relationships. Rows keep
+  mapping, review, observation and current passing support separate. A publication
+  interruption prevents passing support and fences further daily mutations until
+  the same `tests` action recovers. See [support details](../ALLIUM_SUPPORT.md).
 - `accepted`: `{state,source_commit,selections}`; state is `none` or `accepted`,
   commit is a Git commit or null, and selections is a list of
   `{intent: Source,candidate: Source}`.
@@ -381,7 +387,8 @@ Status details are always lists/objects, including when empty:
 `accept` resolves and pins the supplied Git ref before preparing any attempt. It
 uses current explicit choices and configured required goals/targets, derives
 policy versus implementation kind through existing rules, and rechecks actual
-candidate evidence/review and any required Allium receipt. Existing adoption
+candidate evidence/review, current passing support for the scoped obligations and
+targets, and any required Allium receipt. Existing adoption
 policy and compare-and-swap publication remain authoritative. In a new workspace
 with no Git registry, initialize from committed current supporting inputs with
 independent review required; use its namespace as authority scope and preserve all

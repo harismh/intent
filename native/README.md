@@ -38,13 +38,24 @@ against Rust. Its fault-injection callbacks are active only when requested by th
 transport. Normal commands perform the operations in Rust and invoke declared
 target test programs through the documented process protocol.
 
-Python remains a contributor dependency for reviewed conformance/process tooling and independent target
-implementations. There is no active Python launcher, product API or fallback engine.
+The maintained integration suite uses Rust controllers and fixtures under
+`native/tests/`. Run `cargo test --locked --manifest-path native/Cargo.toml` from
+the repository root. Target examples retain their own language dependencies;
+historical Python conformance sources remain available for comparison. There is
+no active Python launcher, product API or fallback engine.
 The [retirement archive](../archive/README.md) retains historical source for recovery.
-Current conformance records live in `reports/rust-only-promotion`. The earlier Python-to-Rust
+Historical promotion records live in `reports/rust-only-promotion`. The earlier Python-to-Rust
 migration changed verifier/parser provenance and required fresh evidence against reviewed
 mappings. This runtime retirement preserves the native build inputs and installed binary;
 it does not relabel historical evidence or require a gratuitous rebuild.
+
+The main data path is `allium.rs` → `linked.rs` → `context_graph.rs`:
+the official AST is preserved, definitions receive identities and closure hashes,
+and the context graph attaches source and evidence. `traceability.rs` validates
+obligation/case links and derives the shared support assessment consumed by
+`authoring.rs` and `explorer.rs`. `core/` retains immutable records and bodies.
+[The support handoff](../design/ALLIUM_SUPPORT.md) documents these boundaries;
+[graph interfaces](../GRAPH_SPEC.md) document the derived representations.
 
 The Go and Rust retrieval trials remain independent portability experiments under
 `trials/portable-retrieval`. They are not dependencies of this executable.

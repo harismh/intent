@@ -191,11 +191,21 @@ and reviewed portable test boundary are in `specs/harness/` and `reports/rust-mi
 
 ```sh
 bin/intent --help
-bin/intent --help
 bin/intent advanced --help
 ```
 
-Current conformance uses the real native engine and pinned tool, with Python limited to
-reviewed test transport. It fails explicitly when required tools are missing. The
-[Rust-only profile](specs/harness/rust-only-promotion.allium) and its new reviewed records
+Current regression tests use Rust controllers, the real native engine and pinned tool.
+Historical Python test transport remains a migration reference, and independent target
+examples retain their own runtimes. Tests fail explicitly when required tools are missing.
+The [Rust-only profile](specs/harness/rust-only-promotion.allium) and its retained records
 account for retirement without relabeling the [historical executed report](reports/demo/REPORT.md).
+
+## 9. Retaining upstream obligations
+
+`advanced requirements` preserves the upstream plan and adds revision-pinned
+`obligation_refs`. The harness validates identity and currentness without inferring
+semantic equivalence from names or treating planner counts as case links.
+`intent tests` retains explicit mappings and independent review; whole-declaration
+review remains necessary when the planner does not enumerate prose meaning.
+See [the support handoff](design/ALLIUM_SUPPORT.md) for the host sidecar and shared
+assessment, and [graph interfaces](GRAPH_SPEC.md) for its derived nodes.

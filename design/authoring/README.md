@@ -1,6 +1,10 @@
-# Allium-first authoring trial
+# Allium-first authoring design
 
-This records the requested engineering experience for the next design exercise.
+For daily use, start with the [user guide](../../USER_GUIDE.md). The implemented
+interface is the [command contract](COMMANDS.md); the
+[support handoff](../ALLIUM_SUPPORT.md) defines retained mappings, relationships
+and assessment. This note retains the design rationale and discriminating trial
+criteria, rather than serving as the current command tutorial.
 The broader experience proposal is [authoring.allium](authoring.allium). The
 bounded authoring path is now specified by the canonical
 [EverydayAuthoring contract](../../specs/harness/authoring.allium), with an exact
@@ -58,7 +62,7 @@ useful work, not an ergonomic failure. An agent using low-level tools behind the
 interface does not count as human bookkeeping. A scripted walkthrough alone does
 not demonstrate live-agent usability.
 
-## Existing foundations and current gap
+## Implemented boundary and remaining limits
 
 The current catalog and graph already retain goals, refinements, alternatives and
 selected interpretations. The rebuilt core retains judgments and observed evidence.

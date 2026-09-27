@@ -16,10 +16,12 @@ choices, actual-test review and retained Git acceptance. The broader
 [experience proposal](../../design/authoring/authoring.allium) remains separate;
 structural validation and authority ownership do not certify runtime completion.
 
-The [rebuild report](../../reports/rebuild/README.md) records current validation.
-Older migration freezes and case totals below remain historical evidence.
-The new contributor runner preserves the original205 case bodies without making
-historical migration manifests the ordinary authoring workflow.
+Current regression checks live in `native/tests/`; run the Rust suite and the
+CLI authority check against the revision under review. The
+[rebuild report](../../reports/rebuild/README.md), migration freezes and case
+totals below retain historical evidence. Frozen Python runners are not the
+maintained conformance suite. The [support handoff](../../design/ALLIUM_SUPPORT.md)
+describes the current obligation mapping and assessment boundary.
 
 ## Current Rust-only runtime
 
@@ -27,8 +29,8 @@ historical migration manifests the ordinary authoring workflow.
 distribution contract. It makes `bin/intent` and its selected native executable the
 supported harness entry points, retires the active Python launcher/reference engine,
 and preserves historical source bytes and modes in the [retirement archive](../../archive/README.md).
-Python remains available for native test transport, process fixtures and
-independent targets. The portable-retrieval bridge projects native full context; it
+Historical native test transport retains Python sources; the maintained harness
+suite uses Rust controllers and fixtures. Independent targets use their own runtimes. The portable-retrieval bridge projects native full context; it
 does not implement harness parsing, validation or selection.
 
 [bootstrap.allium](bootstrap.allium) adds the current installation boundary: setup

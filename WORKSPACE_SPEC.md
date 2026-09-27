@@ -15,7 +15,8 @@ readiness, acceptance, or implementation correctness.
 ```text
 README.md                       # First edit and routine workflow
 project.json                    # Generated entry points, stable IDs, catalog references
-targets.json                    # Generated target bindings and coverage
+targets.json                    # Generated target bindings and proposed test mappings
+intent-records/                 # Durable plans, judgments and observations
 allium-workspace.json           # Tool-maintained discovery overrides
 specs/
   README.md                     # Context map and reading guide
@@ -35,7 +36,7 @@ implementations/
   python/                       # Idiomatic native project layout
   javascript/
 .allium-loop/                   # Native ignored Allium ledger, trace, witness
-.intent/                       # Ignored local exports and receipts
+.intent/                       # Local exports, caches, receipts and recovery journals
 ```
 
 This is a growing project example, not a mandatory set of directories. Start small.
@@ -59,6 +60,14 @@ in Allium. Do not restate its assertions in a second prose or test-specification
 ADRs record context, decision, status and consequences, with links to affected declarations.
 Retain superseded records with replacement links. Markdown status is documentary: it cannot
 select a refinement or advance accepted state.
+
+Generated configuration retains explicit choices such as source identity and runner
+commands; Allium alone cannot recreate those choices or execution history.
+`intent-records/` is committed durable evidence, including native support plans.
+`.allium-loop/` holds local upstream artifacts; adopted receipts retain their
+relevant evidence through Git. Only derived caches are freely disposable: keep an
+active mapping-publication journal until the same `intent tests` action recovers.
+See [support retention and recovery](design/ALLIUM_SUPPORT.md).
 
 ## Discovery contract
 
@@ -130,7 +139,7 @@ bin/intent advanced context --graph /tmp/workspace-graph.json --focus billing.is
 ```
 
 Scaffolding requires a new or empty directory. It writes a root README with the first
-edit and `author` commands, reading guides, an Allium open question, a project
+edit and routine top-level commands, reading guides, an Allium open question, a project
 manifest and ignore rules. Replace `specs/main.allium`'s question with concrete
 behavior before running `intent setup`. It invents no domain behavior or passing tests.
 

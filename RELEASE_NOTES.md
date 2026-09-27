@@ -15,6 +15,21 @@ implementations, retained observations and an accepted Git revision. These
 entries describe changes to that boundary; [the user guide](USER_GUIDE.md)
 describes the current daily workflow.
 
+## 27 September 2026 — Traceable support across implementations
+
+- Allium requirements expose revision-pinned obligation references. `tests`
+  retains explicit case links through `--covers` or a host-generated
+  `--reconciliation` sidecar; absent links remain visible blockers.
+- Native records retain mapping plans and many-to-many behavior, outcome and
+  assumption relationships. Local cache loss does not erase those plans;
+  interrupted mapping publication can be resumed with the same command.
+- Status, workspace graph, explorer and daily acceptance share the support
+  assessment. Proposed mappings, review, observations and adoption remain distinct.
+- Root selection defaults to the nearest configured workspace. The maintained
+  harness suite uses Rust, including independent Rust/JavaScript target checks.
+  These fixtures test the protocol; their synthetic reviews do not prove live
+  semantic convergence. See the [support contract](design/ALLIUM_SUPPORT.md).
+
 ## 25 September 2026 — Local graph explorer
 
 - `intent explore` shows current spec relationships, target bindings, check

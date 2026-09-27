@@ -9,7 +9,8 @@ Graph interface profile 0.7 within the Rust harness 0.8. This document supplemen
 | --- | --- |
 | `intent-module/1` | Validated Allium adapter export: snapshot, definitions, references, diagnostics, producer |
 | `intent-graph/1` | Linked candidate with own/closure hashes, resolved meanings, and dependency edges |
-| `intent-context-graph/2` | Candidate, accepted history, target bindings, test observations, choices, and work |
+| `intent-context-graph/2` | Candidate, accepted history, target bindings, obligations, support, relationships and work |
+| `intent-support-assessment/1` | Revision-pinned per-obligation/target mapping, review and observation state |
 | `intent-context-slice/1` | Purpose-specific subset with provenance and explicit traversal frontier |
 | `intent-agent-context/2` | Read-only work packet pinned to a graph export and accepted basis |
 | `intent-agent-context/3` | Compact index and references with separate closure/delivery state |
@@ -144,7 +145,7 @@ session, origin and workspace-relative path before that request. The explorer
 does not run tests, modify the graph or grant adoption authority. See the
 [usage guide](docs/GRAPH_EXPLORER.md).
 
-## Allium support references
+## 8. Allium support references
 
 Current candidate graphs include `obligation` nodes from Allium requirements and
 `support_mapping` nodes from explicit target mappings. `requires-check`,
@@ -156,4 +157,7 @@ Workspace graphs with native records additionally retain the shared
 graph and target pins make status and explorer findings comparable.
 `intent_relationship` nodes retain record-backed rationale, behavior/outcome
 references and assumptions through `relates-behavior`, `toward-outcome` and
-`under-assumption`. See [the support handoff](design/ALLIUM_SUPPORT.md).
+`under-assumption`. `explained-by` connects the assessment to those retained
+relationships. Support is derived from native records and current inputs; neither
+an edge nor a clickable code/test path asserts semantic adequacy. Adoption remains
+a separate historical decision. See [the support handoff](design/ALLIUM_SUPPORT.md).
