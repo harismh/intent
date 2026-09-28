@@ -227,7 +227,8 @@ pub(crate) fn load_manifest_context(
         check(source["checks"].is_array(), "Checks must be an array")?;
         let mut cases = BTreeSet::new();
         for case in a(&source["checks"]) {
-            let native_cases = native && source["runner"]["adapter"] == "unittest";
+            let native_cases = native
+                && (source["runner"]["adapter"] == "unittest" || case.get("cases").is_some());
             let fields: &[&str] = if native_cases {
                 &["id", "intent_id", "covers", "against", "cases"]
             } else {

@@ -703,11 +703,20 @@ fn intent_json_preserves_actual_case_ids_and_rejects_failed_missing_or_wrong_res
         "status",
         &["--candidate", "RoundEachLine", "--target", "python"],
     );
-    assert!(after_pass["details"]["next_command"].is_null(),
-        "a real passing observation must not send status back to prepare or run: {after_pass}");
-    let entry = after_pass["details"]["workflow"]["entries"].as_array().unwrap().first().unwrap();
+    assert!(
+        after_pass["details"]["next_command"].is_null(),
+        "a real passing observation must not send status back to prepare or run: {after_pass}"
+    );
+    let entry = after_pass["details"]["workflow"]["entries"]
+        .as_array()
+        .unwrap()
+        .first()
+        .unwrap();
     assert!(entry["next_command"].is_null());
-    assert!(entry["next_action"].as_str().unwrap().contains("explicitly accept"));
+    assert!(entry["next_action"]
+        .as_str()
+        .unwrap()
+        .contains("explicitly accept"));
     let observed: Value = serde_json::from_str(&f.read("protocol-observed.txt")).unwrap();
     assert_eq!(observed["mode"], "correct");
     let expected: std::collections::BTreeSet<_> = EACH_PROTOCOL_CASES
@@ -736,7 +745,13 @@ fn intent_json_preserves_actual_case_ids_and_rejects_failed_missing_or_wrong_res
     }
     let manifest_ids: std::collections::BTreeSet<_> = checks
         .iter()
-        .map(|check| check["id"].as_str().unwrap())
+        .flat_map(|check| {
+            check["cases"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|id| id.as_str().unwrap())
+        })
         .collect();
     assert_eq!(manifest_ids, expected);
 

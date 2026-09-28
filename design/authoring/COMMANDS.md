@@ -230,7 +230,9 @@ intent advanced link --target NAME --intent INTENT_ID
   --path FILE --line NUMBER [--remove]
 ```
 
-Test locations require a matching mapped check ID. Paths
+Test locations require a matching mapping ID from `review --json` (`mapping[].id`),
+not the native case ID in `cases`. This keeps links to different subjects distinct
+when they share an execution. Paths
 are workspace-relative, must name declared target artifacts, and added links
 must point to existing files and one-based lines. The command validates and
 updates the generated target manifest without inferring coverage or test
@@ -256,8 +258,12 @@ not ask the engineer to edit a ledger or substitute a newly captured approval.
 
 Test details: `candidate` (Source), `target`, `review_state: "pending"`, `tests`
 (relative file list), `cases` (native ID list), and `coverage` with
-`machine_obligations` and `prose_obligations` integer counts plus
-`claim: "proposed"`. A machine count of zero cannot prove a prose contract.
+separate `machine` and `declaration_review` totals and mapped counts, plus
+`claim: "proposed"`. Declaration review covers a whole declaration; individual
+prose invariant coverage is not established. These counts describe obligations,
+not native test executions. A native case may support several declarations through
+separately reviewed mappings and still executes once. Status adds reviewed and
+passing counts for each category.
 
 Inspection details: `candidate`, `target`, `review_state`, `author` and `reviewer`
 (`{id,kind}`), `sources`, `tests`, `helpers` (each `{path,content}` lists), `cases`,

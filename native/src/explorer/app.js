@@ -326,6 +326,10 @@ function renderDetails() {
     if (!binding.checks.length) card.append(node("p", "muted", "No check mapping declared."));
     for (const check of binding.checks) card.append(checkDetails(check));
     if (binding.support?.length) {
+      const machine = binding.support.filter(row => row.reference.origin === "allium-plan");
+      const prose = binding.support.filter(row => row.reference.origin === "declaration-review");
+      card.append(node("p", "muted", `Planner obligations: ${machine.filter(row => row.passing).length}/${machine.length} passing support. Declaration reviews: ${prose.filter(row => row.review === "approved").length}/${prose.length} approved.`));
+      card.append(node("p", "scope-note", "Prose is reviewed as a whole declaration; individual invariant coverage is not established. Counts are obligations, not native test executions."));
       const obligations = node("details", "detail-disclosure");
       obligations.append(node("summary", "", `Obligations · ${binding.support.length}`));
       for (const row of binding.support) {

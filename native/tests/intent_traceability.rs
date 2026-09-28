@@ -559,3 +559,124 @@ fn proposed_declaration_mapping_does_not_claim_all_machine_or_dependency_obligat
         .iter()
         .all(|r| r["passing"] == false));
 }
+
+#[test]
+fn one_native_case_supports_typed_result_and_contract_without_duplicate_execution() {
+    let f = Fixture::new("shared-native-case");
+    f.write("specs/portable.allium", "-- allium: 3\nvalue SumResult {\n    cents: Integer\n}\ncontract Total {\n    total: (xs: List<SumResult>) -> SumResult\n    @invariant ExactSum\n        -- The returned cents equals the sum of input amounts.\n    @invariant Empty\n        -- Empty input returns zero cents.\n}\n");
+    f.write("js.mjs", r#"import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {total} from './total.mjs';
+const request=JSON.parse(readFileSync(0,'utf8'));
+assert.equal(request.checks.length,1);
+assert.equal(request.checks[0].id,'shared.result');
+assert.equal(request.checks[0].mappings.length,2);
+let outcome='passed',details='Two actual object assertions';
+try { assert.deepEqual(total([{cents:1},{cents:2}]),{cents:3}); assert.deepEqual(total([]),{cents:0}); }
+catch(e) { outcome='failed'; details=e.message; process.exitCode=1; }
+writeFileSync('dispatched.json',JSON.stringify(request));
+console.log(JSON.stringify({schema:'intent-test-results/1',request_id:request.request_id,results:[{check_id:'shared.result',outcome,details}]}));
+"#);
+    f.write(
+        "total.mjs",
+        "export function total(xs) { return {cents:xs.reduce((a,b)=>a+b.cents,0)}; }\n",
+    );
+    setup(
+        &f,
+        "javascript",
+        "node",
+        "total.mjs",
+        &["--arg", "js.mjs", "--artifact", "js.mjs"],
+    );
+    select(&f);
+    let (_, _, graph, _) = workspace::load(&f.root, None, None, None).unwrap();
+    let refs = traceability::obligations(&graph).unwrap();
+    assert!(refs
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|r| r["subject"].as_str().unwrap().contains("SumResult")));
+    let mappings: Vec<_> = refs.as_array().unwrap().iter().map(|r|json!({"subject":r["subject"],"against":r["closure"],"obligation":r["obligation"],"case":"shared.result"})).collect();
+    fs::write(f.root.join("reconciliation.json"), &json!({"schema":"intent-reconciliation/1","source":"Explicit synthetic propagation review","target":"javascript","mappings":mappings}).to_string()).unwrap();
+    let proposed = f.success(
+        "tests",
+        &[
+            "--candidate",
+            SOURCE,
+            "--target",
+            "javascript",
+            "--test",
+            "js.mjs",
+            "--case",
+            "shared.result",
+            "--reconciliation",
+            "reconciliation.json",
+            "--by",
+            "test-author",
+            "--kind",
+            "agent",
+            "--reason",
+            "One native case asserts the operation and its typed result.",
+        ],
+    );
+    assert_eq!(
+        proposed["details"]["coverage"]["declaration_review"]["total"],
+        2
+    );
+    assert_eq!(
+        proposed["details"]["coverage"]["individual_prose_coverage"],
+        "not-established"
+    );
+    assert!(
+        proposed["details"]["coverage"]["machine"]["total"]
+            .as_u64()
+            .unwrap()
+            > 0
+    );
+    approve(&f, "javascript");
+    let result = f.success("run", &["--candidate", SOURCE, "--target", "javascript"]);
+    assert_eq!(result["details"]["observation"]["tests"]["total"], 1);
+    assert_eq!(result["details"]["observation"]["tests"]["passed"], 1);
+    let status = f.success("status", &[]);
+    assert!(rows(&status["details"]["assessment"], "javascript")
+        .iter()
+        .all(|r| r["passing"] == true));
+    let c = &status["details"]["assessment"]["coverage"];
+    assert_eq!(c["declaration_review"]["reviewed"], 2);
+    assert_eq!(c["individual_prose_coverage"], "not-established");
+    let human = f.author("status", &[], false);
+    assert!(String::from_utf8_lossy(&human.stdout)
+        .contains("individual invariant coverage is not established"));
+    let (view, _) = explorer::snapshot(&f.root).unwrap();
+    assert_eq!(view["assessment"]["coverage"], *c);
+    // One failed execution must invalidate support for both mapped subjects.
+    let original = f.read("total.mjs");
+    f.write("total.mjs", &original.replace("a+b.cents", "a"));
+    let failed = f.author(
+        "run",
+        &["--candidate", SOURCE, "--target", "javascript"],
+        true,
+    );
+    let failed: Value = serde_json::from_slice(&failed.stdout).unwrap();
+    assert_eq!(failed["details"]["observation"]["tests"]["total"], 1);
+    assert_eq!(failed["details"]["observation"]["tests"]["failed"], 1);
+    let status = f.success("status", &[]);
+    assert!(rows(&status["details"]["assessment"], "javascript")
+        .iter()
+        .all(|r| r["passing"] == false));
+    f.write("total.mjs", &original);
+    let restored = f.success("run", &["--candidate", SOURCE, "--target", "javascript"]);
+    assert_eq!(restored["details"]["observation"]["tests"]["passed"], 1);
+    // Editing the typed result changes its own links and the dependent contract;
+    // the earlier one-case observation cannot establish current support for either.
+    f.append("specs/portable.allium", "\n-- revised source basis\n");
+    f.write(
+        "specs/portable.allium",
+        &f.read("specs/portable.allium")
+            .replace("cents: Integer", "cents: Decimal"),
+    );
+    let stale = f.success("status", &[]);
+    assert!(rows(&stale["details"]["assessment"], "javascript")
+        .iter()
+        .all(|r| r["passing"] == false));
+}

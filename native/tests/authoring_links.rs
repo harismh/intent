@@ -164,7 +164,10 @@ fn links_are_cli_generated_checked_and_reviewed_across_independent_targets() {
     let project: Value =
         serde_json::from_slice(&fs::read(f.root.join("project.json")).unwrap()).unwrap();
     let intent_id = project["identities"][SOURCE].as_str().unwrap().to_owned();
-    let python_check = target(&manifest(&f), "python")["checks"][0]["id"].as_str().unwrap().to_owned();
+    let python_check = target(&manifest(&f), "python")["checks"][0]["id"]
+        .as_str()
+        .unwrap()
+        .to_owned();
     let add_code = [
         "--target",
         "python",
@@ -237,6 +240,10 @@ fn links_are_cli_generated_checked_and_reviewed_across_independent_targets() {
     assert!(direct.contains("Unknown command: link"), "{direct}");
     assert_eq!(link(&f, &add_code)["state"], "updated");
     assert_eq!(link(&f, &add_test)["state"], "updated");
+    let javascript_check = target(&manifest(&f), "javascript")["checks"][0]["id"]
+        .as_str()
+        .unwrap()
+        .to_owned();
     let javascript_test = [
         "--target",
         "javascript",
@@ -245,7 +252,7 @@ fn links_are_cli_generated_checked_and_reviewed_across_independent_targets() {
         "--role",
         "test",
         "--check",
-        "round_each.two_half_cents",
+        &javascript_check,
         "--path",
         "implementations/test_round_each.js",
         "--line",

@@ -292,6 +292,36 @@ fn blocker_lines(gate: &Value) -> Vec<String> {
     }
     lines.into_iter().collect()
 }
+fn coverage(out: &mut String, summary: &Value) {
+    if !summary.is_object() {
+        return;
+    }
+    out.push_str("\nCoverage scope\n");
+    for (field, label) in [
+        ("machine", "Planner"),
+        ("declaration_review", "Decl review"),
+    ] {
+        let counts = &summary[field];
+        if !counts.is_object() {
+            continue;
+        }
+        let mut text = format!("{} / {} mapped", counts["mapped"], counts["total"]);
+        if let Some(reviewed) = counts["reviewed"].as_u64() {
+            text.push_str(&format!(
+                " · {reviewed} reviewed · {} passing",
+                counts["passing"]
+            ));
+        }
+        row(out, label, &text);
+    }
+    row(out, "Units", s(&summary["units"]));
+    row(
+        out,
+        "Limit",
+        "Prose is reviewed by declaration; individual invariant coverage is not established.",
+    );
+}
+
 pub fn render(v: &Value, verbose: bool) -> String {
     if verbose {
         return crate::authoring::render_detailed(v);
@@ -303,6 +333,7 @@ pub fn render(v: &Value, verbose: bool) -> String {
         s(&v["summary"])
     );
     if v["action"] == "status" {
+        coverage(&mut out, &details["assessment"]["coverage"]);
         for entry in a(&details["workflow"]["entries"]) {
             out.push_str(&format!(
                 "\n{} / {}\n",
@@ -388,6 +419,7 @@ pub fn render(v: &Value, verbose: bool) -> String {
     } else {
         row(&mut out, "Behavior", s(&details["candidate"]["selector"]));
         row(&mut out, "Target", s(&details["target"]));
+        coverage(&mut out, &details["coverage"]);
         if v["action"] == "review" && details["runner"].is_object() {
             out.push_str("\nReview basis\n");
             row(
@@ -419,9 +451,16 @@ pub fn render(v: &Value, verbose: bool) -> String {
             }
             out.push_str("\nCoverage mapping\n");
             for mapping in a(&details["mapping"]) {
+                out.push('\n');
                 row(
                     &mut out,
-                    s(&mapping["id"]),
+                    "Case",
+                    &crate::target_runner::case_ids(mapping).join(", "),
+                );
+                row(&mut out, "Source", s(&mapping["intent_id"]));
+                row(
+                    &mut out,
+                    "Obligations",
                     &a(&mapping["covers"])
                         .iter()
                         .map(s)
@@ -497,7 +536,7 @@ pub fn render(v: &Value, verbose: bool) -> String {
             out.push_str(&format!("\nNext\n  {next}\n"));
         }
         // Choice/setup actions retain their meaningful action-specific view.
-        if !["review", "prepare", "run"].contains(&s(&v["action"])) {
+        if !["review", "prepare", "run", "tests"].contains(&s(&v["action"])) {
             return crate::authoring::render_detailed(v);
         }
     }

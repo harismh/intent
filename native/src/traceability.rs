@@ -144,9 +144,7 @@ pub fn mappings(
         .iter()
         .map(|n| (s(&n["id"]), n))
         .collect();
-    let protocol = target["runner"]["adapter"] == "intent_json";
     let mut grouped: BTreeMap<(String, String), BTreeSet<String>> = BTreeMap::new();
-    let mut case_subjects = BTreeMap::new();
     for m in &input.mappings {
         let subject = m.subject.as_str();
         check(
@@ -170,25 +168,57 @@ pub fn mappings(
             cases.iter().any(|c| c == m.case.as_str()),
             "Reconciliation names an undeclared native case",
         )?;
-        if protocol {
-            if let Some(old) = case_subjects.insert(m.case.as_str(), subject) {
-                check(
-                    old == subject,
-                    "Protocol case identity cannot represent multiple subjects",
-                )?;
-            }
-        }
         grouped
             .entry((subject.into(), m.case.as_str().into()))
             .or_default()
             .insert(m.obligation.as_str().into());
     }
-    Ok(grouped.into_iter().map(|((subject, case), covers)| {
-        let mut value = json!({"id":if protocol {case.clone()} else {format!("author.check:{}", digest(&json!([subject,case])))},
-            "intent_id":subject,"against":nodes[subject.as_str()]["closure_hash"],"covers":covers});
-        if !protocol { value["cases"] = json!([case]); }
-        value
-    }).collect())
+    Ok(grouped
+        .into_iter()
+        .map(|((subject, case), covers)| {
+            json!({"id":format!("author.check:{}", digest(&json!([subject,case]))),
+            "intent_id":subject,"against":nodes[subject.as_str()]["closure_hash"],
+            "covers":covers,"cases":[case]})
+        })
+        .collect())
+}
+
+/// Report planner coverage separately from whole-declaration semantic review.
+/// Counts are obligation/target pairs, never native cases or individual prose claims.
+pub fn coverage_summary(rows: &[Value]) -> Value {
+    let group = |origin: &str| {
+        let selected: Vec<_> = rows
+            .iter()
+            .filter(|r| r["reference"]["origin"] == origin)
+            .collect();
+        json!({"total":selected.len(),
+            "mapped":selected.iter().filter(|r|r["mapping"]=="proposed").count(),
+            "reviewed":selected.iter().filter(|r|r["review"]=="approved").count(),
+            "passing":selected.iter().filter(|r|r["passing"]==true).count()})
+    };
+    json!({"units":"obligation-target-pairs", "machine":group("allium-plan"),
+        "declaration_review":group("declaration-review"),
+        "prose_granularity":"whole-declaration",
+        "individual_prose_coverage":"not-established",
+        "limitations":["Planner coverage counts only obligations emitted by Allium.",
+            "Declaration review does not enumerate or independently establish each prose invariant.",
+            "Mapping, review and passing observations are separate claims; counts are not test executions."]})
+}
+
+pub fn coverage_inventory(graph: &Value, checks: &Value, scope: &Value) -> Result<Value> {
+    let refs = obligations(graph)?;
+    let rows: Vec<_> = a(&refs).iter().filter(|r|a(scope).contains(&r["subject"]))
+        .map(|r| json!({"reference":r,"mapping":if a(checks).iter().any(|m|
+            m["intent_id"]==r["subject"] && m["against"]==r["closure"] && a(&m["covers"]).contains(&r["obligation"])) {"proposed"} else {"missing"}})).collect();
+    let mut value = coverage_summary(&rows);
+    value["units"] = json!("obligations-for-selected-target");
+    value["claim"] = json!("proposed");
+    // A mapping proposal has no independent review or run evidence.
+    for field in ["machine", "declaration_review"] {
+        value[field].as_object_mut().unwrap().remove("reviewed");
+        value[field].as_object_mut().unwrap().remove("passing");
+    }
+    Ok(value)
 }
 
 /// One read projection for status and the explorer. Independent dimensions stay independent:
@@ -238,7 +268,8 @@ pub fn assess(graph: &Value, targets: &Value, details: &Value) -> Result<Value> 
                 "adoption":"see-accepted-basis"}));
         }
     }
-    let mut result = json!({"schema":"intent-support-assessment/1","rows":rows,"accepted":details["accepted"],"snapshot":details["snapshot"],"relationships":details["relationships"],"publication":details["publication"],
+    let coverage = coverage_summary(&rows);
+    let mut result = json!({"schema":"intent-support-assessment/1","coverage":coverage,"rows":rows,"accepted":details["accepted"],"snapshot":details["snapshot"],"relationships":details["relationships"],"publication":details["publication"],
         "limitations":["Declaration review is not a machine enumeration of prose obligations.","Passing mapped cases do not prove semantic adequacy."]});
     result["fingerprint"] = json!(digest(&result));
     Ok(result)

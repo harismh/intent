@@ -52,8 +52,12 @@ mapping, the host generates this sidecar and passes `--reconciliation FILE`:
 The example uses placeholders; the host copies IDs and hashes from requirements.
 The declared `--case` identities bound admissible mappings. Targets, subjects,
 obligations and revisions are validated before writing. Multiple links express
-many-to-many support. The existing intent JSON runner has one subject per check
-identity; ordinary native cases may participate in multiple subject mappings.
+many-to-many support for every mapped adapter. A native case can support multiple
+subjects and obligations. Generated mapping IDs identify subject/case links;
+`cases` retain the real native identities. The intent JSON request dispatches each
+real case once with its mapping context; observations count native executions,
+while evidence records retain each mapping independently. Changing a subject or
+its mapping invalidates that support without inventing another test case.
 The source label is attribution, not authentication that a phase ran. Retain
 native phase output separately through the existing `core phase` interface.
 Aggregate counts never generate the missing semantic links.
@@ -91,7 +95,12 @@ judgments; this change does not create a second review authority.
 
 Status and explorer consume `intent-support-assessment/1`: exact graph, target
 and store pins; obligation links; review state; observed outcome/currentness;
-and relationships. Accepted history is reported separately by status and the
+and relationships. Its `coverage` summary separates Allium planner obligations
+from whole-declaration semantic review, with distinct mapped, reviewed and passing
+counts. These count obligation/target pairs, not native executions. Prose annotations
+are not enumerated as individually covered invariants: `individual_prose_coverage`
+remains `not-established`, including when every planner obligation is mapped.
+Accepted history is reported separately by status and the
 explorer; the assessment points to that accepted basis. Proposed, reviewed, passing and adopted are
 separate dimensions. Acceptance checks this support view before the existing
 Git, governance and loop-receipt gates. Graph exports also carry obligation and

@@ -10,6 +10,14 @@ interpret Allium or calculate expected business outcomes.
 The harness sends one `intent-test-request/1` JSON object on stdin. Preserve its
 `request_id`; dispatch the exact IDs in `checks[].id` to real native cases. Other
 check metadata and `definitions` provide context, not executable expectations.
+Generated target mappings have their own IDs and explicit `cases` arrays.
+Multiple mappings can name the same real case, including different Allium subjects.
+The transport request deduplicates native IDs; each `checks` entry supplies its
+`mappings` as context. Dispatch `checks[].id` once and report that native ID once.
+The harness applies the observed outcome to the reviewed links afterward. Legacy
+single-subject checks remain readable. Mapping-record totals in verification
+reports are distinct from native execution totals in retained observations.
+
 Return exactly one JSON object on stdout:
 
 ```json

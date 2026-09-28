@@ -310,9 +310,9 @@ fn review_exposes_real_source_assertions_helper_and_runner_before_independent_ve
     choose(&f, EACH);
     let proposed = prepare(&f, EACH);
     assert_eq!(proposed["details"]["coverage"]["claim"], "proposed");
-    assert_eq!(proposed["details"]["coverage"]["machine_obligations"], 0);
+    assert_eq!(proposed["details"]["coverage"]["machine"]["total"], 0);
     assert!(
-        proposed["details"]["coverage"]["prose_obligations"]
+        proposed["details"]["coverage"]["declaration_review"]["total"]
             .as_u64()
             .unwrap()
             > 0

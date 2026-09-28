@@ -1373,9 +1373,7 @@ fn tests(root: &Path, args: &Args) -> Result<(i32, Value)> {
         "Native case identities must be nonempty and unique",
         "invalid_authoring",
     )?;
-    let requirements = verification::requirements(&graph)?;
     let scope: BTreeSet<_> = a(&refinement["closure"]).iter().map(s).collect();
-    let protocol = target["runner"]["adapter"] == "intent_json";
     let raw_covers = args.many("covers");
     require(
         args.get("reconciliation").is_none() || raw_covers.is_empty(),
@@ -1412,9 +1410,6 @@ fn tests(root: &Path, args: &Args) -> Result<(i32, Value)> {
     for mapping in &mappings {
         let id = s(&mapping["intent_id"]);
         bindings.insert(id.to_owned(), json!(tests.join(", ")));
-        if protocol {
-            require(!a(&target["checks"]).iter().any(|m|m["id"]==mapping["id"] && m["intent_id"]!=id), "Actual protocol case already belongs to another candidate; preserve its mapping and choose distinct case IDs", "invalid_authoring")?;
-        }
     }
     let mapped_scope: BTreeSet<_> = bindings.keys().cloned().collect();
     let manifest_name = s(&ws["manifest"]);
@@ -1458,13 +1453,18 @@ fn tests(root: &Path, args: &Args) -> Result<(i32, Value)> {
         });
     }
     let uncovered = uncovered_mappings(&graph, &declaration["checks"], &refinement["closure"])?;
+    let mut coverage_summary = crate::traceability::coverage_inventory(
+        &graph,
+        &declaration["checks"],
+        &refinement["closure"],
+    )?;
+    coverage_summary["uncovered"] = json!(uncovered);
     begin_mapping(root, args)?;
     save(root, &manifest_name, &manifest)?;
     let key = plan_key(s(&candidate["id"]), tid);
     let reconciliation = format!(".intent/authoring/reconciliation/{key}.md");
     let source = source(root, &candidate)?;
-    let prose = a(&candidate["semantic_body"]["allium_ast"]["annotations"]).len();
-    let text=format!("# Proposed actual test mapping\n\nSource: {}\n\nAuthor: {} ({})\n\n{}\n\nActual cases:\n{}\n\nCandidate contract is reviewed as one unit. Machine planner obligations and prose obligations are distinct; neither counts nor preparation are approval.\n\n{}\n",s(&source["selector"]),s(&actor["id"]),s(&actor["kind"]),reason,cases.iter().map(|c|format!("- {c}")).collect::<Vec<_>>().join("\n"),s(&source["text"]));
+    let text=format!("# Proposed actual test mapping\n\nSource: {}\n\nAuthor: {} ({})\n\n{}\n\nActual cases:\n{}\n\nCandidate contract is reviewed as one unit. Planner obligations and whole-declaration reviews are distinct; individual prose invariant coverage is not established. Neither counts nor preparation are approval.\n\n{}\n",s(&source["selector"]),s(&actor["id"]),s(&actor["kind"]),reason,cases.iter().map(|c|format!("- {c}")).collect::<Vec<_>>().join("\n"),s(&source["text"]));
     atomic(
         &workspace::relative(root, &reconciliation, false)?,
         text.as_bytes(),
@@ -1495,19 +1495,6 @@ fn tests(root: &Path, args: &Args) -> Result<(i32, Value)> {
     support["plans"][&key] = json!({"candidate":candidate["id"],"goal":refinement["goal"],"focus":refinement["id"],"target":tid,"baseline":baseline["id"],"author":actor,"tests":tests,"helpers":helpers,"cases":cases,"reconciliation":reconciliation,"source":source,"mappings":mappings,"propagation_reconciliation":reconciliation_input,"uncovered":uncovered});
     save(root, SUPPORT, &support)?;
     fs::remove_file(workspace::relative(root, PENDING_MAPPING, true)?)?;
-    let machine = requirements
-        .as_object()
-        .unwrap()
-        .iter()
-        .filter(|(id, _)| scope.contains(id.as_str()))
-        .flat_map(|(_, r)| a(r))
-        .filter(|r| r["kind"] == "allium-plan")
-        .count();
-    let prose = if prose > 0 {
-        prose
-    } else {
-        count_prose(&candidate["semantic_body"])
-    };
     Ok((
         0,
         result(
@@ -1517,7 +1504,7 @@ fn tests(root: &Path, args: &Args) -> Result<(i32, Value)> {
             Some(
                 "Inspect the actual tests with intent review, then record an independent verdict.",
             ),
-            json!({"candidate":source,"target":tid,"review_state":"pending","tests":tests,"cases":cases,"coverage":{"machine_obligations":machine,"prose_obligations":prose,"uncovered":uncovered,"claim":"proposed"}}),
+            json!({"candidate":source,"target":tid,"review_state":"pending","tests":tests,"cases":cases,"coverage":coverage_summary}),
         ),
     ))
 }
@@ -1638,21 +1625,6 @@ fn link(root: &Path, args: &Args) -> Result<(i32, Value)> {
         ),
     ))
 }
-fn count_prose(value: &Value) -> usize {
-    match value {
-        Value::Object(m) => m
-            .iter()
-            .map(|(k, v)| {
-                usize::from(
-                    k == "Annotation"
-                        && matches!(v["kind"].as_str(), Some("Invariant" | "Guarantee")),
-                ) + count_prose(v)
-            })
-            .sum(),
-        Value::Array(a) => a.iter().map(count_prose).sum(),
-        _ => 0,
-    }
-}
 fn canonical_plan(root: &Path, graph: &Value, targets: &Value, plan: &Value) -> Result<Value> {
     if plan["baseline"].is_null() {
         return Ok(plan.clone());
@@ -1670,14 +1642,10 @@ fn canonical_plan(root: &Path, graph: &Value, targets: &Value, plan: &Value) -> 
         "invalid_authoring",
     )?;
     let mappings = &retained["targets"][tid]["checks"];
-    let cases: BTreeSet<_> = if retained["targets"][tid]["runner"]["adapter"] == "intent_json" {
-        a(mappings).iter().map(|m| s(&m["id"])).collect()
-    } else {
-        a(mappings)
-            .iter()
-            .flat_map(|m| a(&m["cases"]).iter().map(s))
-            .collect()
-    };
+    let cases: BTreeSet<_> = a(mappings)
+        .iter()
+        .flat_map(|m| crate::target_runner::case_ids(m))
+        .collect();
     Ok(
         json!({"candidate":candidate["id"],"goal":refinement["goal"],"focus":refinement["id"],"target":tid,"baseline":plan["baseline"],"author":retained["test_author"],"tests":retained["test_files"],"helpers":retained["helper_files"],"cases":cases,"reconciliation":retained["reconciliation"],"source":plan["source"],"mappings":mappings,"propagation_reconciliation":plan["propagation_reconciliation"]}),
     )
@@ -1802,7 +1770,12 @@ fn review_action(root: &Path, args: &Args) -> Result<(i32, Value)> {
     let state = review_state(root, &graph, &targets, &plan)?;
     let refinement = group_for(&graph, s(&candidate["id"]))?;
     let uncovered = uncovered_mappings(&graph, &target["checks"], &refinement["closure"])?;
-    let mut details = json!({"candidate":source(root,&candidate)?,"target":tid,"review_state":state,"author":plan["author"],"reviewer":actor,"sources":inspect_files(root,&json!([candidate["source"]["file"]]))?,"tests":inspect_files(root,&plan["tests"] )?,"helpers":inspect_files(root,&plan["helpers"] )?,"cases":plan["cases"],"runner":{"argv":target["command"],"cwd":target["cwd"],"adapter":target["runner"]["adapter"],"timeout_ms":target["runner"]["timeout_ms"]},"mapping":plan["mappings"],"assumptions":["Prose interpretation and grouping require this independent review; finite cases are not a general proof."],"uncovered":uncovered,"baseline":plan["baseline"]});
+    let mut reviewed_sources = BTreeSet::from([s(&candidate["source"]["file"]).to_owned()]);
+    for mapping in a(&plan["mappings"]) {
+        reviewed_sources
+            .insert(s(&node(&graph, s(&mapping["intent_id"]))?["source"]["file"]).to_owned());
+    }
+    let mut details = json!({"coverage":crate::traceability::coverage_inventory(&graph,&target["checks"],&refinement["closure"])?,"candidate":source(root,&candidate)?,"target":tid,"review_state":state,"author":plan["author"],"reviewer":actor,"sources":inspect_files(root,&json!(reviewed_sources))?,"tests":inspect_files(root,&plan["tests"] )?,"helpers":inspect_files(root,&plan["helpers"] )?,"cases":plan["cases"],"runner":{"argv":target["command"],"cwd":target["cwd"],"adapter":target["runner"]["adapter"],"timeout_ms":target["runner"]["timeout_ms"]},"mapping":plan["mappings"],"assumptions":["Prose interpretation and grouping require this independent review; finite cases are not a general proof."],"uncovered":uncovered,"baseline":plan["baseline"]});
     details["scope_context"] = review::scope_context(root, &graph, &json!([refinement["id"]]))?;
     if let Some(links) = target.get("artifact_links") {
         let mapped: BTreeSet<_> = a(&plan["mappings"])

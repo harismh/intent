@@ -214,4 +214,19 @@ contract EverydayAuthoring {
         -- exits with the signal-specific status after cleanup. Unknown cessation
         -- remains an execution fence. Interruption never authorizes signalling a
         -- historical PID or treats partial execution as passing evidence.
+    @invariant SharedNativeCaseIdentity
+        -- One actual native case can support multiple explicitly reconciled
+        -- subject/obligation pairs. Each mapping retains its own source revision
+        -- and independent review basis. Dispatch and count the real case once per
+        -- target run, then apply its result to those links without cloning evidence.
+        -- Duplicate native responses, missing cases and stale links still reject.
+        -- Review displays every mapped source file, including typed result sources.
+
+    @invariant BoundedCoverageClaims
+        -- Coverage reports separate upstream planner obligations from whole-
+        -- declaration semantic review. Mapped, reviewed and passing counts remain
+        -- distinct and name their units. Complete planner mapping does not establish
+        -- that individual prose invariants were enumerated or independently covered.
+        -- Only upstream obligation identities justify finer machine coverage; the
+        -- harness never invents a semantic planner or infers claims from case names.
 }

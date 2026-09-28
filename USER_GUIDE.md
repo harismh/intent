@@ -66,6 +66,11 @@ then inspect and review again. The harness never refreshes a decision silently.
 Runs print progress to stderr; `--quiet` suppresses progress. Ctrl-C stops the
 owned target and retains its interrupted observation before exiting.
 
+Coverage distinguishes planner obligations from whole-declaration prose review.
+A fully mapped planner result does not establish coverage of each prose invariant.
+One actual native test can support several subjects without running or counting
+that test more than once; retain explicit links through the propagation handoff.
+
 ## Work in Allium
 
 Write intended behavior in Allium from a new goal or existing code. Check which

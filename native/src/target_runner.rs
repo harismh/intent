@@ -19,13 +19,48 @@ pub(crate) struct Execution {
 fn body(bytes: &[u8]) -> Value {
     json!({"sha256":sha256(bytes),"byte_length":bytes.len(),"encoding":"base64","data":STANDARD.encode(bytes)})
 }
+/// Legacy protocol mappings use their id; explicit mappings name native cases.
+pub(crate) fn case_ids(mapping: &Value) -> Vec<&str> {
+    if mapping.get("cases").is_some() {
+        a(&mapping["cases"]).iter().map(s).collect()
+    } else {
+        vec![s(&mapping["id"])]
+    }
+}
+
+fn protocol_request(target: &Value, request: &Value) -> Value {
+    if !a(&target["checks"])
+        .iter()
+        .any(|m| m.get("cases").is_some())
+    {
+        return request.clone();
+    }
+    let mut cases: BTreeMap<&str, Vec<&Value>> = BTreeMap::new();
+    for mapping in a(&target["checks"]) {
+        for id in case_ids(mapping) {
+            cases.entry(id).or_default().push(mapping);
+        }
+    }
+    let mut wire = request.clone();
+    wire["checks"] = json!(cases
+        .into_iter()
+        .map(|(id, mappings)| json!({"id":id,"mappings":mappings}))
+        .collect::<Vec<_>>());
+    wire
+}
+
 pub(crate) fn execute(target: &Value, request: &Value) -> Result<Execution> {
     let adapter: Adapter = serde_json::from_value(target["runner"]["adapter"].clone())?;
     let argv: Vec<_> = a(&target["command"])
         .iter()
         .map(|v| s(v).to_owned())
         .collect();
-    let input = canonical(request);
+    let wire = if adapter == Adapter::IntentJson {
+        protocol_request(target, request)
+    } else {
+        request.clone()
+    };
+    let input = canonical(&wire);
     let capture = core::capture_command(
         &argv,
         Path::new(s(&target["cwd"])),
@@ -50,11 +85,46 @@ pub(crate) fn execute(target: &Value, request: &Value) -> Result<Execution> {
             "invalid_verification",
         )?;
         if adapter == Adapter::IntentJson {
-            let stdout = std::str::from_utf8(&capture.stdout)
-                .map_err(|e| IntentError::new("invalid_verification", e.to_string()))?;
-            std::str::from_utf8(&capture.stderr)
-                .map_err(|e| IntentError::new("invalid_verification", e.to_string()))?;
-            return parse_json(stdout);
+            let response = parse_json(
+                std::str::from_utf8(&capture.stdout)
+                    .map_err(|e| IntentError::new("invalid_verification", e.to_string()))?,
+            )?;
+            require(
+                exact_keys(&response, &["schema", "request_id", "results"])
+                    && response["schema"] == "intent-test-results/1"
+                    && response["request_id"] == wire["request_id"]
+                    && response["results"].is_array(),
+                "Runner response does not match the current request",
+                "invalid_verification",
+            )?;
+            let mut observed = BTreeMap::new();
+            for result in a(&response["results"]) {
+                require(
+                    exact_keys(result, &["check_id", "outcome", "details"])
+                        && text(&result["check_id"])
+                        && result["details"].is_string()
+                        && ["passed", "failed", "skipped"].contains(&s(&result["outcome"]))
+                        && observed.insert(s(&result["check_id"]), result).is_none(),
+                    "Duplicate or invalid runner result",
+                    "invalid_verification",
+                )?;
+            }
+            let expected: BTreeSet<_> = a(&wire["checks"]).iter().map(|c| s(&c["id"])).collect();
+            require(
+                observed.keys().copied().collect::<BTreeSet<_>>() == expected,
+                "Runner omitted or added declared tests",
+                "invalid_verification",
+            )?;
+            let results: Vec<_> = a(&target["checks"]).iter().map(|m| {
+                let cases = case_ids(m);
+                let outcome = if cases.iter().any(|id|observed[id]["outcome"]=="failed") { "failed" }
+                    else if cases.iter().any(|id|observed[id]["outcome"]=="skipped") { "skipped" } else { "passed" };
+                json!({"check_id":m["id"],"outcome":outcome,
+                    "details":cases.iter().map(|id|format!("{id}: {}",s(&observed[id]["details"]))).collect::<Vec<_>>().join("; ")})
+            }).collect();
+            return Ok(
+                json!({"schema":"intent-test-results/1","request_id":request["request_id"],"results":results}),
+            );
         }
         require(
             matches!(
