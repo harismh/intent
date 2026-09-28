@@ -189,3 +189,7 @@ discovery**, **Evidence and governance**, **Allium and context**, **Agent loop**
 for every command, billing inspection, host checkpoints, Git gates, recovery and
 contributor checks. The [documentation map](docs/README.md) links the detailed
 interface specs and retained reports.
+
+When authored sources have unresolved diagnostics, `intent status` shows the
+upstream code, source location and repair guidance. When valid behavior exists
+but none is selected, it lists source selectors and directs you to `intent select`.

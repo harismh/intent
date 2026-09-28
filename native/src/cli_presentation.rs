@@ -400,6 +400,22 @@ pub fn render(v: &Value, verbose: bool) -> String {
             );
         }
         if a(&details["workflow"]["entries"]).is_empty() {
+            for diagnostic in a(&details["workflow"]["source_diagnostics"]) {
+                row(
+                    &mut out,
+                    "Blocked",
+                    &format!(
+                        "{}:{} [{}] {}",
+                        s(&diagnostic["source"]["file"]),
+                        diagnostic["source"]["line"],
+                        s(&diagnostic["code"]),
+                        s(&diagnostic["message"])
+                    ),
+                );
+            }
+            for source in a(&details["workflow"]["available_sources"]) {
+                row(&mut out, "Source", s(&source["selector"]));
+            }
             row(
                 &mut out,
                 "Next",

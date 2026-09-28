@@ -529,3 +529,25 @@ fn reviewed_implementation_can_proceed_while_adoption_waits_for_observation() {
         .iter()
         .any(|item| item == "No test observation is recorded."));
 }
+
+#[test]
+fn authored_diagnostics_and_unselected_behaviors_are_not_reported_as_missing_behavior() {
+    let f = Fixture::new("authored-source-guidance");
+    let spec = "-- allium: 3\nvalue Unused {\n  amount: Integer\n}\nvalue Result {\n  amount: Integer\n}\ncontract Calculate {\n  calculate: (input: Integer) -> Result\n  @invariant Exact\n    -- Return the exact result.\n}\n";
+    f.write("specs/guidance.allium", spec);
+    f.success("setup", &["--spec", "specs/guidance.allium", "--namespace", "guidance"]);
+    let result = f.success("status", &[]);
+    assert_eq!(result["state"], "blocked");
+    assert_eq!(result["details"]["workflow"]["activity"], "source_blocked");
+    assert!(result["details"]["workflow"]["source_diagnostics"].as_array().unwrap().iter().any(|d|
+        d["code"] == "allium.definition.unused" && d["source"]["file"] == "specs/guidance.allium" && d["source"]["line"] == 2));
+    let human = f.author("status", &[], false);
+    let human = String::from_utf8(human.stdout).unwrap();
+    assert!(human.contains("specs/guidance.allium:2 [allium.definition.unused]"), "{human}");
+    assert!(!human.contains("author a selectable behavior"));
+    f.write("specs/guidance.allium", &spec.replace("calculate: (input: Integer)", "calculate: (input: Unused)"));
+    let ready = f.success("status", &[]);
+    assert_eq!(ready["state"], "needs-choice");
+    assert!(ready["details"]["workflow"]["available_sources"].as_array().unwrap().iter().any(|s| s["selector"] == "specs/guidance.allium#Contract:Calculate"));
+    assert!(ready["next_action"].as_str().unwrap().contains("intent select"));
+}

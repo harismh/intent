@@ -229,4 +229,12 @@ contract EverydayAuthoring {
         -- that individual prose invariants were enumerated or independently covered.
         -- Only upstream obligation identities justify finer machine coverage; the
         -- harness never invents a semantic planner or infers claims from case names.
+    @invariant AuthoredSourceGuidance
+        -- Before a choice exists, status distinguishes missing authored behavior
+        -- from authored sources with unresolved diagnostics. The latter reports
+        -- original diagnostic codes, messages and source locations for repair.
+        -- Valid unselected behavior is listed by source selector and directs the
+        -- user to select it; status does not invent a choice or ask for duplicate
+        -- authoring. The status query itself remains successful when work is blocked.
+
 }

@@ -335,7 +335,7 @@ Each entry is derived per candidate and configured target (or `target: null` if
 none is configured) from current choices, review/test evidence, workflow records
 and Git acceptance state. Entry activity is `alternative`, `needs_target`,
 `evidence_ready`, `awaiting_observation` or `in_progress`; top-level activity is
-`not_configured`, `no_candidates`, `needs_choice`, `evidence_ready`,
+`not_configured`, `no_candidates`, `source_blocked`, `needs_choice`, `evidence_ready`,
 `awaiting_observation`, `needs_target` or `in_progress`. `evidence_ready` requires a selected
 candidate, configured target, approved current review, current passing test
 observation and no stale applicable phase evidence. `awaiting_observation` means
@@ -474,3 +474,10 @@ Scoped handoffs include `scope_context`, discovered exclusions, and
 `projection`, using actual goal/run/subject/target values and pinned result schemas.
 The host supplies actual results and retained evidence. These templates grant no
 execution or adoption claim. See [the host contract](../../WORKFLOW_SPEC.md).
+
+Before a choice exists, `workflow.available_sources` lists authored selectors.
+Valid unselected behavior yields `needs-choice` and selection guidance. Unresolved
+source diagnostics yield `blocked` / `source_blocked`; `workflow.source_diagnostics`
+preserves their codes, messages and source locations, also shown in human output.
+An empty scaffold still asks for its first behavior. None of these read projections
+selects a candidate or changes a review decision.

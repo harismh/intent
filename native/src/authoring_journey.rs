@@ -483,7 +483,37 @@ pub(crate) fn augment(
         }
     }
     let raw_observations: Vec<_> = raw_latest.into_values().map(|(_, value)| value).collect();
-    let activity = if entries.is_empty() {
+    let available_sources: Vec<_> = arr(&graph["nodes"]).iter()
+        .filter(|n| text(&n["source"]["file"]).ends_with(".allium")
+            && ["contract", "rule", "surface", "invariant", "entity", "value-type", "enum"].contains(&text(&n["kind"])))
+        .map(|n| json!({"id":n["id"],"name":n["name"],"selector":format!("{}#{}",text(&n["source"]["file"]),text(&n["source"]["selector"]))})).collect();
+    let source_diagnostics: Vec<_> =
+        if entries.is_empty() && candidate_filter.is_none() && target_filter.is_none() {
+            arr(&graph["diagnostics"])
+                .iter()
+                .filter(|d| d["severity"] != "info")
+                .cloned()
+                .collect()
+        } else {
+            Vec::new()
+        };
+    for diagnostic in &source_diagnostics {
+        push_unique(
+            &mut top_blockers,
+            format!(
+                "{}:{} [{}] {}",
+                text(&diagnostic["source"]["file"]),
+                diagnostic["source"]["line"],
+                text(&diagnostic["code"]),
+                text(&diagnostic["message"])
+            ),
+        );
+    }
+    let activity = if entries.is_empty() && !source_diagnostics.is_empty() {
+        "source_blocked"
+    } else if entries.is_empty() && !available_sources.is_empty() {
+        "needs_choice"
+    } else if entries.is_empty() {
         "no_candidates"
     } else if selected_entries.is_empty() {
         "needs_choice"
@@ -505,7 +535,11 @@ pub(crate) fn augment(
     } else {
         "in_progress"
     };
-    let no_candidate_action = if root.join("specs/main.allium").is_file() {
+    let no_candidate_action = if !source_diagnostics.is_empty() {
+        "Resolve the reported Allium diagnostics at their source locations, then inspect intent status again."
+    } else if !available_sources.is_empty() {
+        "Select an authored behavior with intent select --source FILE#SELECTOR --by NAME --kind human|agent --reason TEXT."
+    } else if root.join("specs/main.allium").is_file() {
         "Author a concrete behavior in specs/main.allium, then inspect intent status again."
     } else {
         "Author a concrete Allium behavior, then inspect intent status again."
@@ -530,11 +564,13 @@ pub(crate) fn augment(
     };
     author_status["details"]["workflow"] = json!({
         "activity":activity,"entries":entries,"evidence":top_evidence,"blockers":top_blockers,"next_action":next_action,
-        "next_command":next_command,"raw_observations":raw_observations
+        "next_command":next_command,"raw_observations":raw_observations,"available_sources":available_sources,"source_diagnostics":source_diagnostics
     });
     author_status["details"]["next_command"] = json!(next_command);
     if author_status["state"] == "ready" {
         let (state, summary) = match activity {
+            "source_blocked" => ("blocked", "Authored Allium sources have unresolved diagnostics; inspect the reported locations."),
+            "needs_choice" => ("needs-choice", "Authored Allium behavior is available; select a behavior to work on."),
             "no_candidates" => (
                 "needs-behavior",
                 "Allium sources are configured; author a selectable behavior to work on.",
@@ -554,6 +590,10 @@ pub(crate) fn augment(
         };
         author_status["state"] = json!(state);
         author_status["summary"] = json!(summary);
+    }
+    if entries.is_empty() {
+        author_status["next_action"] = json!(next_action);
+        author_status["details"]["next_actions"] = json!([next_action]);
     }
     if entries.iter().any(|entry| {
         entry["selected"] == true
