@@ -39,25 +39,11 @@ fn help_points_to_one_everyday_surface_and_a_grouped_advanced_interface() {
     let routine = invoke(&fixture, &["setup", "--help"]);
     assert!(routine.status.success());
     let routine = String::from_utf8(routine.stdout).unwrap();
-    assert!(routine.contains("Usage: intent ACTION [options]"));
-    for action in [
-        "setup",
-        "alternatives",
-        "choose",
-        "tests",
-        "review",
-        "prepare",
-        "run",
-        "status",
-        "accept",
-    ] {
-        assert!(
-            routine
-                .lines()
-                .any(|line| line.trim_start().starts_with(&format!("{action} "))),
-            "missing {action}"
-        );
-    }
+    assert!(routine.contains("Usage: intent setup [options]"));
+    assert!(routine.contains("--adapter VALUE"));
+    assert!(!routine.contains("--verdict"));
+    let review = invoke(&fixture, &["help", "review"]);
+    assert!(String::from_utf8_lossy(&review.stdout).contains("--verdict VALUE"));
     assert!(routine.contains("--root DIR"));
     assert!(routine.contains("nearest configured ancestor"));
     assert!(!routine
@@ -99,13 +85,20 @@ fn help_points_to_one_everyday_surface_and_a_grouped_advanced_interface() {
         "Local work",
     ] {
         assert!(docs.contains(group), "documentation map is missing {group}");
-        let row = guide.lines().find(|line| line.starts_with(&format!("| {group} |")))
+        let row = guide
+            .lines()
+            .find(|line| line.starts_with(&format!("| {group} |")))
             .unwrap_or_else(|| panic!("user guide is missing {group}"));
         let commands = advanced.split(&format!("{group}:\n")).nth(1).unwrap();
-        for command in commands.lines().take_while(|line| line.starts_with("  "))
-            .flat_map(|line| line.trim().split(", ")) {
-            assert!(row.contains(&format!("`{command}`")),
-                "user guide is missing {command} in {group}");
+        for command in commands
+            .lines()
+            .take_while(|line| line.starts_with("  "))
+            .flat_map(|line| line.trim().split(", "))
+        {
+            assert!(
+                row.contains(&format!("`{command}`")),
+                "user guide is missing {command} in {group}"
+            );
         }
     }
     for view in [&top, &routine, &advanced] {
@@ -144,11 +137,61 @@ fn advanced_namespace_owns_lower_level_commands() {
         &["advanced", "discover", "--root", root, "--unknown", "x"],
     );
     assert_eq!(advanced_error.status.code(), Some(2));
-    for args in [&["author", "status", "--root", root][..],
-                 &["author", "--help"][..],
-                 &["advanced", "author", "--help"][..],
-                 &["advanced", "author", "status", "--root", root][..]] {
+    for args in [
+        &["author", "status", "--root", root][..],
+        &["author", "--help"][..],
+        &["advanced", "author", "--help"][..],
+        &["advanced", "author", "status", "--root", root][..],
+    ] {
         let rejected = invoke(&fixture, args);
         assert_eq!(rejected.status.code(), Some(2));
     }
+}
+
+#[test]
+fn errors_are_human_by_default_and_structured_on_request() {
+    let f = Fixture::new("cli-errors");
+    let human = invoke(&f, &["stauts"]);
+    assert_eq!(human.status.code(), Some(2));
+    assert!(human.stdout.is_empty());
+    let text = String::from_utf8_lossy(&human.stderr);
+    assert!(text.starts_with("Error:"));
+    assert!(text.contains("Did you mean status?"));
+    assert!(text.contains("Help: intent --help"));
+    let machine = invoke(&f, &["status", "--bogus", "--json"]);
+    assert_eq!(machine.status.code(), Some(2));
+    assert!(machine.stdout.is_empty());
+    let v: serde_json::Value = serde_json::from_slice(&machine.stderr).unwrap();
+    assert_eq!(v["error"]["code"], "invalid_input");
+    let help = invoke(&f, &["advanced", "discover", "--help"]);
+    let text = String::from_utf8_lossy(&help.stdout);
+    assert!(text.contains("Usage: intent advanced discover"));
+    assert!(text.contains("--root"));
+    assert!(!text.contains("Local work:"));
+}
+
+#[test]
+fn generated_options_match_public_help() {
+    let f = Fixture::new("generated-help");
+    let docs = include_str!("../../docs/CLI_OPTIONS.md");
+    for action in [
+        "setup",
+        "select",
+        "alternatives",
+        "choose",
+        "tests",
+        "review",
+        "prepare",
+        "run",
+        "status",
+        "accept",
+    ] {
+        let help = invoke(&f, &[action, "--help"]);
+        assert!(help.status.success());
+        let text = String::from_utf8(help.stdout).unwrap();
+        assert!(docs.contains(&text), "generated docs drifted for {action}");
+    }
+    let explore = invoke(&f, &["help", "explore"]);
+    assert!(explore.status.success());
+    assert!(String::from_utf8_lossy(&explore.stdout).contains("Usage: intent explore"));
 }

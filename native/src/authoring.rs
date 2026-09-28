@@ -18,45 +18,6 @@ const CATALOG: &str = ".intent/authoring/catalog.json";
 const GOAL: &str = "author.goal:";
 const REFINEMENT: &str = "author.refinement:";
 const CHOICE: &str = "author.choice:";
-const AUTHOR_HELP: &str = r#"Allium-first authoring
-
-Usage: intent ACTION [options]
-
-Actions:
-  setup          Discover Allium sources and configure a workspace or target
-  select         Select one authored behavior for test review
-  alternatives   Relate candidate behaviors to an intent
-  choose         Record the selected interpretation
-  tests          Map real tests and expected cases to a candidate and target
-  review         Inspect tests and record an independent verdict
-  prepare        Prepare a pinned Allium handoff for an agent host
-  run            Execute a target and retain its observation
-  status         Show choices, evidence, currentness, and the next command
-  accept         Explicitly adopt a reviewed Git commit
-
-Common options:
-  --root DIR      Workspace root (nearest configured ancestor or current directory)
-  --json          Emit the result as JSON
-  --output FILE   Also write the JSON result to a file
-
-Examples:
-  intent setup
-  intent select --source SOURCE
-    --by NAME --kind KIND --reason REASON
-  intent status
-  intent prepare --goal GOAL \
-    --output handoff.json
-
-Test mapping options (intent tests):
-  --covers OBLIGATION=CASE ...  Explicit coverage for the selected declaration
-  --reconciliation FILE        Import exact propagation links across the scope
-Without these options, --case proposes only the declaration's behavior review.
-Planner and dependency obligations still need explicit mappings.
-
-Review actual tests before approving them. Choosing an interpretation and
-accepting a committed implementation are separate decisions.
-"#;
-
 #[derive(Default)]
 struct Args {
     action: String,
@@ -87,13 +48,11 @@ impl Args {
         Ok(json!({"id":self.required("by")?,"kind":kind}))
     }
 }
-fn parse(argv: &[String]) -> Result<Args> {
-    let action = argv
-        .first()
-        .ok_or_else(|| IntentError::new("invalid_input", "Choose an action"))?
-        .clone();
-    let mut allowed: BTreeSet<&str> = ["root", "json", "output"].into_iter().collect();
-    let extra: &[&str] = match action.as_str() {
+pub(crate) fn options(action: &str) -> Result<BTreeSet<&'static str>> {
+    let mut allowed: BTreeSet<&str> = ["root", "json", "output", "verbose", "quiet"]
+        .into_iter()
+        .collect();
+    let extra: &[&str] = match action {
         "setup" => &[
             "spec",
             "project",
@@ -147,6 +106,23 @@ fn parse(argv: &[String]) -> Result<Args> {
         }
     };
     allowed.extend(extra);
+    Ok(allowed)
+}
+
+pub(crate) fn repeated(action: &str, key: &str) -> bool {
+    [
+        "spec", "arg", "artifact", "test", "helper", "case", "covers",
+    ]
+    .contains(&key)
+        || (action == "prepare" && ["focus", "target"].contains(&key))
+        || (key == "candidate" && action == "alternatives")
+}
+fn parse(argv: &[String]) -> Result<Args> {
+    let action = argv
+        .first()
+        .ok_or_else(|| IntentError::new("invalid_input", "Choose an action"))?
+        .clone();
+    let allowed = options(&action)?;
     let mut args = Args {
         action,
         ..Args::default()
@@ -165,7 +141,7 @@ fn parse(argv: &[String]) -> Result<Args> {
             &format!("Unknown argument --{k}"),
             "invalid_input",
         )?;
-        let value = if ["json", "history", "remove"].contains(&k) {
+        let value = if ["json", "history", "remove", "verbose", "quiet"].contains(&k) {
             require(v.is_none(), "Flag takes no value", "invalid_input")?;
             "true".into()
         } else if let Some(v) = v {
@@ -179,12 +155,7 @@ fn parse(argv: &[String]) -> Result<Args> {
                     IntentError::new("invalid_input", format!("--{k} requires a value"))
                 })?
         };
-        let repeated = [
-            "spec", "arg", "artifact", "test", "helper", "case", "covers",
-        ]
-        .contains(&k)
-            || (args.action == "prepare" && ["focus", "target"].contains(&k))
-            || (k == "candidate" && args.action == "alternatives");
+        let repeated = repeated(&args.action, k);
         if repeated {
             args.values.entry(k.into()).or_default().push(value);
         } else {
@@ -324,7 +295,7 @@ fn mapping_request(args: &Args) -> Value {
     json!(args
         .values
         .iter()
-        .filter(|(key, _)| !["json", "output", "root"].contains(&key.as_str()))
+        .filter(|(key, _)| !["json", "output", "root", "verbose", "quiet"].contains(&key.as_str()))
         .collect::<BTreeMap<_, _>>())
 }
 fn begin_mapping(root: &Path, args: &Args) -> Result<()> {
@@ -1753,6 +1724,45 @@ fn review_state(root: &Path, graph: &Value, targets: &Value, plan: &Value) -> Re
 fn inspect_files(root: &Path, paths: &Value) -> Result<Vec<Value>> {
     a(paths).iter().map(|p|Ok(json!({"path":p,"content":fs::read_to_string(workspace::relative(root,s(p),true)?)?}))).collect()
 }
+fn stale_selection(
+    root: &Path,
+    graph: &Value,
+    candidate: &Value,
+    tid: &str,
+) -> Result<Option<Value>> {
+    let refinement = group_for(graph, s(&candidate["id"]))?;
+    let intent = s(&refinement["goal"]).strip_prefix(GOAL).unwrap_or("");
+    let Some(choice) = choose_record(root, intent)? else {
+        return Ok(None);
+    };
+    if current(&store(root)?, &choice) {
+        return Ok(None);
+    }
+    let source = source(root, candidate)?;
+    let quote = crate::cli_presentation::shell;
+    let selection = if intent == s(&candidate["id"]) {
+        format!(
+            "intent select --root {} --source {}",
+            quote(&root.to_string_lossy()),
+            quote(s(&source["selector"]))
+        )
+    } else {
+        format!(
+            "intent choose --root {} --intent {} --candidate {}",
+            quote(&root.to_string_lossy()),
+            quote(intent),
+            quote(s(&source["selector"]))
+        )
+    };
+    Ok(Some(
+        json!({"code":"selection_stale","source":candidate["source"],
+        "message":format!("Selection is stale for {}. Refresh the decision before mapping or reviewing tests.", s(&source["selector"])),
+        "repair_commands":[format!("{selection} --by CONTRIBUTOR --kind KIND --reason REASON"),
+            format!("intent tests --root {} --candidate {} --target {} --help", quote(&root.to_string_lossy()), quote(s(&source["selector"])), quote(tid)),
+            format!("intent review --root {} --candidate {} --target {} --by REVIEWER --kind KIND", quote(&root.to_string_lossy()), quote(s(&source["selector"])), quote(tid))],
+        "repair_guidance":"Use the actual contributor kind (human or agent), identity and rationale. Repeat the original tests mapping command after selection; --help lists its required mapping flags. No choice is refreshed automatically."}),
+    ))
+}
 fn review_action(root: &Path, args: &Args) -> Result<(i32, Value)> {
     let actor = args.actor()?;
     let authority = store(root)?;
@@ -1760,6 +1770,15 @@ fn review_action(root: &Path, args: &Args) -> Result<(i32, Value)> {
     let candidate = resolve_source(root, &graph, args.required("candidate")?)?;
     let tid = args.required("target")?;
     let target = target(&targets, Some(tid))?;
+    if let Some(stale) = stale_selection(root, &graph, &candidate, tid)? {
+        return Ok(blocked(
+            "review",
+            s(&stale["message"]),
+            json!({
+            "candidate":source(root,&candidate)?,"target":tid,"repair_commands":stale["repair_commands"],
+            "repair_guidance":stale["repair_guidance"],"gate":{"diagnostics":[stale]}}),
+        ));
+    }
     let key = plan_key(s(&candidate["id"]), tid);
     let mut support = support(root)?;
     let pointer = support["plans"][&key].clone();
@@ -1889,6 +1908,9 @@ pub(crate) fn implementation_gate(
         true,
     )?;
     let mut extra = Vec::new();
+    if let Some(stale) = stale_selection(root, graph, node(graph, candidate)?, target)? {
+        extra.push(stale);
+    }
     let intent = s(&refinement["goal"]).strip_prefix(GOAL).unwrap_or("");
     if selected_ref(root, intent)?.as_deref() != refinement["id"].as_str() {
         extra.push(json!({"code":"choice_required", "message":"Select this candidate before implementation."}));
@@ -2009,6 +2031,7 @@ fn outcome(d: &core::ObservationData) -> &'static str {
         core::RunOutcome::Succeeded => "passed",
         core::RunOutcome::Failed => "failed",
         core::RunOutcome::TimedOut => "timed-out",
+        core::RunOutcome::Cancelled => "cancelled",
         _ => "error",
     }
 }
@@ -2613,7 +2636,7 @@ fn preflight(root: &Path, args: &Args) -> Result<()> {
     }
     Ok(())
 }
-fn render(v: &Value) -> String {
+pub(crate) fn render_detailed(v: &Value) -> String {
     let mut text = format!("{}\n", s(&v["summary"]));
     if v["action"] == "prepare" {
         if let Some(entrypoint) = v["details"]["entrypoint"].as_str() {
@@ -2829,7 +2852,9 @@ fn render(v: &Value) -> String {
 }
 pub fn execute(argv: &[String]) -> (i32, String, String) {
     if argv.is_empty() || argv.iter().any(|a| a == "--help" || a == "-h") {
-        return (0, AUTHOR_HELP.into(), String::new());
+        return crate::cli_presentation::help_result(
+            argv.first().map(String::as_str).unwrap_or("status"),
+        );
     }
     match parse(argv).and_then(|args| {
         let root = if let Some(explicit) = args.get("root") {
@@ -2905,12 +2930,12 @@ pub fn execute(argv: &[String]) -> (i32, String, String) {
             if args.get("json").is_some() {
                 pretty(&value)
             } else {
-                render(&value)
+                crate::cli_presentation::render(&value, args.get("verbose").is_some() || args.get("history").is_some())
             },
         ))
     }) {
         Ok((code, out)) => (code, out, String::new()),
-        Err(error) => (2, String::new(), pretty(&json!({"error":error.detail}))),
+        Err(error) => crate::cli_presentation::error(argv, &error),
     }
 }
 

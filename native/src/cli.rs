@@ -45,10 +45,15 @@ impl Arguments {
     }
 }
 
-fn parse(argv: &[String]) -> Result<Arguments> {
-    let command = argv
-        .first()
-        .ok_or_else(|| IntentError::new("invalid_input", "A command is required"))?;
+pub(crate) struct CommandOptions {
+    pub allowed: BTreeSet<&'static str>,
+    pub required: Vec<&'static str>,
+    pub repeated: BTreeSet<&'static str>,
+    pub flags: BTreeSet<&'static str>,
+    pub defaults: Vec<(&'static str, &'static str)>,
+}
+pub(crate) fn command_options(name: &str) -> Result<CommandOptions> {
+    let command = name.to_owned();
     let mut allowed: BTreeSet<&str> = ["output"].into_iter().collect();
     let mut required = Vec::new();
     let mut repeated = BTreeSet::new();
@@ -332,6 +337,25 @@ fn parse(argv: &[String]) -> Result<Arguments> {
             ))
         }
     }
+    Ok(CommandOptions {
+        allowed,
+        required,
+        repeated,
+        flags,
+        defaults,
+    })
+}
+fn parse(argv: &[String]) -> Result<Arguments> {
+    let command = argv
+        .first()
+        .ok_or_else(|| IntentError::new("invalid_input", "A command is required"))?;
+    let CommandOptions {
+        allowed,
+        required,
+        repeated,
+        flags,
+        defaults,
+    } = command_options(command)?;
     let mut args = Arguments {
         command: command.clone(),
         ..Arguments::default()
@@ -1492,12 +1516,33 @@ Local work:
 
 Use `intent --help` for routine work.
 "#;
+    if argv.first().is_some_and(|arg| arg == "help") {
+        if argv.get(1).is_some_and(|a| a == "explore") {
+            return (0, crate::explorer::HELP.to_owned(), String::new());
+        }
+        let mut args = argv[1..].to_vec();
+        args.push("--help".into());
+        return execute(&args);
+    }
     if argv.is_empty() {
         return (0, TOP_HELP.to_string(), String::new());
     }
     if argv.first().is_some_and(|arg| arg == "advanced") {
-        if argv.len() > 1 && matches!(argv[1].as_str(), "author" | "advanced" | "setup" | "select"
-            | "alternatives" | "choose" | "tests" | "review" | "prepare" | "accept") {
+        if argv.len() > 1
+            && matches!(
+                argv[1].as_str(),
+                "author"
+                    | "advanced"
+                    | "setup"
+                    | "select"
+                    | "alternatives"
+                    | "choose"
+                    | "tests"
+                    | "review"
+                    | "prepare"
+                    | "accept"
+            )
+        {
             let error = IntentError::new(
                 "invalid_input",
                 "Choose a lower-level command after advanced; use intent ACTION for routine authoring",
@@ -1508,28 +1553,42 @@ Use `intent --help` for routine work.
                 util::pretty(&json!({"error": error.detail})),
             );
         }
-        if argv.len() == 1
-            || argv[1..]
-                .iter()
-                .any(|arg| matches!(arg.as_str(), "--help" | "-h"))
-        {
+        if argv.len() == 1 || matches!(argv[1].as_str(), "--help" | "-h") {
             return (0, ADVANCED_HELP.to_string(), String::new());
+        }
+        if argv[2..]
+            .iter()
+            .any(|arg| matches!(arg.as_str(), "--help" | "-h"))
+        {
+            return crate::cli_presentation::advanced_help(&argv[1..]);
         }
         if argv[1] == "link" {
             return crate::authoring::execute(&argv[1..]);
         }
         return execute_lower(&argv[1..]);
     }
-    if argv.first().is_some_and(|arg| matches!(arg.as_str(),
-        "setup" | "select" | "alternatives" | "choose" | "tests" | "review"
-        | "prepare" | "run" | "status" | "accept")) {
+    if argv.first().is_some_and(|arg| {
+        matches!(
+            arg.as_str(),
+            "setup"
+                | "select"
+                | "alternatives"
+                | "choose"
+                | "tests"
+                | "review"
+                | "prepare"
+                | "run"
+                | "status"
+                | "accept"
+        )
+    }) {
         return crate::authoring::execute(argv);
     }
     if argv.len() == 1 && matches!(argv[0].as_str(), "--help" | "-h") {
         return (0, TOP_HELP.to_string(), String::new());
     }
     let error = IntentError::new("invalid_input", format!("Unknown command: {}", argv[0]));
-    (2, String::new(), util::pretty(&json!({"error": error.detail})))
+    crate::cli_presentation::error(argv, &error)
 }
 
 fn execute_lower(argv: &[String]) -> (i32, String, String) {

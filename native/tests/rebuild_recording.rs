@@ -205,3 +205,60 @@ fn exit_status_command_success_keeps_counts_unknown_and_spawn_failure_distinct()
     assert_eq!(failed["data"]["outcome"], "spawn_failed");
     assert!(failed["data"]["exit_code"].is_null());
 }
+
+#[test]
+fn interrupt_retains_cancelled_observation_and_stops_owned_process() {
+    use std::{
+        process::{Command, Stdio},
+        time::{Duration, Instant},
+    };
+    for signal in [libc::SIGINT, libc::SIGTERM] {
+        let f = initialized("interrupt");
+        let request = f.command_request("interrupt", "import time\nfrom pathlib import Path\nprint('before-interrupt', flush=True)\nPath('ready').write_text('ready')\ntime.sleep(30)\nPath('must-not-exist').write_text('late')\n");
+        let input = f.json("request.json", &request);
+        let invocation: &[&str] = if signal == libc::SIGINT {
+            &["advanced", "core", "run", "--store"]
+        } else {
+            &["advanced", "core", "--operation", "run", "--store"]
+        };
+        let mut child = Command::new(env!("CARGO_BIN_EXE_intent"))
+            .args(invocation)
+            .arg(&f.store)
+            .arg("--input")
+            .arg(input)
+            .env("INTENT_HOME", Fixture::home())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .unwrap();
+        let until = Instant::now() + Duration::from_secs(10);
+        while !f.root.join("ready").exists() && Instant::now() < until {
+            assert!(
+                child.try_wait().unwrap().is_none(),
+                "runner exited before ready"
+            );
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        assert!(f.root.join("ready").exists());
+        assert_eq!(unsafe { libc::kill(child.id() as i32, signal) }, 0);
+        let until = Instant::now() + Duration::from_secs(5);
+        while child.try_wait().unwrap().is_none() && Instant::now() < until {
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        if child.try_wait().unwrap().is_none() {
+            child.kill().unwrap();
+            panic!("interrupt did not finish");
+        }
+        let output = child.wait_with_output().unwrap();
+        assert_eq!(output.status.code(), Some(128 + signal));
+        let result: Value = serde_json::from_slice(&output.stdout).unwrap();
+        let data = &result["record"]["data"];
+        assert_eq!(data["outcome"], "cancelled");
+        assert_eq!(data["cessation"], "proven");
+        assert_eq!(body(&f, &data["stdout"]), b"before-interrupt\n");
+        assert!(!f.root.join("must-not-exist").exists());
+        let progress = String::from_utf8_lossy(&output.stderr);
+        assert!(progress.contains("Running native target"));
+        assert!(progress.contains("Stopping owned target"));
+    }
+}

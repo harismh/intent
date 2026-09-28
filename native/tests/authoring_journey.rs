@@ -184,8 +184,8 @@ fn elicitation_handoff_names_the_host_action_and_example_inputs() {
     ], false);
     assert!(human.status.success());
     let human = String::from_utf8_lossy(&human.stdout);
-    assert!(human.contains("Host action:"));
-    assert!(human.contains("Elicit: Give one concrete input and expected result"));
+    assert!(human.contains("Host action"));
+    assert!(human.contains("Give one concrete input and expected result"));
 }
 
 #[test]
@@ -233,8 +233,8 @@ fn status_exposes_each_retained_allium_phase_without_treating_it_as_adoption() {
     let human = f.author("status", &[], false);
     assert!(human.status.success());
     let human = String::from_utf8_lossy(&human.stdout);
-    assert!(human.contains("Allium propagate / phase-projection-trial"));
-    assert!(human.contains("Allium weed / phase-projection-trial"));
+    assert!(human.contains("propagate:"));
+    assert!(human.contains("weed:"));
     fs::write(f.root.join("propagate-result.json"), "{}\n").unwrap();
     let changed = status(&f);
     let phases = changed["details"]["workflow"]["entries"][0]["phases"].as_array().unwrap();
@@ -522,7 +522,7 @@ fn reviewed_implementation_can_proceed_while_adoption_waits_for_observation() {
     assert_eq!(selected["next_command"], expected_command);
     assert_eq!(status(&f)["details"]["next_command"], expected_command);
     let human = f.author("status", &[], false);
-    assert!(String::from_utf8_lossy(&human.stdout).contains(&format!("Command: {expected_command}")));
+    assert!(String::from_utf8_lossy(&human.stdout).contains(&expected_command));
     assert!(selected["blockers"]
         .as_array()
         .unwrap()

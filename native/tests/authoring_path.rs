@@ -245,12 +245,15 @@ fn open_alternatives_are_source_anchored_and_invalid_choice_cannot_change_histor
         !plain.trim_start().starts_with('{'),
         "ordinary view is human-readable"
     );
-    for meaning in ["RoundEachLine", "RoundAfterSum", "0.02", "0.01", "specs/"] {
+    for meaning in ["RoundEachLine", "RoundAfterSum", "specs/"] {
         assert!(
             plain.contains(meaning),
             "ordinary view missing policy meaning {meaning}: {plain}"
         );
     }
+    let verbose = f.author("status", &["--verbose"], false);
+    let details = String::from_utf8_lossy(&verbose.stdout);
+    assert!(details.contains("0.02") && details.contains("0.01"));
     let proposed = prepare(&f, EACH);
     assert_eq!(
         proposed["details"]["review_state"], "pending",
@@ -348,7 +351,10 @@ fn review_exposes_real_source_assertions_helper_and_runner_before_independent_ve
             .as_str()
             .expect("runner cwd must be a path string"),
     );
-    assert!(cwd.is_absolute(), "runner cwd must be an absolute directory");
+    assert!(
+        cwd.is_absolute(),
+        "runner cwd must be an absolute directory"
+    );
     assert_eq!(
         fs::canonicalize(cwd).expect("reviewed runner directory must exist"),
         fs::canonicalize(&f.root).unwrap(),
@@ -1002,4 +1008,48 @@ fn explicit_source_move_preserves_justified_identity_and_ambiguous_move_never_gu
         before,
         "ambiguous source must not publish guessed scope/identity"
     );
+}
+
+#[test]
+fn changed_selection_blocks_review_with_ordered_repair_guidance() {
+    let f = Fixture::new("stale-selection");
+    setup(&f);
+    relate(&f);
+    choose(&f, EACH);
+    prepare(&f, EACH);
+    let original = f.read("specs/round_each.allium");
+    f.write(
+        "specs/round_each.allium",
+        &original.replace("Return zero for no lines.", "Return zero for empty input."),
+    );
+    let output = f.author(
+        "review",
+        &[
+            "--candidate",
+            EACH,
+            "--target",
+            "python",
+            "--by",
+            "independent-reviewer",
+            "--kind",
+            "agent",
+        ],
+        true,
+    );
+    assert_eq!(output.status.code(), Some(1));
+    let value: Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(
+        value["details"]["gate"]["diagnostics"][0]["code"],
+        "selection_stale"
+    );
+    let repairs = value["details"]["repair_commands"].as_array().unwrap();
+    assert!(repairs
+        .iter()
+        .all(|r| r.as_str().unwrap().contains("--root")));
+    assert!(repairs[0].as_str().unwrap().starts_with("intent choose"));
+    assert!(repairs[1].as_str().unwrap().starts_with("intent tests"));
+    assert!(repairs[2].as_str().unwrap().starts_with("intent review"));
+    let status = f.author("status", &[], false);
+    assert!(status.status.success());
+    assert!(String::from_utf8_lossy(&status.stdout).contains("intent choose"));
 }

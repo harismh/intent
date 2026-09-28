@@ -44,6 +44,7 @@ pub(crate) fn execute(target: &Value, request: &Value) -> Result<Execution> {
         require(
             capture.spawn_error.is_none()
                 && !capture.timed_out
+                && !capture.cancelled
                 && capture.cessation == Cessation::Proven,
             "Runner did not complete with proven cessation",
             "invalid_verification",

@@ -195,4 +195,23 @@ contract EverydayAuthoring {
         -- itself failing. An attempted blocked mutation or failed execution returns
         -- an unsuccessful status. Unsafe output destinations are rejected before any
         -- source, authority or execution effect, as in the existing command boundary.
+
+    @invariant DiscoverableCommandOutput
+        -- Daily command help lists only its accepted options, required inputs,
+        -- repetition and examples. Generated option documentation shares those
+        -- definitions. Human errors explain the problem and a help path; typo
+        -- suggestions never execute. Explicit JSON keeps results on stdout and
+        -- errors on stderr. Progress stays on stderr and quiet suppresses it.
+        -- Compact output groups outcome, source, target, evidence, blockers and
+        -- next action. Verbose output preserves full provenance and dependencies.
+        -- Test review still displays actual authored sources, assertions and mapping.
+        -- A stale selection blocks a new review verdict and explains the ordered
+        -- deliberate selection, mapping and review repair without autoapproval.
+
+    @invariant InterruptibleForegroundObservation
+        -- Interrupting a foreground native run requests cleanup of its owned
+        -- process group, retains partial output and a cancelled observation, and
+        -- exits with the signal-specific status after cleanup. Unknown cessation
+        -- remains an execution fence. Interruption never authorizes signalling a
+        -- historical PID or treats partial execution as passing evidence.
 }

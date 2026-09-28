@@ -14,6 +14,35 @@ argument and record contracts live in the linked interface documents.
 | Git adoption | `git-init`, `git-show`, `git-propose`, `git-verify`, `git-review`, `git-adopt`, `git-graph` |
 | Local work | `work-create`, `work-show`, `work-status`, `work-launch`, `work-resume`, `work-cancel`, `work-hold`, `work-release`, `work-recover`, `work-candidate`, `work-complete` |
 
+## Output and scripting
+
+`intent ACTION --help` and `intent help ACTION` show command-specific help.
+The [daily option reference](CLI_OPTIONS.md) is generated from those definitions;
+`intent advanced COMMAND --help` lists lower-level arguments.
+
+| Channel or mode | Contract |
+| --- | --- |
+| Daily default | Organized human-readable result on stdout; human errors on stderr. |
+| Daily `--json` | One complete JSON result on stdout, or a JSON error on stderr. |
+| `--output FILE` | Save complete result JSON, regardless of display mode. |
+| `--verbose` | Include detailed provenance and dependency paths. |
+| Progress | Stderr only; daily `--quiet` suppresses progress, never errors. |
+| Advanced record APIs | Results and errors remain JSON; progress goes to stderr. `advanced link` uses the daily display flags. |
+
+Human wording is not a scripting API. Use `--json`, inspect result state and
+outcome, and keep stdout and stderr separate. `status` exits 0 when the query
+succeeds even if work is blocked. Daily failed or blocked actions exit 1;
+invalid input or runtime failures exit 2. An advanced recording operation can
+exit 0 while retaining a failed native outcome: inspect `record.data.outcome`.
+Foreground runs handle SIGINT/SIGTERM by stopping their owned process group,
+retaining output and cessation evidence, then exiting 130/143 respectively.
+Unknown cessation still fences further execution. Existing work-host cancellation
+uses its separate work lifecycle commands.
+
+Stale selections include repair guidance: deliberately select/choose again,
+repeat the original mapping command, then inspect/review. No command silently
+approves changed behavior. Typo suggestions are guidance and never autoexecute.
+
 ## Workspace and discovery
 
 `workspace-init` creates a new root README, starter Allium source, project file,

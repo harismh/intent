@@ -10,7 +10,7 @@ support; retained tests and the trial establish what is implemented.
 ## Common boundary
 
 ```text
-intent ACTION [--root DIR] [--json] [--output FILE] ...
+intent ACTION [--root DIR] [--json] [--output FILE] [--verbose] [--quiet] ...
 ```
 
 This is the routine command surface. The lower-level graph, host, evidence and
@@ -63,7 +63,11 @@ phase is recorded; only then can status suggest running its target. A current
 failure, passing observation awaiting adoption, unresolved choice, missing target
 or test mapping, and decisions requiring contributor identity have no guessed
 command. Text output prints available commands. Invalid
-invocations may use the established CLI error envelope.
+invocations use human errors by default and the established CLI error envelope
+with `--json`. Progress uses stderr, suppressed by `--quiet`. Command-specific
+help and the generated [option reference](../../docs/CLI_OPTIONS.md) share the
+parser option definitions. Compact status shows source, evidence, blockers and
+next action; `--verbose` preserves full source and provenance inspection.
 Every `Source` below is `{selector,path,line,name,text}`: the canonical full
 selector, relative path, positive declaration line, declaration name and exact
 Allium declaration text. Do not strip `@guidance` into normative prose.
@@ -72,7 +76,14 @@ Exit 0 means a requested inspection or recording completed. Status inspection
 can report unresolved or stale state with exit 0. A blocked mutation/execution
 or observed failed run exits 1. Invalid arguments, unsafe paths, missing tools
 and malformed setup exit 2. A recorded adverse review is still a completed
-recording and exits 0. No action silently makes a Git commit.
+recording and exits 0. Foreground target interruption retains a cancelled
+observation and cessation evidence, then exits 130 for SIGINT or 143 for
+SIGTERM. No action silently makes a Git commit.
+
+A stale selection blocks review before recording a verdict. Its diagnostic
+names the changed source and gives an ordered repair sequence: deliberate
+select/choose, repeat the test mapping, inspect/review. Repair placeholders
+require actual contributor identity, kind and rationale; nothing autoapproves.
 
 ## Setup
 

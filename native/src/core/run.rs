@@ -25,6 +25,7 @@ pub struct CommandCapture {
     pub started_at: String,
     pub ended_at: String,
     pub timed_out: bool,
+    pub cancelled: bool,
     pub spawn_error: Option<String>,
     pub cessation: Cessation,
     pub process_observation: Vec<u8>,
@@ -118,10 +119,16 @@ pub fn capture_command(
         started_at: util::timestamp(),
         ended_at: String::new(),
         timed_out: false,
+        cancelled: false,
         spawn_error: None,
         cessation: Cessation::Proven,
         process_observation: Vec::new(),
     };
+    if crate::cli_runtime::signal() != 0 {
+        capture.cancelled = true;
+        capture.ended_at = util::timestamp();
+        return Ok(capture);
+    }
     // Resolve relative PATH entries against the declared child cwd, exactly as
     // the recorded execution context and protected-output preflight do. Passing
     // the original bare name can make the OS search from the harness cwd.
@@ -145,7 +152,13 @@ pub fn capture_command(
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .process_group(0);
+    crate::cli_runtime::progress(&format!(
+        "Running native target · timeout {} ms · {}",
+        timeout_ms,
+        cwd.display()
+    ));
     let start = Instant::now();
+    let mut notified_at = start;
     let child = match command.spawn() {
         Ok(child) => child,
         Err(error) => {
@@ -203,9 +216,25 @@ pub fn capture_command(
                 break;
             }
         }
+        if notified_at.elapsed() >= Duration::from_secs(5) {
+            crate::cli_runtime::progress(&format!(
+                "Still running · {}s elapsed · output is being retained",
+                start.elapsed().as_secs()
+            ));
+            notified_at = Instant::now();
+        }
+        let interrupted = crate::cli_runtime::signal() != 0;
+        if interrupted {
+            capture.cancelled = true;
+        }
         let expired = start.elapsed() >= Duration::from_millis(timeout_ms);
-        if expired && signalled_at.is_none() && status.is_none() {
-            capture.timed_out = true;
+        if (expired || interrupted) && signalled_at.is_none() && status.is_none() {
+            capture.timed_out = expired && !interrupted;
+            if interrupted {
+                crate::cli_runtime::progress(
+                    "Stopping owned target · retaining output and checking process cessation",
+                );
+            }
             child.tracker.sample(true);
             if !child.signal(libc::SIGTERM) {
                 capture.cessation = Cessation::Unknown;
@@ -259,6 +288,13 @@ pub fn classify(adapter: &Adapter, capture: &CommandCapture) -> AdapterResult {
     if capture.spawn_error.is_some() {
         return AdapterResult {
             outcome: RunOutcome::SpawnFailed,
+            tests: None,
+            cases: vec![],
+        };
+    }
+    if capture.cancelled {
+        return AdapterResult {
+            outcome: RunOutcome::Cancelled,
             tests: None,
             cases: vec![],
         };

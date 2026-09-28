@@ -37,3 +37,6 @@ mod authoring_journey;
 mod authoring_prepare;
 
 pub mod traceability;
+
+pub mod cli_presentation;
+pub mod cli_runtime;

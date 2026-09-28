@@ -27,6 +27,7 @@ From this repository root, install the Rust harness and pinned Allium tools:
 sh scripts/setup_native.sh
 bin/intent --help
 bin/intent advanced --help
+bin/intent help prepare
 ```
 
 Setup needs Git and a Rust/Cargo toolchain, with dependencies available locally
@@ -46,6 +47,24 @@ Open its generated `README.md`, then replace the starter question in
 `specs/main.allium` with one concrete behavior. Until then, `status`
 reports `needs-behavior`. Existing projects can keep their native file layout;
 `setup` discovers Allium sources or accepts explicit `--spec` paths.
+
+## Read command results
+
+Daily results group the outcome, behavior and target, evidence, blockers, and
+next action. `review` also displays the actual source, tests and helpers with
+line numbers, followed by coverage mappings. Use `--verbose` for provenance and
+dependency paths, or `--json` for the complete machine-readable result.
+
+`intent ACTION --help` (also `intent help ACTION`) lists that command's options,
+examples and required inputs. See the [generated options](docs/CLI_OPTIONS.md)
+and [scripting contract](docs/CLI_REFERENCE.md#output-and-scripting).
+
+A stale selection blocks review before a verdict is recorded. Follow the repair
+sequence: reselect or choose deliberately, repeat the original test mapping,
+then inspect and review again. The harness never refreshes a decision silently.
+
+Runs print progress to stderr; `--quiet` suppresses progress. Ctrl-C stops the
+owned target and retains its interrupted observation before exiting.
 
 ## Work in Allium
 

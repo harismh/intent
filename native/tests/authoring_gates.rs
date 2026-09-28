@@ -157,12 +157,12 @@ fn status_prepare_and_run_share_unresolved_scope_gate_and_explain_its_path() {
         let readable = f.author(action, &args, false);
         let text = String::from_utf8_lossy(&readable.stdout);
         assert!(
-            text.contains("Which rounding policy")
-                && text.contains("specs/gate.allium:")
-                && text.contains("Scope:"),
+            text.contains("Which rounding policy") && text.contains("specs/gate.allium:"),
             "{text}"
         );
     }
+    let detailed = f.author("status", &["--verbose"], false);
+    assert!(String::from_utf8_lossy(&detailed.stdout).contains("Scope:"));
     assert!(!f.root.join("unexpectedly-executed").exists());
     let human = f.author("status", &[], false);
     assert!(String::from_utf8_lossy(&human.stdout).contains("Which rounding policy"));
