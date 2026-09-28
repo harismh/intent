@@ -8,8 +8,8 @@ Module schema: `intent-module/1`. Semantic profile: `allium-ast-3.6.1/1`.
 
 Allium Tools owns Allium parsing, structural checking, process analysis and generation
 of test obligations. The historical Python reference invoked its official CLI. The native
-adapter uses the unchanged official parser crates at the locked revision in process and
-retains the official CLI for `check`, `analyse` and `plan`; neither adapter contains an Allium
+adapter uses the upstream parser crates with the locked, reviewed patch series in process and
+retains the same patched CLI for `check`, `analyse` and `plan`; neither adapter contains an Allium
 lexer, grammar or alternative expression evaluator. The graph adapter preserves upstream
 structures and attaches logical identities, organizational intent and source provenance.
 
@@ -35,16 +35,19 @@ bin/intent advanced context --graph /tmp/allium-graph.json --focus billing.issue
 bin/intent advanced trace --graph /tmp/allium-graph.json --intent billing.issue
 ```
 
-The setup script installs both native tools. Its Rust bootstrap builds the unchanged
-vendored official CLI after validating its source inventory against the locked revision, into
+The setup script installs both native tools. Its Rust bootstrap builds the
+vendored CLI after validating its source inventory and reviewed patches against the locked revision, into
 `.tools/allium/bin/allium`, without installing a global tool. This directory is ignored
 by Git and excluded from portable source archives. Its installation receipt records the
-upstream commit and binary SHA-256. To build only Allium, use `sh scripts/setup_allium.sh`;
-its `--source PATH` option accepts a clean existing checkout at that exact commit.
+upstream commit, patch checksums, source-receipt checksum and binary SHA-256. To build only Allium, use `sh scripts/setup_allium.sh`;
+its `--source PATH` option accepts a clean existing checkout at that exact commit and
+applies the locked patches in temporary staging, leaving that checkout untouched.
 Both setup scripts accept `--offline` for cached Cargo dependencies.
 `--allium PATH` or `INTENT_ALLIUM` selects another installation; its
 reported version must match the lock. A matching version alone does not attest an upstream
 commit: the export records `source_revision: null` without a matching installation receipt.
+When a patch series is active, a matching installation receipt and source-receipt
+checksum are required: the parser and CLI must share the same patched basis.
 All executions record the binary hash. The receipt is local provenance, not a signature.
 
 Once installed, the adapter works offline. It does not fetch imports or install software
@@ -209,3 +212,11 @@ semantic equivalence from names or treating planner counts as case links.
 review remains necessary when the planner does not enumerate prose meaning.
 See [the support handoff](design/ALLIUM_SUPPORT.md) for the host sidecar and shared
 assessment, and [graph interfaces](GRAPH_SPEC.md) for its derived nodes.
+
+## Reviewed upstream patches
+
+[The patch series](patches/allium-tools/README.md) contains small upstream-oriented
+fixes, not harness-specific semantic rules. Both build paths verify patch checksums
+and reverse the series in temporary staging to reproduce the pinned upstream file
+hashes. Undeclared edits fail. Remove a patch when the upstream pin incorporates
+its fix; update the source receipt, toolchain lock and regression evidence together.

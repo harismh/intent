@@ -1,0 +1,38 @@
+--- a/crates/allium-parser/src/analysis.rs
++++ b/crates/allium-parser/src/analysis.rs
+@@ -4630,6 +4630,13 @@
+             Decl::Block(b) => {
+                 for item in &b.items {
+                     collect_uppercase_idents_from_item(&item.kind, &mut idents);
++                    // Contract arrows share the projection AST, but their RHS
++                    // names a return type, not a projected field.
++                    if b.kind == BlockKind::Contract {
++                        if let BlockItemKind::Assignment { value: Expr::ProjectionMap { field, .. }, .. } = &item.kind {
++                            idents.push(ReferencedIdent::unqualified(field));
++                        }
++                    }
+                 }
+             }
+             Decl::Variant(v) => {
+@@ -8226,6 +8233,21 @@
+     // -- Unused entities --
+ 
+     #[test]
++    fn contract_return_only_value_is_referenced() {
++        let ds = analyze_src("value Result {\n  count: Integer\n}\nvalue Unused {\n  count: Integer\n}\ncontract Counter {\n  count: (input: String) -> Result\n}\n");
++        assert!(!ds.iter().any(|d| d.code == Some("allium.definition.unused") && d.message.contains("'Result'")), "{ds:?}");
++        assert!(ds.iter().any(|d| d.code == Some("allium.definition.unused") && d.message.contains("'Unused'")), "{ds:?}");
++    }
++
++    #[test]
++    fn projection_field_is_not_a_type_reference() {
++        let input = "-- allium: 3\nvalue Result {\n  count: Integer\n}\nentity Item {\n  Result: String\n}\nentity View {\n  values: Item -> Result\n}\n";
++        let parsed = parse(input);
++        let refs = collect_referenced_ident_nodes(&parsed.module);
++        assert!(!refs.iter().any(|id| id.name == "Result"));
++    }
++
++    #[test]
+     fn unused_entity_reported() {
+         let ds = analyze_src("entity Orphan {\n  x: String\n}\n");
+         assert!(has_code(&ds, "allium.entity.unused"));

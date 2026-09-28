@@ -29,6 +29,14 @@ contract InstallToolchain {
         -- locked Git revision, before and after building. Setup does not change
         -- its branch, tracked source or index, and writes build output elsewhere.
 
+    @invariant ReviewedUpstreamPatches
+        -- Both embedded parser and CLI use the same locked upstream patch series.
+        -- Each patch has an exact checksum, and reversing the series reproduces
+        -- the original upstream source hashes. Undeclared edits fail verification.
+        -- A clean external checkout is patched only in temporary staging.
+        -- Installation provenance includes patch and source-receipt checksums;
+        -- an incompatible CLI receipt cannot be used with the patched parser.
+
     @invariant ExplicitBuild
         -- Builds use locked dependencies and the local Rust host target. --offline
         -- applies to bootstrap and tool builds; missing cached dependencies fail

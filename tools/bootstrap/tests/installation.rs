@@ -447,3 +447,62 @@ fn reports_invalid_arguments_and_installation_io_failures() {
     failed(&f.run(&[], &[]));
     assert!(!f.root.join(".tools/allium/installation.json").exists());
 }
+
+fn patch_fixture(f: &Fixture, change_source: bool) {
+    let patch = "--- a/crates/allium/src/main.rs\n+++ b/crates/allium/src/main.rs\n@@ -1 +1 @@\n-fn main() {}\n+fn main() { /* patched */ }\n";
+    let name = "patches/allium-tools/0001-fixture.patch";
+    put(&f.root.join(name), patch);
+    let series = json!([{"path":name,"sha256":digest(patch.as_bytes())}]);
+    let lock_path=f.root.join("allium-tools.lock.json");
+    let mut lock:Value=serde_json::from_slice(&fs::read(&lock_path).unwrap()).unwrap();
+    lock["patches"]=series.clone();
+    put(&lock_path,lock.to_string());
+    let changed="fn main() { /* patched */ }\n";
+    f.edit_receipt(|r| {
+        r["revision"]=lock["revision"].clone();
+        r["modifications"]=series;
+        for file in r["files"].as_array_mut().unwrap() {
+            if file["path"]=="crates/allium/src/main.rs" {
+                file["upstream_sha256"]=file["sha256"].clone();
+                file["sha256"]=json!(digest(changed.as_bytes()));
+            }
+        }
+    });
+    if change_source { put(&f.source.join("crates/allium/src/main.rs"),changed); }
+}
+
+#[test]
+fn reviewed_patch_is_verified_and_identified_in_installation() {
+    let f=Fixture::new();
+    patch_fixture(&f,true);
+    let output=f.run(&[],&[]);
+    assert!(output.status.success(),"{}",String::from_utf8_lossy(&output.stderr));
+    let receipt:Value=serde_json::from_slice(&fs::read(f.root.join(".tools/allium/installation.json")).unwrap()).unwrap();
+    assert_eq!(receipt["patches"][0]["path"],"patches/allium-tools/0001-fixture.patch");
+    assert_eq!(receipt["source_receipt_sha256"],digest(&fs::read(f.root.join("native/vendor/allium-tools.source.json")).unwrap()));
+}
+
+#[test]
+fn patch_checksum_and_upstream_reconstruction_are_enforced() {
+    for corrupt in ["patch", "upstream"] {
+        let f=Fixture::new();
+        patch_fixture(&f,true);
+        f.control(&[]);
+        if corrupt=="patch" { put(&f.root.join("patches/allium-tools/0001-fixture.patch"),"tampered\n"); }
+        else { f.edit_receipt(|r| { for file in r["files"].as_array_mut().unwrap() { if file.get("upstream_sha256").is_some() { file["upstream_sha256"]=json!("wrong"); } } }); }
+        failed(&f.run(&[],&[]));
+        f.assert_prior_unchanged();
+        assert!(!f.root.join("cargo-arguments").exists());
+    }
+}
+
+#[test]
+fn clean_checkout_is_patched_in_staging_without_mutation() {
+    let f=Fixture::new();
+    f.checkout();
+    patch_fixture(&f,false);
+    let output=f.run(&["--source",f.source.to_str().unwrap()],&[]);
+    assert!(output.status.success(),"{}",String::from_utf8_lossy(&output.stderr));
+    assert!(f.git(&["status","--porcelain"]).is_empty());
+    assert_eq!(fs::read_to_string(f.source.join("crates/allium/src/main.rs")).unwrap(),"fn main() {}\n");
+}

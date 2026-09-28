@@ -53,7 +53,8 @@ Historical source may be kept in an archive, outside the active authoring and ex
 ### 3.1 Tool ownership and payload
 
 **[ALLIUM-01]** The adapter MUST use the pinned official Allium parser, through its CLI or
-the unchanged official Rust parser crates at the same locked revision, and preserve
+the official Rust parser crates at the same locked revision plus the same reviewed,
+checksum-pinned upstream patch series, and preserve
 each complete upstream declaration AST. The Rust adapter MUST identify in-process parsing
 and the exact pinned crate-source fingerprint separately from retained CLI provenance.
 Parser byte spans MUST remain recoverable as source

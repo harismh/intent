@@ -162,6 +162,12 @@ pub fn tool(binary: Option<&Path>) -> Result<(PathBuf, Value)> {
         "Runtime Allium toolchain lock does not match the compiled parser pin",
         "unsupported_allium_version",
     )?;
+    check(
+        sha256(&fs::read(root.join("allium-tools.lock.json"))?)
+            == env!("INTENT_ALLIUM_LOCK_SHA256"),
+        "Runtime Allium patch series does not match the compiled parser; rebuild the harness",
+        "unsupported_allium_version",
+    )?;
     let path = selected_path(binary)?.ok_or_else(|| {
         IntentError::new(
             "missing_allium",
@@ -186,11 +192,18 @@ pub fn tool(binary: Option<&Path>) -> Result<(PathBuf, Value)> {
         json!({})
     };
     let installed = receipt["sha256"] == fingerprint
-        && ["repository", "revision", "version"]
+        && ["repository", "revision", "version", "patches"]
             .iter()
             .all(|key| receipt[*key] == lock[*key]);
+    if !a(&lock["patches"]).is_empty() {
+        check(
+            installed && receipt["source_receipt_sha256"] == env!("INTENT_ALLIUM_VENDOR_SHA256"),
+            "Allium CLI must match the compiled parser patch series; run scripts/setup_native.sh",
+            "unsupported_allium_version",
+        )?;
+    }
     let producer = json!({"name": "allium", "version": lock["version"], "version_output": version,
-        "binary_sha256": fingerprint, "expected_revision": lock["revision"],
+        "patches":lock["patches"], "source_receipt_sha256":receipt["source_receipt_sha256"], "binary_sha256": fingerprint, "expected_revision": lock["revision"],
         "source_revision": if installed { lock["revision"].clone() } else { Value::Null }});
     Ok((path, producer))
 }

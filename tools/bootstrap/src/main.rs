@@ -1,4 +1,6 @@
-//! Python-free installation of the pinned official Allium CLI.
+//! Installation of the pinned Allium CLI with the reviewed patch series.
+#[path = "../../allium_patches.rs"]
+mod allium_patches;
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 use std::{
@@ -70,7 +72,7 @@ fn collect(root: &Path, path: &Path, files: &mut BTreeSet<PathBuf>) -> Result<()
     Ok(())
 }
 
-fn check_vendored(source: &Path, receipt_path: &Path, lock: &Value) -> Result<()> {
+fn check_vendored(root: &Path, source: &Path, receipt_path: &Path, lock: &Value) -> Result<()> {
     let receipt = json(receipt_path)?;
     require(
         receipt["schema"] == "intent-allium-vendor/1",
@@ -82,10 +84,7 @@ fn check_vendored(source: &Path, receipt_path: &Path, lock: &Value) -> Result<()
             format!("Vendored source receipt disagrees with toolchain lock: {key}"),
         )?;
     }
-    require(
-        receipt["modifications"] == serde_json::json!([]),
-        "Vendored official source declares modifications",
-    )?;
+    allium_patches::verify(root, source, &receipt, lock)?;
     let mut expected = BTreeSet::new();
     for file in receipt["files"]
         .as_array()
@@ -166,25 +165,38 @@ fn install(root: &Path, source_override: Option<&Path>, offline: bool) -> Result
     } else {
         root.join("native/vendor/allium-tools")
     };
-    let receipt_bytes = if source_override.is_none() {
-        Some(fs::read(&receipt_path)?)
+    let receipt_bytes = fs::read(&receipt_path)?;
+    let source_receipt: Value = serde_json::from_slice(&receipt_bytes)?;
+    let patch_paths = allium_patches::patches(&root, &source_receipt, &lock)?;
+    let staged_source = if source_override.is_some() && !patch_paths.is_empty() {
+        check_checkout(&source, &lock)?;
+        let stage = allium_patches::copy_source(&source, &source_receipt)?;
+        allium_patches::apply(&stage.0, &patch_paths, false)?;
+        Some(stage)
     } else {
         None
     };
+    let build_source = staged_source
+        .as_ref()
+        .map(|s| s.0.as_path())
+        .unwrap_or(&source);
     let validate = || -> Result<()> {
         require(
             fs::read(&lock_path)? == lock_bytes,
             "Toolchain lock changed during setup",
         )?;
-        if let Some(bytes) = &receipt_bytes {
-            require(
-                fs::read(&receipt_path)? == *bytes,
-                "Source receipt changed during setup",
-            )?;
-            check_vendored(&source, &receipt_path, &lock)
-        } else {
-            check_checkout(&source, &lock)
+        require(
+            fs::read(&receipt_path)? == receipt_bytes,
+            "Source receipt changed during setup",
+        )?;
+        allium_patches::patches(&root, &source_receipt, &lock)?;
+        if source_override.is_some() {
+            check_checkout(&source, &lock)?;
         }
+        if source_override.is_none() || staged_source.is_some() {
+            check_vendored(&root, build_source, &receipt_path, &lock)?;
+        }
+        Ok(())
     };
     validate()?;
     let rustc = env::var_os("RUSTC").unwrap_or_else(|| "rustc".into());
@@ -212,11 +224,11 @@ fn install(root: &Path, source_override: Option<&Path>, offline: bool) -> Result
             "allium-cli",
             "--manifest-path",
         ])
-        .arg(source.join("Cargo.toml"))
+        .arg(build_source.join("Cargo.toml"))
         .arg("--target-dir")
         .arg(&target)
         .args(["--target", host])
-        .current_dir(&source);
+        .current_dir(build_source);
     if offline {
         build.arg("--offline");
     }
@@ -236,6 +248,7 @@ fn install(root: &Path, source_override: Option<&Path>, offline: bool) -> Result
     // Read before publication: a receipt is bound to these exact installed bytes.
     let bytes = fs::read(&built)?;
     let mut receipt = lock.clone();
+    receipt["source_receipt_sha256"] = Value::String(sha256(&receipt_bytes));
     receipt["sha256"] = Value::String(sha256(&bytes));
     receipt["version_output"] = Value::String(version_output);
     let home = root.join(".tools/allium");

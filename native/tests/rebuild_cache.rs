@@ -17,12 +17,19 @@ fn prepare(f: &Fixture, audit: &Fixture) -> (Value, PathBuf, PathBuf) {
     );
     // The literal paths are controlled temporary/root fixture paths, not shell input from a subject.
     let shell_quote = |path: &Path| format!("'{}'", path.to_str().unwrap().replace('\'', "'\\''"));
-    let wrapper=audit.write("official-allium-forwarder",&format!("#!/bin/sh\nif [ \"$1\" != \"--version\" ]; then printf '%s\\n' \"$1\" >> {}; fi\nexec {} \"$@\"\n",shell_quote(&log),shell_quote(&real)));
+    let wrapper=audit.write("bin/official-allium-forwarder",&format!("#!/bin/sh\nif [ \"$1\" != \"--version\" ]; then printf '%s\\n' \"$1\" >> {}; fi\nexec {} \"$@\"\n",shell_quote(&log),shell_quote(&real)));
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
         std::fs::set_permissions(&wrapper, std::fs::Permissions::from_mode(0o755)).unwrap();
     }
+    // Controlled test-only instrumentation delegates to the actual pinned CLI.
+    // Bind its distinct bytes explicitly; production overrides require the same
+    // patch/source receipt rather than relying on a matching version string.
+    let mut receipt: Value = serde_json::from_slice(&std::fs::read(Fixture::home().join(".tools/allium/installation.json")).unwrap()).unwrap();
+    receipt["sha256"] = json!(intent_harness::util::sha256(&std::fs::read(&wrapper).unwrap()));
+    receipt["test_instrumentation"] = json!({"delegates_to":real,"purpose":"count CLI calls for cache reuse"});
+    audit.json("installation.json", &receipt);
     let request = f.cli(
         &strings(&[
             "loop-prepare",

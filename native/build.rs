@@ -1,4 +1,6 @@
-//! Check that the parser built in-process is the reviewed, unchanged upstream source.
+#[path = "../tools/allium_patches.rs"]
+mod allium_patches;
+// Check that the parser built in-process is the reviewed upstream source plus its locked patch series.
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 use std::{
@@ -74,10 +76,17 @@ fn main() {
             "Allium source receipt and toolchain lock disagree at {key}"
         );
     }
-    assert_eq!(
-        receipt["modifications"],
-        serde_json::json!([]),
-        "Allium source must remain unchanged"
+    read(&native.join("../tools/allium_patches.rs"));
+    for patch in
+        allium_patches::patches(&native.join(".."), &receipt, &lock).expect("Invalid patch series")
+    {
+        read(&patch);
+    }
+    allium_patches::verify(&native.join(".."), &source, &receipt, &lock)
+        .expect("Invalid patched Allium source");
+    println!(
+        "cargo:rustc-env=INTENT_ALLIUM_LOCK_SHA256={}",
+        sha256(&read(&native.join("../allium-tools.lock.json")))
     );
     let mut expected = BTreeSet::new();
     for file in receipt["files"]

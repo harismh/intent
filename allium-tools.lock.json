@@ -2,5 +2,11 @@
   "schema": "intent-allium-toolchain/1",
   "repository": "https://github.com/juxt/allium-tools.git",
   "revision": "190ea5ce960785ba9a7caff58b673ce234ed41ca",
-  "version": "3.6.1"
+  "version": "3.6.1",
+  "patches": [
+    {
+      "path": "patches/allium-tools/0001-track-contract-return-type-references.patch",
+      "sha256": "f4553fc34d0fe8e9e15fe1b6e1eec0f6e4e1029e8b0a7a526b1e187f9a2ab1c3"
+    }
+  ]
 }

@@ -10,9 +10,11 @@ workspace/discovery, evidence/governance, Allium/context, agent-loop, Git-adopti
 and local-work interfaces. The [user guide](../USER_GUIDE.md) starts from the
 daily workflow, while this file covers the Rust runtime.
 
-The parser dependency is the unchanged official `allium-parser` crate. Its source
+The parser dependency is the upstream `allium-parser` crate with the reviewed
+[patch series](../patches/allium-tools/README.md). Its source
 is captured at the revision in `../allium-tools.lock.json`; `build.rs` checks the
-source inventory and provenance receipt. The official Allium CLI still supplies
+source inventory, patch checksums and exact upstream reconstruction. The same
+patched Allium CLI supplies
 check, analyse and plan reports. There is no separate Allium grammar here.
 
 From the repository root:
@@ -24,12 +26,12 @@ bin/intent --help
 bin/intent advanced --help
 ```
 
-The setup script installs the harness and official Allium CLI for the Rust host target,
+The setup script installs the harness and patched Allium CLI for the Rust host target,
 without Python. Its only optional argument is `--offline`, for when the locked Cargo
 dependencies are already cached. Allium setup uses the separate Rust bootstrap under
 `tools/bootstrap`, which validates the captured source inventory. Use
 `sh scripts/setup_allium.sh [--offline] [--source PATH]` to install only Allium.
-`INTENT_ALLIUM` selects the compatible official CLI. `INTENT_NATIVE_BINARY`
+`INTENT_ALLIUM` selects a CLI with matching patch and source provenance. `INTENT_NATIVE_BINARY`
 selects the executable used by the launcher, and `INTENT_HOME` selects the harness
 resource root. The selected root cannot change the compiled parser's provenance.
 

@@ -22,7 +22,8 @@
     },
     {
       "path": "crates/allium-parser/src/analysis.rs",
-      "sha256": "874e67572a70c82c75b5f5247cac1fcb78412acad88fdace9b184328376c9a1b"
+      "sha256": "d597a7c6e4b4e035366d5810947624adaf814768d2cc3d8e7fb4544f24afbec0",
+      "upstream_sha256": "874e67572a70c82c75b5f5247cac1fcb78412acad88fdace9b184328376c9a1b"
     },
     {
       "path": "crates/allium-parser/src/ast.rs",
@@ -113,5 +114,10 @@
       "sha256": "ecfa84dc8dc472094dc782f5f96dd432251354b49a6a2d4818e47e52a5030763"
     }
   ],
-  "modifications": []
+  "modifications": [
+    {
+      "path": "patches/allium-tools/0001-track-contract-return-type-references.patch",
+      "sha256": "f4553fc34d0fe8e9e15fe1b6e1eec0f6e4e1029e8b0a7a526b1e187f9a2ab1c3"
+    }
+  ]
 }

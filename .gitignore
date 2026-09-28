@@ -5,3 +5,5 @@ __pycache__/
 .allium-loop/
 .intent/
 /native/target/
+
+/tools/bootstrap/target/
