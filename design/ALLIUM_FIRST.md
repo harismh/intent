@@ -29,6 +29,21 @@ details into Allium syntax.
 
 ## Review a proposed addition
 
+Before extending verification, apply the
+[verification evidence design](VERIFICATION_EVIDENCE.md). Allium remains the
+authored business authority; native propositions and proofs are reviewed
+formalizations. The tool owns its check result under explicit assumptions, and
+the harness retains provenance, currentness and the adoption decision. An accepted
+proof does not establish that its proposition captures the intent.
+
+Prefer isolated business calculations and transitions with explicit effect
+boundaries. Preserve independent implementation targets rather than requiring
+all targets to share one executable model. Protect changes to critical invariants
+through explicit intent decisions and renewed review. Reuse Allium obligations,
+semantic review and witness artifacts, and the existing runner with small
+native-result adapters. The runtime does not yet admit proofs or credit them
+toward adoption.
+
 A proposal should name the Allium capability examined, the observed gap, the smallest new harness contract, and the authority for every resulting judgment. Demonstrate the gap with a real spec and at least two implementation targets when the feature claims portability. A successful addition leaves behavior in Allium, implementation and tests in their native targets, and adoption as an explicit decision tied to current evidence.
 
 See [the workflow ownership contract](../WORKFLOW_SPEC.md), [Allium integration](../ALLIUM_SPEC.md), and [test-design review](../TEST_REVIEW.md) for the existing boundaries.

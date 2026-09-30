@@ -116,3 +116,8 @@ bin/intent advanced authority --root . --check
 they are not current readiness claims. Dependency closure remains conservative,
 mappings require semantic review, and local observations are unsigned. The harness
 does not provide formal proofs, a remote scheduler, automatic adoption or deployment.
+
+The [verification evidence design](design/VERIFICATION_EVIDENCE.md) adopts future
+external checker integration through reviewed formalizations and scoped results.
+Allium remains the business authority; Lean, Bend and other tools may provide
+evidence under explicit assumptions. These integrations are not implemented yet.

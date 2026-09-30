@@ -15,6 +15,7 @@ The CLI help is the command inventory: `bin/intent --help` and
 | Understand Allium skill handoffs and retained phase evidence | [Workflow host contract](../WORKFLOW_SPEC.md) |
 | Understand obligation mappings, shared assessment and recovery | [Allium support handoff](../design/ALLIUM_SUPPORT.md) |
 | Connect a native test framework without a semantic bridge | [Native test transport](NATIVE_TEST_TRANSPORT.md) |
+| Understand future checker integrations and proof authority | [Verification evidence design](../design/VERIFICATION_EVIDENCE.md) |
 | Work with the Rust runtime | [Native README](../native/README.md) |
 | See what changed | [Changelog](../RELEASE_NOTES.md) |
 

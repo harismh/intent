@@ -11,6 +11,12 @@ workspace discovery, scoped context, revision provenance, retained observations 
 [The Allium-first design rule](design/ALLIUM_FIRST.md) applies this ownership boundary to future
 commands, records, and integrations.
 
+For external verification tools, the [verification evidence design](design/VERIFICATION_EVIDENCE.md)
+preserves this boundary: Allium owns intended behavior, an independent review owns
+the mapping to a native formal proposition, the checker owns its scoped result,
+and the harness owns evidence currentness and explicit adoption. Native proofs
+are planned supplementary evidence, not currently supported adoption gates.
+
 The official CLI remains pinned to Tools 3.6.1. Separately, [allium-workflow.lock.json](allium-workflow.lock.json)
 pins the [JUXT Allium workflow](https://github.com/juxt/allium/tree/4870af97e4d742c66158e82a44fabec00d7a120a)
 at revision `4870af97e4d742c66158e82a44fabec00d7a120a` (plugin metadata version 3.15.0).
