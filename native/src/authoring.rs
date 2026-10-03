@@ -2143,7 +2143,9 @@ fn status(root: &Path, args: &Args) -> Result<(i32, Value)> {
     records = ordered.into_iter().map(|(record, _)| record).collect();
     let mut failed_current = false;
     let mut assessed_observations = BTreeSet::new();
-    let uncertain_cessation = records.iter().any(|r|matches!(&r.content.payload,RecordData::TestObservation(d) if d.cessation==core::Cessation::Unknown));
+    let execution_fences = core::recovery::unresolved(&authority)?;
+    let uncertain_cessation = !execution_fences.is_empty();
+    details["execution_fences"] = json!(execution_fences);
     for r in &records {
         if let RecordData::TestObservation(d) = &r.content.payload {
             if !r.content.id.starts_with("author.observation:") {
@@ -2181,7 +2183,9 @@ fn status(root: &Path, args: &Args) -> Result<(i32, Value)> {
     details["relationships"] = json!(records.iter().filter_map(|r| if let RecordData::Requirement(d) = &r.content.payload { Some(json!({"record":r.reference(),"rationale":d.summary,"relationships":d.relationships,"current":current(&authority,r)})) } else {None}).collect::<Vec<_>>());
     if args.get("history").is_some() {
         for r in all_history(&authority)? {
-            if !r.content.id.starts_with("author.") {
+            if !r.content.id.starts_with("author.")
+                && !matches!(&r.content.payload, RecordData::ProcessRecovery(_))
+            {
                 continue;
             }
             let (kind, summary) = match &r.content.payload {
@@ -2209,6 +2213,19 @@ fn status(root: &Path, args: &Args) -> Result<(i32, Value)> {
                         r.content.subject,
                         r.content.target.as_deref().unwrap_or(""),
                         outcome(d)
+                    ),
+                ),
+                RecordData::ProcessRecovery(d) => (
+                    "process-recovery",
+                    format!(
+                        "Process check for {}: {}. {}",
+                        d.observation.id,
+                        if d.quiescent {
+                            "cessation established"
+                        } else {
+                            "fence retained"
+                        },
+                        d.reason
                     ),
                 ),
                 _ => continue,
@@ -2239,7 +2256,7 @@ fn status(root: &Path, args: &Args) -> Result<(i32, Value)> {
         }
     }
     if uncertain_cessation {
-        actions.insert("Execution fence: a prior process has unknown cessation. Preserve the retained process evidence; this release has no command-observation recovery operation.".into());
+        actions.insert("Execution fence: a prior process has unknown cessation. Use intent advanced core recover with an exact execution_fences observation reference. Incomplete process inventories cannot be automatically recovered; preserve the original evidence.".into());
     }
     for choice in a(&details["choices"]) {
         if choice["selected"].is_null() {

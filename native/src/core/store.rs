@@ -554,6 +554,45 @@ impl Store {
                 self.body(process)?;
             }
         }
+        if let RecordData::ProcessRecovery(data) = &record.content.payload {
+            self.validate_history(&data.observation, seen)?;
+            let original = self.record(&data.observation)?;
+            require(
+                matches!(&original.content.payload, RecordData::TestObservation(d) if d.cessation == Cessation::Unknown),
+                "Recovery must reference an uncertain observation",
+            )?;
+            require(
+                original.content.subject == record.content.subject
+                    && original.content.target == record.content.target,
+                "Recovery scope differs from observation",
+            )?;
+            let body: serde_json::Value = serde_json::from_slice(&self.body(&data.process)?)?;
+            require(
+                body["schema"] == "intent-command-process-recovery/1"
+                    && body["quiescent"].as_bool() == Some(data.quiescent),
+                "Recovery evidence disagrees with result",
+            )?;
+            if body["method"] == "host_restart" {
+                require(
+                    data.contributor.kind == ContributorKind::Human
+                        && body["same_host_attested"] == true
+                        && body["full_os_restart_attested"] == true,
+                    "Restart evidence requires a retained human attestation",
+                )?;
+                if data.quiescent {
+                    require(
+                        body["after_observation"] == true && body["changed_known_boot"] == true,
+                        "Restart evidence does not establish a later boot",
+                    )?;
+                }
+                if let RecordData::TestObservation(original_data) = &original.content.payload {
+                    require(
+                        body["original_ended_at"] == original_data.ended_at,
+                        "Restart evidence differs from original observation time",
+                    )?;
+                }
+            }
+        }
         if let RecordData::Task(data) = &record.content.payload {
             if let Some(definition) = &data.work_definition {
                 self.body(definition)?;

@@ -535,6 +535,9 @@ pub fn timestamp() -> String {
     let d = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .unwrap_or_default();
+    timestamp_duration(d)
+}
+pub(crate) fn timestamp_duration(d: std::time::Duration) -> String {
     let seconds = d.as_secs() as i64;
     let z = seconds / 86400 + 719468;
     let era = if z >= 0 { z } else { z - 146096 } / 146097;

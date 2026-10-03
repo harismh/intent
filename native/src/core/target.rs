@@ -17,7 +17,7 @@ pub(crate) fn execute(
     decision: &str,
 ) -> Result<(Record, Value)> {
     let store = Store::load(&root.join("intent-records"))?;
-    store::require(!store.records()?.iter().any(|r|matches!(&r.content.payload,RecordData::TestObservation(d) if d.cessation==Cessation::Unknown)),"A previous command has uncertain cessation. Preserve its retained process evidence; this release has no command-observation recovery operation, so this authority remains fenced.")?;
+    super::recovery::require_unfenced(&store)?;
     let id = format!("author.observation:{}", unique_id());
     let _invocation = store::lock(
         &store.path.join("invocations").join(sha256(id.as_bytes())),

@@ -212,6 +212,7 @@ pub fn advanced_help(args: &[String]) -> (i32, String, String) {
             out.push_str("\nResults and errors use JSON; progress uses stderr.\nSee docs/CLI_REFERENCE.md for operation contracts.\n");
             if args[0] == "core" {
                 out.push_str("For phase input and projection examples, see WORKFLOW_SPEC.md.\n");
+                out.push_str("Process recovery: core recover --store DIR --input FILE; supply an exact observation {id,revision}, contributor {id,kind}, and reason. Read-only checks append evidence; incomplete inventories need an attested host restart boundary. See docs/CLI_REFERENCE.md.\n");
             }
             (0, out, String::new())
         }

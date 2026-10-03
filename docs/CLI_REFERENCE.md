@@ -177,6 +177,40 @@ applicable adverse decisions are rechecked before continuation.
 
 ## Blockers and contributor checks
 
+For uncertain native-command cessation, `intent status --json` exposes exact
+`details.execution_fences` references. Use the advanced operation:
+
+```sh
+intent advanced core recover --store intent-records --input recovery.json
+```
+
+The host supplies `{"observation":{"id":"OBSERVATION_ID","revision":"REVISION"},
+"contributor":{"id":"REVIEWER","kind":"agent"},"reason":"Check retained process cessation"}`.
+An optional `expected_store_revision` guards publication. This command performs
+read-only OS checks and appends a `process_recovery` observation, including the
+contributor, reason and captured census. Inspect `recovered`; exit zero only means
+the check was retained, not that the fence cleared. No PID is signalled.
+
+Automatic recovery requires a ceased controller, complete retained identities,
+the same host boot, and a quiescent process tree. Missing birth identities or an
+incomplete descendant inventory remain fenced even if the old process group is
+empty. There is no force flag. Original test outcomes and cessation are immutable;
+successful recovery permits a new reviewed run, not adoption or a passing claim.
+The native runner preflights census and controller identity before spawning, so
+denied process-observation permissions fail before starting the target.
+
+After a full OS restart on the original host, a human may supply the optional
+`"restart_attestation":{"same_host":true,"full_os_restart":true}` with a
+`"contributor":{"id":"OPERATOR","kind":"human"}`. Use the same exact
+observation reference and explain the restart in `reason`. The producer observes
+current boot identity/time; it requires that boot to be later than the retained
+command end time and rejects any retained identity from the current boot.
+Agents cannot supply the human attestation. This appends OS facts and the supplied
+attestation with explicit local-clock and unauthenticated-contributor limits;
+it never infers the original host from a copied store. Missing historical process
+identities remain missing. Review `recovered` before a new run. Merely closing a
+terminal, restarting the harness or creating another worktree does not qualify.
+
 | Observation | Next action |
 | --- | --- |
 | Missing native binary or Allium tool | Run `sh scripts/setup_native.sh`, or select a compatible installed tool. |

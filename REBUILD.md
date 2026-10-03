@@ -215,6 +215,29 @@ counts are not known. `stdout` and `stderr` are body references
 caller. Zero observed tests and skipped required tests cannot produce a passing
 test-coverage claim. Failed-but-valid observations may complete experiments.
 
+`core recover` accepts an exact uncertain observation reference, contributor and
+reason, and appends producer-owned `process_recovery` evidence. It reuses the host
+process census and birth-identity checks; Allium semantic skills do not own OS
+process lifecycle. Only a complete, same-boot inventory observed quiescent with
+its controller ceased clears that observation's execution fence. Missing or
+incomplete inventory cannot be reconstructed from current PID absence. Past
+test evidence remains unchanged. See the CLI reference for the request contract.
+
+Each check accumulates identities and uncertainty from previous recovery checks
+of the exact observation and retains their references. Previously observed escaped
+descendants cannot disappear from the next check's basis. A known process omitted
+by the census receives an independent identity/existence check; limited visibility
+remains uncertainty. Missing legacy inventory is normalized as incomplete only in
+the working check, never in the original retained body.
+
+For a legacy incomplete inventory, the same operation accepts an optional human
+`restart_attestation` confirming `same_host` and `full_os_restart`. The producer
+observes the current OS boot identity/time and compares it to the retained command
+end time. A later boot, with no retained current-boot process identity, may clear
+the exact fence. This is observed boot evidence plus supplied human judgment,
+assuming truthful local clocks and an unauthenticated contributor; it is not an
+automatic same-host proof. The old inventory and test outcome remain intact.
+
 Core `run` supports `unittest` and `exit_status`; the latter captures bounded
 general commands with unknown counts. Use ordinary `verify` with a target manifest
 for the compatible `intent_json` request/response protocol. Core `run` rejects

@@ -254,6 +254,17 @@ pub struct ObservationData {
     pub process: Option<BodyReference>,
 }
 
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct ProcessRecoveryData {
+    pub observation: RecordReference,
+    pub checked_at: String,
+    pub contributor: Contributor,
+    pub reason: String,
+    pub quiescent: bool,
+    pub process: BodyReference,
+}
+
 #[derive(Clone, Debug, Deserialize, Serialize, Eq, PartialEq)]
 #[serde(rename_all = "snake_case")]
 pub enum FindingStatus {
@@ -429,6 +440,7 @@ pub enum RecordData {
     TestReview(TestReviewData),
     ImplementationReview(ImplementationReviewData),
     TestObservation(ObservationData),
+    ProcessRecovery(ProcessRecoveryData),
     Finding(FindingData),
     Task(TaskData),
     PhaseResult(PhaseData),
@@ -443,7 +455,9 @@ impl RecordData {
             | Self::TestReview(_)
             | Self::ImplementationReview(_)
             | Self::Finding(_) => Category::Decided,
-            Self::TestObservation(_) | Self::PhaseResult(_) => Category::Observed,
+            Self::TestObservation(_) | Self::PhaseResult(_) | Self::ProcessRecovery(_) => {
+                Category::Observed
+            }
             Self::Identity(_) | Self::GovernanceProjection(_) | Self::SupportPlan(_) => {
                 Category::Derived
             }

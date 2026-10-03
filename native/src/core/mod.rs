@@ -8,6 +8,7 @@ pub(crate) mod inputs;
 mod phase;
 mod query;
 mod record;
+pub(crate) mod recovery;
 mod run;
 pub(crate) mod store;
 mod task;
@@ -46,6 +47,7 @@ pub fn execute(path: &Path, operation: &str, request: &Value) -> Result<Value> {
     match operation {
         "record" => record::execute(&store, request),
         "run" => run::execute(&store, request),
+        "recover" => recovery::execute(&store, request),
         "finding" => finding::execute(&store, request),
         "task" => task::create(&store, request),
         "complete" => task::complete(&store, request),

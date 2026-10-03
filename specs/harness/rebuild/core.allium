@@ -356,6 +356,30 @@ contract DeterministicRecording {
         -- separately. Unknown cessation prevents overlapping reuse. Changing the
         -- configured limit cannot relabel a past timeout as a completed run.
 
+    @invariant AuditedCommandRecovery
+        -- Before launching a native command, establish census capability and
+        -- the controller's process birth identity. A recovery action reads the
+        -- exact retained uncertain observation and appends a fresh process check;
+        -- it never signals a retained PID or rewrites past test evidence.
+        -- Only a ceased controller and quiescent retained process tree with a
+        -- complete inventory on the same boot may discharge that observation's
+        -- execution fence. Missing identities, incomplete inventories, live
+        -- descendants, changed boot and failed census leave the fence in place.
+        -- Recovering one observation cannot discharge another observation, grant
+        -- review, or convert any original outcome into passing test support.
+        -- A separate attested-restart check may discharge the exact fence when
+        -- a human confirms the original host and full OS restart, and observed
+        -- boot identity/time establish a boot after the retained command ended.
+        -- Known identities from the current boot reject that boundary. Retain
+        -- the human assertion separately from observed OS facts, including the
+        -- local clock and unauthenticated contributor trust limits. It must not
+        -- repair missing inventory or claim passing behavior. Agents cannot
+        -- supply this human attestation; current-boot runs remain fenced.
+        -- Every check accumulates previously retained identities and uncertainty
+        -- for that exact observation, preserving their evidence references.
+        -- A retained process omitted by the census requires an independent
+        -- identity/existence check; limited visibility cannot establish cessation.
+
     @invariant ValidatedAlliumPhaseRecords
         -- Phase result bodies are checked against the pinned upstream schema at
         -- creation and are stored with exact source/input identities, phase, tick,

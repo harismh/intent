@@ -139,6 +139,7 @@ pub fn capture_command(
         capture.ended_at = util::timestamp();
         return Ok(capture);
     };
+    crate::codex_host::command_process_preflight()?;
     let mut command = Command::new(executable);
     command
         .arg0(&argv[0])
@@ -554,7 +555,7 @@ pub(crate) fn execute(store: &Store, value: &Value) -> Result<Value> {
             .join(util::sha256(request.id.as_bytes())),
         false,
     )?;
-    store::require(!store.records()?.iter().any(|record|matches!(&record.content.payload,RecordData::TestObservation(data) if data.cessation==Cessation::Unknown)),"A previous command has uncertain cessation; independently establish quiescence before reusing this execution authority")?;
+    super::recovery::require_unfenced(store)?;
     store::require(
         store.head_record(&request.id)?.is_none(),
         "Run identity is already retained; use a new invocation id",

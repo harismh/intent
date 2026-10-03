@@ -364,6 +364,9 @@ struct TreeRead {
     quiet: bool,
 }
 fn observe_tree(owned: &mut Value) -> TreeRead {
+    observe_tree_with_census(owned, census())
+}
+fn observe_tree_with_census(owned: &mut Value, observed: Result<Census>) -> TreeRead {
     let mut tree = owned["descendants"].clone();
     let valid = owned["schema"] == "intent-host-process/2"
         && tree["schema"] == "intent-observed-descendants/1"
@@ -386,7 +389,6 @@ fn observe_tree(owned: &mut Value) -> TreeRead {
         tree["incomplete"]
     ]);
     tree["samples"] = json!(tree["samples"].as_u64().unwrap().saturating_add(1));
-    let observed = census();
     let mut quiet = false;
     let raw = match observed {
         Err(error) => {
@@ -426,6 +428,17 @@ fn observe_tree(owned: &mut Value) -> TreeRead {
                     } else if actual.as_deref() == expected {
                         any_live = true;
                         live_parents.insert(pid, actual.unwrap());
+                    }
+                } else {
+                    match birth(pid) {
+                        Some(actual) if Some(actual.as_str()) == expected => {
+                            any_live = true;
+                            live_parents.insert(pid, actual);
+                            tree_issue(&mut tree, "retained_process_missing_from_census");
+                        }
+                        Some(_) => {} // PID reuse is separately observable.
+                        None if process_absent(pid) => {}
+                        None => tree_issue(&mut tree, "missing_process_cessation_ambiguous"),
                     }
                 }
             }
@@ -522,6 +535,164 @@ pub(crate) struct CommandProcessTracker {
     observation: Value,
 }
 
+/// Check observation capability before creating a command or its descendants.
+pub(crate) fn command_process_preflight() -> Result<()> {
+    census().map_err(|error| IntentError::new("process_preflight", format!(
+        "Cannot observe processes before command launch: {error}. Enable local process census access and retry; no target command was started."
+    )))?;
+    check(
+        birth(std::process::id()).is_some(),
+        "Cannot establish process birth identity before command launch",
+    )
+}
+
+/// Read-only recovery. Retained identities never authorize signals, and a
+/// missing/incomplete inventory is never repaired by observing an empty group.
+pub(crate) fn recover_command_process(saved: &Value) -> Result<Value> {
+    check(
+        saved["schema"] == "intent-command-process-observation/1",
+        "Unsupported command process evidence",
+    )?;
+    let mut identity = saved["process"].clone();
+    // A moved store or different boot cannot establish facts about the saved
+    // host. Missing birth identity is not PID reuse evidence.
+    let local_birth = birth(std::process::id());
+    let same_boot = identity["supervisor_birth"]
+        .as_str()
+        .zip(local_birth.as_deref())
+        .is_some_and(|(saved, local)| {
+            saved.rsplit_once(':').map(|p| p.0) == local.rsplit_once(':').map(|p| p.0)
+        });
+    let controller_ceased =
+        same_boot && matches!(supervisor_state(&identity), SupervisorState::Ceased);
+    let identities_valid = std::iter::once(&identity)
+        .chain(a(&identity["descendants"]["identities"]).iter())
+        .all(|entry| {
+            entry["pid"]
+                .as_u64()
+                .is_some_and(|pid| pid > 0 && pid <= i32::MAX as u64)
+                && entry["birth"]
+                    .as_str()
+                    .zip(local_birth.as_deref())
+                    .is_some_and(|(saved, local)| {
+                        saved
+                            .rsplit_once(':')
+                            .zip(local.rsplit_once(':'))
+                            .is_some_and(|((prefix, ticks), (local_prefix, _))| {
+                                prefix == local_prefix
+                                    && ticks.parse::<u64>().is_ok_and(|ticks| ticks > 0)
+                            })
+                    })
+        })
+        && identity["group"]
+            .as_u64()
+            .is_some_and(|group| group > 0 && group <= i32::MAX as u64);
+    let observed = observe_tree(&mut identity);
+    Ok(
+        json!({"schema":"intent-command-process-recovery/1", "process":identity,
+        "observation":observed.raw, "same_boot":same_boot, "controller_ceased":controller_ceased,
+        "identities_valid":identities_valid,
+        "quiescent":identities_valid && controller_ceased && observed.quiet}),
+    )
+}
+
+/// Host restart evidence is an OS observation plus an explicitly retained human
+/// same-host attestation, not a reconstruction of missing process identities.
+pub(crate) fn recover_after_host_restart(saved: &Value, ended_at: &str) -> Result<Value> {
+    check(
+        saved["schema"] == "intent-command-process-observation/1",
+        "Unsupported command process evidence",
+    )?;
+    let local = birth(std::process::id()).ok_or_else(|| {
+        IntentError::new(
+            "invalid_codex_host",
+            "Cannot establish current boot identity",
+        )
+    })?;
+    let boot_id = local
+        .rsplit_once(':')
+        .ok_or_else(|| IntentError::new("invalid_codex_host", "Invalid current boot identity"))?
+        .0;
+    #[cfg(target_os = "macos")]
+    let seconds = {
+        let mut value = libc::timeval {
+            tv_sec: 0,
+            tv_usec: 0,
+        };
+        let mut length = std::mem::size_of::<libc::timeval>();
+        let name = b"kern.boottime\0";
+        let result = unsafe {
+            libc::sysctlbyname(
+                name.as_ptr() as *const libc::c_char,
+                &mut value as *mut _ as *mut libc::c_void,
+                &mut length,
+                std::ptr::null_mut(),
+                0,
+            )
+        };
+        check(
+            result == 0 && length == std::mem::size_of::<libc::timeval>() && value.tv_sec > 0,
+            "Cannot observe host boot time",
+        )?;
+        value.tv_sec as u64
+    };
+    #[cfg(target_os = "linux")]
+    let seconds = {
+        let stat = fs::read_to_string("/proc/stat")?;
+        stat.lines()
+            .find_map(|line| {
+                line.strip_prefix("btime ")
+                    .and_then(|v| v.parse::<u64>().ok())
+            })
+            .filter(|v| *v > 0)
+            .ok_or_else(|| {
+                IntentError::new("invalid_codex_host", "Cannot observe host boot time")
+            })?
+    };
+    #[cfg(not(any(target_os = "macos", target_os = "linux")))]
+    let seconds = return Err(IntentError::new(
+        "invalid_codex_host",
+        "Host restart recovery is unsupported on this OS",
+    ));
+    let boundary = json!({"boot_id":boot_id,"boot_started_at":crate::util::timestamp_duration(Duration::from_secs(seconds)),"captured_at":crate::util::timestamp()});
+    restart_boundary_result(saved, ended_at, boundary)
+}
+
+fn restart_boundary_result(saved: &Value, ended_at: &str, boundary: Value) -> Result<Value> {
+    // Observations generated by the native runner use fixed-width UTC timestamps.
+    // Other formats are rejected rather than compared with timezone ambiguity.
+    let utc =
+        regex_lite::Regex::new(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}\+00:00$").unwrap();
+    check(
+        utc.is_match(ended_at),
+        "Observation has no comparable native UTC end timestamp",
+    )?;
+    let started = s(&boundary["boot_started_at"]);
+    let captured = s(&boundary["captured_at"]);
+    let boot = s(&boundary["boot_id"]);
+    check(
+        utc.is_match(started) && utc.is_match(captured) && !boot.is_empty(),
+        "Invalid observed host boot boundary",
+    )?;
+    let after_observation = ended_at < started && started <= captured;
+    let previous = &saved["process"];
+    let changed_known_boot = std::iter::once(&previous["supervisor_birth"])
+        .chain(std::iter::once(&previous["birth"]))
+        .chain(
+            a(&previous["descendants"]["identities"])
+                .iter()
+                .map(|entry| &entry["birth"]),
+        )
+        .all(|value| value.as_str().and_then(|v| v.rsplit_once(':').map(|p| p.0)) != Some(boot));
+    Ok(
+        json!({"schema":"intent-command-process-recovery/1","method":"host_restart",
+        "process":saved["process"],"boundary":boundary,"original_ended_at":ended_at,
+        "same_host_attested":true,"full_os_restart_attested":true,
+        "after_observation":after_observation,"changed_known_boot":changed_known_boot,
+        "quiescent":after_observation && changed_known_boot}),
+    )
+}
+
 impl CommandProcessTracker {
     pub(crate) fn new(child: &Child) -> Self {
         Self {
@@ -565,6 +736,148 @@ fn group_alive(group: u32) -> Result<bool> {
         .rows
         .values()
         .any(|row| row.group == group && !row.zombie))
+}
+
+#[cfg(test)]
+pub(crate) fn recovery_test_fixture() -> (Child, Child, Value) {
+    // Synthetic retention fixture with real independently owned OS identities.
+    let mut command = Command::new("/bin/sleep");
+    command.arg("60").process_group(0);
+    let child = command.spawn().unwrap();
+    let supervisor = Command::new("/bin/sleep").arg("60").spawn().unwrap();
+    let mut saved = identity(child.id(), "native-command");
+    saved["supervisor_pid"] = json!(supervisor.id());
+    saved["supervisor_birth"] = json!(birth(supervisor.id()));
+    let sample = observe_tree(&mut saved);
+    assert!(!sample.quiet);
+    (
+        child,
+        supervisor,
+        json!({"schema":"intent-command-process-observation/1", "process":saved,
+        "observation":sample.raw,"quiescent":false}),
+    )
+}
+
+#[cfg(test)]
+mod command_recovery_tests {
+    use super::*;
+
+    fn stop(child: &mut Child) {
+        child.kill().unwrap();
+        child.wait().unwrap();
+    }
+
+    #[test]
+    fn restart_boundary_requires_later_boot_and_preserves_missing_inventory() {
+        let saved = json!({"schema":"intent-command-process-observation/1", "process":{"birth":null,"supervisor_birth":null,"descendants":{"incomplete":true}}});
+        let boundary = json!({"boot_id":"mach-start:new-boot","boot_started_at":"2026-09-30T00:00:00.000000+00:00","captured_at":"2026-10-03T00:00:00.000000+00:00"});
+        let prior = "2026-09-29T00:00:00.000000+00:00";
+        let result = restart_boundary_result(&saved, prior, boundary.clone()).unwrap();
+        assert_eq!(result["quiescent"], true);
+        assert_eq!(result["process"], saved["process"]);
+        for end in [
+            "2026-09-30T00:00:00.000000+00:00",
+            "2026-10-01T00:00:00.000000+00:00",
+        ] {
+            assert_eq!(
+                restart_boundary_result(&saved, end, boundary.clone()).unwrap()["quiescent"],
+                false
+            );
+        }
+        assert!(restart_boundary_result(&saved, "not-a-timestamp", boundary.clone()).is_err());
+        let mut same = saved.clone();
+        same["process"]["supervisor_birth"] = json!("mach-start:new-boot:123");
+        assert_eq!(
+            restart_boundary_result(&same, prior, boundary.clone()).unwrap()["quiescent"],
+            false
+        );
+        same["process"]["supervisor_birth"] = Value::Null;
+        same["process"]["birth"] = json!("mach-start:new-boot:456");
+        assert_eq!(
+            restart_boundary_result(&same, prior, boundary.clone()).unwrap()["quiescent"],
+            false
+        );
+        let mut future = boundary.clone();
+        future["captured_at"] = json!(prior);
+        assert_eq!(
+            restart_boundary_result(&saved, prior, future).unwrap()["quiescent"],
+            false
+        );
+    }
+
+    #[test]
+    fn recovery_requires_controller_and_owned_process_to_cease() {
+        let (mut child, mut controller, saved) = recovery_test_fixture();
+        assert_eq!(recover_command_process(&saved).unwrap()["quiescent"], false);
+        stop(&mut controller);
+        assert_eq!(recover_command_process(&saved).unwrap()["quiescent"], false);
+        stop(&mut child);
+        let result = recover_command_process(&saved).unwrap();
+        assert_eq!(result["controller_ceased"], true);
+        assert_eq!(result["quiescent"], true);
+        let mut incomplete = saved.clone();
+        incomplete["process"]["descendants"]["incomplete"] = json!(true);
+        assert_eq!(
+            recover_command_process(&incomplete).unwrap()["quiescent"],
+            false
+        );
+        let mut missing = saved.clone();
+        missing["process"]["birth"] = Value::Null;
+        assert_eq!(
+            recover_command_process(&missing).unwrap()["quiescent"],
+            false
+        );
+        missing["process"]["birth"] = json!("not-a-birth");
+        assert_eq!(
+            recover_command_process(&missing).unwrap()["quiescent"],
+            false
+        );
+        let mut foreign = saved;
+        foreign["process"]["supervisor_birth"] =
+            json!("linux-start:00000000-0000-0000-0000-000000000000:123");
+        assert_eq!(
+            recover_command_process(&foreign).unwrap()["quiescent"],
+            false
+        );
+    }
+
+    #[test]
+    fn recovery_keeps_fence_for_retained_live_descendant_outside_old_group() {
+        let (mut child, mut controller, mut saved) = recovery_test_fixture();
+        let mut descendant = Command::new("/bin/sleep").arg("60").spawn().unwrap();
+        saved["process"]["descendants"]["identities"] = json!([{
+            "pid":descendant.id(),"birth":birth(descendant.id())
+        }]);
+        stop(&mut controller);
+        stop(&mut child);
+        assert_eq!(recover_command_process(&saved).unwrap()["quiescent"], false);
+        stop(&mut descendant);
+        assert_eq!(recover_command_process(&saved).unwrap()["quiescent"], true);
+    }
+
+    #[test]
+    fn census_omission_is_not_process_cessation() {
+        let (mut child, mut controller, mut saved) = recovery_test_fixture();
+        let mut descendant = Command::new("/bin/sleep").arg("60").spawn().unwrap();
+        saved["process"]["descendants"]["identities"] =
+            json!([{"pid":descendant.id(),"birth":birth(descendant.id())}]);
+        stop(&mut controller);
+        stop(&mut child);
+        let mut snapshot = census().unwrap();
+        snapshot.rows.remove(&descendant.id()); // Simulate limited census visibility.
+        let result = observe_tree_with_census(&mut saved["process"], Ok(snapshot));
+        assert!(
+            !result.quiet,
+            "A live retained process omitted by ps is not ceased"
+        );
+        assert_eq!(saved["process"]["descendants"]["incomplete"], true);
+        stop(&mut descendant);
+        assert_eq!(
+            recover_command_process(&saved).unwrap()["quiescent"],
+            false,
+            "Earlier visibility uncertainty remains retained"
+        );
+    }
 }
 fn group_quiescent(group: u32) -> Result<bool> {
     let deadline = Instant::now() + Duration::from_secs(2);
