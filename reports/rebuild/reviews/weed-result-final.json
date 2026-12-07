@@ -1,9 +1,0 @@
-{
-  "phase": "weed",
-  "mode": "check",
-  "verdict": "clean",
-  "divergences": [],
-  "open_questions": [],
-  "artefacts": [],
-  "summary": "No unresolved source divergence in final candidate b0e7a153, including current requirement and imported judgment continuation gates; full execution and ledger convergence remain separate witness checks."
-}

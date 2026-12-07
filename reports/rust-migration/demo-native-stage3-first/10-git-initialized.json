@@ -1,7 +1,0 @@
-{
-  "accepted_ref": "refs/heads/intent-accepted",
-  "backend": "git",
-  "basis_id": "cb3d258f3abc3c0e3914614e99e59070ae29a809",
-  "repository": "/private/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/allium-only-demo-ab8f76c8b503ff76983d06d52ec66af1/project",
-  "source_commit": "fef5b6f259663ac601936dcff3e39c309aff5e9c"
-}

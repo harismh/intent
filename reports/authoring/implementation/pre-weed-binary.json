@@ -1,7 +1,0 @@
-{
-  "binary": "/var/folders/c3/w5jvntf94mz1lqg6y_6l6rrm0000gn/T/intent-authoring-pre-weed-dj73arsi/intent",
-  "sha256": "f78fc8f2453a462be2c20f043f11ff8fdae2de54921d2380e0f6476d3c63733a",
-  "copied_from": "/Users/hareisu/Developer/intent-prototype/native/target/debug/intent",
-  "purpose": "Immutable observed runtime for independent corruption and nested-layout regressions before code fixes",
-  "source_provenance_limit": "Copied executable identity retained; no claim that the concurrently edited working tree is an exact source manifest for this earlier build."
-}

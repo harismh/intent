@@ -1,9 +1,0 @@
-{
-  "phase": "weed",
-  "mode": "check",
-  "verdict": "clean",
-  "divergences": [],
-  "open_questions": [],
-  "artefacts": [],
-  "summary": "Work-execution source matches the frozen contract after the terminal-state correction; exact build-v5 edge2 and lifecycle1 pass; the current main189 run is tracked separately."
-}

@@ -1,16 +1,17 @@
 # Billing workspace
 
 Start at [the specification map](specs/README.md), then follow the context that owns the behavior.
-[Project identities](project.json) and [reviewed target mappings](targets.json) bind the same
-Allium declarations to independent Python and JavaScript implementations.
+[intent.toml](intent.toml) declares the Allium entry specifications, durable subject aliases,
+and independent `python` and `javascript` implementation targets.
 
 From the repository root:
 
 ```sh
-bin/intent advanced discover --root examples/billing
-bin/intent advanced workspace-view --root examples/billing --by context
-bin/intent advanced workspace-graph --root examples/billing --output /tmp/billing-workspace.json
+bin/intent status --root examples/billing
+bin/intent status --root examples/billing --json
+bin/intent explore --root examples/billing
 ```
 
-The map, folder names and ADRs aid navigation. Behavior lives in Allium; Git adoption records
-accepted revisions. Test evidence and Allium loop convergence remain separate observations.
+The map, folder names, and [decisions](decisions/README.md) aid navigation. Behavior lives in
+Allium (`specs/**/*.allium`); `intent-records/` retains atomic RFC 8785 JCS evidence; Git
+adoption records accepted commits on `refs/heads/intent-accepted`.

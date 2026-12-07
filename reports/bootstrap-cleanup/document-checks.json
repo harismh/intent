@@ -1,9 +1,0 @@
-{
-  "schema": "intent-bootstrap-document-links/1",
-  "report_links_checked": 22,
-  "current_guides_checked": 6,
-  "missing_local_links": [],
-  "retired_setup_invocations_in_current_guides": 0,
-  "report_publication_pending_witness": false,
-  "guide_bytes_unchanged_since_check": true
-}

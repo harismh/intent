@@ -1,8 +1,0 @@
-test_empty (__main__.CurrencyCase.test_empty) ... ok
-test_unicode (__main__.CurrencyCase.test_unicode) ... ok
-test_usd (__main__.CurrencyCase.test_usd) ... ok
-
-----------------------------------------------------------------------
-Ran 3 tests in 0.000s
-
-OK

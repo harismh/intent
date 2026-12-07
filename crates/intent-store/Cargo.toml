@@ -1,0 +1,18 @@
+[package]
+name = "intent-store"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+intent-jcs = { workspace = true }
+intent-model = { workspace = true }
+jiff = { workspace = true }
+libc = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+toml = { workspace = true }
+walkdir = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

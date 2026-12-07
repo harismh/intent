@@ -1,9 +1,0 @@
-{
-  "experiment": "controlled label-cap change",
-  "base_spec_sha256": "5e4be8f8ecdd7dafe5faf8472db930a7353a2541cedd5a599814b5e0f46eaa02",
-  "from": 160,
-  "to": 96,
-  "purpose": "Demonstrate old reviewed mappings/evidence become stale; review changed assertions, retain meaningful red against prior native implementations, then green after each port adapts.",
-  "adoption": "Isolated trial variant; does not change the existing Python harness default or original retrieval API.",
-  "dependent_implementation": "Blocked until separate test-design approval; no code adaptation yet."
-}

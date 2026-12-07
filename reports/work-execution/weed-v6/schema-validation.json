@@ -1,6 +1,0 @@
-{
-  "input_sha256": "c8e691a5fc58a9cbc56503c7d33e4666d49ea622f2d53d373c93eb8ebe896dbc",
-  "schema_sha256": "556f1feb11fb57d10f8808b0bf03b61d897d8912c60e4ca6c9757253c1ad161a",
-  "valid": true,
-  "method": "All validation keywords present in the pinned schema were checked; unknown keywords/types reject."
-}

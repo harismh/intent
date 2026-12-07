@@ -1,8 +1,0 @@
-{
-  "schema": "intent-catalog/1",
-  "goals": [{"id": "help.goal.discovery", "revision": 1,
-    "meaning": "Make the supported review command entry points discoverable."}],
-  "refinements": [{"id": "help.refinement.commands", "revision": 1,
-    "meaning": "Apply the narrow native help rule and surface contract.",
-    "goal": "help.goal.discovery", "obligations": ["help.show", "help.surface"]}]
-}

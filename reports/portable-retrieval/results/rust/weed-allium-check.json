@@ -1,8 +1,0 @@
-{
-  "argv": [
-    "/Users/hareisu/Developer/intent-prototype/.tools/allium/bin/allium",
-    "check",
-    "specs/retrieval/delivery.allium"
-  ],
-  "exit": 0
-}

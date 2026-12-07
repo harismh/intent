@@ -1,6 +1,0 @@
-{
-  "command": "analyse",
-  "diagnostics": [],
-  "findings": [],
-  "spec_file": "specs/harness/review-governance.allium"
-}

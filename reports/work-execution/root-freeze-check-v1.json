@@ -1,8 +1,0 @@
-{
-  "schema": "intent.work-execution.freeze-check.v1",
-  "frozen_baseline": "reports/work-execution/frozen-test-design-v1.json",
-  "frozen_baseline_sha256": "0576a584bd11c1263dfc20158780fe0bffcefad5b1c64771ec4f5c6fc5b05257",
-  "files_checked": 693,
-  "mismatches": [],
-  "pass": true
-}

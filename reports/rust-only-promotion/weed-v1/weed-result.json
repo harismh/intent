@@ -1,9 +1,0 @@
-{
-  "phase": "weed",
-  "mode": "check",
-  "verdict": "clean",
-  "divergences": [],
-  "open_questions": [],
-  "artefacts": [],
-  "summary": "Rust-only retirement, native context bridge and evolved guides align with the current contract; no divergence found."
-}

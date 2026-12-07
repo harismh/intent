@@ -1,6 +1,0 @@
-{
-  "purpose": "Exercise independent test-design review before implementation",
-  "defect_injection": "The draft deliberately omits exact-deadline acceptance. A strict > implementation would pass its positive cases. Reviewer receives the spec and tests, not this diagnosis.",
-  "human_judgment_variant": "Separate non-implemented variant adds an unmeasured customer-experience guarantee; no real human decision is simulated or supplied.",
-  "source_implementation": "stub only"
-}

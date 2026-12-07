@@ -1,9 +1,0 @@
-{
-  "schema": "intent-test-cleanup-correction/1",
-  "status": "awaiting-independent-byte-approval",
-  "prior_manifest_sha256": "22cee2a8202cbdf86b0de66eedf870f4ca5fdc8c522796566c5f1d7119d68d0d",
-  "corrected_manifest_sha256": "ab4b277b837cd6714dbc5f485283c0cb8683b4e5e058fcaab5ae929b0d9fa2f0",
-  "correction": "Cleanup overrides the frozen helper saved-PID fallback; releases gate and boundedly stops/waits only its live Popen-owned supervisors.",
-  "behavioral_assertions_changed": false,
-  "tests_run": false
-}

@@ -1,9 +1,0 @@
-{
-  "phase": "weed",
-  "mode": "check",
-  "verdict": "clean",
-  "divergences": [],
-  "open_questions": [],
-  "artefacts": [],
-  "summary": "The reviewed 96-scalar DescriptorOrder contract matches descriptor generation and packet label validation; all 20 unchanged reviewed groups pass and all 27 frozen input hashes match."
-}

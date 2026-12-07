@@ -1,9 +1,0 @@
-{
-  "kind": "supplementary-canonical-float-comparison",
-  "seed": 190361,
-  "finite_ieee754_values": 2048,
-  "expected_sha256": "7431cb1c34b12d8c9aafcadc573352cb086c000e252eef619fdba2d4c90ef510",
-  "native_sha256": "7431cb1c34b12d8c9aafcadc573352cb086c000e252eef619fdba2d4c90ef510",
-  "pass": true,
-  "scope": "finite deterministic sample, not exhaustive floating-point conformance"
-}

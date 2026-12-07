@@ -1,6 +1,0 @@
-{
-  "input_sha256": "cd74c1ddb7062865081333c37043589960a48d3860b36e0da68d99a8c73e2f79",
-  "schema_sha256": "556f1feb11fb57d10f8808b0bf03b61d897d8912c60e4ca6c9757253c1ad161a",
-  "valid": true,
-  "method": "All schema keywords recursively checked for support; applicable validation keywords applied and annotations ignored. Unknown keywords/types reject."
-}

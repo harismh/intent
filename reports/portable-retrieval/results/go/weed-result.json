@@ -1,9 +1,0 @@
-{
-  "phase": "weed",
-  "mode": "check",
-  "verdict": "clean",
-  "divergences": [],
-  "open_questions": [],
-  "artefacts": [],
-  "summary": "Go source review aligns prepare/read/check with all ten CompactDelivery invariants and HonestBoundary; 20 frozen contract groups pass."
-}

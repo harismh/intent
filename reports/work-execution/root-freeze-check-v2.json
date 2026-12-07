@@ -1,9 +1,0 @@
-{
-  "schema": "intent.work-execution.freeze-check.v2",
-  "frozen_baseline": "reports/work-execution/frozen-test-design-v2.json",
-  "frozen_baseline_sha256": "f554b46b208e6c505b81f2e4ac54daed24ec0babed15a1297d41b47170221a02",
-  "files_checked": 704,
-  "mismatches": [],
-  "pass": true,
-  "snapshot": "/Users/hareisu/Documents/Codex/2026-09-18/thinking-of-making-a-new-type/work/work-execution-2026-09-21/frozen-work-v2"
-}

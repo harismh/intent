@@ -1,0 +1,42 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/regex-lite-shim",
+    "crates/intent-jcs",
+    "crates/intent-model",
+    "crates/intent-allium",
+    "crates/intent-store",
+    "crates/intent-runtime",
+    "crates/intent-cli",
+]
+exclude = ["vendor/allium-tools"]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+allium-parser = { path = "vendor/allium-tools/crates/allium-parser" }
+intent-jcs = { path = "crates/intent-jcs" }
+intent-model = { path = "crates/intent-model" }
+intent-allium = { path = "crates/intent-allium" }
+intent-store = { path = "crates/intent-store" }
+intent-runtime = { path = "crates/intent-runtime" }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.154" }
+toml = "1.2.0"
+sha2 = "0.10.9"
+hex = "0.4.3"
+base64 = "0.23.1"
+thiserror = "2.0.21"
+pico-args = "0.5.0"
+quick-xml = "0.42.0"
+jiff = "1.0.1"
+walkdir = "2.5.1"
+tempfile = "3.27.0"
+libc = "0.2.191"
+regex = "1.13.2"
+
+[patch.crates-io]
+regex-lite = { path = "crates/regex-lite-shim" }

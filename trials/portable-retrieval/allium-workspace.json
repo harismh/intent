@@ -1,6 +1,0 @@
-{
-  "schema": "intent-workspace-config/1",
-  "namespace": "harness",
-  "project": "project.json",
-  "manifest": "targets.json"
-}

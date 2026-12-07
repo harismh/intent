@@ -1,9 +1,0 @@
-{
-  "schema": "intent-loop-status/1",
-  "receipt": "53823522c087628e4838858755b1bd76d88a84cda15959a7cfafe00d641d4e6e",
-  "freshness": "current",
-  "status": "witness-pass",
-  "blockers": [],
-  "adoption": "requires-explicit-git-decision",
-  "assurance": "unsigned-local-workflow-observation; semantic phase judgments are not formal proofs"
-}

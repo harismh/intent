@@ -1,9 +1,0 @@
-{
-  "phase": "weed",
-  "mode": "check",
-  "verdict": "clean",
-  "divergences": [],
-  "open_questions": [],
-  "artefacts": [],
-  "summary": "Python-free installer and guides align with the contract; the Cargo-selection divergence is resolved and confirmed by the recorded real two-wrapper smoke, with frozen tests and history preserved."
-}

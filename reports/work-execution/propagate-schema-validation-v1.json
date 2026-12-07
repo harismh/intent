@@ -1,9 +1,0 @@
-{
-  "schema": "intent-propagate-schema-validation/1",
-  "result": "valid",
-  "schema_path": "vendor/allium/skills/allium/references/schemas/propagate-result.schema.json",
-  "schema_sha256": "a653b2921c4aabe9e8d54708df17a7540cd27652ffc0cb3378c753adf8339af5",
-  "artifact": "reports/work-execution/propagate-result-v1.json",
-  "artifact_sha256": "21715393047ebda639f6e49b684f25b7673373aa8ed3998016c5a023f3b2928b",
-  "method": "Bounded recursive validation of all assertion keywords present in this pinned schema: type,required,additionalProperties,properties,items,const,enum."
-}

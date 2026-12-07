@@ -1,9 +1,0 @@
-{
-  "schema": "intent-test-classification-correction/1",
-  "status": "awaiting-independent-byte-approval",
-  "prior_manifest_sha256": "f8c679492d790b426e86a2cea1e0e9744233536c78829a31c0a855839da8eb80",
-  "corrected_manifest_sha256": "22cee2a8202cbdf86b0de66eedf870f4ca5fdc8c522796566c5f1d7119d68d0d",
-  "correction": "Meaningful panic classification now requires the exact matching identity_shape subcase, its admitted public state and exact parent prefix, nonzero public command exit and actual panic stderr.",
-  "behavioral_assertions_changed": false,
-  "tests_run": false
-}

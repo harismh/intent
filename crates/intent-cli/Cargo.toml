@@ -1,0 +1,23 @@
+[package]
+name = "intent-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "intent"
+path = "src/main.rs"
+
+[dependencies]
+intent-allium = { workspace = true }
+intent-jcs = { workspace = true }
+intent-model = { workspace = true }
+intent-runtime = { workspace = true }
+intent-store = { workspace = true }
+jiff = { workspace = true }
+pico-args = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

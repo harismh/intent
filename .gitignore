@@ -1,9 +1,5 @@
-__pycache__/
-*.pyc
+/target/
+/.tools/
+/.intent/
+/.allium-loop/
 .DS_Store
-.tools/
-.allium-loop/
-.intent/
-/native/target/
-
-/tools/bootstrap/target/

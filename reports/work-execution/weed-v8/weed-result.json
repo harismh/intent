@@ -1,9 +1,0 @@
-{
-  "phase": "weed",
-  "mode": "check",
-  "verdict": "clean",
-  "divergences": [],
-  "open_questions": [],
-  "artefacts": [],
-  "summary": "Owner recovery preserves uncertainty when identity is ambiguous; six supplemental cases pass on pinned v8, with the separate work43 result pending."
-}

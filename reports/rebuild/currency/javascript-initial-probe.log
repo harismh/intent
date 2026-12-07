@@ -1,9 +1,0 @@
-file:///Users/hareisu/Developer/intent-prototype/examples/billing/implementations/javascript/javascript_app.mjs:12
-  if (decimal(amount).integer < 0n || !currency) throw Error('Invalid money');
-                                                       ^
-
-Error: Invalid money
-    at Module.money (file:///Users/hareisu/Developer/intent-prototype/examples/billing/implementations/javascript/javascript_app.mjs:12:56)
-    at file:///Users/hareisu/Developer/intent-prototype/[eval1]:1:124
-
-Node.js v22.23.1

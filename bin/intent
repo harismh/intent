@@ -1,10 +1,12 @@
 #!/bin/sh
 set -eu
-intent_root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-intent_binary=${INTENT_NATIVE_BINARY:-"$intent_root/.tools/intent/bin/intent"}
-if [ ! -x "$intent_binary" ]; then
-  printf '%s\n' 'Build the Rust harness first: sh scripts/setup_native.sh' >&2
-  exit 2
+
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+
+if [ -x "$ROOT/target/release/intent" ]; then
+    exec "$ROOT/target/release/intent" "$@"
+elif [ -x "$ROOT/target/debug/intent" ]; then
+    exec "$ROOT/target/debug/intent" "$@"
+else
+    exec cargo run --quiet --locked --manifest-path "$ROOT/Cargo.toml" -p intent-cli -- "$@"
 fi
-export INTENT_HOME=${INTENT_HOME:-"$intent_root"}
-exec "$intent_binary" "$@"

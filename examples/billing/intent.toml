@@ -1,0 +1,358 @@
+schema = "intent-config/2"
+namespace = "example"
+specs = [
+    "specs/billing/invoices.allium",
+    "specs/telemetry/metrics.allium",
+    "specs/arithmetic/totals.allium",
+]
+
+[aliases]
+"specs/billing/invoices.allium#Entity:Invoice" = "billing.invoice"
+"specs/billing/invoices.allium#Rule:CreateInvoice" = "billing.create"
+"specs/billing/invoices.allium#Rule:IssueInvoice" = "billing.issue"
+"specs/billing/invoices.allium#Surface:Billing" = "billing.surface"
+"specs/shared/money.allium#Value:Money" = "money.value"
+"specs/arithmetic/totals.allium#Entity:Total" = "arithmetic.total"
+"specs/arithmetic/totals.allium#Rule:TotalValues" = "arithmetic.sum"
+"specs/arithmetic/totals.allium#Surface:Calculation" = "arithmetic.surface"
+"specs/telemetry/metrics.allium#Entity:Metric" = "telemetry.metric"
+"specs/telemetry/metrics.allium#Rule:RecordMetric" = "telemetry.record"
+"specs/telemetry/metrics.allium#Surface:Metrics" = "telemetry.surface"
+
+[policy]
+accepted_ref = "refs/heads/intent-accepted"
+require_review = true
+require_witness = false
+required_targets = ["python", "javascript"]
+
+[targets.python]
+command = ["python3", "python_tests.py"]
+cwd = "implementations/python"
+adapter = "intent_json"
+timeout_ms = 60000
+artifacts = [
+    "implementations/python/python_app.py",
+    "implementations/python/python_tests.py",
+]
+
+[targets.python.bindings]
+"money.value" = "money"
+"billing.create" = "create_invoice"
+"billing.issue" = "issue_invoice"
+"billing.invoice" = "Invoice"
+"billing.surface" = "billing"
+"arithmetic.sum" = "total_values"
+"arithmetic.total" = "Total"
+"arithmetic.surface" = "calculation"
+"telemetry.record" = "record_metric"
+"telemetry.metric" = "Metric"
+"telemetry.surface" = "metrics"
+
+[[targets.python.links]]
+role = "implementation"
+subject = "money.value"
+path = "implementations/python/python_app.py"
+line = 7
+
+[[targets.python.links]]
+role = "test"
+subject = "money.value"
+case = "money.value"
+path = "implementations/python/python_tests.py"
+line = 16
+
+[[targets.python.links]]
+role = "implementation"
+subject = "billing.create"
+path = "implementations/python/python_app.py"
+line = 14
+
+[[targets.python.links]]
+role = "test"
+subject = "billing.create"
+case = "billing.create"
+path = "implementations/python/python_tests.py"
+line = 22
+
+[[targets.python.links]]
+role = "implementation"
+subject = "billing.issue"
+path = "implementations/python/python_app.py"
+line = 18
+
+[[targets.python.links]]
+role = "test"
+subject = "billing.issue"
+case = "billing.issue"
+path = "implementations/python/python_tests.py"
+line = 29
+
+[[targets.python.links]]
+role = "implementation"
+subject = "billing.invoice"
+path = "implementations/python/python_app.py"
+line = 14
+
+[[targets.python.links]]
+role = "test"
+subject = "billing.invoice"
+case = "billing.invoice"
+path = "implementations/python/python_tests.py"
+line = 39
+
+[[targets.python.links]]
+role = "implementation"
+subject = "billing.surface"
+path = "implementations/python/python_app.py"
+line = 37
+
+[[targets.python.links]]
+role = "test"
+subject = "billing.surface"
+case = "billing.surface"
+path = "implementations/python/python_tests.py"
+line = 45
+
+[[targets.python.links]]
+role = "implementation"
+subject = "arithmetic.sum"
+path = "implementations/python/python_app.py"
+line = 26
+
+[[targets.python.links]]
+role = "test"
+subject = "arithmetic.sum"
+case = "arithmetic.sum"
+path = "implementations/python/python_tests.py"
+line = 50
+
+[[targets.python.links]]
+role = "implementation"
+subject = "arithmetic.total"
+path = "implementations/python/python_app.py"
+line = 26
+
+[[targets.python.links]]
+role = "test"
+subject = "arithmetic.total"
+case = "arithmetic.total"
+path = "implementations/python/python_tests.py"
+line = 50
+
+[[targets.python.links]]
+role = "implementation"
+subject = "arithmetic.surface"
+path = "implementations/python/python_app.py"
+line = 38
+
+[[targets.python.links]]
+role = "test"
+subject = "arithmetic.surface"
+case = "arithmetic.surface"
+path = "implementations/python/python_tests.py"
+line = 61
+
+[[targets.python.links]]
+role = "implementation"
+subject = "telemetry.record"
+path = "implementations/python/python_app.py"
+line = 33
+
+[[targets.python.links]]
+role = "test"
+subject = "telemetry.record"
+case = "telemetry.record"
+path = "implementations/python/python_tests.py"
+line = 66
+
+[[targets.python.links]]
+role = "implementation"
+subject = "telemetry.metric"
+path = "implementations/python/python_app.py"
+line = 33
+
+[[targets.python.links]]
+role = "test"
+subject = "telemetry.metric"
+case = "telemetry.metric"
+path = "implementations/python/python_tests.py"
+line = 66
+
+[[targets.python.links]]
+role = "implementation"
+subject = "telemetry.surface"
+path = "implementations/python/python_app.py"
+line = 39
+
+[[targets.python.links]]
+role = "test"
+subject = "telemetry.surface"
+case = "telemetry.surface"
+path = "implementations/python/python_tests.py"
+line = 70
+
+[targets.javascript]
+command = ["node", "javascript_tests.mjs"]
+cwd = "implementations/javascript"
+adapter = "intent_json"
+timeout_ms = 60000
+artifacts = [
+    "implementations/javascript/javascript_app.mjs",
+    "implementations/javascript/javascript_tests.mjs",
+]
+
+[targets.javascript.bindings]
+"money.value" = "money"
+"billing.create" = "createInvoice"
+"billing.issue" = "issueInvoice"
+"billing.invoice" = "Invoice"
+"billing.surface" = "billing"
+"arithmetic.sum" = "totalValues"
+"arithmetic.total" = "Total"
+"arithmetic.surface" = "calculation"
+"telemetry.record" = "recordMetric"
+"telemetry.metric" = "Metric"
+"telemetry.surface" = "metrics"
+
+[[targets.javascript.links]]
+role = "implementation"
+subject = "money.value"
+path = "implementations/javascript/javascript_app.mjs"
+line = 11
+
+[[targets.javascript.links]]
+role = "test"
+subject = "money.value"
+case = "money.value"
+path = "implementations/javascript/javascript_tests.mjs"
+line = 4
+
+[[targets.javascript.links]]
+role = "implementation"
+subject = "billing.create"
+path = "implementations/javascript/javascript_app.mjs"
+line = 15
+
+[[targets.javascript.links]]
+role = "test"
+subject = "billing.create"
+case = "billing.create"
+path = "implementations/javascript/javascript_tests.mjs"
+line = 9
+
+[[targets.javascript.links]]
+role = "implementation"
+subject = "billing.issue"
+path = "implementations/javascript/javascript_app.mjs"
+line = 16
+
+[[targets.javascript.links]]
+role = "test"
+subject = "billing.issue"
+case = "billing.issue"
+path = "implementations/javascript/javascript_tests.mjs"
+line = 10
+
+[[targets.javascript.links]]
+role = "implementation"
+subject = "billing.invoice"
+path = "implementations/javascript/javascript_app.mjs"
+line = 15
+
+[[targets.javascript.links]]
+role = "test"
+subject = "billing.invoice"
+case = "billing.invoice"
+path = "implementations/javascript/javascript_tests.mjs"
+line = 17
+
+[[targets.javascript.links]]
+role = "implementation"
+subject = "billing.surface"
+path = "implementations/javascript/javascript_app.mjs"
+line = 28
+
+[[targets.javascript.links]]
+role = "test"
+subject = "billing.surface"
+case = "billing.surface"
+path = "implementations/javascript/javascript_tests.mjs"
+line = 18
+
+[[targets.javascript.links]]
+role = "implementation"
+subject = "arithmetic.sum"
+path = "implementations/javascript/javascript_app.mjs"
+line = 20
+
+[[targets.javascript.links]]
+role = "test"
+subject = "arithmetic.sum"
+case = "arithmetic.sum"
+path = "implementations/javascript/javascript_tests.mjs"
+line = 19
+
+[[targets.javascript.links]]
+role = "implementation"
+subject = "arithmetic.total"
+path = "implementations/javascript/javascript_app.mjs"
+line = 20
+
+[[targets.javascript.links]]
+role = "test"
+subject = "arithmetic.total"
+case = "arithmetic.total"
+path = "implementations/javascript/javascript_tests.mjs"
+line = 19
+
+[[targets.javascript.links]]
+role = "implementation"
+subject = "arithmetic.surface"
+path = "implementations/javascript/javascript_app.mjs"
+line = 29
+
+[[targets.javascript.links]]
+role = "test"
+subject = "arithmetic.surface"
+case = "arithmetic.surface"
+path = "implementations/javascript/javascript_tests.mjs"
+line = 24
+
+[[targets.javascript.links]]
+role = "implementation"
+subject = "telemetry.record"
+path = "implementations/javascript/javascript_app.mjs"
+line = 27
+
+[[targets.javascript.links]]
+role = "test"
+subject = "telemetry.record"
+case = "telemetry.record"
+path = "implementations/javascript/javascript_tests.mjs"
+line = 25
+
+[[targets.javascript.links]]
+role = "implementation"
+subject = "telemetry.metric"
+path = "implementations/javascript/javascript_app.mjs"
+line = 27
+
+[[targets.javascript.links]]
+role = "test"
+subject = "telemetry.metric"
+case = "telemetry.metric"
+path = "implementations/javascript/javascript_tests.mjs"
+line = 25
+
+[[targets.javascript.links]]
+role = "implementation"
+subject = "telemetry.surface"
+path = "implementations/javascript/javascript_app.mjs"
+line = 30
+
+[[targets.javascript.links]]
+role = "test"
+subject = "telemetry.surface"
+case = "telemetry.surface"
+path = "implementations/javascript/javascript_tests.mjs"
+line = 26
